@@ -15305,6 +15305,56 @@
 >   (hata yolu testte üretilmedi) · e-posta istemcilerinde görünüm.
 > - **Bilinçle yapılmayanlar:** ürün içi (in-app) bildirim · bildirim metninin şablon deposuna alınması · yeni izin kodu · kütüğe yazma · P6–P9 için kod ya da hazırlık.
 >
+> ## ✅ 2026-11-29 — DİLİM KATALOG+QUOTE · 1. AŞAMA KAPANIŞI (§0 + P1–P5): kapanış turu (staging, gerçek tarayıcı) · turun bulduğu yatay taşma düzeltildi · kapanış zincirleri PG 14 ×2 + PG 17 · ARA RAPOR — P6–P9'a BAŞLANMADI
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2) · 23:10] + Orchestrator U4 · U5 (oturum sonu: üç zincir · tarayıcı turu · PDF kanıtı · ARA RAPOR;
+>   "Bitince DUR; P6'ya başlama").
+> - **Ne yapıldı:**
+>   - **Kapanış turu — akış (staging, SAMPLE hesaplar, yayında `5b28b7c`; 29 Kas 02:05 +03):** kişi (hızlı giriş) → firma kartıyla "qualified" → dört kalemli taslak teklif →
+>     teklif sayfası (sahibi) → Application Form ön izlemesi → **Send** (düğme) → **Create and e-mail** (düğme; proforma) → **Sign → contract** (düğme) → imzadan sonra ikinci
+>     proforma → kuyruk satırları. Ardından aynı teklif BAŞKA bir satışçıyla ve satış yöneticisiyle açıldı.
+>   - **Kapanış turu — ekranlar:** bu aşamada değişen on ekran durumu (teklif sayfası imzalı / taslak · teklif listesi · Stats · kontrat sayfası · Templates listesi + belge metni ·
+>     Reference data › Legal entities · Sales settings · Owner'ın gözünden teklif) × 1280 · 1440 × yerleşim A · B2, ayrıca 390 px (yalnız yatay taşma) = **50 durum**. Yerleşim
+>     yalnız turun tarayıcısında zorlandı (oturum yanıtı yolda değiştirilerek) — hiçbir hesabın ayarı yazılmadı.
+>   - **TURUN BULDUĞU — yatay taşma, düzeltildi:** teklif sayfası 1440 px'te pencereden genişti (A: 46 px · B2: 14 px; 1280'de temiz — o genişlikte iki sütun teke iniyor). Neden:
+>     P4'te Proforma bölümü teklif ve kontrat sayfalarının DAR sütununa konmuştu; yedi sütunlu listesinin en dar hali (474 px) sütundan (≈ 404 px) genişti ve sütunun iç ızgarası
+>     içeriğe göre genişliyordu. Düzeltme: (1) `C.cols` sütunu kendi payında tutulur (tek CSS satırı — geniş tablo kartının içinde kayar, sayfayı genişletmez; KABUK-2'nin kuralı
+>     zaten buydu, sütunun iç ızgarası uymuyordu) · (2) Proforma bölümü iki sayfada da GENİŞ sütuna alındı (teklifte ayrıntıların altı · kontratta ödeme planının altı) · (3)
+>     listesi dört sütuna indi (iki satırlı ortak hücre; numara ve tutar satır kırmaz). Uç, davranış, metin ve izin DEĞİŞMEDİ.
+>   - **ARA RAPOR** yazıldı (çalışma klasörü + Orchestrator'ın devir klasörü); SATIŞ-1 SAMPLE araç hesapları yeniden PASİF.
+> - **Commit:** LEENA `eliza-next` `c485909` (dört ui2 dosyası + CLAUDE.md notu). ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Akış turu:** hızlı giriş 201 · qualified 200 (kişi firma kartına bağlandı) · taslak **QTR-200032** · teklif sayfasında Subject ✓ · Payment terms ✓ · "Your commission" + tutar ✓ ·
+>     oran YOK ✓ · "Viewed by the customer" YOK ✓ · taslakta Proforma bölümü YOK ✓ · sayfada kalan "Not connected yet" işareti 1 ("Send reminder") · Application Form ön izlemesi 200 ·
+>     2 sayfa · **Send** → "Sent", donmuş `Application-Form-QTR-200032.pdf` 41.861 bayt · 2 sayfa · **Create and e-mail** → `PF-TR-200032-1` (reference QTR-200032; satır sayfada; "staging:
+>     parked in the queue") · **Sign** → "Signed", kontrat **ATR-200032**, plan satırı 1 · imzadan sonra `PF-TR-200032-2` (reference = kontrat numarası) · kuyruk: teklif e-postası 1 ·
+>     proforma e-postası 1 · "Quote signed" bildirimi 2 — **hepsi `echo`** · sahibinin sayfalarında konsol hatası **0**.
+>   - **Başka satışçı aynı teklifte:** sayfa "outside your permission scope"; proforma düğmesi YOK; komisyon bölümü YOK; uçlar: komisyon ön izlemesi 409 · proforma üretme 409
+>     `OUT_OF_SCOPE`. **Satış yöneticisi** (her teklifi okur / yazar, sahibi değil): sayfa açılıyor, komisyon bölümü YOK (uç 404), proforma listesi görünüyor.
+>   - **Ekran turu:** düzeltmeden önce (yayında `5b28b7c`) teklif sayfası 1440 px'te temiz değildi (yukarıda). Düzeltme çalışma ağacında (yerel dosyalar + staging'in salt okunur
+>     API'si) **50 / 50 temiz**; yayına girdikten sonra staging'de: **50 durum ölçüldü · temiz olmayan 0** (konsol hatası 0 · yatay taşma 0 · 36 px'ten küçük düğme 0; 390 px'te yalnız taşma).
+>   - **Sütun kuralının öbür sayfalara etkisi (staging, yayında `c485909`):** `C.cols` kullanan 15 sayfanın hepsi × 1280 · 1440 × A · B2 = 60 durum: **temiz olmayan 0** · sütunundan geniş bölüm 0 · konsol hatası 0 · sayfa taşması 0. Kartının içinde yana
+>     kayan tek tablo iletişim günlüğü (teklif ve kontrat sayfası, 1440 · A, 48 px); aynı sayfa kural tarayıcıda kapatılarak yeniden ölçüldü — sonuç aynı (sol sütunun bölümleri iki
+>     durumda da kendi payında), yani o kayma bu değişiklikten ÖNCE de vardı (kuralın izin verdiği davranış; dokunulmadı).
+>   - **Kapanış zincirleri — son ağaç `c485909` (29 Kas 02:16–02:28 +03):** PostgreSQL 14 (a) **99 suite · 1900 / 1900** · PostgreSQL 14 (b) **99 · 1900 / 1900** · PostgreSQL 17.10 **99 · 1900 / 1900** — üçü de kırmızısız. Düzeltmeden önceki ağaçta (`5b28b7c`) aynı üç zincir de kırmızısızdı (99 suite · 1900 / 1900 ×3;
+>     29 Kas 01:52–02:04 +03).
+>   - **Staging (yayında `c485909`; 29 Kas 02:21 +03):** migration yok (yalnız statik dosya). **EŞİTLİK (son yayından sonra):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07); para satırlarının hepsi EŞİT (farklı görünen beş satır önceki parçalardakilerin aynısı: SAMPLE satıcı kaydının dört sayım satırı + migration kaydı 99 → 103).
+>   - **PDF kanıtı:** çalışma klasöründe 36 dosya (Application Form 12 yerel + 5 staging · Proforma 9 yerel + 6 staging · dört kanıt tablosu) + turun üç dosyası (ön izleme · donmuş
+>     form · imza sonrası proforma).
+> - **SAPMA:** (1) Proforma bölümünün yeri P4 kaydındaki ekrandan farklı (dar sütun → geniş sütun; liste yedi → dört sütun) — kapanış turunun ölçümüyle. (2) Akış turunda başka
+>   satışçının komisyon ön izlemesi 409 döndü (P2 kaydındaki "başkası 404" teklifi OKUYABİLEN içindir; okuyamayana kapsam duvarı önce yanıt veriyor — tutar / oran sızmıyor).
+> - **Açık nokta (süre):** teklif listesi staging'de iki kipli ölçülüyor (≈ 13–17 ms ve ≈ 60–90 ms, aynı kod; ana sorgu veritabanında 0,44 ms) — nedeni kesinleşmedi, kod
+>   değişmedi (P5 kaydında ayrıntı).
+> - **Staging'de turdan kalan SAMPLE kayıtlar:** kişi + firma "SAMPLE KQ Tour Co …" · teklif QTR-200032 · kontrat ATR-200032 · proformalar PF-TR-200032-1 / -2 · dört `echo` kuyruk
+>   satırı (gönderilmedi) · bir bildirim kaydı. Gerçek kayda, Suer'in hesabına / tercihlerine / SAMPLE kayıtlarına, org fontuna, SAMPLE fuar tarihlerine dokunulmadı.
+> - **KÜTÜĞE KAPANIŞTA GİRECEKLER:** bu oturumda kütüğe yazılmadı (talimat). Liste parça kayıtlarında (§0 · P1–P5); ek: "`C.cols` sütunu payında tutulur · liste + form bölümü geniş
+>   sütunda durur" (UI kuralı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek e-posta gönderimi (her şey echo) · 390 px'te taşma dışındaki ölçüler (hüküm gereği) · 1280 / 1440 dışındaki
+>   masaüstü genişliklerinde tam tur (yalnız teklif sayfası 1400 px'te ayrıca ölçüldü: temiz) · turdaki ekranlar dışındaki ui2 sayfalarında sütun kuralının etkisi tarayıcıda
+>   ölçülmedi (kural yalnız içeriği sütundan geniş olan yerde fark yaratır; zincirdeki sayfa testleri yeşil).
+> - **Bilinçle yapılmayanlar:** P6–P9 için kod ya da hazırlık · kütüğe yazma · teklif listesinin iki kipli süresi için kod değişikliği (neden ölçülmeden) · canlıya herhangi bir
+>   temas · e-posta sağlayıcısının hesabı / DNS / ayar.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
