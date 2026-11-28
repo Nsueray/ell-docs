@@ -272,3 +272,9 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Canlı Node sürümü:** yeni kod yerelde Node 20'de sınandı; canlı servisin sürümü ÖLÇÜLMEDİ (provada).
 > - **Sabit bırakılan iki parametre (YON-22 notu):** oran eşiği 20 gönderim · web talebi SLA'sı 7 takvim günü — hükmün sayıları, kodda tek sabit; ayar ekranı açılmadı.
 > - **Kapatılmamış güvenlik bulgusu: 5 adet — ayrıntı raporda.**
+>
+> **DİLİM KATALOG+QUOTE · 1. AŞAMA (28 Kas →; Sentez 28 Kas 10:05 + EK-1 15:30 + EK-2 22:40 + 23:10) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Güvenlik bulguları (GUV-09 — ayrıntı YALNIZ LEENA özel deposunda `docs/security/`):** #1–#5 staging'de KAPALI (28 Kas), canlıda kesimle kapanır (Suer 28 Kas: ara yama yok).
+>   **#1'in canlı ayarı:** kesimden ÖNCE sağlayıcı tarafında ve canlı servisin ortamında yapılacak bir ayar var; ayarlanmadan kesilirse klasik "ziyaretçi cevabını organizatöre ilet"
+>   özelliği DURUR. **#2:** kesimde ölçülecek bir ayar değeri var (SATIŞ-1 bloğundaki ölçüm maddesiyle aynı ölçüm). **#3:** kesimden ÖNCE ölçülecek bir etki var
+>   (ne olduğu `docs/security/`'de). **#5:** kodla gelir, ayrı iş yok. **#6 — AÇIK** (28 Kas; #4 kapatılırken bulundu; hüküm bekliyor).

@@ -13402,10 +13402,9 @@
 >     sarmalama (Sentez'de yok) · imzalı unsubscribe belirteci (yeni yol kişi başına rastgele anahtar). LIFFY (güncel yerel kopya: 5 Kas) — ALINAN: olay adı eşlemesi
 >     (bounce · dropped · spam). ALINMAYAN: cevabı satışçının posta kutusundaki süzgeçle yakalama (posta kutusu bağlanmaz) · 8 haneli kısa kimlikli artı-adres (tahmin
 >     edilebilir) · yalnız gönderen adresiyle eşleme · imza metninden kişi zenginleştirme.
-> - **0.3 WEB FORM ALTYAPISI:** klasik herkese açık ziyaretçi formu yolu — anahtar YOK · köken kısıtı YOK · hız sınırı YOK · bot koruması YOK → embed için yeniden KULLANILMAZ
+> - **0.3 WEB FORM ALTYAPISI:** [GUV-09 ile nötrlendi, 28 Kas] → embed için yeniden KULLANILMAZ
 >   (yeni yol yazılır; hız sınırı tablosu ve deseni Exhibitor Page'den alınır). Zoho formlarının nereye düştüğü: **Keşif bekleniyor** (Keşif raporunun iki sürümü de okundu —
->   11:20 ve 21:43; modül bölümleri Sales Contracts ve Quotes; web formları "yapılmadı" listesinde). İki ek ölçüm (istemci IP'sinin kaynağı · sayfaların başka sitede
->   çerçevelenmesi) yapıldı; sonuçları güvenlik bulgusudur — ayrıntı raporda.
+>   11:20 ve 21:43; modül bölümleri Sales Contracts ve Quotes; web formları "yapılmadı" listesinde). [GUV-09 ile nötrlendi, 28 Kas]
 > - **0.4 BUGÜNKÜ SALES EKRANLARI (12 sayfa):**
 >   | Sayfa | Durum |
 >   |---|---|
@@ -14141,7 +14140,7 @@
 >   - Web taleplerinin yazışmaları ve 7 gün kuralının kaynağı: P5 (yazışma türü ve kırmızı işaret hazır).
 >   - Kampanya e-postasının List-Unsubscribe başlıkları ve günlük hak: P6 (kuyruk satırı başlık sütununu taşıyor).
 >   - Geri dönüş eşiğini düzenleyen ekran: P6'daki satış ayarlarıyla birlikte (bugün varsayılan 2).
->   - Klasik gelen uç (`/api/email/inbound`) DEĞİŞTİRİLMEDİ (bulgu raporda duruyor).
+>   - [GUV-09 ile nötrlendi, 28 Kas]
 >
 > ## ✅ 2026-11-27 — DİLİM SATIŞ-1 P5: WEB FORM KANALI — fuar başına üç form (iframe) · süreli imzalı belirteç · bot tuzağı · hız sınırı ayarda · talep → kişi → sahip (ülke → ofis) → yazışma + 7 gün SLA · teşekkür e-postası · "Sales settings"
 >
@@ -14831,6 +14830,87 @@
 >   listesinde değil).
 > - **Bilinçle yapılmayanlar:** hiçbir kod / şema değişikliği · canlıya hiçbir çağrı · Zoho'ya yazma · e-posta sağlayıcısının hesabına hiçbir çağrı · izin verilen dört değişken dışında
 >   staging ayarına dokunma · Suer'in SAMPLE kayıtlarına dokunma · P6–P9 için kod ya da hazırlık · kütüğe yazma (kapanışta).
+>
+> ## ✅ 2026-11-28 — SENTEZ 28 Kas 23:10: "EK-2 GÜNCELLEME: D1 · D2 REV. 2 (bağlantılar ve sha256 değişti)" + üç ek hüküm — AYNEN
+>
+> - **Kaynak (Orchestrator 28 Kas 2026 — koşan oturuma ek):** `PROMPT_KQ-A_EK-2b.md` (sha256 `6499ea39693947f84ca705ef90e33a501c39076046bac8c2105f54db52c42c43` · 6.610 bayt ·
+>   72 satır · son satır "═══ EK SONU ═══" — dördü beklenenle AYNI) = (I-d) Sentez 28 Kas 23:10 bloğu (13 satır) + Orchestrator eki. Öncelik: (I-d) > (I-c) > (I) · (I-b) >
+>   Orchestrator ekleri > mockup ayrıntısı. Orchestrator eki deftere KOPYALANMADI.
+> - **Şu noktadayken geldi (ölçülen saat 28 Kas 23:13 +03):** P1'de — beş bulgunun commit'leri ve belge commit'i atılmış, son ağaçta tam zincir koşuyor, henüz itilmemiş. P3'e
+>   başlanmamıştı → P3 ve P4 doğrudan REV. 2 kaynağıyla yapılır. İki REV. 2 dosyası sha256'larıyla bulundu (D1 `83147af3…1781` · 335.361 bayt; D2 `5b9d3844…38a4` · 321.408 bayt —
+>   ikisi de bloktakiyle AYNI); R1–R4 kaynakta, sözlük D1 54 · D2 40 satır (ölçüldü). EK-2'deki iki dosya yolu ve iki sha256 artık kullanılmıyor.
+> - **Üç ek hükmün uygulamaya etkisi (Orchestrator eki E3):** (a) kısa şartlar BOŞ olabilir → Send'i durduran denetim yalnız "AF agreement conditions" metni yokken işler;
+>   Note bölümünün dört durumu test edilir · (b) Proforma'da Reference etiketi imzadan sonra değişmez, değer o günkü numaradır · (c) proforma sayacı SIRA NUMARASINA bağlıdır
+>   (teklif ve ondan doğan kontrat aynı sayacı paylaşır); veritabanında tekil olan (ofis ISO · sıra numarası · n).
+> - **Kütüğe kapanışta girecekler listesine eklenenler:** (I-d) üç ek hüküm (a · b · c) + sözlük satır sayıları.
+> - **SENTEZ 28 Kas 23:10 — AYNEN (13 satır, eksiksiz):**
+>
+> ```
+> SENTEZ → ORCHESTRATOR — 28 Kas 23:10 — EK-2 GÜNCELLEME: D1 · D2 REV. 2 (bağlantılar ve sha256 değişti)
+>
+> UX dört revizyonu işledi; dosyalar Drive 04-UX'te AYNI ADLA, bağlantılar YENİ (eski ikisi "-rev1" adıyla duruyor, kullanılmaz). CC bunları kopyalar:
+> - ELIZA-D1-ApplicationForm-mockup.html — 335.361 bayt — sha256 83147af3b6aab0f4bd50fdb96b61e5c9a54e037b2cc19876157f906759581781 — https://drive.google.com/file/d/1j7IyIV2X9IxsFff2QYfHnsKw7GJaxMhy/view
+> - ELIZA-D2-Proforma-mockup.html — 321.408 bayt — sha256 5b9d38443b888b2c1d614e8a64fb78ebd6acfb41edd9a2ccf8b2783b09b538a4 — https://drive.google.com/file/d/14_eItNNbNj_msXoHjlYoxSjGugdmTGdn/view
+> Sentez ölçtü (Chromium): D1 3 sayfa · D2 1 sayfa · hata 0 · dış istek 0 · simge yok (ISO kodları) · R1–R4 içinde. 22:40 bloğundaki madde 6 (R1–R4'ü CC uygular) böylece kaynaktan karşılanıyor; geri kalan 1–9 aynen.
+>
+> ÜÇ EK HÜKÜM (UX eklemeleri KABUL):
+> a) D1 Note bölümü iki metin basar: önce teklifin notu, sonra tüzel kişinin kısa şartları (Templates › Documents "AF short terms"); ikisi de boşsa bölüm basılmaz.
+> b) D2 Reference etiketi imzadan sonra da "Application Form No" kalır; değer o günkü numara (QTR-… / ATR-…).
+> c) Proforma numarasındaki ülke kodu = teklifin OFİS ISO kodu (QTR-200024 → PF-TR-200024-1); n = o sıra numarası için proforma sayacı.
+> Sözlük: D1 54 satır (+ doc.date · doc.valid · org.contact), D2 40 satır — koda bu anahtarlarla alınır.
+> Not (UX ölçümü): başlık 8,5 mm uzadı; EN·EUR'da 1. sayfaya sığan kalem 5 → 4, 5 taksitle 3; kabul ölçütü madde 9'daki "4 kalem → D1 3 sayfa" aynen geçerli.
+> ```
+>
+> ## ✅ 2026-11-28 — DİLİM KATALOG+QUOTE P1: GÜVENLİK — GUV bulgu #1–#5 staging'de KAPALI (canlıda kesimle) · yeni bulgu #6 AÇIK · GUV-09 nötrlemesi (defterde 3 cümle) · §0 kaydına DÜZELTME (saat aralığı)
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] — (I) B.2 (beş madde — bu defterde yazılı değil, GUV-09) + B.1 + B.3; Orchestrator U2 · U3 "P1".
+> - **GUV durumu (GUV-09 — ayrıntı YALNIZ LEENA özel deposunda `docs/security/`; orada bulgu başına bir dosya: ne · nerede · nasıl sınandı · nasıl kapandı · test adı):**
+>   | Bulgu | Durum | Tarih | LEENA `eliza-next` |
+>   |---|---|---|---|
+>   | GUV bulgu #1 | staging'de kapalı — canlıda kesimle | 28 Kas 2026 | `27814e5` |
+>   | GUV bulgu #2 | staging'de kapalı — canlıda kesimle | 28 Kas 2026 | `20cf6b8` |
+>   | GUV bulgu #3 | staging'de kapalı — canlıda kesimle | 28 Kas 2026 | `ab68367` |
+>   | GUV bulgu #4 | staging'de kapalı — canlıda kesimle | 28 Kas 2026 | `23b8380` |
+>   | GUV bulgu #5 | staging'de kapalı — canlıda kesimle | 28 Kas 2026 | `b02d1c8` |
+>   | GUV bulgu #6 | **AÇIK** (yeni — #4 kapatılırken bulundu; hüküm bekliyor) | 28 Kas 2026 | — |
+>   **(I) B.1 satırının güncel hali:** "canlı risk kabulü — Suer 28 Kas; bulgu #1–#5 açık; kesimle kapanır" → **staging'de kapalı; canlıda kesimle.**
+> - **Ne yapıldı (yöntem):** her bulgu AYRI commit — önce açığı gösteren test (değişmemiş kodda KIRMIZI), sonra yama, sonra yeşil. Kırmızı koşular: #1 15 testin 14'ü · #2 9 / 9 ·
+>   #3 8'in 7'si · #4 6 / 6 · #5 sürüm denetimleri. Klasik EMS'in olağan davranışı korundu; bulgunun kapattığı şey dışında davranış testi değişmedi. Sonra belgeler
+>   (`docs/security/`: README + altı dosya; SATIŞ-1 raporunun 5. bölümündeki bulgu metinleri oraya AYNEN taşındı) ve CLAUDE.md (sonraki oturumun bozmaması gereken kurallar).
+> - **Commit:** LEENA `eliza-next` `27814e5` · `20cf6b8` · `ab68367` · `23b8380` · `b02d1c8` (bulgu başına bir) · `c9224ad` (belgeler + CLAUDE.md) · `bd8adae` (belgelerde tarih düzeltmesi).
+>   ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kq_p1.js` **47 / 47** (F1 17 · F2 9 · F3 8 · F4 6 · F5 7; port 46178). Tam zincir (PG 14, taze kurulum) son ağaçta (`c9224ad`): **95 suite · 1785 / 1785**
+>     (dilim başı 94 · 1738). İlk tam koşu 1783 / 1785 idi: iki eski suite sunucu dosyasında bir yorum satırını arıyordu; satır geri kondu, o iki suite'in beklentisi DEĞİŞMEDİ.
+>   - **Hükümle değişen eski test beklentisi:** YOK (yalnız yeni suite).
+>   - **Bağımlılık:** bir paket güncellendi ve artık repodaki dosyadan kuruluyor (ad · sürüm · lisans · ölçülen okuma farkları: `docs/security/`); `npm audit` toplamı 11 → **10**.
+>   - **Staging (yayında `bd8adae`; migration YOK — kayıt 99, son 097):** beş bulgunun her biri staging'de kendi sahte istekleriyle sınandı (SAMPLE içerik); gerçek e-posta çıkmadı —
+>     pencerede doğan kuyruk satırları `echo` (gönderilen 0). Sonuçlar bulgu dosyalarında.
+>   - **EŞİTLİK (staging, P1 sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Her satır EŞİT.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ortanca [en küçük – en büyük] ms; taban → P1):** teklif listesi 10 → 13–14 [8–186] · teklif 13 → 10 [8–41] · teklif seçenekleri 5 → 9–14
+>     [7–58] · teklifin ürün listesi 1.012 → 1.158 · donmuş PDF 7 → 14–19 [9–277] · teklifin iletişim günlüğü 156 → 27 · takipler 7 → 6 · Mail durumu 5 → 8 · yazışmalar 3 → 4 ·
+>     gönderilenler 22 → 25 · kampanyalar 3 → 5 · kullanıcılar 4 → 7 · kullanıcı seçenekleri 7 → 8 · kontrat 15 → 11 · plan 7 → 10 · şablon listesi 4 → 11–20 [7–44] · Commissions
+>     493 → 393 · Sales home 19 → 12 · firmalar 3 → 5 [4–95]. **Okuma:** 5–15 ms'lik küçük uçlarda ortanca aynı kodla 2–3 kat oynuyor (aynı uç 8–186 ms); en küçük değerler tabanla
+>     aynı; P1'in HER isteğe eklediği iş yerelde ölçüldü: **2,3 mikrosaniye**. "2 kat" kuralı bu parçada gerçek bir yavaşlama olarak TETİKLENMEDİ sayıldı (gerekçe bu üç ölçü);
+>     sonraki parçalarda küçük uçlar 7–9 koşuyla ve en küçük değerle birlikte raporlanır.
+> - **GUV-09 NÖTRLEMESİ ((I) B.3 — bu kayıtla, 28 Kas):** defterde ÜÇ cümle nötrlendi; satırlar silinmedi, cümlenin yerine "[GUV-09 ile nötrlendi, 28 Kas]" yazıldı:
+>   (1) [defter:2026-11-27 DİLİM SATIŞ-1 P4] kaydının kapanış listesinin son maddesi · (2) ve (3) [defter:2026-11-26 DİLİM SATIŞ-1 §0] kaydının 0.3 maddesindeki iki cümle.
+>   Orchestrator eki: ADR-023'ün SATIŞ-1 kesim bloğu ve kütüğün SATIŞ-1 maddeleri de aynı gözle tarandı — uç adı / atlatma yolu taşıyan cümle **0** (nötrlenen yok).
+> - **DÜZELTME — [defter:2026-11-28 DİLİM KATALOG+QUOTE §0] kaydı:** "Ne yapıldı" maddesindeki staging okuma aralığı "28 Kas 19:20–20:40 UTC" YANLIŞ yazıldı (saat `date` ile okunmadan
+>   tahmin edildi). Ölçülen: **19:20–19:50 UTC** (22:20–22:50 +03; çıktı dosyalarının saatleri). Kaydın başka ölçüsü etkilenmiyor. Kural: tarih / saat yazmadan önce saatten okunur.
+> - **ADR-023:** KATALOG+QUOTE 1. aşama kesim bloğu açıldı (ilk maddeler: beş bulgunun canlı kapanışı · #1'in kesimden ÖNCE yapılacak canlı ayarı — ayarlanmadan kesilirse klasik
+>   "ziyaretçi cevabını ilet" özelliği durur · #3'ün kesimden önce ölçülecek etkisi · #6 açık). Bloğa her parçada madde eklenir.
+> - **SAPMA:**
+>   - P1'in okuma kararları (bulgu başına seçilen yol) kayda koddan SONRA girdi ve GUV-09 gereği bu defterde değil `docs/security/`'dedir.
+>   - #2–#5 commit mesajlarında "29 Nov 2026" yazıyor; commit'lerin gerçek tarihi 28 Kas 22:58–23:06 (+03). Commit'ler DEĞİŞTİRİLMEDİ; belgeler düzeltildi (`bd8adae`).
+>   - #5'in commit mesajı İTİLMEDEN ÖNCE bir kez yeniden yazıldı (`746a8f9` → `b02d1c8`; ağaç aynı — GUV-09 gereği mesajdan ayrıntı çıkarıldı). Sonrasında geçmişe dokunulmadı.
+>   - **Test hatası (CC):** #1'in kırmızı koşusunda test hatasıyla **9 gerçek sağlayıcı çağrısı** yapıldı (28 Kas 22:52 +03) · alıcılar var olmayan `.example` adresleri · gerçek kişi yok ·
+>     sağlayıcı hesabına dokunulmadı · düzeltme: test kuralı (CLAUDE.md'de).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) — beş bulgunun canlıdaki bugünkü hali, canlı vekil sıçrama sayısı, klasik herkese açık sayfaların başka sitelerde
+>   kullanım biçimi · staging'de küçük uçların "gerçek" süresi (ölçüm gürültüsü ortancadan büyük) · #6'nın satır satır dökümü (kaba sayım yapıldı).
+> - **Bilinçle yapılmayanlar:** canlıya ara yama (Suer 28 Kas: yok) · sağlayıcı hesabında ayar · #6 için kod (hüküm bekliyor) · kütüğe yazma (GUV-09 dahil — kapanışta) · atılmış
+>   commit'lerin yeniden yazılması.
 >
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
