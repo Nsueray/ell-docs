@@ -292,3 +292,7 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   **Göçmüş kontratlar (staging ölçümü, canlıda yeniden ölçülür):** teklifi olmayan 3.950 kontratın 3.948'inde numara olağan kalıba uymuyor → proforma numarası
 >   `PF-<kontrat numarasının tamamı>-<n>`; tüzel kişileri yok → ofis varsayılanından gelir (kontratın ofisi = satıcı kaydının ofisi) — yani **ofis varsayılan tüzel kişileri
 >   girilmeden göçmüş kontratlarda proforma üretilemez**; satıcı kaydı / ofisi olmayan kontrat (staging'de 1) 422 alır. Staging'deki SAMPLE proformalar canlıda OLMAYACAK.
+> - **P5 — "Quote signed" iç bildirimi (29 Kas):** migration 101 kesimde koşar (alıcı ayarı sütunu + teklif başına tek bildirim kaydı; ayar YAZILMAZ — her organizatör
+>   varsayılanla başlar: etkin Owner kullanıcıları). **Kesimden sonraki ilk imzadan itibaren Owner'lara GERÇEK e-posta gider** (canlıda echo yok) → alıcı kümesi kesimden ÖNCE
+>   gözden geçirilir (Admin › Organization › Sales settings › "Quote signed → recipients"). E-postadaki bağlantı ürünün izinli köken listesinden gelir; canlı alan adının listede
+>   olduğu kesimde doğrulanır (YON-23 — ölçülmedi). Kesimden önce imzalanmış teklifler için bildirim ÜRETİLMEZ (kayıt yalnız yeni imzada yazılır).

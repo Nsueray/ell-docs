@@ -15240,6 +15240,71 @@
 > - **Bilinçle yapılmayanlar:** proformanın ödeme / alacak kaydına bağlanması · iptal / düzeltme yolu · üretmeden ön izleme · satış kontrat sayfasına (sales-contract) bölüm ·
 >   yeni izin kodu · kütüğe yazma · P5 için kod (bu kayıttan sonra).
 >
+> ## ✅ 2026-11-29 — DİLİM KATALOG+QUOTE P5: "QUOTE SIGNED" İÇ BİLDİRİMİ — imzada alıcı kümesine tek e-posta (kuyruk · echo) · imza başına TAM BİR KEZ · alıcı ayarı + sunucu süzgeci · iletişim günlüğüne düşmez
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2) · 23:10] — (I) D · P5; Orchestrator U3 "P5 QUOTE SIGNED BİLDİRİMİ".
+> - **Ne yapıldı:**
+>   - **Bildirim:** teklif imzalanınca (aynı istekte, convert denemesinden SONRA) alıcı kümesindeki her kullanıcıya bir iç e-posta kuyruğa girer (staging'de `echo`): teklif
+>     numarası · firma · fuar · brüt (para birimi koduyla) · satışçı · kontrat numarası — convert reddedildiyse "contract pending" — + teklif (ve varsa kontrat) sayfasına bağlantı.
+>     İngilizce sabit metin (şablon deposunda değil); ek yok; komisyon / oran yok; iletişim günlüğüne DÜŞMEZ. Ürün içi bildirim altyapısı olmadığı için (§0 0.7) yalnız e-posta.
+>   - **İmza başına tam bir kez:** teklif başına tek kayıt (veritabanında birincil anahtar); aynı teklif için ikinci çağrı hiçbir şey kuyruğa koymaz. Bildirim başarısız olursa
+>     imza ve yanıt etkilenmez.
+>   - **Alıcı ayarı:** "Quote signed → recipients" — Admin › Organization › Sales settings'te kullanıcı seçimi; hiç yazılmamışsa VARSAYILAN = etkin Owner kullanıcıları; boş liste =
+>     kimse. Yazma yetkisi o sayfanın bugünkü yetkisi (`reference.write`), denetim kaydıyla; yeni yetki kodu yok.
+>   - **Sunucu süzgeci:** pasif · dış (external) · servis kullanıcısı ve satış temsilcisi (rolü Sales olan ya da bir satıcı kaydına bağlı kullanıcı; Owner hariç) seçilemez (400) VE
+>     gönderim anında yeniden süzülür — sonradan pasifleşen / satışa geçen kullanıcıya gitmez.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 29 Kas 2026 01:30 +03, saat `date` ile okundu; P5 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Kanal:** ürün içi bildirim altyapısı YOK (§0 0.7 ölçümü) → yalnız e-posta. Kuyruk + worker; staging'de echo.
+>   2. **Ne zaman:** imza anında, imzayla AYNI istekte — convert denemesinden SONRA (kontrat doğduysa numarası içerikte olsun); convert reddedildiyse içerikte kontrat numarası yerine
+>      "contract pending". İmza başına TAM BİR KEZ: teklif başına tek kayıt (veritabanında tekil); aynı teklif için ikinci çağrı (ör. sonradan elle Convert) yeni e-posta üretmez.
+>      Bildirimin kendisi başarısız olursa imza ve convert ETKİLENMEZ (hata günlüğe adres yazılmadan düşer).
+>   3. **Alıcı kümesi:** ayar satırı "Quote signed → recipients" — kullanıcı seçimi; kayıt yokken (ayar hiç yazılmamış) varsayılan = etkin Owner kullanıcıları; boş küme = kimseye
+>      gitmez. Ayarın yeri: Admin › Organization › Sales settings (bugünkü ayar sayfalarından satışla ilgili olanı); yazma yetkisi o sayfanın bugünkü yetkisi (`reference.write`),
+>      denetim kaydıyla; yeni yetki kodu yok.
+>   4. **Sunucu süzgeci (kümede olsa bile gönderilmez):** pasif kullanıcı · dış (external) kullanıcı · satış temsilcisi. "Satış temsilcisi" = rolü Sales olan YA DA bir satıcı
+>      kaydına bağlı kullanıcı (Owner hariç — Owner her zaman alabilir). Aynı süzgeç ayar yazılırken de uygulanır (seçilemez) ve gönderim anında YENİDEN uygulanır (sonradan
+>      pasifleşen / satışa geçen kullanıcıya gitmez).
+>   5. **İçerik (iç bildirim, İngilizce, sabit metin — şablon deposunda DEĞİL):** teklif numarası · firma · fuar · brüt tutar (para birimi koduyla) · satışçı · kontrat numarası (ya da
+>      "contract pending") · teklif sayfasına bağlantı (kontrat varsa kontrat sayfasına da). Bağlantı tabanı ürünün bugünkü bağlantı tabanından (davet bağlantılarının kullandığı
+>      fonksiyon — izinli köken listesi; istekten gelen başlığa körü körüne güvenilmez). Komisyon / oran İÇERİKTE YOK (GUV-08).
+>   6. **İletişim günlüğüne DÜŞMEZ** (iç bildirim); ek dosya yok.
+> - **Commit:** LEENA `eliza-next` `5b28b7c` (kod + testler + migration 101 + CLAUDE.md). ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kq_p5.js` **12 / 12** (R alıcılar / ayar 5 · N bildirim 5 · U sayfa 1 · B TABAN 1; port 46182). Tam zincir (PG 14, taze kurulum; son ağaç):
+>     **99 suite · 1900 / 1900** (P4 sonu 98 · 1888).
+>   - **Hükümle değişen eski test beklentisi:** YOK. Fikstür: ortak temizlik yardımcısı (`resetB3For`) teklifin bildirim kaydını ve kuyruktaki bildirim e-postalarını da siliyor —
+>     ilk tam koşu 1744 / 1760 idi (imza artık bildirim kaydı bıraktığı için teklif silen temizlikler yabancı anahtara takıldı; sekiz suite + artıklarına takılan dördü; hiçbir
+>     beklenti değişmedi).
+>   - **İmza başına bir kez (test N3):** aynı teklif için ikinci bildirim çağrısı "already" döndü, kuyruk satırı sayısı değişmedi; ikinci Sign 409; veritabanı ikinci kaydı reddetti.
+>   - **Süzgeç gönderim anında (test R4):** seçili iki kullanıcıdan biri pasifleştirildi, öbürü bir satıcı kaydına bağlandı → sonraki imzada kuyruğa HİÇ satır girmedi (bildirim
+>     kaydı yine bir kez yazıldı).
+>   - **Staging (yayında `5b28b7c`):** migration 101 dry-run → apply → ikinci apply "Nothing to apply" (kayıt 102 → **103**; 29 Kas 01:50 +03).
+>   - **Staging kanıtı (SAMPLE teklifler; 29 Kas 01:51 +03):** ayar varsayılanda (alıcı = iki etkin Owner; seçilebilir dört kullanıcı — Owner · Project · Finance rolleri; satışçı
+>     ayarı okuyamadı 409) · SAMPLE teklif imzalandı → kontrat doğdu, **bildirim 2 alıcıya kuyruğa girdi, ikisi de `echo`** (gönderilen 0), ek yok, içerikte numara · firma · fuar ·
+>     brüt · satışçı · kontrat numarası + iki bağlantı, komisyon sözü yok · teklifin iletişim günlüğü imzadan önce 1 satır, sonra 1 satır · yeniden Convert 409 / yeniden Sign 409 →
+>     kuyruk satırı yine 2, bildirim kaydı 1 · satışçıyı alıcı seçmek 400 `NOT_ELIGIBLE` · bir Project kullanıcısı seçilince sonraki imzada tek satır o kullanıcıya (`echo`) ·
+>     **ayar varsayılana geri alındı** (kayıtlı değer boş) · `echo` olmayan kuyruk satırı 0.
+>   - **EŞİTLİK (staging, P5 sonrası; kanıttan SONRA ölçüldü):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol
+>     satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Farklı görünen beş satır önceki parçalardakilerin aynısı (dört sayım satırı +
+>     migration kaydı 99 → 103); para satırlarının hepsi EŞİT. DUR kuralı tetiklenmedi.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ortanca [en küçük] ms; dilim başı tabanı → P5; 7–9 koşu):** yeni uç — "Quote signed" alıcı ayarı **5 ms** [4]. İmza isteğine eklenen
+>     iş: bir bildirim kaydı + alıcı başına bir kuyruk satırı (imza ucu yazma ucudur, tabloda yok). Dokunulmayan uçlar bu ölçümde gürültülüydü (ör. Mail durumu 60 → tekrar ölçümde
+>     5; gönderilenler 86 → 21; teklif seçenekleri 89 → 24, en küçük 6). **Teklif listesi iki kipli ölçülüyor:** aynı kodla ≈ 13–17 ms ve ≈ 60–90 ms (P2 sonundan beri her ölçümde;
+>     son saatin 39 çağrısında ikisi karışık). Ölçülen: listenin ana sorgusunun planı veritabanında **0,44 ms** sürüyor (30 teklif · 79 satır) → fark bir sorguda DEĞİL; nedeni
+>     KESİNLEŞMEDİ (staging servisinin yarım işlemcisi olabilir — ölçülmedi). Hızlı kip tabanla (10 [7]) aynı mertebede; kod değişikliği yapılmadı — rapora açık nokta olarak girdi.
+>   - **Kapanış zincirleri (PG 14 ×2 + PG 17) ve kapanış turu:** bir sonraki kayıtta (KATALOG+QUOTE 1. AŞAMA KAPANIŞI).
+> - **ADR-023 (kesim maddeleri — bu kayıtla eklendi):** migration 101 kesimde koşar (ayar sütunu + bildirim kayıt tablosu; ayar YAZILMAZ — her organizatör varsayılanla başlar:
+>   etkin Owner kullanıcıları) · kesimden sonraki İLK imzadan itibaren Owner'lara gerçek e-posta gider (canlıda echo yok) — alıcı kümesi kesimden ÖNCE gözden geçirilir
+>   (Admin › Organization › Sales settings) · e-postadaki bağlantı tabanı ürünün izinli köken listesinden gelir (canlı alan adı listede — ölçülmedi, YON-23).
+> - **KÜTÜĞE KAPANIŞTA GİRECEKLER (ek):** "Quote signed" iç bildirimi (kanal · imza başına bir kez · içerik · günlüğe düşmez) · alıcı ayarı ve varsayılanı · sunucu süzgeci
+>   ("satış temsilcisi" tanımı dahil).
+> - **SAPMA:** yok.
+> - **Staging'de bu parçadan kalan SAMPLE kayıtlar:** kontratlar ATR-200028 · ATR-200029 (kanıttaki iki imza) · üç `echo` bildirim satırı (ikisi Owner adreslerine, biri bir araç
+>   hesabına — gönderilmedi) · iki bildirim kaydı. Ayar varsayılanda.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek gönderim (her şey echo) · bildirimin kendisi hata verdiğinde imzanın etkilenmediği yalnız kod okumasıyla
+>   (hata yolu testte üretilmedi) · e-posta istemcilerinde görünüm.
+> - **Bilinçle yapılmayanlar:** ürün içi (in-app) bildirim · bildirim metninin şablon deposuna alınması · yeni izin kodu · kütüğe yazma · P6–P9 için kod ya da hazırlık.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
