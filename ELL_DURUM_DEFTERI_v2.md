@@ -14912,6 +14912,113 @@
 > - **Bilinçle yapılmayanlar:** canlıya ara yama (Suer 28 Kas: yok) · sağlayıcı hesabında ayar · #6 için kod (hüküm bekliyor) · kütüğe yazma (GUV-09 dahil — kapanışta) · atılmış
 >   commit'lerin yeniden yazılması.
 >
+> ## ✅ 2026-11-28/29 — DİLİM KATALOG+QUOTE P2: TEKLİF SAYFASI TAMAMLANDI — ödeme koşulları (şema · kilit · convert tohumu) · Send'de tüzel kişi (422) · Subject · Valid until varsayılanı · komisyon ön izlemesi · ölü kutular kalktı
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2) · 23:10] — (I) D · P2 + (I) A.4 CC-3 + (I-b) E8; Orchestrator U3 "P2 TEKLİF SAYFASI".
+> - **Ne yapıldı:**
+>   - **Tüzel kişi:** yeni teklif ofisinin varsayılan tüzel kişisiyle dolar (KAT-08, değişmedi); **Send tüzel kişisiz teklifte 422 `LEGAL_ENTITY_REQUIRED`** döner. Geri doldurma YOK:
+>     eski taslak Send'de 422 alır; daha önce gönderilmiş teklif bugünkü gibi kontrata döner (boş kabul — test L4).
+>   - **Ödeme koşulları:** teklifte yeni alan (migration 098: `quotes.payment_terms` + `quotes.subject_override`; yalnız şema, veri yazmaz). Kural TEK dosyada: 1–5 kalem (yüzde +
+>     vade), yalnız ilk kalem "imzada" olabilir, tarihler artan, yüzdeler toplamı tam 100 — ihlal sunucuda 400 (alan adıyla). Taslakta alan boşken ekranda PLN-02 kuralı görünür
+>     (%40 imzada + kalan fuardan 30 gün önce; o gün bugün + 7'yi geçmiyorsa tek kalem %100). **Send o anki koşulu alana YAZAR ve kilitler** (API 409 + veritabanı tetikleyicisi —
+>     KAT-08'in kalıbı). **İç yol convert kontratın planını bu alandan, kontratın doğduğu işlemin İÇİNDE kurar** (Σ kalem ≡ gelir; artık SON kaleme; kaynak etiketi `default` /
+>     `manual_percent`). Servis kimlikli yol ve convert çekirdeği DEĞİŞMEDİ (plan kurmuyor — okuma kararı 1c). Mevcut kontratların planına dokunulmadı (test P10).
+>   - **Subject:** "{Fuar}-{Firma}-{m²}SQM" tekliften türer; taslakta elle ezilir; müşteriye giden PDF ve e-postada YOK (test S4). Liste satırında da görünür.
+>   - **Valid until:** teklif açılırken boşsa fuarın etkin ödeme son tarihi; o yoksa / geçmişse bugün + 30 gün.
+>   - **Komisyon ön izlemesi:** yeni uç; motor ÇAĞRILIR (motorun metni değişmeden, üç kaynak tablosu sorguda tekliften kurulan satırlarla gölgelenir — §0'ın 0.5 yöntemi); hiçbir
+>     satır yazılmaz. Yanıt yalnız teklifin SAHİBİNE (yalnız tutar) ve Owner'a (tutar + oran + kayıt adı — GUV-08); başkasına 404 (teklifi okuyabilen yönetici dahil). Oran, kontrat
+>     doğarken kopyalanan alanın aynısından (tek eşleme; testle bağlı). "Rate missing" · "satıcı kaydı yok" · "satır yok" · "kontrata döndü" durumları ayrı sözle.
+>   - **Ölü kutular ((I) A.4 CC-3 · (I-b) E8):** Quote sayfasından "Viewed by the customer" adımı ve üç "NOT CONNECTED YET" kutusu (Subject · Payment terms · Commission) kalktı —
+>     dördünden HİÇBİRİ kalmadı (test U1). Stats'tan "Opened · Clicked" kutusu ve "açanlara göre gruplar" satırı kalktı. Mail ve Home'da açılma / tıklamaya dayalı kutu YOKTU
+>     (ölçüldü). Quote sayfasının beşinci işareti ("Send reminder" düğmesi) Sentez'in listesinde yok → KALDI.
+>   - (I) A.4 CC-1 için kod değişikliği yok (iki yol SATIŞ-1'de var) — yalnız bu kayıt.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 28 Kas 2026 ~23:13 +03, docs commit'i (23:12) ile EK-2b'nin okunması (23:14) arasında; hükümsüz kalan noktalar; dar ve geri alınabilir; Sentez kapanışta geri alabilir):**
+>   1. **Convert ve plan (§0'ın 0.3 bulgusu):** bugün convert HİÇBİR yolda plan kurmuyor; plan yalnız bir insan "default" üreticiyi çalıştırınca ya da elle girince doğuyor. Okuma:
+>      (a) bu parçadan SONRA gönderilen teklif ödeme koşullarını DONMUŞ taşır (aşağıda 2) ve İÇ YOL convert kontratın planını o koşullardan, kontratla AYNI işlemde kurar;
+>      (b) bu parçadan ÖNCE gönderilmiş teklifin (alan boş) convert'i bugünkü gibidir — plan satırı doğmaz, "default" üretici (PLN-02) istenince çalışır;
+>      (c) servis kimlikli yol girdi taşımaz → DEĞİŞMEZ (bugün de plan kurmuyor; (II) U3'teki "PLN-02 ile kurar" cümlesi, convert'in bugün plan kurduğu varsayımıyla yazılmış).
+>      Mevcut kontratların planına dokunulmaz.
+>   2. **Alanın boşluğu ve kilit:** taslakta alan BOŞ = "PLN-02 kuralı" (ekrandaki ön izleme kuraldan hesaplanır: %40 imzada + kalan fuarın başlangıcından 30 gün önce; o tarih
+>      bugün + 7 günü geçmiyorsa tek kalem %100 imzada). Send anında alan boşsa o andaki kural sonucu alana YAZILIR ve teklifle birlikte kilitlenir — böylece müşterinin imzaladığı
+>      belgedeki koşul ile kontratın planı aynı kaynaktan gelir (kilitli ama okuma anında hesaplanan bir alan, fuar tarihi değişince belgeden ayrışırdı). Fuarın başlangıç tarihi
+>      yoksa kural sonuç veremez (PLN-01: yarım plan yok) → alan boş kalır, convert plan kurmaz.
+>   3. **Kalem modeli:** 1–5 kalem (peşin dahil); her kalem yüzde (> 0, en çok iki ondalık) + vade; yalnız İLK kalemin vadesi "imzada" olabilir (tarihsiz); öbür kalemler tarihli ve
+>      tarihler kesin artan; yüzdeler toplamı tam 100. İhlal sunucuda reddedilir.
+>   4. **Plana çevirme (PLN-02 · PLN-03'ün genellemesi):** d1 = kontrat tarihi + 7 gün (PLN-02'nin d1'i — ölçüldü). "İmzada" kalemi d1'e yazılır; tarihi d1'i geçmeyen kalem d1'e
+>      çekilir ve aynı güne düşen kalemler birleşir (PLN-02'nin "d2 ≤ d1 ise tek kalem" kuralının genellemesi; (II) U3 "kontrat tarihine çekilir" diyor — d1 = kontrat tarihi
+>      varsayımıyla; ölçülen d1 kontrat tarihi + 7 gündür ve varsayılan koşulda sonucun "default" üreticiyle BİREBİR aynı çıkması bu okumayla sağlanır). Tutar = yüzde × gelir,
+>      kuruşa yuvarlanır; yuvarlama artığı SON kaleme (Σ ≡ gelir). Planın kaynak etiketi yeni değer AÇILMADAN yazılır: koşul kuralın kendisiyse `default`, elle girilmişse
+>      `manual_percent`. Plan ofisi "default" üreticideki gibi (satışçı kaydının ofisi; yoksa boş).
+>   5. **Subject:** ezme alanı boşken türetilir: "{Fuar}-{Firma}-{m²}SQM"; m² = ürünü m² olan satırların adet toplamı (sondaki sıfırlar atılır); m² satırı yoksa ek yazılmaz
+>      ("{Fuar}-{Firma}"). Ezme alanı yalnız taslakta düzenlenir (başlık alanlarının bugünkü kuralı). Müşteriye giden hiçbir yerde kullanılmaz.
+>   6. **Valid until varsayılanı:** teklif AÇILIRKEN alan verilmemişse fuarın etkin ödeme son tarihi (fuar kaydındaki tarih, yoksa başlangıç − gün sayısı); o tarih yoksa YA DA
+>      geçmişse bugün + 30 gün. Var olan tekliflere dokunulmaz.
+>   7. **Komisyon ön izlemesi:** tahmin = teklif kontrata dönüp TAMAMI ödenirse sahibinin kendi (SR) hak edişi. Motor çağrılır (§0'ın 0.5 yöntemi: motorun metni değişmeden, üç
+>      kaynak tablosu sorgu içinde tekliften kurulan satırlarla gölgelenir); hiçbir satır yazılmaz. Temsilci kaydı convert'in kendi eşlemesiyle bulunur; oran, kontrat doğarken
+>      kopyalanan alanın aynısıdır. Para birimi: EUR teklifte EUR; kuru henüz donmamış (imzasız) başka para birimli teklifte teklifin kendi para birimi (kur 1 sayılır, ekranda
+>      öyle yazar). Kontrata dönmüş teklifte tahmin gösterilmez, kontrata bağ verilir. Uç yalnız teklifin sahibine ve Owner'a yanıt verir; başkasına 404. Oran yalnız Owner'a
+>      döner (GUV-08); sahibi yalnız tutarı görür.
+>   8. **LEGAL_ENTITY_REQUIRED:** yalnız tüzel kişi şeması olan veritabanında (063) ve yalnız Send'de. Eski taslak Send'de 422 alır (geri doldurma yok); gönderilmiş / imzalı
+>      teklif donuk; convert eski teklifte bugünkü gibi (boş kabul).
+>   9. **Ölü kutular:** Quote sayfasında "Viewed by the customer" adımı; Stats ve Mail'de açılma / tıklamaya dayalı işaretli kutular; Home'da açılmaya dayalı olan varsa o.
+>      Quote sayfasındaki beşinci işaret ("Send reminder" düğmesi) Sentez'in listesinde yok → KALIR, raporda.
+> - **Commit:** LEENA `eliza-next` `501cac5` (kod + testler) · `90ba151` (CLAUDE.md + bir bölümün taşınması) · `756fbe2` · `5ff1ef9` (iki okuma sorgusunun birleştirilmesi; yanıt aynı).
+>   ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kq_p2.js` **42 / 42** (T kurallar 7 · L tüzel kişi 4 · P koşullar / kilit / plan 11 · S subject 5 · V valid until 2 · C ön izleme 8 · U sayfalar 4 ·
+>     B TABAN 1; port 46179). Tam zincir (PG 14, taze kurulum; son ağaç `5ff1ef9`): **96 suite · 1827 / 1827** (P1 sonu 95 · 1785; P2'de dört kez koşuldu). Bir tam zincir ≈ 3,5 dakika (ölçüldü: 23:47 → 23:50 +03).
+>   - **Hükümle değişen eski test FİKSTÜRÜ (beklenti DEĞİŞMEDİ):** beş eski suite teklif gönderiyordu — `test_b1b_quotes` · `test_b2_scope` · `test_b3_comm` · `test_p3_yk2_le` ·
+>     `test_ui_tam_sales`. Fikstüre iki şey eklendi (ortak yardımcı `tests/helpers/quoteSend.js`, test satırında hüküm notu): suite ofisine varsayılan tüzel kişi verir (yeni 422
+>     kuralı) ve temizlikte teklifinden doğan kontratın plan satırlarını kontrattan önce siler (convert artık plan kuruyor). İlk tam koşu bu yüzden 1735 / 1747 idi (beş kırmızı
+>     suite; altıncısı `test_ui_tam2_orders` yalnız onların bıraktığı artığa takıldı, kendisi değişmedi).
+>   - **Varsayılan koşul = "default" üretici, satır satır (test P7):** kural koşuluyla gönderilip imzalanan teklifin kontratında tohumlanan plan ile aynı kontrat için "default"
+>     üreticinin yazdığı plan AYNI (tarih · tutar · yüzde · plan ofisi). Örnek: gelir 2.510,00 → 1.004,00 (imza + 7 gün) + 1.506,00 (fuardan 30 gün önce).
+>   - **Elle girilmiş beş kalem (test P8):** kontrat günü + 7'yi geçmeyen iki kalem o günde TEK kalem oldu; gelir 1.647,00 = 4 × 411,75.
+>   - **Ön izleme = motor (test C7):** teklifin tahmini, o tekliften doğan kontrat tamamen ödenince motorun verdiği hak edişle AYNI.
+>   - **Staging (yayında `5ff1ef9`; kanıt `90ba151` yayındayken alındı):** migration 098 dry-run → apply → ikinci apply "Nothing to apply" (kayıt 99 → **100**; 28 Kas 23:57 +03). **SAMPLE tohum UYGULAMA UCUNDAN
+>     (migration'da değil):** beş AKTİF ofisin her birine "[SAMPLE] Legal Entity — <ofis>" tüzel kişi + ofis varsayılanı + "belgede göster" SAMPLE hesap ("[SAMPLE] Document
+>     account — <ofis> (EUR)"). Pasif "TEST OFFICE"e tohum YOK (teklif açamaz). Eski SAMPLE tüzel kişiye (1) dokunulmadı.
+>   - **Staging kanıtı (SAMPLE hesaplarla; 28 Kas 23:59 +03):** yeni teklif tüzel kişiyle DOLU açıldı · Valid until = fuarın etkin ödeme son tarihi · Subject "…-18SQM" · toplamı 90
+>     olan koşul 400 (`sum`) · üç kalem kabul · **ön izleme: sahibi 200 (yalnız tutar; yanıtta oran / kayıt adı alanı YOK) · Owner 200 (oran var, aynı tutar) · teklifi okuyabilen
+>     yönetici 404 · başka satışçı 409 · Finance 409** · ön izlemelerden sonra kontrat / ödeme / plan satır sayıları AYNI · Send → `sent`, kuyruk satırı `echo` (gönderilen 0),
+>     koşullar alanda yazılı · Send'den sonra değişiklik 409 `NOT_DRAFT` · tüzel kişisiz taslak Send → **422 `LEGAL_ENTITY_REQUIRED`**, taslak kaldı · Sign → kontrat doğdu, plan =
+>     koşullar (üç satır, ilki imza + 7 gün; **Σ plan = gelir = 5.080,00**) · convert sonrası ön izleme "kontratta". Pencerede `echo` olmayan kuyruk satırı **0**.
+>   - **Staging'de teklifler (ölçü):** 25 teklif · tüzel kişisi boş 22 (ikisi taslak — Send'de 422 alır; biri bu kanıtın SAMPLE taslağı) · koşulu yazılı 1.
+>   - **EŞİTLİK (staging, P2 sonrası; SAMPLE tohum + kanıttan SONRA ölçüldü):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat ×
+>     rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07) · kasa / bakiye / marj satırları EŞİT. Farklı görünen beş satırın hepsi SAYIM, para
+>     değil, ve beklenen: temsilci listesi 47 → 48 · durum "settled" 14 → 15 · ekstre 47 → 48 · "farklı ekstre" 1 (dördü de kanıt için açılan SAMPLE satıcı kaydı — hak ediş 0) ·
+>     migration kaydı 99 → 100. DUR kuralı tetiklenmedi.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ortanca [en küçük – en büyük] ms; dilim başı tabanı → P2; 7–9 koşu):** teklif listesi 10 → 13–18 [10–129] (P2'nin eklediği iki toplu
+>     sorgu sonradan TEKE indirildi — `5ff1ef9`) · teklif 13 → 9–17 [8–36] (üç ayrı teklifte ölçüldü; iki ek sorgu TEKE indirildi — `756fbe2`) · teklif seçenekleri 5 → 7 ·
+>     teklifin ürün listesi 1.012 → 1.091 [999–1.352] (P2 dokunmadı; dilim başından beri ~1 sn) · donmuş PDF 7 → 13 [9–33] · iletişim günlüğü 156 → 10 · takipler 7 → 6 · Mail
+>     durumu 5 → 6 · yazışmalar 3 → 5 [4–16] · gönderilenler 22 → 26 · kampanyalar 3 → 4–10 [3–35] · kullanıcılar 4 → 5 · kullanıcı seçenekleri 7 → 9 · kontrat 15 → 12 · plan
+>     7 → 6–7 · şablon listesi 4 → 6 · Commissions 493 → 486 [389–795] · Sales home 19 → 13 · firmalar 3 → 7–8 [4–22]. **Yeni uç:** komisyon ön izlemesi **11–15 ms** [9–54].
+>     "2 kat" kuralı tetiklenmedi: P2'nin dokunmadığı küçük uçlar ilk ölçümde 2–3 kat görünüp dokuz koşuluk tekrar ölçümde taban değerine döndü (kampanyalar en küçük 3 · firmalar
+>     en küçük 4 ms) — gürültü; dokunulan iki uçta (teklif · teklif listesi) görülen birkaç ms'lik gerçek artış sorgu birleştirilerek geri alındı (yanıtlar aynı; zincir yeşil).
+>   - **Kalan "NOT CONNECTED YET" işaretleri (dokunulmadı — rapora liste):** ui2 sayfalarında 23 dosyada 93 çağrı yeri + kabuktaki zil. Quote sayfasında tek işaret: "Send reminder".
+>   - **Ekran (yerel ön izleme, 1280 px, gerçek tarayıcı):** taslak · gönderilmiş · imzalı teklif ve liste — yatay taşma 0 · 36 px altı düğme 0 · konsol hatası yalnız ön izleme
+>     sunucusunun font adresi (ürün dışı). Kapanış turu (1280 / 1440 · A / B2 · staging) oturum sonunda.
+> - **CLAUDE.md boyutu:** 150.000 karakter sınırı için "Exhibitor Page" bölümü (15.041 karakter) `docs/CLAUDE_EXHIBITOR.md` dosyasına BAYT BAYT taşındı (TUR-1b'nin
+>   `CLAUDE_GOTCHAS.md` kalıbı; yerinde "o yollara dokunmadan önce oku" notu). CLAUDE.md 146.078 → 136.216 karakter (P2 kuralları eklendikten sonra).
+> - **ADR-023 (kesim maddeleri — bu kayıtla eklendi):** tüzel kişiler, ofis varsayılanları ve belge hesapları canlıda GİRİLİR; girilmeden Send 422 verir · migration 098 kesimde koşar
+>   (yalnız şema) · canlıdaki tüzel kişisiz açık taslak sayısı kesimde ölçülür (Send'de 422 alacaklar) · kesimden sonra gönderilen teklifin kontratı PLANLA doğar, öncekilerin
+>   kontratı plansız (bugünkü gibi) · staging'deki "[SAMPLE] …" tüzel kişi / hesap kayıtları canlıda OLMAYACAK (uygulama ucundan girildi, migration'da yok).
+> - **KÜTÜĞE KAPANIŞTA GİRECEKLER (ek — bu oturumda kütüğe yazılmadı):** teklifin ödeme koşulları (model · Send'de kilit · convert'in planı bundan kurması) · Send'de tüzel kişi
+>   zorunluluğu · Subject kuralı · Valid until varsayılanı · komisyon ön izlemesi (kim görür · oran yalnız Owner) · açılma / tıklama izlemesi yok, işaret de yok (CC-3).
+> - **SAPMA / Orchestrator metninden ayrılan okumalar (hepsi yukarıdaki okuma kararlarında):**
+>   - (II) U3 "kontrat tarihinden önceye düşen kalem kontrat tarihine çekilir" → ölçülen PLN-02'de d1 = kontrat tarihi + 7 gün; kalem d1'e çekilir (karar 4). Böylece varsayılan
+>     koşulda sonuç "default" üreticiyle birebir aynı.
+>   - (II) U3 "servis kimlikli convert yolu girdi taşımıyorsa PLN-02 ile kurar" → o yol bugün plan KURMUYOR (§0 0.3); değiştirilmedi (karar 1c).
+>   - Staging'de "%40 + %60" kural ön izlemesi GÖZLENEMEDİ: satışa açık iki fuar da 37 günden yakın → kural tek kalem %100 veriyor (PLN-02'nin kendisi). İki kalemli hal yerel
+>     testlerde (P1 · P6 · P7) ve yerel ön izlemede ölçüldü. SAMPLE fuar tarihlerine dokunulmadı.
+>   - Kanıt için staging'de bir SAMPLE satıcı kaydı açıldı ve "SAMPLE Seller One" kullanıcısına bağlandı (uygulama ucundan; oranı SAMPLE değer, yazılmadı — GUV-08).
+> - **Staging'de bu parçadan kalan SAMPLE kayıtlar:** beş "[SAMPLE] Legal Entity — …" + beş belge hesabı + beş ofis varsayılanı · bir SAMPLE satıcı kaydı · firma "SAMPLE KQ P2 Co …" +
+>   kişisi · teklifler QTR-200025 (imzalı) ve QTR-200026 (tüzel kişisiz taslak) · kontrat ATR-200025 (üç plan satırı, ödeme yok) · bir `echo` kuyruk satırı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) — canlıdaki tüzel kişi / ofis varsayılanı / açık taslak durumu · staging'de iki kalemli kural ön izlemesi (yukarıda) ·
+>   başka para birimli (kuru donmamış) teklifin ön izlemesi staging'de (yerel test C6) · 390 px genişlik (kapanış turunda yalnız taşma ölçülür).
+> - **Bilinçle yapılmayanlar:** eski tekliflere geri doldurma (tüzel kişi · koşul) · servis yolu convert'ine plan · mevcut kontratların planı · "Send reminder" işareti · başka
+>   "NOT CONNECTED YET" işaretleri · yeni plan kaynağı etiketi (mevcut iki değer kullanıldı) · kütüğe yazma · P6–P9 için hazırlık.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

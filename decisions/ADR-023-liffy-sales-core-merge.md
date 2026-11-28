@@ -278,3 +278,7 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   **#1'in canlı ayarı:** kesimden ÖNCE sağlayıcı tarafında ve canlı servisin ortamında yapılacak bir ayar var; ayarlanmadan kesilirse klasik "ziyaretçi cevabını organizatöre ilet"
 >   özelliği DURUR. **#2:** kesimde ölçülecek bir ayar değeri var (SATIŞ-1 bloğundaki ölçüm maddesiyle aynı ölçüm). **#3:** kesimden ÖNCE ölçülecek bir etki var
 >   (ne olduğu `docs/security/`'de). **#5:** kodla gelir, ayrı iş yok. **#6 — AÇIK** (28 Kas; #4 kapatılırken bulundu; hüküm bekliyor).
+> - **P2 — teklif sayfası (28 / 29 Kas):** migration 098 kesimde koşar (yalnız şema: teklife iki alan + kilit tetikleyicisi). **Tüzel kişiler, ofis varsayılanları ve belge
+>   hesapları canlıda GİRİLİR; girilmeden Send 422 verir.** Kesimde ölçülecek: canlıdaki tüzel kişisiz AÇIK taslak sayısı (Send'e basınca 422 alırlar; tüzel kişi taslakta seçilir).
+>   Kesimden sonra gönderilen teklifin kontratı ödeme PLANIYLA doğar (teklifin koşullarından); önce gönderilmişlerin kontratı bugünkü gibi plansız doğar. Staging'deki
+>   "[SAMPLE] …" tüzel kişi / belge hesabı / satıcı kayıtları canlıda OLMAYACAK (uygulama ucundan girildi; migration'da tohum yok).
