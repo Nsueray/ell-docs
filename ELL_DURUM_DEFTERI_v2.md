@@ -15133,6 +15133,113 @@
 > - **Bilinçle yapılmayanlar:** logo alanı · firma kartına adres / telefon alanı · yeni belge türü kaydı (`quote_pdf` kaldı) · eski belgelerin yeniden üretilmesi · FR / TR SAMPLE
 >   şart metni (kural gereği EN'e düşüyor) · kütüğe yazma · P4 (Proforma) için kod.
 >
+> ## ✅ 2026-11-29 — DİLİM KATALOG+QUOTE P4: PROFORMA INVOICE — teklif ve kontrat için donmuş ödeme talebi belgesi (D2 düzeni) · numara PF-{ofis ISO}-{sıra}-{n} · tam tutar ya da plan kalemi · e-posta (proforma_email) · ledger'a yazmaz
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2) · 23:10] — (I) D · P4 + (I-c) hükümler 1 · 2 · 4 · 5 · 6 (R4) · 7 + (I-d) b · c; Orchestrator U3 "P4 PROFORMA" + EK-2 E3 + EK-2b E3.
+> - **Ne yapıldı:**
+>   - **Belge (D2 REV. 2):** antet (tüzel kişi, üstünde "Seller" · "PROFORMA INVOICE" + altında "This is not a tax invoice" · No · Date · Due date) → Bill to (ödeyen) + Reference
+>     kutuları → tutar İKİ görünümden biri: (a) tam tutar — kalem tablosu + Sub total · Tax · Grand total; (b) tek plan kalemi — tek satır "Installment 1 of 2 — 40% of the grand
+>     total (EUR 5,270.00, tax included)" + "Total due" → banka bloğu + "Please quote <numara>" kutusu → not. Aynı sayfa, font, biçim ve sayfalama kuralları (Application Form'un
+>     motoru); sözlük D2'nin 40 anahtarı (22'si D1 ile ortak, 18'i kendi — testle dosyaya bağlı).
+>   - **Numara ((I-c) 4 · (I-d) c):** `PF-{teklifin ofis ISO kodu}-{sıra numarası}-{n}` (QTR-200024 → PF-TR-200024-1). Sayaç SIRA NUMARASINA bağlı: teklif ve ondan doğan kontrat
+>     aynı sayacı paylaşır. Veritabanında (organizatör · taban · n) tekil; sıradaki n tabana alınan kilit altında verilir. Reference etiketi her durumda "Application Form No", değeri
+>     o günkü numara (imzadan önce QTR-…, sonra ATR-…).
+>   - **Tutar:** tam ya da bir plan kalemi — kontrat varsa kontratın yürürlükteki planından, yoksa teklifin Payment terms alanından; kalemin KENDİ tutarı basılır (hesap yok); taban
+>     vergi dahil genel toplam ((I-c) 6 R4).
+>   - **Ödeyen:** serbest metin (ad · adres · vergi no · ülke; varsayılan teklifin / kontratın firması); başka biri öderse Reference'a "Exhibitor" satırı; isteğe bağlı ödeyen
+>     e-postası (biçim denetimi sunucuda) kopya alır.
+>   - **Saklama:** PDF baytları donmuş belge tablosunda (tür `proforma`; aynı değişmez / silinmez tetikleyiciler, sha256); olguları ayrı, değişmez bir tabloda. İptal yolu yok.
+>   - **E-posta:** şablon türü `proforma_email` (tek depo, System e-mails; EN / FR / TR başlangıç metni migration'la — SAMPLE değil, ürünün başlangıç metni); kuyruk + worker;
+>     donmuş PDF ek; iletişim günlüğüne düşer; unsubscribe yok. "Create" yalnız üretir; "Create and e-mail" ya da listedeki "E-mail" tek tuşla gönderir.
+>   - **İzin (yeni kod YOK):** teklifte `sales.write` + teklifin kapsamı (başkasının teklifinde uç 409, düğme çizilmez) · kontratta `contracts.write` + kontratın kapsamı · Owner.
+>   - **Ekran:** tek bölüm (teklif sayfasında — sent · signed — ve kontrat sayfasında): proforma listesi (numara · tarih · ne istiyor · tutar · ödeyen · e-posta sayısı · indir) +
+>     yalnız sunucu "yapabilir" dediğinde form.
+>   - **Ledger'a yazmaz ((I) Ç9):** proforma kodu yalnız belge tablosuna, kendi tablosuna, e-posta kuyruğuna, iletişim günlüğüne ve denetim kaydına yazar (test L2: kaynak taraması).
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 29 Kas 2026 01:01 +03, saat `date` ile okundu; P4 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Numara ((I-c) 4 · (I-d) c · EK-2b E3):** `PF-{teklifin ofis ISO kodu}-{sıra numarası}-{n}`. Sıra numarası teklif numarasının sayı kısmıdır (QTR-200024 → 200024); teklif ve
+>      ondan doğan kontrat AYNI sayacı paylaşır. Teklifi olmayan kontratta numara "A<ISO>-<sıra>" kalıbına ayrışıyorsa aynı kural (ISO ve sıra numaradan); ayrışmıyorsa
+>      `PF-<kontrat numarasının tamamı>-<n>` (EK-2 E3). n, o taban için 1'den başlar. Veritabanında tekil olan (organizatör · taban · n)'dir; aynı anda iki istek iki ayrı numara alır.
+>   2. **Reference:** etiket her durumda "Application Form No"; değer belgenin O GÜNKÜ numarası — kontrat doğmuşsa kontrat numarası, yoksa teklif numarası ((I-d) b).
+>   3. **Tutar:** (a) TAM — kalem tablosu + Sub total · Tax · Grand total; (b) BİR PLAN KALEMİ — tek satır "Installment i of n — % of the grand total (TOPLAM, tax included)" + "Total
+>      due". Plan kalemleri: kontrat varsa kontratın YÜRÜRLÜKTEKİ planından, yoksa teklifin Payment terms alanından. Kalemin tutarı planın / koşulun KENDİ tutarıdır (hesap yok);
+>      yüzdesi plandaki yüzdedir. Kontratın geliri vergi dahil genel toplamdır (ölçüldü: iç yol convert geliri = teklifin brütü) → taksit tabanı vergi dahil genel toplam ((I-c) 6 R4).
+>      Planı / koşulu olmayan kayıtta yalnız TAM tutar seçilebilir.
+>   4. **Kalemler (tam tutar):** teklif varsa teklifin kalemleri ve sunucu toplamları (AF'deki gibi); teklifi olmayan kontratta kontratın kalem satırları; kalem satırı da yoksa tek
+>      satır ("Contract <numara>") = kontratın geliri. Hesap yok.
+>   5. **Tarihler:** Date = üretildiği gün. Due date = seçilen plan kaleminin vadesi; "imzada" kaleminde ve tam tutarda kullanıcı isterse tarih verir, vermezse satır basılmaz.
+>   6. **Ödeyen:** serbest metin — ad (zorunlu; varsayılan teklifin / kontratın firması) · adres · vergi no · ülke; + isteğe bağlı ödeyen e-postası (cc; biçim denetimi sunucuda).
+>      Ödeyenin adı katılımcı firmadan farklıysa Reference kutusuna "Exhibitor" satırı eklenir (D2 varsayım 4).
+>   7. **Tüzel kişi + banka:** teklifin tüzel kişisi; teklifsiz kontratta kontratınki; o da yoksa 422 `LEGAL_ENTITY_REQUIRED` (ofis varsayılanına düşülmez: kontratta ofis alanı yok —
+>      ölçüldü; U3'teki "yoksa ofis varsayılanı" adımı uygulanamıyor, raporda). Banka = tüzel kişinin "belgede göster" hesabı, para birimine uyan önce (bugünkü kural — ILT-06).
+>   8. **Saklama:** PDF baytları `quote_documents` tablosunda (tür `proforma`; aynı değişmez / silinmez tetikleyiciler, sha256) — böylece e-posta eki ve iletişim günlüğü bağı bugünkü
+>      yoldan çalışır; proformanın olguları (numara · tutar · ödeyen · vade · dil) ayrı, değişmez bir tabloda. İptal yolu YOK: yenisi üretilir, eskisi durur.
+>   9. **E-posta:** şablon türü `proforma_email` (System grubu; EN / FR / TR yerleşik başlangıç metni — SAMPLE değil, ürünün başlangıç metni; Owner düzenler); operasyonel (unsubscribe
+>      yok, do-not-contact uygulanmaz — SATIŞ-1 okuması sürüyor). Alıcı = teklifin kişisi; teklifsiz kontratta alıcı adresi istekte verilir (yoksa 422 `RECIPIENT_REQUIRED`); cc =
+>      ödeyen e-postası. Kuyruk + worker (staging'de echo); ek = donmuş PDF; iletişim günlüğüne düşer. Üretim ve gönderim ayrı adımdır: "Create" yalnız üretir; "Create and
+>      e-mail" ya da listedeki "E-mail" tek tuşla gönderir (aynı proforma yeniden gönderilebilir; her gönderim günlükte).
+>   10. **İzin (yeni kod YOK):** teklifte `sales.write` + teklifin kapsamı (sahip kapsamı — başkasının teklifinde uç 409, düğme çizilmez); kontratta kontratı YAZABİLEN
+>       (`contracts.write` + kontrat kapsamı) — Owner her ikisinde. Okuma (liste · indirme): kaydı okuyabilen. Teklif `sent` ya da `signed` olmalı (taslak / reddedilmiş → 409).
+>   11. **Dil:** teklif e-postasının dil seçimi (ILT-02); teklifsiz kontratta kişi yok → fuar / firma ülkesinden aynı kural.
+>   12. **Ledger'a yazmaz ((I) Ç9):** hiçbir ödeme · plan · kontrat · ledger satırı yazılmaz / değişmez (önce / sonra satır sayısı testi + eşitlik).
+>   13. **Belge listesi:** teklif ve kontrat sayfasında proformalar listelenir (numara · tarih · tutar · ödeyen · e-posta durumu · indir).
+>   14. **Sözlük:** D2'nin 40 anahtarı kodda (22'si D1 ile aynı; `doc.title` · `doc.no` belgeye özel — iki tablo, anahtar adları korunur). **Sayfalama:** D1'in kuralları; toplamlar
+>       banka bloğuyla aynı sayfada.
+> - **Commit:** LEENA `eliza-next` `853d086` (kod + testler + migration 100 + CLAUDE.md) · `1ca679b` (okuma kararı 7 düzeltmesi: teklifsiz kontratta ofis varsayılanı). ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **MOCKUP = ÇIKTI, sayfa sayısı (10 örnek durum):** EN tam tutar 4 kalem 1 = 1 · tek taksit 1 = 1 · üçüncü taraf + imza sonrası 1 = 1 · 12 kalem 2 = 2 · 12 kalem + üçüncü taraf +
+>     çok uzun ad 2 = 2 · FR 1 = 1 · TR tek taksit + üçüncü taraf 1 = 1 · TR 12 kalem 2 = 2 · NGN 1 = 1 · NGN 12 kalem + uzun ad 2 = 2. **10 / 10 EŞİT.** Blok konumları en çok ~1,8 mm
+>     (logo kutusu çizilmediği için antet kısa).
+>   - **Test:** yeni suite `test_kq_p4.js` **25 / 25** (D belge 6 · P ret / ödeyen 2 · N numara 4 · A tutar 2 · S donmuş 1 · E e-posta 4 · X yetki 2 · L ledger 2 · U sayfa 1 · B TABAN 1;
+>     port 46181). Tam zincir (PG 14, taze kurulum): **98 suite · 1888 / 1888** (P3 sonu 97 · 1863).
+>   - **Paralel istek (test N3 + staging):** aynı anda üç istek üç AYRI numara aldı (…-4 · …-5 · …-6; staging'de …-2 · …-3 · …-4), reddedilen yok; aynı sayaçla ikinci satırı
+>     veritabanı reddetti.
+>   - **Ledger (test L1):** suite'in ürettiği 15 proformadan sonra ödeme · plan · kontrat · kontrat geliri · kontrat kalemi · ledger satır sayıları — suite'in kendi yaptığı TEK imza ve
+>     üç test kontratı dışında — AYNI.
+>   - **Hükümle değişen eski test beklentisi (5 satır):** `test_aralik2_templates` S1 · S8 · S9 · R1 (depoya `proforma_email` türü ve başlangıç metni geldi: on dördüncü varsayılan
+>     şablon) · `test_b3_comm` (belge tablosundaki "teklif başına tek belge" kuralının adı). Her birinde hüküm notu.
+>   - **Migration koşucusu DURDU — staging'e gitmeden yakalandı:** migration 100'ün ilk hali, var olan iki kuralı AYNI adla yeniden kuruyordu; koşucu, dosyanın kurduğu ad
+>     veritabanında zaten varsa bunu "yarım uygulanmış" sayıp DURUYOR (`test_migrate` R76 kırmızı). İki kural yeni adla kuruldu. Ders CLAUDE.md'ye yazıldı.
+>   - **Staging (yayında `853d086`):** migration 100 dry-run → apply → ikinci apply "Nothing to apply" (kayıt 101 → **102**; 29 Kas 01:26 +03); iki organizatöre birer
+>     "Proforma e-mail" varsayılan şablonu doğdu.
+>   - **Staging kanıtı (SAMPLE hesaplarla; 29 Kas 01:28 +03):** gönderilmiş teklifte `PF-TR-200027-1` (reference QTR-200027, 1 sayfa, sha256 = saklanan, 9 / 9 başlık) · aynı anda üç
+>     istek → -2 · -3 · -4 · **imzadan sonra sayaç devam etti: `PF-TR-200027-5`, reference ATR-200027, etiket hâlâ "Application Form No"** · üç kalemli planı olan imzalı teklifte
+>     2. taksit (tutar plandaki 1.524,00; vade plandaki gün) + üçüncü taraf ödeyen ("Exhibitor" satırı basıldı) + kişiye ve ödeyene birer kuyruk satırı — ikisi de `echo`, ek =
+>     proforma dosyası, günlükte TEK satır; yeniden gönderim 200 · FR ve TR proforma (belge dili = kişinin dili; sayı biçimi o dilde) · **başka satışçı: üretim 409 OUT_OF_SCOPE,
+>     liste 409** · satış izni olmayan rol 409 PERMISSION_REQUIRED · kontrat yolunda `contracts.write`'ı olmayan satışçı 409, Owner 201 · **ödeme satırı +0 · ledger satırı +0**
+>     (plan +1 ve kontrat +1 kanıtın kendi yaptığı TEK imzadan) · `echo` olmayan kuyruk satırı 0.
+>   - **PDF kanıt dosyaları (repo dışı `pdf/`):** yerel 9 dosya (EN · FR · TR × tam tutar 4 kalem / 12 kalem / tek taksit + üçüncü taraf + imza sonrası) + staging'den inen 6
+>     dosya + iki özet tablo: her dosyada 9 / 9 başlık, yalnız kendi altı fontumuz, 1 sayfa (12 kalemde 2).
+>   - **EŞİTLİK (staging, P4 sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN
+>     342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Farklı görünen beş satır önceki parçalardakilerin aynısı (dört sayım satırı + migration kaydı 99 → 102); para
+>     satırlarının hepsi EŞİT. DUR kuralı tetiklenmedi.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ortanca [en küçük – en büyük] ms; dilim başı tabanı → P4; 7 koşu):** teklif listesi 10 → 21 [12–205] · teklif 13 → 9–11 · teklif
+>     seçenekleri 5 → 74 [6–172] (dokunulmadı; en küçük 6 — gürültü) · teklifin ürün listesi 1.012 → 1.149 · donmuş belge 7 → 15 · iletişim günlüğü 156 → 8 · takipler 7 → 6 · Mail
+>     durumu 5 → 6 · yazışmalar 3 → 33 [4–179] (dokunulmadı; en küçük 4 — gürültü) · gönderilenler 22 → 19 · kampanyalar 3 → 4 · kullanıcılar 4 → 9 [4–152] · kullanıcı
+>     seçenekleri 7 → 7 · kontrat 15 → 9–15 · plan 7 → 5 · şablon listesi 4 → 6 · Commissions 493 → 479 · Sales home 19 → 17 · firmalar 3 → 6. **Yeni uçlar:** teklifin proforma
+>     listesi + seçenekleri **30 ms** [21–72] · kontratınki **23 ms** [16–256] · proforma dosyası **11 ms** [7–24]. "2 kat" kuralı gerçek bir yavaşlama olarak tetiklenmedi (P4'ün
+>     dokunmadığı küçük uçlarda ortanca oynuyor, en küçük değerler tabanla aynı).
+> - **DÜZELTME — okuma kararı 7 (koddan SONRA, ölçümle; 29 Kas 01:45 +03):** karar "kontratta ofis alanı yok → ofis varsayılanına düşülemez" diyordu. Staging'de salt okunur
+>   sayım: teklifi olmayan **3.950** kontratın yalnız **1**'inde tüzel kişi var — karar öyle kalsaydı kontrat sayfasındaki düğme göçmüş kontratların neredeyse hiçbirinde
+>   çalışmazdı. Kontratın ofisi, kontrat KAPSAMININ kullandığı kuralla türetiliyor (Agent'ın satıcı kaydının ofisi, yoksa SR'ninki) → U3'teki sıra AYNEN uygulandı: kontratın
+>   tüzel kişisi → yoksa o ofisin varsayılanı → o da yoksa 422. Aynı sayım (staging, SAMPLE ofis varsayılanlarıyla): 1 kendi tüzel kişisi · **3.948 ofis varsayılanından** ·
+>   1 ofissiz (422). Numara kalıbı: 3.948 kontratın numarası olağan kalıba uymuyor → onlarda numara `PF-<kontrat numarasının tamamı>-<n>` (EK-2 E3); 2'si uyuyor.
+>   Commit: P5 ile aynı itişte, ayrı commit.
+> - **MOCKUP ↔ SENTEZ:** ödeyenin adresi varsayılanda BOŞ (firma kartında adres alanı yok; kullanıcı yazar) · kalem satırı olmayan (göçmüş) kontratta tam tutar
+>   tek satır "Contract <numara>" · üretmeden önce ön izleme yok (üretim = donma; yanlışı yenisi izler) · logo yok.
+> - **ADR-023 (kesim maddeleri — bu kayıtla eklendi):** migration 100 kesimde koşar (belge tablosu proformayı da tutar; `proformas` tablosu; her organizatöre "Proforma e-mail"
+>   başlangıç şablonu — Owner metni Admin › Templates'te gözden geçirir) · proforma tüzel kişi + "belgede göster" hesabı ister (P2 maddesiyle aynı canlı girişi) · canlıda kalıba
+>   uymayan numaralı (göçmüş) kontrat sayısı kesimde ölçülür (onlarda numara `PF-<kontrat numarasının tamamı>-<n>` olur) · staging'deki SAMPLE proformalar canlıda OLMAYACAK.
+> - **KÜTÜĞE KAPANIŞTA GİRECEKLER (ek):** proforma (ödeme talebi, vergi faturası değil, ledger'a yazmaz) · numara kuralı ve ortak sayaç · Reference etiketi / değeri · tutar
+>   görünümleri ve taksit tabanı · ödeyen · saklama (donmuş, iptal yok) · `proforma_email` · izin (yeni kod yok).
+> - **SAPMA:** okuma kararı 7 ölçümden sonra düzeltildi (yukarıda). Staging'de teklifi olmayan gerçek kontratla proforma ÜRETİLMEDİ (gerçek kayda dokunmamak için); o yol yerel
+>   testte (N4) ve salt okunur sayımla ölçüldü.
+> - **Staging'de bu parçadan kalan SAMPLE kayıtlar:** dokuz proforma (PF-TR-200027-1…5 · PF-TR-200025-1…2 · PF-TR-200029-1 · PF-TR-200030-1) · kontrat ATR-200027 (kanıttaki imza;
+>   bir plan satırı, ödeme yok) · üç `echo` kuyruk satırı + iki günlük satırı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de teklifsiz gerçek kontratla proforma (yukarıda) · üçüncü para birimi (NGN / MAD) ile staging proforması
+>   (yerelde NGN) · gerçek alıcıya giden e-posta (her şey echo).
+> - **Bilinçle yapılmayanlar:** proformanın ödeme / alacak kaydına bağlanması · iptal / düzeltme yolu · üretmeden ön izleme · satış kontrat sayfasına (sales-contract) bölüm ·
+>   yeni izin kodu · kütüğe yazma · P5 için kod (bu kayıttan sonra).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

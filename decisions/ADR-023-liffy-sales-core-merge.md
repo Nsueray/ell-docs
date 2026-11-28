@@ -287,3 +287,8 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   (422). "AF short terms" isteğe bağlı. **Kaşe / imza görselleri canlıda yüklenir** (Admin › Reference data › Legal entities; yoksa Organizer kutusu boş basılır). Staging'deki
 >   "[SAMPLE] …" metinler ve SAMPLE görsel canlıda OLMAYACAK. PDF tarayıcıyla üretilmiyor (kendi yazıcımız, font dosyaları repoda) → canlıda ayrıca doğrulanacak bir PDF motoru yok.
 >   Kesimden önce gönderilmiş tekliflerin "Quotation-…" belgeleri olduğu gibi kalır; kesimden sonraki her Send "Application-Form-…" üretir.
+> - **P4 — Proforma Invoice (29 Kas):** migration 100 kesimde koşar (donmuş belge tablosu proformayı da tutar; `proformas` tablosu; her organizatöre "Proforma e-mail" başlangıç
+>   şablonu — Owner metni Admin › Templates'te gözden geçirir). Proforma, tüzel kişi + o tüzel kişinin "belgede göster" hesabını ister (P2 maddesindeki canlı girişle aynı).
+>   **Göçmüş kontratlar (staging ölçümü, canlıda yeniden ölçülür):** teklifi olmayan 3.950 kontratın 3.948'inde numara olağan kalıba uymuyor → proforma numarası
+>   `PF-<kontrat numarasının tamamı>-<n>`; tüzel kişileri yok → ofis varsayılanından gelir (kontratın ofisi = satıcı kaydının ofisi) — yani **ofis varsayılan tüzel kişileri
+>   girilmeden göçmüş kontratlarda proforma üretilemez**; satıcı kaydı / ofisi olmayan kontrat (staging'de 1) 422 alır. Staging'deki SAMPLE proformalar canlıda OLMAYACAK.
