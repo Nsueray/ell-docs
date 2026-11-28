@@ -15019,6 +15019,120 @@
 > - **Bilinçle yapılmayanlar:** eski tekliflere geri doldurma (tüzel kişi · koşul) · servis yolu convert'ine plan · mevcut kontratların planı · "Send reminder" işareti · başka
 >   "NOT CONNECTED YET" işaretleri · yeni plan kaynağı etiketi (mevcut iki değer kullanıldı) · kütüğe yazma · P6–P9 için hazırlık.
 >
+> ## ✅ 2026-11-29 — DİLİM KATALOG+QUOTE P3: APPLICATION FORM — teklifin belgesi D1 düzeniyle, kendi PDF yazıcımız ve kendi fontlarımızla · Templates › Documents · Send'de 422 AF_TEXT_REQUIRED · kaşe / imza görseli
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2) · 23:10] — (I) D · P3 + (I-c) hükümler 1–9 + (I-d) a; Orchestrator U3 "P3 APPLICATION FORM" + EK-2 E3 + EK-2b E1–E3.
+> - **Ne yapıldı:**
+>   - **Belge:** teklifin belgesi artık APPLICATION FORM (D1 REV. 2 düzeni): antet (tüzel kişi + "Your contact" · başlık · No · Date · Valid until · Exhibition) → katılımcı bilgileri
+>     kutuları → kalem tablosu + toplamlar → ödeme koşulları + banka → not → beyan + üç imza kutusu → yeni sayfada iki sütun AGREEMENT CONDITIONS. Send anında üretilir ve donar
+>     (dosya adı `Application-Form-<numara>.pdf`; numara = teklif numarası); imzadan sonra AYNI dosya (ILT-01); taslakta ön izleme ("DRAFT — not sent", saklanmaz). Önceden
+>     donmuş "Quotation-…" belgeleri baytlarıyla durur.
+>   - **Sayfalama kuralları ((I-c) 2 — şartname):** (a) kalem satırı bölünmez, süren tabloda başlık "(continued)" · (b) toplamlar + kapanış grubu aynı sayfada, sığmazsa son kalemle
+>     birlikte sonraki sayfaya · (c) şartlar yeni sayfada, iki sütun, madde bölünürse geride / ileride en az iki satır · (d) 2. sayfadan itibaren üstte numara + fuar, her sayfanın
+>     altında tüzel kişi + "1 / 3". Dördü de kodda ve testte.
+>   - **PDF aracı (§0 0.14 kararı — okuma kararı 1):** kendi yazıcımız; tarayıcı yok, yeni bağımlılık YOK. Repodaki woff2 font dosyaları çözülür, belgede geçen glifler alt kümelenip
+>     gömülür (ToUnicode ile — metin kopyalanır ve `pdftotext` okur); PNG / JPEG görsel; sayfa içerikleri sıkıştırılır. Aynı model aynı baytları verir.
+>   - **Font ((I-c) 8):** Space Grotesk 700 · IBM Plex Sans 400 / 500 / 600 · IBM Plex Mono 400 / 500 — altısı da repoda VAR (eksik ağırlık yok); mockup'ın gömülü kopyaları kullanılmadı.
+>   - **Sözlük + biçim ((I-c) 5 · 7):** D1'in 54 anahtarı kodda sabit tablo (üç dil, kelimesi kelimesine — testle dosyaya bağlı) + üç EK anahtar (okuma kararı 7). Para · sayı · tarih ·
+>     yüzde için TEK yardımcı (belge diline göre; para birimi her yerde ISO kodu; ay adları sabit tabloda). Ekranlar ve e-posta gövdeleri değişmedi.
+>   - **Metinler:** tek şablon deposunda yeni "Documents" grubu — "AF agreement conditions" + "AF short terms"; tüzel kişi × dil; sürümlü; düz metin (yer tutucu çalışmaz); Owner
+>     düzenler. **Send, tüzel kişinin şart metni yokken 422 `AF_TEXT_REQUIRED` döner.** Kısa şartlar boş olabilir ((I-d) a): Not bölümü önce teklifin notunu, sonra kısa şartları
+>     basar; ikisi de boşsa bölüm yok (dört durum testte).
+>   - **Kaşe / imza görseli:** tüzel kişi başına tek görsel (PNG / JPEG — tür dosyanın İÇERİĞİNDEN; SVG ve başka her şey reddedilir; en çok 1 MB; baytlar veritabanında);
+>     Admin › Reference data'da yükle / indir / kaldır; Organizer kutusuna basılır. Görsel Send anında PDF'in içindedir — sonradan değişmesi eski belgeyi değiştirmez (test Q4).
+>   - **UX dosyaları:** D1 ve D2 (REV. 2) LEENA `docs/ux`'e Sentez'in adlarıyla BAYT BAYT kopyalandı; sha256 (I-d) ile AYNI (D1 `83147af3…1781` · 335.361 bayt; D2 `5b9d3844…38a4` ·
+>     321.408 bayt). REV. 1 kopyalanmadı.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 29 Kas 2026 00:15 +03, saat `date` ile okundu; P3 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **PDF aracı ((I-c) 3 — §0'ın 0.14 kararı):** kendi yazıcımız genişletilir (yeni dosyalar; eski yazıcı eski belgeleri okuyan testler için durur). Fontlar repodaki kendi woff2
+>      dosyalarından çözülür, belgede kullanılan glifler alt kümelenip PDF'e gömülür; görsel PNG / JPEG. Tarayıcı (Chromium) yok, yeni bağımlılık yok.
+>   2. **Numara = teklif numarası** (yeni sayaç yok). Dosya adı `Application-Form-<numara>.pdf`. Belge kaydının türü (`quote_pdf`) ve "teklif başına tek belge" kuralı DEĞİŞMEZ; eski
+>      "Quotation-…" belgeleri baytlarıyla durur.
+>   3. **Dil:** teklif e-postasının bugünkü dil seçimi (ILT-02 — kişi dili → …) belgeye de uygulanır; sözlükte olmayan dil → EN.
+>   4. **Metinlerin yeri:** tek şablon deposunda yeni "Documents" grubu, iki tür: "AF agreement conditions" · "AF short terms". Boyut tüzel kişi × dil: şablon satırına tüzel kişi bağı
+>      (yeni sütun); tür × tüzel kişi başına TEK şablon; metin deponun kuralıyla sürümlüdür. Belge türlerinde konu alanı kullanılmaz (sabit: türün adı), varsayılan / kopya / e-posta
+>      ön izlemesi / test gönderimi yoktur. Uzunluk: şartlar en çok 60.000, kısa şartlar en çok 2.000 karakter (e-posta türlerinin 20.000 sınırı sürer).
+>   5. **Metin DÜZ METİN:** yer tutucu ve satır işareti ÇALIŞMAZ (`{{x}}`, `# …`, `@…` olduğu gibi basılır). Görünüm kuralı (komut değil): her dolu satır bir paragraf; "12. Başlık. metin"
+>      diye başlayan satırda "12. Başlık." koyu basılır (mockup'ın madde başı); ilk numaralı satırdan ÖNCEKİ numarasız satırlar soluk "giriş" satırıdır (mockup'ın giriş cümlesi).
+>   6. **AF_TEXT_REQUIRED:** Send, teklifin tüzel kişisinin "AF agreement conditions" metni (belge dilinde, yoksa EN) yoksa 422 döner; yalnız şablon deposu ve tüzel kişi şeması olan
+>      veritabanında. "AF short terms" boş olabilir ((I-d) a). Taslak ön izlemesi metin yokken de çizilir (şart sayfası olmadan).
+>   7. **Ödeme cümlesi (P2 alanından):** iki kalem + ilki imzada + ikincisi fuar başlangıcından önce → sözlüğün `pay.two` cümlesi (yüzdeler ve gün sayısı veriden), taksit satırı
+>      YOK. Tek kalem imzada → EK cümle `pay.one`. Tek kalem tarihli → EK cümle `pay.one_date`. Öbür her durumda (3–5 kalem; kalıba uymayan iki kalem) `pay.plan` + taksit satırları;
+>      "imzada" kaleminin vade hücresi için EK etiket `pay.onsign`. `pay.norefund` her zaman. Koşul yoksa (fuarın başlangıcı yok, alan boş) yalnız `pay.norefund`. Üç ek anahtar üç
+>      dilde yazılır ve raporda "MOCKUP ↔ SENTEZ" tablosuna girer (sözlüğün 54 anahtarı aynen korunur).
+>   8. **Vergi satırı:** teklif satır bazında vergi oranı taşır. Toplamlarda sıfırdan büyük her oran için bir "Tax (x%)" satırı (artan sırada); hiç vergi yoksa mockup'taki gibi tek
+>      "Tax (0%)" satırı. Hesap YOK — tutarlar teklifin sunucudaki toplamlarından.
+>   9. **Kalem tablosu:** Price = birim fiyat · Sqm/Qty = adet (ürünü m² olan satırda "m²" eki) · Amount = fiyat × adet · Discount = indirim tutarı, altında yüzdesi (indirim yoksa
+>      boş) · Total = satırın vergisiz neti. Hizmet adı = satırın açıklaması; ikinci (kısa açıklama) satırı için alan yok → basılmaz.
+>   10. **Alan kaynakları:** firma kartında telefon · faks · adres alanı YOK → o kutular boş kalır (kutu durur — elle doldurulur). Web = firmanın web adresi · Country = ülke adı ·
+>       Contact / Title / Mobile / E-mail = teklifin kişisi (Mobile = kişinin telefon alanı). Banka "Branch" için alan yok → satır basılmaz; "Account name" = tüzel kişinin adı.
+>       "Your contact" = teklif sahibinin adı · e-postası (kullanıcıda telefon alanı yok → o parça basılmaz). Logo için alan / hüküm yok → logo kutusu çizilmez.
+>   11. **Kaşe / imza görseli:** tüzel kişi başına tek görsel; PNG ya da JPEG — tür DOSYANIN İÇERİĞİNDEN tanınır, çözülemeyen / başka türde dosya (SVG dahil) reddedilir; en çok 1 MB;
+>       baytlar veritabanında (0.6'da ölçülen kalıp). Yükleme / kaldırma, tüzel kişiyi düzenleme yetkisiyle (yeni yetki kodu yok) ve denetim kaydıyla. Görsel Send anında PDF'in
+>       içine girer; sonradan değişmesi eski belgeyi değiştirmez (belge baytları donuk). Görsel varsa Organizer kutusundaki "Stamp / signature" yazısı basılmaz.
+>   12. **Date** = belgenin gönderildiği gün (Send anı); taslak ön izlemesinde o gün. **Biçim:** para · sayı · tarih · yüzde için TEK yardımcı (belge diline göre; ay kısaltmaları
+>       sabit tabloda — sunucunun yerel ayar verisine bağlı değil); P4 aynı yardımcıyı kullanır. Ekranlar ve e-posta gövdeleri değişmez.
+>   13. **"[SAMPLE]" tohum:** staging'de her "[SAMPLE] Legal Entity — …" için EN şart metni (D1'in 23 örnek maddesi; her madde "N. [SAMPLE] Başlık. metin", başında "[SAMPLE] …"
+>       giriş satırı) ve EN kısa şart — uygulama ucundan. FR / TR metin girilmez (kural gereği EN'e düşer).
+>   14. **Sayfa sayısı ölçütü ((I-c) 9 · EK-2b E2):** "4 kalem → D1 3 sayfa" şart metninin uzunluğuna bağlı; iki uzunluk (23 madde · mockup'ın varsayılanı 56 madde) ayrı ayrı ölçülür
+>       ve raporda yazılır; ölçüt değiştirilmez.
+> - **Commit:** LEENA `eliza-next` `bf25141` (kod + testler + docs/ux + CLAUDE.md). ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **MOCKUP = ÇIKTI, sayfa sayısı (13 örnek durum; mockup gerçek tarayıcıda, çıktı kendi yazıcımızda):** EN 4 kalem (cümle / 2 taksit satırı) 3 = 3 · 5 taksit satırı 4 = 4 ·
+>     12 kalem 4 = 4 · şart metni 1 / 2 / 3 sayfalık hallerde 2 = 2 · 3 = 3 · 4 = 4 · FR 3 = 3 · TR 3 = 3 · TR 12 kalem + 5 taksit + uzun şart 5 = 5 · NGN 3 = 3 · NGN + 12 kalem + çok uzun
+>     firma adı 4 = 4 · uzun ad + boş alanlar 3 = 3. **13 / 13 EŞİT.** Blokların sayfadaki yeri mockup'tan en çok ~1 mm sapıyor (logo kutusu çizilmediği için antet 2,5 mm kısa).
+>     Rakam kademesi de aynı: EUR'da kademe yok (hizmet sütunu 70–73 mm) · NGN'de bir kademe küçük (hizmet sütunu 55–58 mm) — UX'in kendi ölçümüyle aynı.
+>   - **"4 kalem → D1 3 sayfa" ölçütü ((I-c) 9 · EK-2b E2 — İKİ metin uzunluğu):** mockup'ın varsayılan şart metniyle (56 madde) **3 sayfa** — ölçüt BUNUNLA sağlanıyor; D1'in 23 örnek
+>     maddesiyle (staging'deki SAMPLE tohum) **2 sayfa**. 12 kalem: 56 madde → 4 sayfa · 23 madde → 3 sayfa; ikisinde de son kalem + toplamlar + kapanış grubu 2. sayfada. Ölçüt
+>     değiştirilmedi.
+>   - **Font okuyucu doğrulaması:** kendi woff2 okuyucumuzun çıkardığı 12 font dosyası × 3.533 glif, bağımsız bir okuyucunun (fontTools) çıktısıyla karşılaştırıldı: dış hat,
+>     ilerleme genişliği ve sınır kutusu farkı **0**. Fontlarımızda olmayan tek karakter "№" (belgede "No" yazılıyor); olmayan karakter "?" basılır ve listelenir.
+>   - **Dosya boyutu / süre:** 3 sayfalık belge ≈ 60 KB (ilk hali 307 KB idi — kelime başına ayrı yazı komutu; satır başına bire indirildi + sayfa içeriği sıkıştırıldı) ·
+>     üretim yerelde 47–59 ms.
+>   - **Test:** yeni suite `test_kq_p3.js` **36 / 36** (F biçim 3 · W yazıcı 3 · L düzen + sayfa kuralları 12 · T belge metinleri 5 · S kaşe görseli 2 · Q teklif 8 · U sayfalar 2 ·
+>     B TABAN 1; port 46180; örnek veriyi `docs/ux` D1 dosyasından okur). Tam zincir (PG 14, taze kurulum): **97 suite · 1863 / 1863** (P2 sonu 96 · 1827).
+>   - **Hükümle değişen eski test beklentisi (4) ve fikstürü:** `test_b3_comm` P1 (belge içeriği ve dosya adı: aynı olgular — numara · firma · kişi · kalem · sunucu toplamları ·
+>     geçerlilik · not · fuar tarihleri · satışçı — belgenin kendi biçimleriyle; dosya adı `Application-Form-…`) · `test_p3_yk2_le` E3 / E4 (satıcı ve banka bloğunun etiketleri
+>     sözlükten) · `test_aralik2_templates` R1 + `test_satis1_p3` T1 (depo grup listesine "Documents"). Her birinde test satırında hüküm notu. Fikstür: teklif gönderen suite'lerin
+>     tüzel kişisine şart metni (ortak yardımcı). İlk tam koşu 1861 / 1863 idi (grup listesi sayan iki test).
+>   - **Staging (yayında `bf25141`):** migration 099 dry-run → apply → ikinci apply "Nothing to apply" (kayıt 100 → **101**; 29 Kas 00:53 +03). **SAMPLE tohum UYGULAMA UCUNDAN:**
+>     beş "[SAMPLE] Legal Entity — <ofis>" için EN şart metni (D1'in 23 örnek maddesi, her madde ve giriş satırı "[SAMPLE]" önekli; 6.269 karakter) + EN kısa şart; "[SAMPLE] Legal
+>     Entity — Turkey" için SAMPLE kaşe görseli (burada çizilmiş PNG — kimsenin kaşesi değil). SVG yükleme 415 · satışçı 409.
+>   - **Staging kanıtı (SAMPLE satışçı hesabıyla; 29 Kas 00:55 +03):** taslak ön izleme 200 ("DRAFT — not sent", saklanmadı) · **Send → donmuş `Application-Form-QTR-…pdf`**, 2 sayfa,
+>     45 KB, sha256 = saklanan · kuyruk satırı `echo` · kaşe görseli dosyanın içinde · **EN 4 kalem 2 sayfa · EN 12 kalem 3 sayfa (2. sayfada "(continued)" + toplamlar + ödeme
+>     koşulları + imzalar) · FR · TR (belge dili = kişinin dili; sayı biçimi o dilde)** · `pdftotext`: her dosyada 12 / 12 blok başlığı, TR dosyasında ğ ş ı İ ö ü ç · `pdffonts`:
+>     yalnız kendi altı fontumuz (gömülü, alt küme, Unicode eşlemeli) · **şart metni olmayan tüzel kişinin teklifi Send → 422 `AF_TEXT_REQUIRED`, taslak kaldı** · `echo` olmayan
+>     kuyruk satırı 0. Send'in istemciden ölçülen süresi 910 ms.
+>   - **PDF kanıt dosyaları (repo dışı çalışma klasörü `pdf/`):** yerel 12 dosya (EN · FR · TR × 4 / 12 kalem × 23 / 56 madde — UX dosyasının örnek verisiyle, repodaki kodla) +
+>     staging'den inen 5 dosya + iki özet tablo (sayfa sayısı · başlıklar · Türkçe harfler · fontlar).
+>   - **EŞİTLİK (staging, P3 sonrası; SAMPLE tohum + kanıttan SONRA ölçüldü):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat ×
+>     rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Farklı görünen beş satır P2'dekilerin aynısı (P2 kanıtının SAMPLE satıcı kaydı
+>     nedeniyle dört sayım satırı + migration kaydı 99 → 101); para satırlarının hepsi EŞİT. DUR kuralı tetiklenmedi.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ortanca [en küçük – en büyük] ms; dilim başı tabanı → P3; 7–9 koşu):** teklif listesi 10 → 16 [13–89] (liste 23 → 35 teklif; ilk
+>     ölçümde 64 görünüp tekrar ölçümde 16) · teklif 13 → 8–9 · teklif seçenekleri 5 → 9 · teklifin ürün listesi 1.012 → 1.366 [1.071–2.976] (dokunulmadı; dilim başından beri ~1 sn) ·
+>     iletişim günlüğü 156 → 15 · takipler 7 → 5 · Mail durumu 5 → 9 · yazışmalar 3 → 4 · gönderilenler 22 → 20 · kampanyalar 3 → 4 · kullanıcılar 4 → 4 · kullanıcı seçenekleri
+>     7 → 13 [7–30] · kontrat 15 → 15 [8–121] · plan 7 → 7 [4–10] · şablon listesi 4 → 6 · Commissions 493 → 401 [294–687] · Sales home 19 → 18 · firmalar 3 → 9 [5–88].
+>     **Yeni / değişen uçlar:** donmuş belge indirme (45–47 KB) **14–22 ms** [9–84] · **taslak ön izlemesi — belge o anda üretilir — 28 ms** [21–229] · bir belge metni şablonu 6 ms ·
+>     tüzel kişi listesi 5 ms · kaşe görseli listesi 3 ms. "2 kat" kuralı gerçek bir yavaşlama olarak tetiklenmedi (dokunulmayan uçlardaki oynama ölçüm gürültüsü; en küçük
+>     değerler tabanla aynı).
+> - **MOCKUP ↔ SENTEZ (rapora tablo; hepsi okuma kararlarında):** logo kutusu çizilmiyor (alan ve hüküm yok) · firma telefonu / faksı / adresi kutuları BOŞ (firma kartında alan
+>   yok) · banka "Branch" satırı basılmıyor (alan yok) · "Your contact" telefonsuz (kullanıcıda alan yok) · üç ek sözlük anahtarı (tek kalemli koşul cümleleri + "imzada"
+>   etiketi) · maddenin görünüm kuralı (numaralı baş koyu, giriş soluk) · vergi satırı oran başına · kalemin ikinci (kısa açıklama) satırı basılmıyor (alan yok) · taslak ön
+>   izlemesinin "DRAFT — not sent" damgası (mockup'ta yok; bugünkü davranış korundu).
+> - **ADR-023 (kesim maddeleri — bu kayıtla eklendi):** migration 099 kesimde koşar (yalnız şema) · **AF metinleri canlıda GİRİLİR** (tüzel kişi başına "AF agreement
+>   conditions"; girilmeden Send 422 verir; kısa şartlar isteğe bağlı) · kaşe / imza görselleri canlıda yüklenir (yoksa kutu boş basılır) · staging'deki "[SAMPLE] …" metinler ve
+>   görsel canlıda OLMAYACAK · tarayıcı yolu SEÇİLMEDİ → "canlıda PDF motoru doğrulanır" maddesine gerek yok (yazıcı kodla gelir; font dosyaları repoda).
+> - **KÜTÜĞE KAPANIŞTA GİRECEKLER (ek):** teklifin belgesi = Application Form (numara = teklif numarası · dosya adı · donma) · sayfalama kuralları a–d · belge metinlerinin yeri
+>   (Documents grubu · tüzel kişi × dil · düz metin) · AF_TEXT_REQUIRED · kaşe / imza görseli (tür içerikten · boyut · donmuş belge değişmez) · belge biçim kuralı (tek yardımcı ·
+>   ISO kodu) · belge fontları (kendi dosyalarımız).
+> - **SAPMA:** yok (hükümden ayrılan nokta yok; hükümsüz noktalar okuma kararlarında). Not: `utils/quotePdf.js` (eski belgenin üreticisi) repoda duruyor ama artık hiçbir uç
+>   çağırmıyor — eski bir test doğrudan çağırdığı için silinmedi.
+> - **Staging'de bu parçadan kalan SAMPLE kayıtlar:** on belge metni şablonu (beş tüzel kişi × iki tür) · bir kaşe görseli · firma "SAMPLE KQ P3 Işık İklimlendirme …" + üç kişisi ·
+>   teklifler QTR-200027 … QTR-200030 (gönderilmiş) ve QTR-200031 (taslak) · dört `echo` kuyruk satırı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek hukuki metnin uzunluğuyla sayfa sayısı (metni Suer verecek) · gerçek kaşe görseliyle görünüm · NGN / MAD /
+>   TRY para birimli gerçek teklif staging'de (yerelde NGN örneğiyle ölçüldü) · yazıcıdan kağıt çıktısı.
+> - **Bilinçle yapılmayanlar:** logo alanı · firma kartına adres / telefon alanı · yeni belge türü kaydı (`quote_pdf` kaldı) · eski belgelerin yeniden üretilmesi · FR / TR SAMPLE
+>   şart metni (kural gereği EN'e düşüyor) · kütüğe yazma · P4 (Proforma) için kod.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

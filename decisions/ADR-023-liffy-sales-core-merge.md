@@ -282,3 +282,8 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   hesapları canlıda GİRİLİR; girilmeden Send 422 verir.** Kesimde ölçülecek: canlıdaki tüzel kişisiz AÇIK taslak sayısı (Send'e basınca 422 alırlar; tüzel kişi taslakta seçilir).
 >   Kesimden sonra gönderilen teklifin kontratı ödeme PLANIYLA doğar (teklifin koşullarından); önce gönderilmişlerin kontratı bugünkü gibi plansız doğar. Staging'deki
 >   "[SAMPLE] …" tüzel kişi / belge hesabı / satıcı kayıtları canlıda OLMAYACAK (uygulama ucundan girildi; migration'da tohum yok).
+> - **P3 — Application Form (29 Kas):** migration 099 kesimde koşar (yalnız şema: belge metinlerinin tüzel kişi bağı + kaşe görseli tablosu). **AF metinleri canlıda GİRİLİR:** her
+>   tüzel kişi için "AF agreement conditions" (Admin › Templates › Documents; EN zorunlu, FR / TR isteğe bağlı — yoksa EN basılır); girilmeden o tüzel kişinin teklifi GÖNDERİLEMEZ
+>   (422). "AF short terms" isteğe bağlı. **Kaşe / imza görselleri canlıda yüklenir** (Admin › Reference data › Legal entities; yoksa Organizer kutusu boş basılır). Staging'deki
+>   "[SAMPLE] …" metinler ve SAMPLE görsel canlıda OLMAYACAK. PDF tarayıcıyla üretilmiyor (kendi yazıcımız, font dosyaları repoda) → canlıda ayrıca doğrulanacak bir PDF motoru yok.
+>   Kesimden önce gönderilmiş tekliflerin "Quotation-…" belgeleri olduğu gibi kalır; kesimden sonraki her Send "Application-Form-…" üretir.
