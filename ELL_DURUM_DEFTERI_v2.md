@@ -14527,6 +14527,311 @@
 >   - Kapatılmamış güvenlik bulgularının düzeltilmesi (klasik uçlar — kapsam dışı; rapor).
 >   - Açılma ölçümü · kurumsal (fuarsız) form · Sales Manager şablonu / Sales grubuna satışçı yazımı (Faz 4) · oran eşiği ve SLA için ayar ekranı.
 >
+> ## ✅ 2026-11-28 — SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2): "SATIŞ-1 KABUL · 🔶 HÜKÜMLER · GÜVENLİK · EK-2 · DİLİM KATALOG+QUOTE KRİTERLERİ" + "EK-1: STAGING TURU BULGULARI" + "EK-2: UX D1 · D2 BELGE DÜZENLERİ" — AYNEN
+>
+> - **Kaynak ve sıra (Orchestrator 28 Kas 2026 — prompt dosyadan):** bu oturumun promptu diskteki iki dosyadır; bütünlükleri işe başlamadan ÖLÇÜLDÜ. `PROMPT_KQ-A.md`
+>   (sha256 `3a78a981e96cc817bf40182450b7f0b94e5880a622613554288e9872290cfe3c` · 48.046 bayt · 335 satır · son satır "═══ BLOK SONU ═══") = (I) Sentez 28 Kas 10:05 ana
+>   bloğu (97 satır) + (I-b) Sentez 28 Kas 15:30 EK-1 bloğu (18 satır) + (II) Orchestrator UYGULAMA. `PROMPT_KQ-A_EK-2.md` (sha256
+>   `fef33c29e120de58fb446cd1a655e21c357156526db657b088d404e0417bfeee` · 8.681 bayt · 76 satır · son satır "═══ EK SONU ═══") = (I-c) Sentez 28 Kas 22:40 bloğu (19 satır)
+>   + (II-EK) Orchestrator eki. Sekiz ölçü de beklenenle AYNI. Öncelik: (I-c) > (I) · (I-b) > (II-EK) > (II) > mockup ayrıntısı. (II) ve (II-EK) deftere KOPYALANMADI.
+> - **EK-2 ŞU NOKTADAYKEN GELDİ:** §0 ölçümleri sürerken (0.0 kanıt 5 üretilmiş · 0.1–0.12 ölçümlerinin çoğu alınmış · taban zinciri koşuyor); LEENA'da ve ell-docs'ta bu
+>   dilimin hiçbir commit'i yokken; P1 başlamamışken. Eldeki adım (süre tabanı) bitirildi, sonra EK-2 okundu; P3 · P4 doğrudan EK-2 kaynağıyla yapılır.
+> - **TEK İSTİSNA (Orchestrator kararı — SAPMA; GUV-09'un kendisi gereği):** (I) B.2'nin beş bulgu maddesi (bloğun 19–23. satırları) bu deftere YAZILMADI; her birinin
+>   yerinde "[GUV-09: ayrıntı LEENA docs/security/'de]" durur. Karşılaştırma ölçüldü: (I)'de fark YALNIZ o beş satır; (I-b) ve (I-c) bayt bayt aynı.
+> - **Bu oturum = KATALOG+QUOTE 1. AŞAMA (Sentez (I) D "SIĞMAZSA" + (I-b) kabulü):** §0'ın TAMAMI (0.0–0.15) → P1 güvenlik → P2 teklif sayfası → P3 Application Form →
+>   P4 Proforma → P5 "Quote signed" bildirimi → ARA RAPOR. P6–P9 ayrı prompt'la; bu oturumda onlara ait kod ve hazırlık YOK, yalnız §0 ölçümleri (0.8 · 0.9 · 0.11 ·
+>   0.13 · 0.15). Her parça ayrı commit + aynı turda defter kaydı. Ara soru yok: hükümsüz kararda dar ve geri alınabilir okuma — kod yazılmadan önce kayda "okuma kararı"
+>   diye girer. DUR KURALI: her parçadan sonra TABAN 342.00 + TABAN-2 + toplam hak ediş (dilim başı 286.580,52 EUR); fark çıkarsa o parçada durulur. KAPSAM DIŞI:
+>   (I)'deki liste + CANLI (okuma dahil — YON-23) · Zoho'ya YAZMA (salt okuma yalnız §0'ın 0.8 ve 0.10 ölçümleri) · sağlayıcı hesabı · gerçek e-posta · migration'a SAMPLE tohum.
+> - **(I) A — SATIŞ-1 KABUL (kayıt):** karar KABUL; iki açık kabulü düşürmez: (i) 5 güvenlik bulgusu — bu dilimin P1'i · (ii) kanıt 5 — bu dilimin §0'ında üretildi (aşağıdaki
+>   §0 kaydı, 0.0). 🔶 hükümleri: CC-1 (cevaplar: hedef (b), o güne kadar (a); kod iki yolu taşıyor — bu dilimde kod değişikliği yok) · CC-2 (GOC-ALICI: çekim adımı, kod P7'de,
+>   koşu provada) · CC-3 (açılma / tıklama takibi yapılmaz; ölü kutular kalkar — P2) · ORCH-1 (canlı yama: HAYIR) · ORCH-2 (kanıt 5) · ORCH-3 (Inbox / Teambox — P6).
+> - **(I) B.1 — KAYIT:** "canlı risk kabulü — Suer 28 Kas; bulgu #1–#5 açık; kesimle kapanır".
+> - **(I) B.3 — GUV-09 (YENİ KURAL), bu kayıtla birlikte yürürlükte:** güvenlik bulgusunun ayrıntısı public ell-docs'a, Drive'a, prompt'a, commit mesajına, rapora GİRMEZ; yalnız
+>   "GUV bulgu #n — açık / kapalı — tarih". Ayrıntı LEENA özel deposunda `docs/security/`. Defterdeki üç ipucu satırının nötrlenmesi P1'in sonunda, tarihli kayıtla.
+> - **(I-b) kayıt maddeleri:** UYAN listesi (iş yok) · TEYİT (web formunda Sector zaten var → P7'de yalnız teyit) · E7 (Sales şablonlarını yalnız Owner düzenliyor — bilinçli
+>   erteleme, Faz 4) · E8 (Quote sayfasındaki 4 "NOT CONNECTED YET" + tüzel kişi "—" → P2 · Stats "Opened · Clicked" → CC-3 ile kalkar · Inbox boş = DNS).
+> - **KÜTÜĞE KAPANIŞTA GİRECEKLER (bu oturumda kütüğe YAZILMADI — (I) "dilim kapanışında"; ikinci prompt yazar):** GUV-09 · (I) A.4 hükümleri (CC-1 · CC-2 · CC-3 · ORCH-3) ·
+>   (I) C hükümleri (C.1 1–11 · C.2 KOTA · C.3 Inbox / Teambox + Adreslerim · C.4 Users) · (I) D'nin yeni KAT / ILT maddeleri (P2 teklif alanları · P3 Application Form ·
+>   P4 Proforma · P5 "Quote signed") · (I-c) hükümleri 1–9 (belge düzenleri · sayfalama · numara · biçim · sözlük · font). Okuma kararları kütüğe hüküm diye girmez.
+> - **SENTEZ 28 Kas 10:05 — ANA BLOK, AYNEN (97 satır; 19–23. satırlardaki beş bulgu maddesi yerine "[GUV-09: ayrıntı LEENA docs/security/'de]"):**
+>
+> ```
+> SENTEZ → ORCHESTRATOR — 28 Kas 10:05 — SATIŞ-1 KABUL · 🔶 HÜKÜMLER · GÜVENLİK · EK-2 (ZOHO KEŞİF + SUER 28 KAS KARARLARI) · DİLİM KATALOG+QUOTE KRİTERLERİ
+>
+> A. SATIŞ-1 — KABUL
+> A.1 Kaynaklar: CC kapanış raporu (510 satır, tamamı okundu) · Orchestrator notu (Drive 02-ORCHESTRATOR, 28 Kas 09:00) · ell-docs main a2a57e6 (defter 1.744.526 B · kütük 221.936 B; SATIŞ-1 kayıtları §0 → kapanış yerinde; YON-24 · SAT-05…10 · ILT-10/11 · UI-21 · GOC-09/10 kütükte) · staging 28 Kas 09:30–09:50 Owner oturumu: Data (207 kişi · hızlı giriş satırı · transfer isteği Approve/Refuse · 5 segment · XSS/CSV-formül deneme satırları metin olarak görünüyor) · Mail ("Replies: not connected") · Sales settings (5 ülke satırı · ofisler China/Kenya/Morocco/Nigeria/Turkey · kişi listesi 4 staging kullanıcısı · günlük hak 500 · ofis günü/saat dilimi) · Campaigns (Owner'da "No campaign yet" — satışçının kampanyası görünmüyor: Orchestrator tespiti DOĞRU) · Quotes (23, hepsi SAMPLE) · Quote QTR-200024 (Subject · Payment terms · Viewed by the customer · Commission preview "NOT CONNECTED YET"; Legal entity "—"). Test 1738/1738 · TABAN 342.00 · toplam hak ediş 286.580,52: CC raporu + Orchestrator kontrolü; Sentez koşmadı.
+> A.2 Karar: KABUL. İki açık kabulü düşürmez, kayda girer ve sıradaki dilimde kapanır: (i) 5 güvenlik bulgusu (B) · (ii) kanıt 5 (gelen cevabın doğru kişiye bağlanması) staging'de yok (A.4 ORCH-2).
+> A.3 Okuma kararları (P1–P7 + EK-1 turu): KABUL; kütüğe hüküm diye girmez, defterde kalır; aykırı düşen çıkarsa sonraki dilimde 🔶.
+> A.4 🔶 hükümleri:
+>  - CC-1 cevaplar: HEDEF (b) ELIZA'nın kendi gelen alt alan adı — Suer DNS'i yapınca açılır. O güne kadar (a): reply-to satışçının adresi, "Replied" elle. Kod iki yolu da taşır, ayarla seçilir; ekranda "Replies: not connected" satırı kalır, DNS gelince kendiliğinden düşer.
+>  - CC-2 GOC-ALICI: (a) Zoho çekimine kişi modülünden e-posta okuma adımı (kimlikle; ad eşleştirme yok); kontrat aktarımı alıcıyı kişi e-postası (to) + kişinin ikinci e-postası + firma e-postası (cc) olarak yazar. Şimdi elle doldurma YOK. Kod bu dilimde (P7), koşu kesim provasında; canlı DB'ye yazma yok, Zoho'ya yazma yok.
+>  - CC-3 açılma/tıklama takibi: (a) yapılmaz. "NOT CONNECTED YET" açılma/tıklama kutuları (Stats · Mail · Quote "Viewed by the customer") KALDIRILIR — ölü yer tutucu kalmaz.
+>  - ORCH-2 kanıt 5: test kanıtı yeter. Staging kanıtı sıradaki dilim §0'ında: 4 SAMPLE ortam değişkeni staging servisine yalnız Suer'in açık izin cümlesiyle yazılır (Suer görevi 4); cümle gelmezse staging kanıtı yine ertelenir, dilimi bloke etmez.
+>  - ORCH-1 canlı yama: Suer 28 Kas = (b) HAYIR → B.1.
+>  - ORCH-3 Owner görünürlüğü: Suer 28 Kas = Inbox/Teambox modeli → C.3.
+> A.5 Drive/KB: Orchestrator notu + CC raporu bulutta ✓. EK-1 prompt'u 02-ORCHESTRATOR'a bu turda yüklenir (küçük). 00-KB bayat (4a32aad) — Suer kütüğü elle yükler (Suer görevi 1). Public defterdeki 3 güvenlik ipucu satırı → B.3.
+>
+> B. GÜVENLİK (GUV)
+> B.1 Suer kararı (28 Kas): canlıya ara yama YOK; 5 bulgu staging'de kapanır, kesimle canlıya gider. Deftere: "canlı risk kabulü — Suer 28 Kas; bulgu #1–#5 açık; kesimle kapanır" (ayrıntı yok — B.3).
+> B.2 5 bulgu sıradaki dilimin P1'i (staging):
+> [GUV-09: ayrıntı LEENA docs/security/'de]
+> [GUV-09: ayrıntı LEENA docs/security/'de]
+> [GUV-09: ayrıntı LEENA docs/security/'de]
+> [GUV-09: ayrıntı LEENA docs/security/'de]
+> [GUV-09: ayrıntı LEENA docs/security/'de]
+> B.3 GUV-09 (YENİ KURAL): güvenlik bulgusunun ayrıntısı (uç adı, dosya:satır, atlatma yolu) public ell-docs'a, Drive'a, prompt'a, commit mesajına, rapora GİRMEZ; yalnız "GUV bulgu #n — açık/kapalı — tarih". Ayrıntı LEENA özel deposunda docs/security/ (CC yazar). Defterdeki mevcut 3 ipucu satırı aynı turda nötrlenir: satır silinmez, yerine "[GUV-09 ile nötrlendi, 28 Kas]" yazılır; nötrleme tarihli defter kaydıyla.
+>
+> C. EK-2 — SATIŞ-1'e EKLER (sıradaki dilimde P6–P7)
+> C.1 Zoho Keşif hükümleri (Sentez 27 Kas; proje dosyası claude/SENTEZ_ZOHO_KESIF_HUKUMLER_2026-11-27.md §4.1 — AYNEN):
+>  1 GOC-ALICI kapsamı: kişi e-postası (to) + kişinin ikinci e-postası + firma e-postası (cc); boş olan atlanır.
+>  2 Web formunda Sector isteğe bağlı seçim (sektör listesi); fuara özel formda fuarın sektörü ön dolu/gizli; Ownership sorulmaz (ülke → ofis tablosundan).
+>  3 Kopya: web formu e-postayla eşler, var olan kişiye yeni talep eklenir (ikinci lead yok). Göçte aynı e-postalı lead'ler birleşir (en eski kalır; kaynak + fuar ilgileri birleşir).
+>  4 Unsubscribe bağlantısını SİSTEM ekler (Campaign türü her e-postaya); şablon yazarı kaldıramaz; Reply ve sistem e-postasına eklenmez.
+>  5 Opt-out kaldırma: yalnız elle "Reactivate" (sebep notu) ya da kişinin açık yeniden onayı; puan/otomatik kaldırma yok.
+>  6 SAT-03 tablosu: Nigeria→Nigeria · Kenya→Kenya · Morocco→Morocco · China→China · diğer→Merkez; Türkiye satırı + kişiler Suer'den (Sales settings'ten kendisi girer). Zoho "Représentant" koşulu taşınmaz.
+>  7 Kesim tohumu: son 30 günde web formundan gelip cevap almamış talepler "Awaiting reply"ye (kesim listesi maddesi).
+>  8 Web form teşekkür: konu "We have received your request"; SAMPLE gövde tohumu; Suer Templates'ten düzeltir.
+>  9 S13 opt-out sebebi (Sentez hükmü): bağlantıdan çıkan 5.363 → requested removal · geri dönen 27.152 → repeated hard bounce · belirsiz 7.606 → requested removal; Zoho'nun "puan düzelince işaret kalkar" davranışı taşınmaz (kod = göç eşlemesi; koşu provada).
+>  10 Firma türü alanı: customer · agency · supplier · employee · association · press · government · partner · sponsor · unknown — §0'da alan var mı ölçülür; yoksa eklenir; ayrı modül yok.
+>  11 Hacim ölçüsü: 608.592 lead + 18.044 kişi + 18.564 firma + 7.384 Data — liste/arama/segment süresi §0'da (EK-1 sentetik yöntemi; firma sayısı eklendi).
+> C.2 KOTA (Suer 28 Kas — S14 kapandı): kişi başı varsayılan 500 KALIR; Owner kişi bazında değiştirir (1.000 / 500 / 5.000 gibi) — Users sayfasından (C.4); Sales settings'teki tablo aynı değeri okur/yazar, TEK saklama yeri. YENİ: kurum günlük tavanı AYAR (varsayılan 10.000 — Suer'in hedef kapasitesi); tavana gelince kampanyalar ertesi güne sarkar (hata değil, durum satırı "waiting: daily ceiling"). Geri dönüş freni (Sentez hükmü; Suer itiraz etmedi, vetosu açık): bir kampanyanın gün içi geri dönüş oranı %5'i aşınca kampanya kendiliğinden DURUR, Owner açar; eşik ayar. Hafta sonu kuralı değişmez. Sağlayıcı tarafı: aylık plan sınırı (3.000.000), günlük sağlayıcı sınırı yok (SATIŞ-1 §0.6) — sistem tavanı bizim ayarımızdır.
+> C.3 INBOX / TEAMBOX + ADRESLERİM (Suer 28 Kas):
+>  a) Kullanıcı kaydına "bağlı olduğu yönetici" (reports_to) — LEENA users'ta BUGÜN YOK (YET-03: team = own); eklenir; Owner Users sayfasından atar; kendine / kendi altına / pasif kullanıcıya bağlama yasak (B33). Owner'ın yöneticisi yoktur.
+>  b) Mail: "Inbox" = yalnız kendi yazışmaları (bugünkü). "Teambox" = kendisi + altındaki herkes (reports_to zinciri, özyineli), SALT OKUMA: okur; cevap yazamaz, "Replied"/"Handled" işaretleyemez (sahibinin işi); her satırda sahibi yazar. Owner'ın Teambox'ı = herkes; ILT-09 "All sent" ayrı sekme olmaktan çıkar, Teambox › Sent olur (davranış aynı: salt okuma).
+>  c) Campaigns: "My campaigns" + "Team campaigns" (aynı zincir, salt okuma; Pause/Stop yalnız sahibi + Owner). Data: sahip süzgecine "My team" seçeneği.
+>  d) Adreslerim (Mail › Settings): kullanıcı kendi gönderen adreslerini ekler (fuar alan adlı adresler, ortak sales@ adresi gibi). Ekleme = o adrese kod e-postasıyla sahiplik doğrulaması (ECHO'da kod ekranda). Alan adı sağlayıcıda doğrulanmışsa (bugün leena.app · elanexpo.net) e-posta O ADRESTEN çıkar; doğrulanmamışsa (elan-expo.com ve fuar alan adları — DNS Suer/IT) sistem adresinden çıkar, görünen ad + reply-to o adres (ILT-01/ILT-11 kuralı). Compose ve kampanyada gönderen adres seçilir; varsayılan kullanıcının işaretlediği. Aynı adres birden çok kullanıcıda olabilir (ortak kutu); yazışmanın sahibi yazan kişidir. Doğrulanmamış alan adları raporda "DNS listesi" olarak Suer'e.
+>  e) KAPSAM DIŞI (ayrı ADR): dış posta kutusunun (Gmail vb.) tamamını ELIZA'ya çekmek. Kural değişmedi (ILT-11): ELIZA'da yazılan + onun cevabı ELIZA'da.
+> C.4 USERS SAYFASI (Suer: kişi ayarları tek sayfada; yetkiler sonra): §0.11'de admin-users.html'in bugünkü alanları ölçülür; bu dilimde EKLENİR: bağlı yönetici (C.3a) · dil (EN/FR/TR; şablon dili varsayılanı) · unvan · ofis (yoksa) · satış takımı (S8: direktör takımı; Owner düzenler) · günlük e-posta hakkı (C.2 ile tek saklama) · bağlı temsilci kaydı + varsayılan oranı (salt okuma bağ; GUV-08: oran yalnız Owner'a görünür) · kullanıcının kendi düzenleyebildikleri: dil · imza · adresleri (C.3d). Modül görme/yazma/silme matrisi FAZ 4 — aynı sayfaya eklenecek şekilde yer bırakılır, şimdi YAPILMAZ. Çalışma saatleri: ofis günü yeter, kişi başı yok.
+> C.5 Kesim listesine (ADR-023) — Keşif §4.3 aynen: opt-out 40.121 (C.1-9) ilk iş · Transferred Out/In çiftleri · "Comission Paid" ↔ Expenses çift kayıt ölçümü · eski ekstra ekipman → ana kontrat bağı · Purchase Orders 25 gider kaydı · Products/Expenses/Revenues/Contracts delta (S9) · Companies tipe dağıtım (Unknown 462 kontratlı → customer; kontratsız 2.738 + boş 858 → unknown + temizlik listesi) · Bodies/Expos alınmaz, 1.541 lead'in kaynak notuna düz yazı · Revenues "Advance from Head Office" (8) → iç aktarım · Expos durumu taşınmaz (tarihten türer; Cancelled → cancelled), "Plus Design" ×3 + tarihsiz 22 → fuar-dışı işareti · webhook kapatma İKİ yerde (CRM "Nigeria Visitors V3 API" hedef IP:3000 — hangi sunucu CC ölçer; Zoho Forms webhook'ları) · Data Status DB sayımı · Check-in / Price Books DB sayımı · aktif 30 temsilciden kullanıcı olacakların listesi (Suer; ELIZA'da koltuk ücreti yok — Zoho'daki Sales Agent modülü ücret kaçışıydı, Suer 28 Kas; YET-13 dış kullanıcı modeli hazır).
+> C.6 Finans kuyruğu (hüküm sonra): gider vadesi / kısmi ödeme / planlanan tutar (Zoho Due Date 412 · Partly Payed 16 · Budgeted 1.125). TUR-2 notu: fuar durumu tarihten türer, elle yalnız Cancelled; ziyaretçi kayıt raporu (R8) var mı TUR-2 §0. REQ düzeltmeleri (sonraki sürüm): 5.1 Bodies/Expos tarifi · "Leads taşınmaz" → hepsi taşınır, iki katman · Zoho Forms rolü.
+>
+> D. DİLİM KATALOG+QUOTE — KRİTERLER
+> D.0 AMAÇ: satışçı Zoho'ya dönmeden ELIZA'da satışı bitirir: kişi → teklif → imzalanacak belge (Application Form) → gönder → imza → proforma; ürün kataloğu doğru. Kriter kaynağı: REQ 2.2 (teklif · imza · convert kapısı) · REQ 2.6 (üçüncü taraf ödeyen · proforma) · kütük KAT-01…08 · ILT-01/02/03/06 · REF-04 · PLN-01…03 · Keşif §4.2 · Zoho AF şablonu (Keşif 2.2; blok listesi §0.1).
+> ÖN KOŞUL: §0 ölçümleri rapora; §0 bulgusu kütükle çelişirse Sentez'e (dilim durmaz, o parça bekler).
+>
+> §0 ÖLÇÜMLER (salt okuma; staging + repo; her biri dosya:satır ya da ekran)
+> 0.1 LEENA teklif PDF'i vs Zoho AF: Zoho AF'nin 9 bloğu — (1) başlık: tüzel kişi adı/adres/vergi no + "APPLICATION FORM No" + fuar adı · (2) exhibitor bilgisi: firma · telefon · faks · adres · web · yetkili · unvan · mobil · e-posta · (3) katılım bedeli açıklaması (RF tutarı · m² fiyatları · katalog reklam fiyatları) · (4) kalem tablosu + ara toplam / vergi / genel toplam · (5) NOTE + kısa Terms and Conditions · (6) ödeme koşulları (%40 başvuruyla, kalan fuardan 45 gün önce; iade yok) · (7) banka bloğu · (8) imza/kaşe kutuları + "Completed on / By" · (9) 2. sayfa Agreement Conditions (uzun hukuki metin; üstte AF No + fuar adı). LEENA PDF'inde hangisi VAR / YOK / KISMİ — tablo. PDF hangi dillerde üretiliyor (ILT-02 e-posta için EN/FR/TR; PDF?).
+> 0.2 Teklif sayfasındaki "NOT CONNECTED YET" kutuları: Subject · Payment terms · Viewed by the customer · Commission preview — her birinin bugünkü kaynağı / yokluğu. Legal entity: SAMPLE teklifte "—" — offices.default_legal_entity_id staging'de dolu mu; yeni teklif açılışında doluyor mu (KAT-08); staging'de tüzel kişi kaydı var mı, kaç.
+> 0.3 Vade: PLN-02'deki ikinci tarih (d2) nasıl hesaplanıyor (dosya:satır); fuar kaydında ödeme son tarihi alanı var mı; teklifte vade alanı var mı.
+> 0.4 Subject girdileri: fuar adı · firma adı · m² (satırlardan unit_type = m2 toplamı) — hepsi tekliften türetilebilir mi.
+> 0.5 Komisyon ön izleme: teklif sahibi → bağlı temsilci kaydı → varsayılan oran; hak ediş formülü tek yerde (utils/commissionSlices.js) — oradan "tahmini hak ediş" çağrılabilir mi (yeniden yazılmaz).
+> 0.6 Proforma altyapısı: belge saklama kalıbı (quote_documents) proforma'ya uyar mı · ödeyen (payer) alanı ledger'da var (R7) — sözlük aynı mı · tüzel kişi banka bloğu çözümü (ILT-06) · e-posta şablonu altyapısı (ILT-02 tek mantıksal şablon × 3 dil) yeni "proforma_email" için kullanılabilir mi.
+> 0.7 "Quote Signed" bildirimi: alıcı kümesi (Owner + Project + Finance) sistemde nasıl bulunur (yetki şablonu / kullanıcı listesi / ayar satırı); in-app bildirim altyapısı var mı, yoksa yalnız e-posta.
+> 0.8 Ürün kataloğu: LEENA 227 ürün / 204 fiyat (B1-a) vs Zoho Products 256 (Keşif) — ad bazında fark listesi ("Expense" kategorisi hariç); ofis fiyatları; SAMPLE teklifteki PES 410 EUR nereden geldi (katalog varsayılanı mı); fuar bazlı m² fiyatı bugün nasıl giriliyor; Price Books DB sayımı (Keşif açamadı).
+> 0.9 Ürün grupları (exhibitor katalog sınıflandırması; Keşif Ek A 33 ad): ELIZA katalog bölümünde (Company › Catalogue / exhibitor katalog kaydı) ürün grubu ya da sektör alt listesi alanı var mı; kaynağı.
+> 0.10 Zoho açık teklifleri: staging'de 23 teklif (hepsi SAMPLE) — Zoho teklifleri taşınmamış. Zoho'da Quote Delivered 184 + Waiting Signature 111 + Draft 1.039: son değişiklik yılına göre dağılım (Zoho salt okuma — API ya da dışa aktarım; Zoho'ya yazma yok; yıl kırılımı alınamazsa "ölçülmedi"). Hangilerinin "sent" olarak taşınacağı Sentez kararı (§0 sonrası).
+> 0.11 Users sayfası (admin-users.html) bugünkü alanları · users'ta reports_to yok teyidi · Sales settings kişi başı hak tablosunun saklama yeri (C.2 tek yer için).
+> 0.12 Süre tabanı (YON-24): Quotes listesi · Quote sayfası · PDF üretimi · Mail · Campaigns · Users — dilim sonunda aynı tablo.
+>
+> PARÇALAR (her P: ayrı commit + defter kaydı + test + süre)
+> P1 GÜVENLİK — B.2 1–5. Küçük, ilk.
+> P2 TEKLİF SAYFASI TAMAMLAMA: Subject otomatik "{Fuar}-{Firma}-{m²}SQM" (elle ezme alanı; müşteri görmez) · Payment terms = vade ön izlemesi PLN-02 kuralından (%40 imzada + kalan ikinci tarihte), taslakta ezilebilir (peşin % · kalan tarihi · en fazla 5 taksit), Send'de kilit; convert planı bu alandan tohumlar (PLN-01…03 korunur, Σ = gelir) · Legal entity açılışta ofis varsayılanıyla DOLU (KAT-08); Send'de boşsa 422 LEGAL_ENTITY_REQUIRED — staging'de her ofise SAMPLE tüzel kişi varsayılanı tohumlanır (adı "[SAMPLE] …"; Suer gerçeğini girince değiştirir; kesim listesine "tüzel kişiler canlıda girilir") · "Viewed by the customer" kutusu KALKAR · Commission preview = sahibinin KENDİ tahmini hak edişi (0.5; başkasınınki görünmez; Owner herkesinkini görür) · Valid until varsayılanı = fuarın ödeme son tarihi (yoksa +30 gün).
+> P3 APPLICATION FORM BELGESİ (tek şablon): PDF = Zoho AF'nin 9 bloğu, tek şablon; veri tüzel kişi + fuar + tekliften: başlık (tüzel kişi + "APPLICATION FORM" + numara + fuar) · exhibitor bloğu (firma + kişi alanları; boşlar boş) · kalemler + toplamlar · ödeme koşulları (P2 alanından metinleşir) · banka bloğu (ILT-06) · NOTE + kısa şartlar · imza/kaşe kutuları (tüzel kişinin kaşe/imza görseli — REF-04'e görsel alanı, Owner yükler; yoksa boş kutu) · 2. sayfa Agreement Conditions. Metinler: Templates › Documents (yeni grup): "AF agreement conditions" + "AF short terms", tüzel kişi başına, EN/FR/TR, Owner düzenler (templates.write); SAMPLE tohum "[SAMPLE] …" (Suer Zoho şablonundan kopyalar). Belge dili ILT-02 kuralı. Katılım bedeli açıklama bloğu (Zoho blok 3) ELIZA'da STATİK YOK — kalem tablosu yeter (Sentez hükmü; Zoho'da şablon başına el yazısıydı). Dosya adı "Application-Form-<numara>.pdf"; eski "Quotation-" dosyaları değişmez (donmuş). Send'de ekli belge bu belgedir; imza sonrası AYNI belge (ILT-01).
+> P4 PROFORMA INVOICE (Suer S5 — 1. öncelik): Teklif sayfasında (sent · signed) ve kontrat sayfasında tek düğme "Proforma invoice": tutar = tam ya da plan taksiti (seçim) · ödeyen = varsayılan teklif firması, üçüncü taraf seçilebilir (ad · adres · vergi no — REQ 2.6 payer; Revenue'daki payer ile aynı sözlük) · tüzel kişi + banka bloğu (para birimine uyan hesap, ILT-06) · numara "PF-<AF no>-<sıra>" · PDF DONAR (quote_documents kalıbı, sha256) · üst başlık "PROFORMA INVOICE — not a tax invoice" · tek tuşla e-posta kişiye (+ ödeyen e-postası cc, isteğe bağlı) operasyonel şablon proforma_email EN/FR/TR (ILT-02 kalıbı; unsubscribe yok) · iletişim günlüğüne düşer (ILT-03) · belge listesinde görünür. İzin: teklifte sales.write (sahip kapsamı), kontratta kontratı yazabilen + Owner; yeni izin kodu AÇILMAZ (CC var olandan seçer, raporda). Resmi fatura değildir, ledger'a yazmaz (Ç9).
+> P5 "QUOTE SIGNED" İÇ BİLDİRİMİ: imzada e-posta (in-app altyapısı varsa + in-app) Owner + Project + Finance alıcı kümesine; küme ayar satırı "Quote signed → recipients" (kullanıcı seçimi; varsayılan yalnız Owner) — bugünkü ayar sayfalarından uygun olanda; satış temsilcilerine gitmez (REQ 2.2); içerik: numara · firma · fuar · brüt · satışçı · kontrat numarası + link; echo'ya uyar; iletişim günlüğüne DÜŞMEZ (iç bildirim).
+> P6 KOTA · TEAMBOX · ADRESLERİM · USERS — C.2 · C.3 · C.4.
+> P7 KEŞİF KÜÇÜK KURALLARI — C.1 1–5, 8, 10 + GOC-ALICI çekim adımı (A.4 CC-2; koşu provada) + opt-out sebep eşlemesi kodu (C.1-9; koşu provada).
+> P8 ÜRÜN KATALOĞU FARKI + ÜRÜN GRUPLARI: 0.8 farkı kapatılır (eksik ürünler tohum ekiyle; pasifler pasif; var olan fiyat ezilmez — KAT-01) · 0.9'a göre ürün grubu listesi (Ek A 33 ad; "Purification" tekil) exhibitor katalog alanına tohum — alan yoksa EXH kuyruğuna not, kod yok.
+> P9 KATALOG İÇERİĞİ İÇE AKTARMA YOLU (prova için): Zoho Forms katalog gönderimi dışa aktarımı (CSV + görsel klasörü) → firmanın onaylı katalog kaydı (EXH-08 tanımı; firma eşleme: e-posta, sonra firma adı + ülke; eşleşmeyenler rapor) — kuru koşu + rapor; staging'de SAMPLE CSV ile kanıt. Canlı/gerçek veri bu dilimde yok.
+> SIĞMAZSA: P1–P5 çekirdek; P6–P9 ikinci yarı (aynı kriter bloğu, ayrı prompt) — Orchestrator böler, Sentez'e sormaz.
+>
+> KAPSAM DIŞI: posta kutusu senkronu · açılma/tıklama takibi · rol/yetki matrisi (Faz 4) · resmi fatura / e-fatura · LIFFY · yapay zeka · katalog PDF üretim motoru (REQ 2.4: dış) · Zoho açık tekliflerin göçü (0.10 sonrası ayrı karar) · telefon genişliği · Operations ekranları (TUR-2) · hız kuyruğu sayfaları (~2 sn; TUR-2).
+>
+> KABUL ÖLÇÜTLERİ
+> - Zincir 1738'in altına düşmez; her P'de yeni suite; TABAN 342.00 + TABAN-2 her P'de EŞİT; hak ediş dilim başı = dilim sonu.
+> - YON-24: süre tablosu her P'de; aynı parçada uç çiftlenmesi aynı parçada düzeltilir.
+> - PDF kanıtı: pdftotext ile blok başlıkları + Türkçe karakter (B2 yöntemi); AF ve Proforma'nın EN/FR/TR örnekleri raporda (SAMPLE veri).
+> - Güvenlik: kimliksiz POST → 401/403 testi · çerçeve başlığı testi (sayfa listesi) · istemci IP testi · log testi.
+> - Playwright turu: kişi → teklif → AF PDF → Send (echo) → Sign → kontrat → Proforma (echo) → "Quote signed" e-postası (echo) → Teambox'ta yöneticinin görmesi · satışçının başkasınınkini görmemesi; 390 px taşma yok; sayfa hatası 0.
+> - Kişisel veri: SAMPLE + .example; gerçek e-posta yok (EMAIL_ECHO); GUV-08; GUV-09.
+> - Rapor: tek dosya; Drive 03-CC + Orchestrator notu 02-ORCHESTRATOR (bulut; link üstte); §0 tabloları · her P · SAPMA · 🔶 · ÖLÇÜLMEDİ; ilk bölüm Suer'e okunur.
+>
+> SUER GÖREVLERİ (dilim koşarken; bloke etmez)
+> 1 Kütüğü Orchestrator projesine yükle (00-KB bayat).
+> 2 DNS: elan-expo.com sağlayıcı alan adı doğrulaması (3 CNAME) · cevap alt alan adı için MX (CC'nin vereceği değerler) · satışçıların kullandığı fuar alan adlarının listesi (Elif'ten).
+> 3 Staging'de, parça gelince: Templates › Documents'ta AF metinlerini Zoho şablonundan kopyala (EN/FR/TR) · Reference data'da tüzel kişi kaşe/imza görseli + "belgede göster" banka hesapları · Users'ta bağlı yönetici atamaları + kişi başı e-posta hakları · "Quote signed" alıcıları · Sales settings'te Türkiye satırı + kişiler · teşekkür metni.
+> 4 Render ortam değişkeni izni için tek cümle (A.4 ORCH-2) — gelmezse staging kanıtı ertelenir.
+>
+> SIRA: §0 → P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → rapor. EK-1 prompt'u Drive'a bu turda. Defter kaydı her parçayla aynı commit; kütük maddeleri (GUV-09 · C hükümleri · yeni KAT/ILT maddeleri) dilim kapanışında; KB yüklemesi dilim sonunda.
+> ```
+>
+> - **SENTEZ 28 Kas 15:30 — EK-1, AYNEN (18 satır, eksiksiz):**
+>
+> ```
+> SENTEZ → ORCHESTRATOR — 28 Kas 15:30 — KATALOG+QUOTE EK-1: STAGING TURU BULGULARI (prompt CC'ye verilmeden işlenir)
+>
+> Kaynak: Sentez staging turu 28 Kas 15:15–15:40 (Owner oturumu, salt okuma, 12 ekran; U3c hükümleriyle karşılaştırma). Ana blok (10:05) aynen geçerli; aşağıdakiler EKLENİR. İki aşamalı bölme kabul: 1. aşama §0 + P1–P5 · 2. aşama P6–P9. Prompt CC'ye verilmeden 02-ORCHESTRATOR'a yüklenir (Drive kuralı).
+>
+> UYAN (kayıt; iş yok): Data satır işlemleri · hızlı giriş · segmentler · transfer isteği · Imports masası + 7 kanal · kampanya 4 adım + hafta sonu · Sales şablonları · Mail görünümleri (+ Unmatched · Web requests unassigned) · Compose "kendi kişin" · Owner "All sent" · Stats 5 sekme · Web forms 3 tür × 3 dil + embed + site listesi + tür kapatma · tuzak alanı görünmez · Users (Role · Office · Sales agent bağı · internal/external · davet).
+> TEYİT: web formunda Sector (isteğe bağlı) ZATEN VAR → ana blok C.1-2 / P7'de yalnız teyit, kod yok.
+>
+> EKLER (hangi parçaya):
+> E1 → P6 (yeni madde "Fuar seçicileri"): satış tarafındaki fuar seçicileri tek listeyi okur = Home'un listesi ("satışa açık" fuarlar — published_to_liffy = "satışa açık", Sentez 5 Kas notu). Bugün Imports "For expo" ve New campaign "Expo" BÜTÜN fuarları listeliyor (2016–2019, "B2B Consulting", "Plus Design" ×3 dahil). Kural: New campaign → yalnız satışa açık; Imports → satışa açık + "— no expo —"; geçmiş fuar teklif edilmez. Stats fuar süzgeci veriye göre kalır (kaydı olan fuarlar).
+> E2 → P6 Teambox'a ek: Home'da yöneticide (altı olan kullanıcı + Owner) "My funnel" yanında "Team funnel"; Campaigns "Team campaigns" (ana blok C.3c). §0'a 0.13: Stats'ın kapsamı — Owner dışı kullanıcı Stats'ta yalnız kendi + altındakileri mi görüyor, ölç (bugün Owner herkesinkini görüyor, doğru; satışçı için kural = Teambox zinciri).
+> E3 → P6 (küçük): Sales › Companies menü girişi Data › Companies sekmesine gider; sales-customers.html kalır (bağlantılar bozulmaz).
+> E4 → P6 Kota'ya ek: ofissiz kullanıcının günü (hak sıfırlama · hafta sonu) kurum varsayılan saat dilimiyle hesaplanır — AYAR, varsayılan Europe/Istanbul (bugün Owner'da "UTC" görünüyor).
+> E5 → P6 (küçük): Stats metni "1 replies" → tekil/çoğul doğru.
+> E6 → P7: Data'daki güvenlik denemesi kalıntı satırları ("><img…", =HYPERLINK…, =1+1) uygulama yoluyla "Do not contact · suspected bot" işaretlenir (silme yok — SAT kuralı); çalışma listelerinden düşer.
+> E7 → kayıt: Sales şablonlarını yalnız Owner düzenliyor (U3c'de satışçılar Sales grubunu düzenlerdi) — bilinçli erteleme (Faz 4), değişmez.
+> E8 → kayıt: Quote sayfasındaki 4 "NOT CONNECTED YET" + tüzel kişi "—" → P2 (ana blokta var) · Stats "Opened · Clicked" → CC-3 ile kalkar · Inbox boş = DNS (Suer).
+>
+> Kabul ölçütlerine ek: Playwright turuna "satışçı New campaign'de yalnız satışa açık fuarları görür" ve "yönetici Home'da Team funnel görür" adımları.
+> ```
+>
+> - **SENTEZ 28 Kas 22:40 — EK-2, AYNEN (19 satır, eksiksiz):**
+>
+> ```
+> SENTEZ → ORCHESTRATOR — 28 Kas 22:40 — KATALOG+QUOTE EK-2: UX D1 · D2 BELGE DÜZENLERİ (P3 · P4'ün kaynağı)
+>
+> UX teslimi (Drive ELL-Handoff/04-UX; Sentez indirip ölçtü — Playwright/Chromium: D1 3 sayfa A4 · D2 1 sayfa · hata 0 · dış istek 0 · yalnız Space Grotesk / IBM Plex Sans / IBM Plex Mono gömülü):
+> - ELIZA-D1-ApplicationForm-mockup.html — 329.502 bayt — sha256 ed0733472f44635477d6dffcc6d7e4c7152650cd44d47f3145607d167aa57f40 — https://drive.google.com/file/d/13t6sOi_kZDWKSTBTUHbKIE5XQb1X-a-p/view
+> - ELIZA-D2-Proforma-mockup.html — 317.157 bayt — sha256 d180ff879a11d1f8ffc82472f475658fb2d961a416e480c18b744f10caca9121 — https://drive.google.com/file/d/1b21kK3OiA-PpSIfdlD0AKnsEpKFMPid2/view
+> Her dosyada: başta VARSAYIMLAR (13 / 7) · sonda etiket sözlüğü EN·FR·TR (51 / 40 satır; sayfa bu tablodan çiziliyor) · ekran şeridiyle örnek durumlar (dil · EUR/NGN · 4/12 kalem · uzun ad · boş alanlar · ödeme cümlesi / 2 / 5 taksit · şartlar 1/2/3 sayfa; D2: tam tutar / taksit · müşteri / üçüncü taraf ödeyen).
+>
+> HÜKÜMLER
+> 1. P3 (Application Form) = D1, P4 (Proforma) = D2: blok sırası, tipografi, tablo düzeni, sayfalama. CC iki dosyayı bayt bayt LEENA docs/ux'e kopyalar, sha256 raporda (T8 yöntemi).
+> 2. Sayfalama kuralları (D1 VARSAYIMLAR madde 2 a–d) ŞARTNAMEDİR: kalem satırı bölünmez; tablo sürerse başlık "(continued)"; toplamlar + kapanış grubu (ödeme şartları · banka · not · beyan · imzalar) aynı sayfada, sığmazsa son kalemle birlikte sonraki sayfaya; şartlar yeni sayfada iki sütun; 2. sayfadan itibaren üstte "Application Form No + fuar", her sayfanın altında tüzel kişi adı + "1 / 3". D2'de aynı mantık (toplamlar banka bloğuyla aynı sayfada).
+> 3. §0'a 0.14: bugünkü PDF aracı hangisi (dosya:satır) · Render'da HTML→PDF (Chromium) mümkün mü (bellek/ikili boyut) · değilse kurallar mevcut araçta uygulanır; karar CC'nin, raporda gerekçesiyle.
+> 4. Numara: Proforma "PF-{ISO}-{sıra}-{n}" (PF-TR-200024-1) — Q/A öneki numarayı değiştirmez; Reference'ta belgenin o günkü numarası (QTR-… / ATR-…). Ana bloktaki "PF-<AF no>-<sıra>" bununla değişir.
+> 5. Para birimi belgelerde her yerde ISO kodu (EUR · NGN · MAD · TRY), simge yok. Sayı ve tarih biçimi belge diline göre (EN 5,270.00 · FR 5 270,00 · TR 5.270,00); dil ILT-02 kuralı.
+> 6. UX'e verilen 4 küçük revizyon CC'de DOĞRUDAN uygulanır (revize dosya beklenmez): R1 D1 başlıkta "Date" (gönderim günü) + "Valid until"; R2 D1 satıcı bloğu altına "Your contact: satışçı adı · e-posta · telefon" (ILT-06); R3 ₦ yerine NGN kodu; R4 D2 taksit satırı "Installment 1 of 2 — 40% of the grand total (EUR 5,270.00, tax included)" — taksit tabanı vergi dahil genel toplam.
+> 7. Metin kaynakları: sabit etiketler ve sabit cümleler = sözlük tablosu (3 dil; koda sabit tablo olarak alınır, sözlükteki anahtarlar korunur) · değişken metinler = Templates › Documents (ana blok P3): "AF agreement conditions" + "AF short terms", tüzel kişi + dil başına; D1'deki 23 örnek madde SAMPLE tohumdur ("[SAMPLE]" önekiyle). Tüzel kişi tekliften (KAT-08), para birimine bağlı değil; banka hesabı tüzel kişinin hesaplarından para birimine göre (ILT-06).
+> 8. Fontlar: repodaki kendi font dosyaları (GUV-06); mockup'taki gömülü kopyalar kullanılmaz; aile/ağırlık eşleşmesi raporda (Space Grotesk 700 · Plex Sans 400/500/600 · Plex Mono 400/500).
+> 9. Kabul ölçütüne ek: D1 ve D2'nin CC çıktısı pdftotext ile blok başlıkları + sayfa sayısı (4 kalem → D1 3 sayfa, D2 1 sayfa; 12 kalem → D1 son kalem + kapanış 2. sayfada) + Türkçe karakter; EN/FR/TR üçer örnek raporda.
+>
+> Zamanlama: P3'e başlanmadıysa doğrudan bu kaynakla; başlandıysa parça kapanmadan D1'e çekilir (ayrı giydirme parçası AÇILMAZ). Suer'in metin görevi (şartlar EN/FR/TR, kaşe/imza görseli) değişmedi.
+> ```
+>
+> - **Başlangıç ölçümü (U0-a):** LEENA `eliza-next` = `origin/eliza-next` = `31759df` · `origin/main` `2db0131` · ell-docs `main` `a2a57e6` · son migration 097 ·
+>   CLAUDE.md 143.336 karakter — beşi de prompt'taki değerle AYNI. Taban test zinciri bu noktada KOŞULDU: 94 suite · 1738 / 1738 (PG 14, taze kurulum).
+>
+> ## ✅ 2026-11-28 — DİLİM KATALOG+QUOTE §0: ÖLÇÜM (salt okuma) — SATIŞ-1 kanıt 5 staging'de ÜRETİLDİ · teklif PDF'i Zoho AF'nin 9 bloğundan 2'sini tam taşıyor · convert bugün ödeme planı KURMUYOR · ofislerin hiçbirinde varsayılan tüzel kişi yok · katalog farkı 5 yeni ürün · PDF aracı kararı: tarayıcı değil, kendi yazıcımız + repodaki fontlar
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] — (I) D §0 (0.1–0.12) + (I-b) E2 (0.13) + (I-c) madde 3 (0.14 = PDF aracı) + Orchestrator
+>   U1 (0.0 kanıt 5 · 0.15 = satış tarafı fuar seçicileri; EK-2 E2 ile yeniden numaralandı).
+> - **Ne yapıldı:** yalnız ölçüm — kod (`eliza-next` `31759df`) okundu; staging veritabanı salt okunur bağlantıyla soruldu (28 Kas 19:20–20:40 UTC); staging uçları araç ve SAMPLE
+>   hesaplarıyla çağrıldı; iki UX dosyası yerel tarayıcıda açıldı ve ölçüldü; Zoho'dan YALNIZ okuma (aşağıda "dış hesap okuması"). Tek yazma işlemi 0.0'dadır (Suer'in açık izniyle).
+>   Canlıya temas YOK (okuma dahil — YON-23).
+> - **Commit:** LEENA'da YOK (kod ve şema değişmedi; bu kayıt ell-docs'ta).
+> - **Taban (dilim başı):** test zinciri 94 suite · **1738 / 1738** · staging'de toplam hak ediş **286.580,52 EUR** · hak edişi farklı temsilci 0 / 27 · **TABAN 342.00** · **TABAN-2 EŞİT**
+>   (değer LEENA CLAUDE.md — GOC-07) · migration kaydı 99 (son 097). SATIŞ-1 kapanışındaki ölçüyle her satır EŞİT.
+> - **0.0 KANIT 5 — ÜRETİLDİ ((I) A.4 ORCH-2):** Suer'in bu oturuma yazdığı açık izin cümlesi (dört değişken adıyla) geldi → staging servisine (yalnız izin listesindeki servis, tek
+>   sarmalayıcıdan) dört değişken SAMPLE değerle yazıldı (4 × HTTP 200) ve servis yeniden başlatıldı: gelen alan adı ve doğrulanmış gönderen alanı `.example` uzantılı SAMPLE adlar;
+>   iki açık anahtar bu makinede üretilen SAMPLE çiftlerin açık yarıları (gizli yarılar repo dışında, 600). Başka değişkene, canlı servise dokunulmadı. Sonuç: SAMPLE satışçının
+>   gönderen satırı 1 ("cevaplar ELIZA'ya döner"); araç Owner hesabında satır 4 (ekranda "Replies: not connected" — değişmedi). Kanıt (SAMPLE kişi, e-postalar `echo`):
+>   | Adım | Görülen |
+>   |---|---|
+>   | SAMPLE satışçı kendi SAMPLE kişisine yazdı | kuyruk satırı `echo` · gönderen = satışçının kendi adresi · cevap adresi = 32 karakterli anahtar @ SAMPLE gelen alan adı |
+>   | İmzasız sahte gelen | 401 |
+>   | Başka anahtarla imzalı | 401 |
+>   | Doğru imzalı sahte gelen | 200 "matched" → yazışmada gelen ileti · "Awaiting reply" · kişi × fuar çiftinde ilk cevap tarihi yazıldı · iletişim günlüğünde gelen satır |
+>   | Aynı ileti ikinci kez | 200 "duplicate" — ikinci kayıt yok |
+>   | Otomatik cevap başlıklı ileti | 200 "automatic" — ayrı işaretli, cevap sayılmadı |
+>   | Yalnız HTML gövdeli, betik içeren ileti | düz metin olarak saklandı (betik yok) |
+>   | Aynı yazışma — öteki SAMPLE satışçı · Owner | 404 · 404 |
+>   Not: kişinin aşaması "Qualified" idi ve öyle kaldı (Qualified, Replied'ın üstündedir); cevabın kaydı çiftteki tarih alanındadır. Gerçek e-posta 0 (pencerenin kuyruk satırları `echo`).
+>   Dört değişken staging'de DURUYOR (kaldırma izni istenmedi).
+> - **0.1 TEKLİF PDF'İ ↔ ZOHO AF (9 blok):** PDF'i `utils/quotePdf.js` üretiyor (`quotePdf`, :28), yazıcı `utils/pdf.js` (kendi PDF 1.4 yazıcımız; bağımlılık yok).
+>   | # | Zoho AF bloğu | LEENA PDF'inde |
+>   |---|---|---|
+>   | 1 | Başlık: tüzel kişi adı / adres / vergi no + "APPLICATION FORM No" + fuar adı | KISMİ — başlık "QUOTATION" + numara; tüzel kişi "From" bloğunda (ad · adres · ülke · vergi no · e-posta / telefon · web); fuar tek satır |
+>   | 2 | Exhibitor bilgisi: firma · telefon · faks · adres · web · yetkili · unvan · mobil · e-posta | KISMİ — firma adı · ülke · vergi no · kişi adı + e-posta. Telefon · faks · adres · web · unvan · mobil YOK |
+>   | 3 | Katılım bedeli açıklaması | YOK (Sentez hükmü: yapılmaz — kalem tablosu yeter) |
+>   | 4 | Kalem tablosu + ara toplam / vergi / genel toplam | VAR |
+>   | 5 | NOTE + kısa Terms and Conditions | KISMİ — teklifin not alanı (en çok 12 satır, satır sığmazsa "…" ile kesilir); şart metni YOK |
+>   | 6 | Ödeme koşulları | YOK |
+>   | 7 | Banka bloğu | VAR (tüzel kişinin "belgede göster" hesabı varsa) |
+>   | 8 | İmza / kaşe kutuları + "Completed on / By" | YOK |
+>   | 9 | 2. sayfa Agreement Conditions | YOK |
+>   Dil: PDF etiketleri yalnız İngilizce (e-posta metni EN / FR / TR). Yazı tipi: PDF'in standart Helvetica / Helvetica-Bold'u, gömülmez; Türkçe ğ Ğ ı İ ş Ş ayrı konumlarla
+>   (`utils/pdf.js:17-18`), kapsam dışı karakter "?". Sayfa kırılması: satır sığmayınca yeni sayfa + "(continued)" başlığı (`quotePdf.js:31-32`); toplamlar tek başına sonraki
+>   sayfaya düşebilir; görsel desteği yok. Firma kartında adres · telefon · faks ALANI yok (`companies`: ad · ülke · vergi no · web); kişide telefon ve unvan var.
+> - **0.2 TEKLİF SAYFASINDAKİ İŞARETLER** (`public/ui2/sales-quote.html`): Subject (:177 — teklifte alan yok) · Payment terms (:181 — alan yok) · "Viewed by the customer" (:194 —
+>   izleme yok) · Commission preview (:201 — hesap kontratta) ve BEŞİNCİ bir işaret: "Send reminder" düğmesi (:199 — hatırlatma e-postası yok; Sentez'in listesinde değil, kalır).
+>   Tüzel kişi: staging'de **1** kayıt (SAMPLE) + onun "belgede göster" EUR hesabı; **altı ofisin hiçbirinde varsayılan tüzel kişi yok** → yeni teklif tüzel kişisiz açılıyor (kod
+>   doğru: açılışta ofis varsayılanını yazar — `routes/quotes.js:293-297`; varsayılan boş olduğu için yazacak değer yok). 23 teklifin 21'i tüzel kişisiz; hepsi Turkey ofisinde.
+> - **0.3 VADE:** PLN-02 `routes/contracts.js:1749-1769`: d1 = kontrat tarihi + 7 gün · d2 = fuarın başlangıcı − 30 gün · d2 ≤ d1 ise tek kalem %100 @ d1, değilse %40 @ d1 + kalan
+>   @ d2. **Convert planı KURMUYOR:** `utils/convertCore.js` plan yazmaz (iç yol ve servis kimlikli yol aynı çekirdek); plan yalnız iki uçtan doğar — elle plan ve "default" üretici
+>   (`routes/contracts.js:1593` · `:1716`); ikisini de bir insan başlatır. Fuar kaydında ödeme son tarihi alanı VAR (`expos.payment_deadline` + gün sayısı alanı; etkin tarih
+>   ikisinden türer); teklifte `valid_until` var, vade / ödeme koşulu alanı YOK. → (II) U3'teki "convert bugün planı PLN-02 ile kuruyor" varsayımı ölçümle uyuşmuyor; P2'nin
+>   okuma kararında ele alındı (P2 kaydı).
+> - **0.4 SUBJECT GİRDİLERİ:** üçü de tekliften türetilebilir — fuar adı · firma adı · m² = ürünü `unit_type = 'm2'` olan satırların adet toplamı (satırda birim kopyası yok; ürün
+>   kaydından okunur). Staging: 20 ürün m² (18 aktif) · 207 adet; 23 teklifin 23'ünde m² satırı var.
+> - **0.5 KOMİSYON ÖN İZLEME — MOTOR ÇAĞRILARAK, KURU:** motorun kendi metni (`utils/commissionSlices.js`, havuzlu zincir) DEĞİŞMEDEN çalıştırıldı; üç kaynak tablosu aynı adlı
+>   sorgu-içi geçici adlarla gölgelendi (kontrat = tekliften tek yapay satır · kalemler = teklif satırları · ödeme = bugün tam ödeme). Salt okunur bağlantıda çalışıyor, hiçbir satır
+>   yazılmıyor (kontrat · ödeme · kalem sayıları önce = sonra). Temsilci kaydı + oranı olan sahip: 'sr' satırı = matrah × oran (ayrı hesapla EŞİT). Oran boşken: satır döner, tutar
+>   NULL ("rate missing"). Sahibin temsilci kaydı yoksa: satır yok ("needs agent"). Staging'deki SAMPLE tekliflerin sahibi temsilci kaydı olmayan araç hesabıdır.
+> - **0.6 PROFORMA ALTYAPISI:** `quote_documents` baytları VERİTABANINDA saklıyor (bytea; sha256 + boyut denetimi; değiştirme / silme / boşaltma tetikleyicileri). Tablo proforma'ya
+>   olduğu gibi UYMUYOR: tür denetimi yalnız `quote_pdf` · teklif başına tür tekil · teklif bağı zorunlu (teklifi olmayan kontrat yazamaz); boyut sınırı yok (bugünkü en büyük
+>   belge 4.135 bayt). Kalıp (donmuş bayt + özet + korumalar) uyuyor. Ödeyen: `payments.payer` (düz metin) · `ledger_lines.payer` · alındı bildiriminde `payer_name` — sözlük aynı
+>   ("payer"). Banka bloğu çözümü var (tüzel kişinin "belgede göster" hesabı; para birimine uyan, yoksa ilk aktif — `routes/quotes.js:183-185`). Şablon deposu yeni bir tür için
+>   kullanılabilir (tür + palet + 3 dil — `utils/mailTemplates.js` KINDS). Görsel yükleme kalıbı: bayt veritabanında + içerik türü DOSYANIN İÇİNDEN (`utils/exhFiles.js`).
+> - **0.7 "QUOTE SIGNED" ALICILARI:** uygulama içi bildirim altyapısı YOK (kabuktaki zil "not connected yet"; bildirim tablosu yok; koddaki "notification" = klasik form bildirimi).
+>   Alıcılar kullanıcı listesinden bulunabilir: Owner = `users.is_owner`; Project / Finance = rol şablonu. Staging'de aktif: Owner 2 · Project 1 · Finance 1 · Sales 5. → yalnız e-posta.
+> - **0.8 ÜRÜN KATALOĞU (LEENA staging ↔ Zoho Products, 28 Kas):** LEENA 227 ürün (225 aktif · RF 4) · 204 fiyat (188 varsayılan + 16 ofis; hepsi EUR). Zoho 256 kayıt.
+>   Kayıt kimliğiyle eşleşen **227** — adı değişen 0 · varsayılan fiyatı değişen 0 · aktifliği değişen 0. LEENA'da olmayan 29: "Expense" kategorisi 17 · eksi / sözde kalem 6
+>   (KAT-01'de dışlananlar) · pazar kopyası 1 (LEENA'da ofis fiyatı) · **YENİ 5 kayıt / 4 ad:** Single Sofa C (×2 kayıt · 100) · Reels Video & Photography Package (fiyatsız) ·
+>   Forfait Vidéo Reels & Photographie (fiyatsız) · Participation with Equipped Stand (PES-450) (m² · 450). Yalnız LEENA'da olan: 0. PES 410 EUR = "PES 410" ürününün katalog
+>   varsayılan fiyatı. Fuar bazlı m² fiyatı için tablo yok: bugün fiyat çeşidi ürünü seçilerek (PES 410 · PES - 430) ya da satırda birim fiyat ezilerek giriliyor. Price Books:
+>   ÖLÇÜLEMEDİ (API de "izin yok" döndü).
+> - **0.9 ÜRÜN GRUPLARI:** exhibitor katalog kaydında `product_groups` alanı VAR ama SERBEST METİN (zorunlu, en çok 1.000 karakter — `utils/exhState.js:35`); seçim listesi / tablo yok
+>   (sektör listesi ayrı: `core_sectors`).
+> - **0.10 ZOHO AÇIK TEKLİFLERİ — aşama × son değişiklik yılı (yalnız sayı; 3.386 kayıt):**
+>   | Aşama | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Toplam |
+>   |---|---|---|---|---|---|---|---|---|---|
+>   | Draft | 13 | 27 | 41 | 52 | 72 | 102 | 410 | 321 | 1.038 |
+>   | Quote Delivered | 105 | 3 | 4 | 4 | 10 | 13 | 37 | 8 | 184 |
+>   | Waiting Signature | 1 | 3 | 13 | 8 | 17 | 12 | 33 | 24 | 111 |
+>   | Signed | 5 | 10 | 15 | 128 | 233 | 275 | 672 | 395 | 1.733 |
+>   | Lost | — | — | — | — | — | 1 | 143 | 70 | 214 |
+>   | Converted | 36 | 17 | 3 | 3 | 1 | 1 | 41 | 3 | 105 |
+>   | Invoice | — | — | — | 1 | — | — | — | — | 1 |
+> - **0.11 USERS SAYFASI:** liste: User · Email · Role · Office · Sales agent · Status; detay: ad · ofis · temsilci bağı · durum (+ sebep) · davet · rol şablonu ve kişi başı yetkiler ·
+>   geçmiş (`public/ui2/admin-users.html` · `admin-user.html`; `PUT /api/users/:id` yalnız ad · ofis · temsilci bağı alır). `users`'ta bağlı yönetici (`reports_to`) YOK — tek geçtiği
+>   yer bir yorum satırı (`utils/permissions.js:22`; "team" kapsamı = kişinin kendisi); dil · unvan · imza · satış takımı alanı da YOK (satış takımı yalnız temsilci kaydında, onu da
+>   hiçbir hesap okumuyor). Kişi başı günlük hak TEK yerde: `users.daily_send_limit` (kurum varsayılanı `org_settings.sales_daily_limit`); Sales settings sayfasından yazılıyor
+>   (`reference.write`); Users sayfalarında görünmüyor.
+> - **0.12 SÜRE TABANI (staging · sunucu süresi · 3 koşu ortancası · ms):** teklif listesi 10 · teklif 13 · teklif seçenekleri 5 · **teklifin ürün listesi 1.012** · donmuş PDF 7
+>   (3.721 bayt) · teklifin iletişim günlüğü 156 (16–301) · takipler 7 · Mail durumu 5 · yazışmalar 3 · gönderilenler 22 · kampanyalar 3 · kullanıcılar 4 · kullanıcı seçenekleri 7 ·
+>   kontrat 15 · plan 7 · şablon listesi 4 · Commissions 493 · Sales home 19 · firmalar 3. Not: teklifin ürün listesi (taslakta satır düzenleyicinin seçim listesi) dilim başında
+>   zaten 1 sn: her ürün için ayrı fiyat sorgusu; bu dilimin konusu değil, P2 o uca dokunursa aynı parçada ele alınır.
+> - **0.13 STATS KAPSAMI ((I-b) E2):** Owner olmayan kullanıcı Stats'ta YALNIZ kendi sayılarını görüyor; başkasını ya da "herkes"i isterse 409 (`routes/salesStats.js:43-65`).
+>   "Yönetici" = Owner ya da kişi başı "satış yazma: all" (`utils/prospects.js:110-113`): herkesi ya da seçtiği bir kişiyi görür. Staging'de altı hesapla ölçüldü: iki SAMPLE satışçı
+>   ve iki araç hesabı yalnız kendini (öbürü 409) · SAMPLE yönetici ve Owner herkesi. Takım kavramı yok. Home yalnız çağıranın kendi işini gösterir.
+> - **0.14 PDF ARACI ((I-c) madde 3) — KARAR: kendi yazıcımız genişletilir; tarayıcı (Chromium) yolu SEÇİLMEDİ.** Bugünkü araç `utils/pdf.js` (yukarıda). Tarayıcı yolunun ölçüsü
+>   (yerelde, iki UX dosyası gerçek tarayıcıda yazdırılarak): tarayıcı süreç ağacı boşta 100 MB, belge açıkken **284–349 MB** · ikili dosya 178–187 MB (tam tarayıcı 299–330 MB) ·
+>   çıkan PDF 107–258 KB · başlatma 0,5 sn (kotasız işlemcide). Staging servisi 0,5 işlemci · 512 MB ve aynı süreçte uygulamanın kendisi + zamanlayıcılar çalışıyor; canlı plan
+>   ölçülemez (YON-23). Gerekçe: (1) bellek — tarayıcı tek başına servis belleğinin yarısından fazlasını istiyor; (2) belgeye kullanıcının yazdığı metin giriyor: tarayıcıda betiği ve
+>   ağı kapatmak ek yüzey, kendi yazıcımızda betik ve ağ kavramı yok; (3) bugünkü çıktı deterministik (aynı girdi → aynı bayt) ve milisaniyeler içinde, taslak ön izlemesi her
+>   tıklamada üretiliyor; (4) yeni bağımlılık ve ~180 MB ikili yok. Bedeli: UX dosyalarındaki kurallar (blok sırası · tipografi · tablo düzeni · sayfalama a–d) yazıcıda elle uygulanır;
+>   yazı tipleri repodaki kendi dosyalarımızdan (woff2) çözülüp belgeye gömülür. İstenen ağırlıkların hepsi repoda VAR (Space Grotesk 700 · IBM Plex Sans 400 / 500 / 600 · IBM
+>   Plex Mono 400 / 500; latin + latin-ext) — eksik ağırlık yok. UX dosyalarının yerel ölçüsü: D1 4 kalem 3 sayfa · 12 kalem 4 sayfa (son kalem + kapanış 2. sayfada) · D2 4 kalem
+>   1 sayfa · 12 kalem 2 sayfa · sığmayan 0 · dış istek 0. Not: D1'in 3 sayfası örneğin "2 sayfa şart" halindedir (23 madde yinelenerek 56); 23 madde tek başına ~1 sayfa tutar.
+> - **0.15 SATIŞ TARAFINDAKİ FUAR SEÇİCİLERİ ((I-b) E1 · E4 için):**
+>   | Ekran | Listeyi veren | Süzgeç |
+>   |---|---|---|
+>   | Home | `GET /api/sales-home` (`utils/salesStats.js:67-74`) | satışa açık (`published_to_liffy`) VE bitmemiş |
+>   | Data — liste süzgeci | `GET /api/expos?pick=1` | kiracının BÜTÜN fuarları |
+>   | Data "For expo" · Imports "For expo" | `GET /api/prospects/options` (`routes/prospects.js:89-93`) | bitmemiş fuarlar; satışa açık süzgeci YOK |
+>   | New campaign "Expo" | `GET /api/sales-campaigns/options` (`routes/salesCampaigns.js:65`) | bitmemiş fuarlar; satışa açık süzgeci YOK |
+>   | Stats fuar süzgeci | `GET /api/expos?pick=1` | kiracının BÜTÜN fuarları |
+>   "Satışa açık" bilgisi satış tarafında yalnız Home'da ve teklif kapısında okunuyor (`routes/quotes.js:220-226` · `:381`). Staging: 213 fuarın 2'si satışa açık, 9'u bitmemiş.
+>   Ofissiz kullanıcının günü: `utils/salesCampaigns.js:46` — ofisin saat dilimi, yoksa ofis ülkesinin saat dilimi, o da yoksa **UTC**; hafta sonu varsayılanı Cumartesi + Pazar.
+>   Staging'de altı ofisin saat dilimi boş; ofissiz aktif kullanıcı 3.
+> - **Dış hesap okuması (SAPMA başlığı — (I) 0.10'un açık emri; 0.8 için "Orchestrator okuması"):** Zoho'ya **27 çağrı**, hepsi okuma (salt okunur kapsamlı ayrı anahtarla; yazma
+>   kapsamı görülse istemci durur): 3 jeton yenileme · 3 alan listesi (Products · Quotes · Price Books [izin yok]) · 20 sorgu (Products 2 · Quotes 17 · Price Books 1 [izin yok]) ·
+>   1 liste (Price Books [izin yok]). Çekilen: ürün adı · fiyat · kategori · birim · aktiflik; teklif aşaması + değişiklik yılı. Firma / kişi alanı SEÇİLMEDİ. Hiçbir Zoho kaydı
+>   staging'e yazılmadı; ham yanıtlar repo dışında (600).
+> - **Okuma (ön-onaylı SAPMA):** (I-c) hüküm 9 "4 kalem → D1 3 sayfa" ile hüküm 7 "23 örnek madde SAMPLE tohumdur" birlikte tutmuyor (23 madde ~1 sayfa → 2 sayfa). Tohum 23
+>   maddedir (hüküm 7 aynen); sayfalama kanıtı ayrıca UX dosyasının kendi "2 sayfa" haliyle (23 madde yinelenerek 56) de üretilir. P3 kaydında ve raporun "MOCKUP ↔ SENTEZ" tablosunda.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23): canlı servisin belleği / planı, canlıdaki tüzel kişi ve teklif sayıları · Price Books'un içeriği ve sayısı (ekranda da
+>   API'de de izin yok) · tarayıcı yolunun STAGING servisindeki davranışı (seçilmediği için kurulmadı; ölçü yereldir) · Zoho AF şablonunun kendisi (örnek dosya yok; blok listesi
+>   Sentez'in) · Zoho ürün fiyatlarının para birimi (Zoho alanında birim yok; LEENA'da hepsi EUR sayılmış — KAT-01) · staging servisinin o anki bellek kullanımı (ölçüm ucu izin
+>   listesinde değil).
+> - **Bilinçle yapılmayanlar:** hiçbir kod / şema değişikliği · canlıya hiçbir çağrı · Zoho'ya yazma · e-posta sağlayıcısının hesabına hiçbir çağrı · izin verilen dört değişken dışında
+>   staging ayarına dokunma · Suer'in SAMPLE kayıtlarına dokunma · P6–P9 için kod ya da hazırlık · kütüğe yazma (kapanışta).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
