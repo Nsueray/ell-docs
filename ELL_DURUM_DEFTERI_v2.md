@@ -15870,6 +15870,125 @@
 > - **Bilinçle yapılmayanlar:** faks alanı · firma listesine adres sütunu · Data'da "qualified" yaparken açılan hızlı firma kartına adres alanları (firma sayfasında tamamlanır) ·
 >   var olan firmalara adres yazmak · Zoho'dan adres göçü (kesim maddesi) · logonun e-posta gövdesine / ekranlara konması (hüküm yalnız iki belgenin antetini sayıyor).
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6d: TEAMBOX — yönetici takımının yazışmalarını · gönderdiklerini · kampanyalarını · kişilerini OKUR (tek yardımcı, salt okuma) · "All sent" → Teambox › Sent · Home'da Team funnel · Stats'ta takım / takım üyesi
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — C.3 b–c] + [defter:2026-11-28 SENTEZ 28 Kas 15:30 (EK-1) — E2] + [defter:2026-11-30 SENTEZ 30 Kas 12:40 — P6 "0.13 bulgusu"] +
+>   Orchestrator U3 "P6d".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 13:57 +03, saat `date` ile okundu; P6d kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Takım = TEK yardımcı** (`utils/team.js`, P6a): kullanıcı + bağlı yönetici zincirinde altındaki herkes. "Takımı gören" üç kişi türü: (a) altında en az bir kullanıcı olan,
+>      (b) Owner — takımı HERKES, (c) "satış yazma: all" kapsamlı kullanıcı — bugünkü gibi herkesi görmeye DEVAM eder ((I-e) "0.13 bulgusu"). Mail · Campaigns · Data · Home · Stats
+>      aynı tek fonksiyona sorar ("bu oturumun takımı kim": herkes | şu kimlikler | yalnız kendisi).
+>   2. **Altı olmayan, Owner da olmayan, "all" da olmayan kullanıcı (hüküm yok):** Teambox / Team campaigns / "My team" / Team funnel ÇİZİLMEZ (takımı yalnız kendisi — Inbox'ın
+>      kopyası olurdu); uçlar takım istenince BOŞ liste döner (hata değil, sızıntı değil).
+>   3. **Mail — Teambox SALT OKUMA:** Teambox = takımdaki BAŞKALARININ yazışmaları + kendininkiler; her satırda sahibi yazar. Bir takım üyesinin yazışması açılır ve okunur; cevap
+>      formu, "Mark as handled", yıldız, "Stop following", "Not interested" düğmeleri ÇİZİLMEZ ve uçları bugünkü gibi yalnız SAHİBİNE açıktır (başkasına bugünkü yanıt: 404).
+>      Zincir dışındaki birinin yazışması kimlik tahminiyle de okunamaz — bugünkü yanıtla aynı (404). Taslaklar kişiye özeldir: Teambox'ta taslak YOK.
+>   4. **"All sent" → Teambox › Sent:** ayrı "All sent" girişi kalkar; Teambox'ın Sent görünümü takım üyelerinin ELIZA'dan gönderdiklerini listeler (Owner'da herkes — bugünkü "All
+>      sent" ile AYNI satırlar). Owner olmayan yöneticide satırlar takım üyelerinin gönderdikleridir; bir satırın E-POSTA METNİ ucu bugünkü kayıt kapsamı kuralıyla kalır (teklif
+>      e-postasının metni, teklifi okuyamayana açılmaz) — yazışma (thread) olan satır Teambox'tan açılıp okunur. Eski `?view=all` adresi Owner için çalışmaya devam eder.
+>   5. **Campaigns:** "My campaigns" (bugünkü) + "Team campaigns" = takımdaki başkalarının kampanyaları, salt okunur, sahibi yazar; ayrıntı sayfası açılır (sayılar · adımlar ·
+>      kişi durumları), düzenleme / başlatma yok. **Pause / Stop yalnız sahibi + Owner** (hükmün sözü): Owner her kampanyayı durdurabilir / duraklatabilir; "devam ettir"i de Owner
+>      yapabilir (P6f'nin freni "Owner açar" diyor). Zincirdeki yönetici (Owner değilse) duraklatamaz.
+>   6. **Data:** sahip süzgecine "My team" — sahibi takımda olan kişiler. Okuma duvarı bu kişiler için takıma genişler: yönetici takım üyesinin kişisini LİSTEDE görür ve kişinin
+>      sayfasını OKUR; yazma kuralları (sahibi ya da bugünkü "yönetici" = Owner / all) DEĞİŞMEZ — zincirdeki yönetici kişiyi değiştiremez, kendine atayamaz (transfer isteği yolu durur).
+>   7. **Home:** takımı olan kullanıcıda ve Owner'da "My funnel"ın yanında "Team funnel" — aynı tek kuralla (aşamanın tek ifadesi), sahibi takımda olan kişiler üzerinden. Home'un
+>      geri kalanı (cevap bekleyenler · web talepleri · hak · kampanyalar) kişinin KENDİ işi olarak kalır.
+>   8. **Stats:** "kimi görür" = bugünkü kural + zincir: yönetici olmayan kullanıcı kendi sayılarını, takımındaki BİR kişinin sayılarını ve "My team" toplamını isteyebilir; zincir
+>      dışındaki birini isterse bugünkü 409. "Herkes" seçeneği bugünkü yöneticide (Owner / all) kalır. Kişi seçicisi yalnız görebileceği kişileri listeler.
+>   9. **Sunucuda kapsam, ekranda yalnız çizim:** her uç takımı SUNUCUDA hesaplar; istekle gelen bir kullanıcı kimliği takımda değilse bugünkü kapsam yanıtı döner (test).
+>   10. **Süre:** zincir her istekte hesaplanıyor (küçük özyineli sorgu). Yalnız takım istenen isteklerde çalışır (Inbox / My campaigns / kendi süzgeci ek sorgu ÖDEMEZ); süre
+>       tablosunda ve yerel hacimde (634.020 kişi) bir kez ölçülür.
+>   11. **(EK — 30 Kas 2026 14:56 +03, saat `date` ile okundu, koddan ÖNCE; karar 1(c)'yi DARALTIR):** "herkes" kapsamı iki türdür. **Mail (Teambox · Teambox › Sent) ve Campaigns (Team campaigns):** bugün bu
+>       iki ekranda Owner dışındaki hiç kimse başkasının kaydını okumuyor → "herkes" YALNIZ Owner'dır; "satış yazma: all" kapsamlı ama Owner olmayan kullanıcı orada da ZİNCİRİNE
+>       bakar (hükümsüz yeni okuma hakkı açılmaz). **Data · Home'un Team funnel'ı · Stats:** bu kullanıcı bugün zaten herkesi görüyor → görmeye devam eder ((I-e) "0.13 bulgusu").
+>       Tek fonksiyon iki soruyu da yanıtlar (kapsam parametresiyle).
+>   12. **(EK)** Teambox'ta kullanıcının KENDİ yazışması olağan haliyle açılır (cevap yazabilir); salt okuma başkasının yazışması içindir. Teambox görünümleri: All · Awaiting
+>       reply · Waiting for their reply · Sent — "Starred" yok (yıldız sahibinin kendi işaretidir).
+>   13. **(EK)** Data "My team": takım görünümü olan oturumda çizilir; Owner / "all" için = sahibi OLAN herkesin kişileri.
+>   14. **(EK)** Stats'ta "My team" takımı olmayan kullanıcıdan istenirse kendi sayıları döner (takımı = yalnız kendisi).
+>   15. **(EK)** Mail'in durum yanıtı Teambox girişini çizmek için tek küçük "bana bağlı biri var mı" sorgusu öder (zincir yürünmez); zincir yalnız takım görünümü istenince yürünür.
+>   16. **(EK — 30 Kas 2026 15:02 +03, saat `date` ile okundu; Campaigns / Data / Home / Stats kodundan ÖNCE)** Team campaigns listesinde TASLAK yoktur (bitmemiş iş sahibinindir —
+>       Mail taslakları gibi); başkasının taslağı yönetici için de "bulunamadı"dır. Takım üyesinin kampanya sayfasında sahibinin günlük hakkı GÖSTERİLMEZ (kişiye özel ayar).
+>   17. **(EK)** Home'un Team funnel'ı sayfa tarafından AYRI küçük bir istekle sorulur (yalnız takım görünümü olan oturumda) → Home yanıtının maliyeti değişmez. Owner / "all" için
+>       Team funnel = sahibi OLAN herkesin kişileri (karar 13 ile aynı okuma).
+>   18. **(EK)** Karar 15 genişler: Campaigns listesi · Data seçenekleri · Home yanıtı da takım girişini çizmek için aynı tek küçük sorguyu öder (zincir yürünmez); Stats
+>       seçenekleri kişi seçicisini doldurmak için zinciri bir kez yürür (yönetici olmayan kullanıcıda).
+>   19. **(EK)** Data'da takım okuması yalnız İSTENİNCE açılır: sahip süzgeci "My team" seçilince (ve Stats'ta takım / takım üyesi istenince) okuma duvarı o istekte sahibi takımda
+>       olan kişilere genişler; kişi sayfası sahibi takımda olan kişiyi okutur. Kayıtlı segment "My team" süzgecini taşıyabilir ama KAMPANYA kitlesi bugünkü gibi yalnız kendi
+>       kişilerimdir (kampanya kişiseldir — zorlanan "mine" süzgeci aynen).
+> - **Ne yapıldı:**
+>   - **TEK yardımcı (`utils/team.js` — P6a'daki zincir okuması üstüne):** "bu oturum takımı olarak kimin kayıtlarını okur?" → herkes | kullanıcı + altındaki herkes | takımı yok.
+>     Mail · Campaigns · Data · Home · Stats aynı fonksiyona sorar; hiçbir uç bağlı yönetici alanını kendisi okumaz (test kaynağı tarar).
+>   - **Mail — Teambox (salt okuma):** takımın yazışmaları (varsayılan: hepsi; ayrıca Awaiting reply · Waiting for their reply), her satırda sahibi. Takım üyesinin yazışması açılır
+>     ve okunur (yanıt sahibini adlandırır; cevap formu ve işaret düğmeleri çizilmez). **Bütün yazma uçları eskisi gibi yalnız sahibine açık** — yönetici ve Owner için de 404.
+>     Zincir dışındaki yazışma kimlik tahminiyle de okunamaz (bilinmeyen yazışmanın yanıtıyla aynı 404). Taslak Teambox'ta yok.
+>   - **"All sent" → Teambox › Sent:** ayrı giriş kalktı; Teambox'ın Sent görünümü takımın ELIZA'dan gönderdiklerini listeler (Owner'da herkes — eski "All sent" ile AYNI satırlar;
+>     eski adres Owner için çalışmaya devam eder, başkasına eskisi gibi 409). Owner olmayan yöneticide satır, göndereni takımda olduğu için listelenir; e-postanın METNİ kaydın
+>     bugünkü kapsam kuralıyla kalır (teklif e-postası, teklifi okuyamayana açılmaz).
+>   - **Campaigns — "Team campaigns":** takımdaki BAŞKALARININ kampanyaları, sahibiyle, salt okuma; taslak yok. **Pause / Resume / Stop: kampanyanın sahibi + Owner** (denetim kaydı
+>     kampanya sahibini de taşır); zincirdeki yönetici yalnız okur; başkasının kampanyasını kimse başlatamaz / düzenleyemez.
+>   - **Data — sahip süzgeci "My team":** sahibi takımda olan kişiler; okuma duvarı YALNIZ takım istenen istekte o kişilere genişler; kişi sayfası okunur. Yazma kuralları değişmedi
+>     (zincirdeki yönetici düzenleyemez, atayamaz, "do not contact" işaretleyemez). Kampanya kitlesi eskisi gibi yalnız kendi kişilerim.
+>   - **Home — "Team funnel":** "My funnel"ın yanında, aynı aşama kuralıyla, sahibi takımda olan kişiler üzerinden; sayfa ayrı küçük bir istekle sorar. **Stats:** kendi sayıları ·
+>     takımından BİR kişi · "My team"; zincir dışındaki kişi eskisi gibi 409.
+> - **Commit:** LEENA `eliza-next` `dee2002` + `9ecf01a` (turun bulduğu sayfa düzeltmesi — aşağıda SAPMA 2). ell-docs: bu kayıt (+ ADR-023 maddesi). Migration YOK.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kq_p6d.js` **28 / 28** (T yardımcı 2 · M Mail 10 · C Campaigns 4 · D Data 3 · H Home 1 · S Stats 3 · U sayfa / kaynak taraması 4 · B TABAN; port 46187).
+>     Zincir: baş ← lider ← satışçı (iki basamak) · zincir dışı bir satışçı · Owner olmayan "satış yazma: all" oturumu. Tam zincir (PG 14, taze kurulum): **104 suite · 2044 / 2044**
+>     (önceki parça 103 · 2016).
+>   - **Hükümle değişen eski test beklentisi: 3** (her birinin test satırında hüküm notu — C.3 b): `test_satis1_p4.js` C2 ("Owner başkasının yazışmasını okuyamaz, 404" → "Owner okur,
+>     cevap yazamaz"; başka satışçı ve yazma uçları 404 aynen) · `test_aralik2_d4.js` A4 (Owner'ın Mail'inde "All sent" girişi → Teambox grubu ve "Sent"i; eski adres aynı listeyi
+>     açıyor) · `test_ui_tam_sales.js` M4'ün kaynak taraması (gönderen süzgeci tek kimlikten kümeye döndü; davranış satırları aynen). Başka beklenti değişmedi.
+>   - **Staging (yayında `9ecf01a`; 30 Kas 16:20 +03; SAMPLE Seller One → yöneticisi SAMPLE Seller Two):** Teambox girişi: yönetici ve Owner'da VAR; satışçıda ve Owner olmayan "all"
+>     oturumunda YOK. Yöneticinin Teambox'ı 14 yazışma (13'ü satışçının, 1'i kendisinin) · kendi Inbox'ı 1 · satışçının ve "all" oturumunun Teambox'ı BOŞ · Owner'ınki 14. Yönetici
+>     satışçının yazışmasını açtı (4 ileti; "Read only — this conversation belongs to SAMPLE Seller One") · satışçı yöneticinin yazışmasını kimlik tahminiyle açamadı (404) · "all"
+>     oturumu 404 · satış yetkisi olmayan hesap 409. **Yazma:** yöneticinin cevap / "handled" / yıldız denemeleri ve Owner'ın "handled" denemesi 404; yazışma DEĞİŞMEDİ. **Sent:**
+>     yönetici 21 satır (hepsi satışçının) · satışçı 0 · Owner'da Teambox › Sent = eski "All sent" (aynı 43 satır) · yöneticiye eski adres 409. **Campaigns:** yönetici 3 takım
+>     kampanyası görüyor (salt okuma; duraklat / durdur denemesi 404, durum değişmedi; satışçının taslağı 404) · Owner aynı kampanyada duraklat / durdur yetkisini görüyor (BASILMADI).
+>     **Data:** yönetici "Mine" 9 · "My team" 202 · satışçı "My team" 0; yönetici satışçının kişisinin sayfasını okudu, değiştiremedi (409); satışçı yöneticinin kişisini açamadı
+>     (409). **Home:** yöneticide Team funnel (takımın kişileri), satışçıda yok, Owner'da herkesin kişileri. **Stats:** yönetici kendi 9 · takım 204 · satışçının 195 kişi; satışçı
+>     yöneticininkini isteyince 409. E-posta kuyruğuna satır 0. Ekran turu (Mail Teambox görünümleri · salt okunur yazışma · Campaigns · takım kampanyası · Data · Home · Stats;
+>     yönetici + satışçı + Owner; 1280 · 1440 × A · B2 + 390 px): **75 durum · temiz olmayan 1** — Data sayfası 390 px'te 280 px taşıyor (aşağıda Gözlem 1: bu parçadan ÖNCE de var).
+>   - **EŞİTLİK (staging, P6d sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 106 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P6d):** 52 uç ölçüldü. Ortancası VE en küçüğü iki katına çıkan uç: **1** — Owner'ın eski
+>     "All sent" adresi 74 (42) → 281 (94). 9 koşuyla DÖRT kez yeniden ölçüldü: 123 (77) · 125 (77) (ikisinde de koşunun İLK ucuydu) · sıra değiştirilince **86 (38)** · **74 (45)**
+>     → fark koşu sırasını izliyor (ilk uç ısınma payını ödüyor), kodu değil; taban düzeyinde, kural TETİKLENMEDİ. Bu parçanın dokunduğu öteki uçlar: Mail durumu 6 (6) → 6 (6) ·
+>     Inbox 4 (4) → 4 (4) · Sent 19 (18) → 25 (18) · kampanya listesi 4 (4) → 5 (4) · Data listesi 10 (9) → 10 (8) · Data seçenekleri 6 (5) → 8 (7) · Home 11 (10) → 12 (10) · Stats
+>     seçenekleri 5 (4) → 3 (3) · Stats funnel 8 (6) → 6 (6). **Yeni takım uçları** (yönetici hesabı / Owner): Teambox 9 (6) / 5 (5) · Teambox › Sent 14 (11) / 87 (75) · Team
+>     campaigns 7 (6) / 4 (4) · Data "My team" 12 (11) / 9 (9) · Stats takım funnel'ı 11 (8) / 7 (7). (Owner'ın 43 satırlı Sent listesi her satırı kaydının kapsamıyla yeniden
+>     sınıyor — "All sent"te de böyleydi; Gözlem 2.)
+>   - **HACİM (yerel, 634.036 kişi; lider + altındaki dört kişi 58.617 kişinin sahibi; sunucu süresi, 1 ısınma + 3 koşu ortancası):** Data "My team" listesi **47 ms** (kendi
+>     kişileri 34) · aramayla 58 · aşama süzgeciyle 432 (aşama süzgecinin bugünkü maliyet sınıfı) · takımı olmayan kullanıcıda 31 · yönetici / Owner (herkesin kişileri) 36–38 ·
+>     **Team funnel 144 ms** (lider) / 141 (herkes) — Home'un kendi yanıtı 154 · Stats funnel: kendi 282 · **takım 436** · bir üye 264 · herkes (bugünkü yönetici görünümü) 838 ·
+>     Stats kitle: kendi 171 · takım 231 · Teambox 17 ms (2.610 yazışma; Inbox 4) · Team campaigns 23 (Owner 59). **1 saniyeyi geçen takım ucu: 0.** Ölçüm notu: hacim veritabanı
+>     migration koşucusuyla kurulmadığı için (kaydı 097'de; koşucu reddediyor) zincirin tek sütunu migration 102'deki tanımıyla (sütun + kısmi indeks) yalnız bu ölçüm için eklendi.
+> - **HÜKMÜ DARALTAN OKUMA (ayrıca — Sentez kapanışta genişletebilir; tek satır):** karar 11 — Mail'in Teambox'ında (ve Sent'inde) ve Team campaigns'te "herkes" YALNIZ Owner'dır;
+>   Owner olmayan "satış yazma: all" oturumu oralarda zincirine bakar (bugün o iki ekranda başkasının kaydını okumuyordu — hükümsüz yeni okuma hakkı açılmadı). Data · Home · Stats'ta
+>   o oturum bugünkü gibi herkesi görür ((I-e) "0.13"). Staging'de ölçüldü: "all" oturumunun Teambox'ı boş, başkasının yazışması 404.
+> - **Gözlem (kod yok):** (1) **Data sayfası 390 px genişlikte 280 px taşıyor** — süzgeçsiz ve "Mine" ile de, üç hesapta da aynı; sayfanın bu parçadan önceki son değişikliği
+>   DİLİM SATIŞ-1'de (P6d yalnız süzgeç seçeneğini ekledi). Kapanış turunun "390 px taşma yok" ölçütüne takılır → rapora. (2) Sent listeleri her satırı kaydının kapsamıyla ayrı
+>   bir sorguyla yeniden sınıyor (satır sayısıyla büyür: 43 satırda ~40–75 ms) — "All sent"ten beri böyle; satır sayısı arttıkça yavaşlar. (3) Stats'ta "By salesperson" satır
+>   kırılımı bugünkü gibi yalnız yöneticide (Owner / "all") — takım lideri için hüküm yok, açılmadı. (4) Staging süre ölçümlerinde koşunun ilk ucu ısınma payı ödüyor (bu oturumda
+>   iki kez sahte işaret üretti) — ölçüm betiğine ısınma çağrısı eklenmeli.
+> - **ADR-023:** 2. aşama bloğuna P6d maddesi (migration yok · Teambox'ın kimi göstereceği P6a'daki yönetici atamalarına bağlı · Owner'ın "All sent" girişi Teambox › Sent oldu ·
+>   Owner her kampanyayı duraklatıp durdurabilir).
+> - **SAPMA:** (1) **İlk tam zincir 2 kırmızı verdi** (104 suite · 2042 / 2044): `test_ui_tam_sales` M4 ve `test_aralik2_d4` A4 — Teambox hükmünün değiştirdiği iki eski beklenti;
+>   zincirden ÖNCE bulamamıştım (ilgili suite'leri tek tek koşarken bu ikisi listemde yoktu). Hüküm notuyla güncellendi, tam zincir itmeden önce yeniden koştu (yeşil).
+>   (2) **İlk itmeden SONRA staging turu bir sayfa hatası buldu:** salt okunur yazışma görünümü, sahibine ait iki yardımcı isteği (firma kartı · referans önerileri) atıyor,
+>   sunucu reddediyor ve tarayıcı konsoluna hata düşüyordu (ekran çalışıyordu). Yerel testte yakalanmadı (sayfa çizimi testim yoktu). İkinci commit'le düzeltildi (`9ecf01a`; o
+>   itmeden önce de tam zincir yeşil: 104 · 2044 / 2044); tur yeniden koştu. (3) Teambox'ın varsayılan görünümü ilk yazımda Inbox ifadesini kullanıyordu (yalnız cevap gelmiş
+>   yazışmalar) — karar 12 "All" diyor; ilk test koşusunda görüldü, commit'ten önce düzeltildi. (4) Karar 11 ve 16'nın saatini önce ezberden yazdım (14:58 · 15:05), sonra okunan
+>   saate düzelttim (14:56 · 15:02) — kod yazılmadan önce. Ek kararlar (11–19) parça sırasında, ilgili kodlardan ÖNCE yazıldı: 11–15 her P6d kodundan önce (14:56; ilk kod 15:00),
+>   16–19 Campaigns / Data / Home / Stats kodundan önce (15:02; o kod 16:00).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · Owner'ın başkasının kampanyasını duraklatması / durdurması staging'de BASILMADI (SAMPLE kampanyaların durumu
+>   değişmesin; yerel testte) · staging'de zincir tek basamaklı (iki basamak yerel testte ve hacim ölçümünde) · takım liderinin, kapsamı "office" olan bir rolde davranışı (yerel
+>   testte roller "own" / "all") · pasif kullanıcının üstünden yürüyen zincir Teambox uçlarında (yardımcı testinde var — P6a) · çok büyük kullanıcı ağacında zincir sorgusunun
+>   süresi (kullanıcı tablosu küçük).
+> - **Bilinçle yapılmayanlar:** Teambox'ta cevap / işaret (hüküm: salt okuma) · takım liderine "herkes" seçeneği ve "By salesperson" kırılımı · Owner olmayan "all" oturumuna Mail /
+>   Campaigns'te herkesi göstermek · takım kampanyasında sahibinin günlük hakkını göstermek · takım üyesinin taslaklarını (Mail · kampanya) göstermek · Data sayfasının 390 px
+>   taşmasını düzeltmek (bu parçanın kapsamı değil) · Sent listesinin satır başı kapsam sorgusunu toplu hale getirmek.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

@@ -313,3 +313,7 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   **Zoho göçü (KOD YOK — kesim maddesi):** Zoho Companies "Billing Street / City / Phone" alanları firma kartının adres / şehir / telefon alanlarına taşınır (posta kodu Zoho'da
 >   ayrı alan değilse boş kalır); taşınmayan firmada Application Form'un Address / Telephone kutuları boş basılır, proforma "Bill to" adresi formda elle yazılır. Kesimden önce donmuş
 >   belgeler değişmez; kesimden sonra gönderilen her Application Form'da Fax kutusu yoktur.
+> - **P6d — Teambox (30 Kas):** migration YOK. **Kesimden sonra:** bir kullanıcının Teambox'ı (takımının yazışmaları · gönderdikleri · kampanyaları · kişileri — salt okuma) ancak
+>   Owner o kullanıcıya bağlı kişileri atadıktan sonra dolar (P6a maddesi); atama yapılmadan yalnız Owner'ın Teambox'ı vardır (herkes). Owner'ın Mail'indeki "All sent" girişi
+>   Teambox › Sent olur (aynı satırlar; eski adres çalışır). Owner her kampanyayı duraklatıp durdurabilir; zincirdeki yönetici yalnız okur. Owner olmayan "satış yazma: all"
+>   kapsamlı kullanıcı Mail ve Campaigns'te başkasının kaydını OKUMAZ (zincirine bakar) — o rolde biri herkesi okuyacaksa Sentez hükmü gerekir.
