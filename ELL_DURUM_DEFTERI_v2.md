@@ -15355,6 +15355,188 @@
 > - **Bilinçle yapılmayanlar:** P6–P9 için kod ya da hazırlık · kütüğe yazma · teklif listesinin iki kipli süresi için kod değişikliği (neden ölçülmeden) · canlıya herhangi bir
 >   temas · e-posta sağlayıcısının hesabı / DNS / ayar.
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA §0-b: ÖLÇÜM (salt okuma) — P7'nin boşluk tablosu · firma kartında adres / telefon / tür alanı YOK · gönderen satırı ortam ayarından, kullanıcı başına adres tablosu YOK · geri dönüş olayı kampanyaya BAĞLANABİLİYOR · belge günü bugün UTC · göç kodu kişi modülünü okumuyor, alıcı yazmıyor — SENTEZ 30 Kas 12:40 AYNEN
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 · 23:10] + aşağıdaki **SENTEZ 30 Kas 12:40** bloğu (1. aşama KABUL · K1–K9 · 2. prompt ekleri) +
+>   Orchestrator promptu `PROMPT_KQ-B.md` (sha256 `28cd92c227d77be9cb1d624f191db889b297e15836320f6d43dcc0d1ee0267f9` · 64.644 bayt · 450 satır · son satır "═══ BLOK SONU ═══" —
+>   dördü beklenenle AYNI). Öncelik: 30 Kas 12:40 > 28 Kas 15:30 > 28 Kas 10:05 > Orchestrator uygulama notları. Orchestrator notları deftere KOPYALANMADI.
+> - **Bu oturumun kapsamı (Orchestrator böldü — "SIĞMAZSA"):** §0-b → P6-00 (YON-26 taşıması) → P6-0 (GUV #6 + K9a) → P6a Users → P6b saat dilimi + belge günü → P6c belge verisi →
+>   P6d Teambox → P6e küçükler → P6f kota → P6g adreslerim → P7 → KAPANIŞ. **P8–P9 bu oturumda YOK** (üçüncü prompt). Bu oturumda staging ortam değişkeni yazma izni YOK; Zoho'ya çağrı YOK.
+> - **SENTEZ 30 Kas 12:40 — AYNEN (39 satır, eksiksiz):**
+>
+> ```
+> SENTEZ → ORCHESTRATOR — 30 Kas 12:40 — KATALOG+QUOTE 1. AŞAMA KABUL · K1–K9 · 2. PROMPT (P6–P9 + KAPANIŞ) EKLERİ
+>
+> A. KABUL
+> A.1 Kaynaklar: CC ara raporu (846 satır; EK-A/B/D dahil okundu; sha256 fb9a6064…2141) · Orchestrator notu 29 Kas 05:45 · staging 30 Kas 12:20 (Owner oturumu): QTR-200032 sayfası — Subject · Payment terms "100% · on signature" · Legal entity locked · Document Application-Form-QTR-200032.pdf (donmuş, sha256) · Proforma listesi PF-TR-200032-1/-2 · "Commission estimate" kutusu · iletişim günlüğünde proforma + teklif e-postası (echo) — raporla aynı. Test 1900/1900 · TABAN 342.00 · toplam 286.580,52: CC + Orchestrator ölçümü; Sentez koşmadı.
+> A.2 Karar: 1. aşama (§0 + P1–P5) KABUL. Okuma kararları P2 (9) · P3 (14) · P4 (14 + düzeltme) · P5 (6): KABUL — aşağıdaki K6 ve K8 ile birlikte; hiçbiri geri alınmadı. P4 düzeltmesi 7 (teklifsiz kontratta ofis varsayılanı) KABUL. 0.8 için Zoho okuması (Orchestrator izni, 27 çağrı, firma/kişi alanı yok) KABUL — kural: §0'da Zoho'ya salt okuma, blokta o ölçüm Zoho verisi istiyorsa serbesttir; firma/kişi alanı çekilmez; çağrı sayısı rapora.
+> A.3 SAPMA'lar kabul: 9 gerçek sağlayıcı çağrısı (test hatası; .example alıcılar) → yeni test kuralı KALICI (B.4) · commit mesajı tarihleri · itmeden önce yeniden yazılan commit (kural öncesi) · CLAUDE.md taşıma (B.5).
+>
+> B. K1–K9 KARARLARI
+> K1 = a. "4 kalem → 3 sayfa" ölçütü mockup'ın 56 maddelik metniyle okunur; sağlanıyor, iş yok. Gerçek metin gelince sayfa sayısı ona göre.
+> K2 = a. GUV #6, 2. promptun İLK parçası (P6-0), #1–#5 kalıbıyla (docs/security dosyası + test + staging kanıtı); ayrıntı public'e girmez (GUV-09).
+> K3 = a. Tüzel kişiye LOGO görseli (kaşe görseliyle aynı kalıp: PNG/JPEG, içerikten tanıma, ≤ 1 MB, denetim kaydı); AF ve Proforma antetinde D1/D2'deki kutuya çizilir; görsel yoksa antet bugünkü gibi yalnız yazı. Donmuş belgeler değişmez.
+> K4 = a. BELGE GÜNÜ = teklifin OFİSİNİN saat dilimine göre gün (Date · Valid until karşılaştırması · proforma Date · Due date); ofis saat dilimi boşsa kurum varsayılanı (EK-1 E4 ayarı, varsayılan Europe/Istanbul). Ekranlardaki "UTC" etiketli saatler değişmez. Not: staging'de altı ofisin saat dilimi boş → Suer görevi; E4 ayarı bu yüzden ŞART.
+> K5 = a. Firma kartına ADRES + TELEFON: adres (serbest metin, 2 satır) · şehir · posta kodu · telefon; AF "Address / Telephone" ve Proforma "Bill to" varsayılanı buradan dolar; FAKS kutusu AF'den KALKAR (alan açılmaz; D1'den bilinçli sapma, kayda). Göç: Zoho Companies Billing Street / City / Phone → bu alanlara (kesim listesi — ADR-023 maddesi; kod kesim diliminde).
+> K6 = ONAY (üçü de): (1) iç yol convert, kontratın planını teklifin kilitli koşullarından kontratla aynı işlemde kurar; servis kimlikli yol değişmez; eski (koşulsuz) tekliflerde bugünkü davranış · (2) "imzada" kalemi d1 = kontrat tarihi + 7 gün (PLN-02'nin d1'i; belgede "due with this application", planda 7 gün tolerans — bilinçli) · (3) Send anında standart koşul teklife yazılır ve kilitlenir. Kütüğe PLN-12 olarak (üç cümle).
+> K7 = ONAY. Teklifsiz (göçmüş) kontratta tüzel kişi: kontratınki → yoksa ofis varsayılanı → yoksa 422; numara kalıba uymuyorsa PF-<kontrat numarasının tamamı>-<n>.
+> K8 METİNLER: (i) "Proforma e-mail" EN + FR/TR taslak ve (ii) üç ek sözlük cümlesi (pay.one · pay.one_date · pay.onsign) → Suer gözden geçirir (Templates'ten; iş değil) · (iii) teklif e-postasının konusu "Quotation …" → "Application Form {numara} — {fuar}" (3 dil; quote_email varsayılan konusu; staging'de hâlâ eski varsayılana eşit olan satırlar güncellenir, Owner'ın değiştirdiği satır dokunulmaz) — P6 · (iv) "Quote signed" bildirimi sabit İngilizce, şablon deposunda DEĞİL — KALIR (iç bildirim; şablon yok).
+> K9 GUV-09 UYGULAMASI: (a) (I) KABUL bölümündeki "Güvenlik:" satırı ve raporun "ölçülmedi" listesindeki satır public defterde NÖTRLENİR (aynı yöntem: satır yerine "[GUV-09 ile nötrlendi, 30 Kas]") — P6-0 ile aynı commit · (b) public deponun geçmişi YENİDEN YAZILMAZ (kayda: eski satırlar geçmişte; ipucu düzeyinde) · (c) Drive bağlantıları public defterde: BIRAKILIR, ama yeni kural: Sentez/Orchestrator bloklarındaki Drive bağlantıları deftere AYNEN alınırken "Drive: <klasör>/<dosya adı>" biçimine indirgenir (bağlantı yok) · (d) Drive'daki SATIŞ-1 raporu/promptu: silme yok, bırakılır; bundan sonra raporların güvenlik bölümü yalnız "#n — durum — tarih" (GUV-09 zaten böyle).
+> B.4 YENİ KURAL (YON-25 — test ve sağlayıcı): hiçbir test gerçek e-posta sağlayıcısını / dış hesabı çağıramaz; testte sağlayıcı istemcisi her zaman stub/echo; gerçek çağrı yapan test kırmızıdır (CC'nin CLAUDE.md kuralı kütüğe).
+> B.5 YENİ KURAL (YON-26 — CLAUDE.md boyutu): CLAUDE.md = indeks + değişmezler (≤ 150.000 karakter, hedef ≤ 120.000); alan kuralları docs/CLAUDE_<alan>.md dosyalarında; her prompt hangi alan dosyalarının OKUNACAĞINI açıkça yazar ("o yollara dokunmadan önce oku" notu yetmez). Exhibitor Page taşıması KABUL.
+>
+> C. 2. PROMPT — P6–P9 + KAPANIŞ (ana blok 28 Kas 10:05 C/D + EK-1 E1–E8 aynen; aşağıdakiler EKLENİR / NETLEŞİR)
+> P6-0 GUV #6 (K2) + K9(a) nötrleme.
+> P6 (Kota · Teambox · Adreslerim · Users · seçiciler) eklemeleri:
+>  - Users alanlarına TELEFON eklenir (AF "Your contact" telefonu buradan; C.4 listesi: bağlı yönetici · dil · unvan · telefon · ofis · satış takımı · günlük hak · temsilci bağı · imza).
+>  - K4 ofis günü / kurum varsayılan saat dilimi ayarı (E4) bu parçada; belge günü kuralı ona bağlanır.
+>  - K5 firma kartı alanları (adres · şehir · posta kodu · telefon) + AF / Proforma dolumu + Faks kutusunun kalkması.
+>  - K3 logo görseli + antet.
+>  - K8(iii) teklif e-postası konusu.
+>  - "Send reminder" düğmesi KALDIRILIR (hatırlatma yok; Home "Quotes to chase" + Mail "Write again" karşılar).
+>  - 0.13 bulgusu: Stats'ta "yönetici" = Owner ya da "satış yazma: all" — Teambox gelince kural reports_to zinciri olur; "all" yetkisi olan herkesi görmeye devam eder.
+> P7 (Keşif küçük kuralları + GOC-ALICI + opt-out eşlemesi): aynen; C.1-2 (Sector) yalnız teyit.
+> P8 (katalog): 0.8'deki 5 yeni Zoho kaydı (4 ad: Single Sofa C · Reels Video & Photography Package · Forfait Vidéo Reels & Photographie · Participation with Equipped Stand PES-450) tohum ekiyle eklenir (fiyatsız olanlar fiyatsız — KAT-01) · "Expense" 17 ve sözde 6 dışarıda kalır · 0.9 product_groups: tablo + çoklu seçim (Keşif Ek A 33 ad, "Purification" tekil) + "other" serbest metin; var olan serbest metinler olduğu gibi "other"a taşınır, eşleşen ad varsa gruba · "teklifin ürün listesi" ~1 sn (ürün başına ayrı fiyat sorgusu) → tek sorguya; süre tablosunda hedef < 200 ms.
+> P9 (katalog içeriği içe aktarma yolu — prova için): aynen (kuru koşu + rapor; gerçek veri yok).
+> KAPANIŞ: kütük maddeleri (CC'nin listesi + GUV-09 · PLN-12 · YON-25 · YON-26 · K3/K4/K5 hükümleri · EK-1 E1–E8 · EK-2 belge hükümleri) · ADR-023 kesim maddeleri (CC'nin listesi + Zoho firma adres/telefon göçü + aşağıdaki Zoho teklif kararı) · tek kapanış raporu (Drive 03-CC + Orchestrator notu 02-ORCHESTRATOR) · KB yüklemesi (kütük değişti).
+> ZOHO AÇIK TEKLİFLERİ (0.10 sonrası Sentez kararı — kesim listesine, kod kesim diliminde): Signed · Converted · Invoice → taşınmaz (kontratları zaten var; kontrat kaydına "Zoho quote no" notu) · Lost → taşınmaz · Draft · Quote Delivered · Waiting Signature: son değişikliği 2026 olanlar (321 + 8 + 24 = 353) ELIZA'ya TASLAK olarak (sahibi · fuar · firma · kişi · kalemler · Zoho aşaması not olarak; belge yok — satışçı ELIZA'dan yeniden gönderir); 2025 ve öncesi taşınmaz (Zoho dışa aktarımı arşiv). Suer'in vetosu açık.
+> SIĞMAZSA: P6-0 + P6 + P7 + kapanış çekirdek; P8–P9 üçüncü prompt (aynı kriterler).
+> Kabul ölçütleri: ana blok aynen (zincir 1900'ün altına düşmez · TABAN · YON-24 süre · Playwright turu: Teambox'ta yöneticinin görmesi / satışçının görmemesi · yeni kampanyada yalnız satışa açık fuarlar · AF'de adres/telefon/logo dolu örnek · belge günü ofis saatiyle (02:05 +03 → 29 Kas) testi).
+>
+> D. SUER GÖREVLERİ (CC listesi + ekler; bloke etmez): gerçek tüzel kişiler + ofis varsayılanları + belge hesapları · şart metinleri (EN zorunlu) · kaşe/imza + logo görselleri · Proforma e-postası ve üç cümle gözden geçirme · "Quote signed" alıcıları (Project/Finance) · altı ofisin saat dilimi · değişiklik listesi (UI-TAM-2 kalıbı) · DNS bu aşamada yok.
+> ```
+> - **U0 — başlar (ölçüldü 30 Kas 12:58–13:03 +03):** LEENA `eliza-next` = `origin/eliza-next` = `c485909` · `origin/main` `2db0131` · ell-docs `main` = `origin/main` = `9a6c1ce` · son
+>   migration 101 · CLAUDE.md 147.589 karakter — hepsi prompttaki değerle AYNI. Taban zinciri (PG 14, taze kurulum): **99 suite · 1900 / 1900**. **EŞİTLİK tabanı** (staging, salt okuma):
+>   1. aşama kapanış tablosuyla her satır EŞİT — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07) · kayıt 103 (`101_kq_quote_signed`).
+>   - **0-c (Orchestrator'ın staging gözlemleri — doğrulandı):** QTR-200032 `sent_at` 2026-11-28 23:05:28 UTC (= 29 Kas 02:05 +03); belgesindeki "Date" UTC gününden yazılıyor
+>     (`routes/quotes.js:218` → `utils/quoteDocs.js:50`) → "28 Nov"; proformaları 23:05 UTC'de üretilmiş, tarihleri aynı yoldan (`utils/proforma.js:157`); `signed_at` bir GÜN alanı ve
+>     2026-11-29 (imza günü istekle geliyor, yoksa veritabanının günü — `routes/quotes.js:989`). Teklif e-postasının konusu eski varsayılan ("Quotation …"). AF'de Telephone · Fax ·
+>     Address boş, "Your contact"ta telefon yok, logo çizilmiyor (`utils/quoteDocs.js:52-53`).
+>   - **0-d (tarihsel kayıt — doğrulandı):** gönderen satırı ortam ayarından (`utils/mailbox.js:48-57`: gelen alan adı + doğrulanmış gönderen alan adları) · kalıcı geri dönüş için imzalı
+>     olay ucu + olay tablosu + eşik ayarı (varsayılan 2) VAR (`routes/mailHooks.js:89-114` · `mail_provider_events` · `org_settings.sales_hard_bounce_limit`, 094) · staging'e hacim
+>     yüklenmemiş (staging'de 212 kişi · 11 firma; 634.020 kişilik hacim veritabanı yalnız yerelde).
+> - **0.16 P7 BOŞLUK TABLOSU** ((I) C.1 + (I-b) E6 — P7'de kod YALNIZ "YOK / KISMİ" satırlarına):
+>
+>   | Madde | Bugün | Nerede | P7'de |
+>   |---|---|---|---|
+>   | C.1-1 GOC-ALICI (kişi e-postası to · ikinci e-posta + firma e-postası cc) | **YOK** | göç kodu `scripts/zoho/` — çektiği modüller: Sales_Orders · Vendors · Products · Sales_Agents · Payment_Audit · Expensess (+ yalnız komisyon alıcıları için Accounts); kişi modülü okunmuyor; kontrat aktarımı alıcı listesine HİÇBİR şey yazmıyor (liste yalnız kaynak teklifin kişisinden ya da elle doluyor — `utils/exhMail.js:91-107` · `routes/exhTeam.js:285`) | çekim adımı + aktarım yazımı; KOD + sahte yanıtla test; koşu provada |
+>   | C.1-2 web formunda Sector (isteğe bağlı) | **VAR** | `routes/webFormsPublic.js:71` · `utils/webForms.js:202,208` | yalnız teyit ((I-b) TEYİT) |
+>   | C.1-2 fuara özel formda fuarın sektörü ön dolu / gizli | **YOK** | form sorgusu sektör okumuyor (`utils/webForms.js:71-73`); `expo_sectors` tablosu var (010) | okuma kararıyla (P7) |
+>   | C.1-2 Ownership sorulmaz (ülke → ofis tablosundan) | **VAR** | `utils/webForms.js:104-109` | — |
+>   | C.1-3 web formu e-postayla eşler, ikinci kişi açmaz | **VAR** | `utils/webForms.js:147` → `utils/prospects.js:205-211`; her gönderim yeni talep + yeni yazışma | — |
+>   | C.1-3 göçte aynı e-postalı lead'ler birleşir | **YOK** | kişi göçü kodu hiç yok (kullanılmayan yardımcılar: `utils/prospects.js:238-263` · `:304-322`) | kod + test; koşu provada |
+>   | C.1-4 unsubscribe bağlantısını SİSTEM ekler; yazar kaldıramaz | **KISMİ** | bugün şablon KAYDI bağlantı yer tutucusu olmadan durduruluyor (`utils/mailTemplates.js:318-319`); sistem yalnız başlık ekliyor (`utils/salesCampaigns.js:228`), gövdeye kendisi bir şey eklemiyor. Reply ve sistem e-postalarında yok ✓ | sistem ekler |
+>   | C.1-5 opt-out kaldırma yalnız elle "Reactivate" (sebep notu) | **KISMİ** | tek kaldırma yeri `utils/prospects.js:291-297`; çağıranlar: Reactivate (`routes/prospects.js:790-799` — not İSTEĞE BAĞLI) ve Mail'de kendi "ilgisiz" işaretinin geri alınması (`routes/mailbox.js:243-244`). Otomatik kaldırma YOK ✓ | not zorunlu |
+>   | C.1-6 ülke → ofis tablosu | **VAR** | tohum 095 (Nigeria · Kenya · Morocco · China + "diğer"); Türkiye satırı ve kişiler yok (Suer girer); düzenleme Sales settings (`routes/webForms.js:95-127`) | — (girilmez) |
+>   | C.1-8 teşekkür konusu "We have received your request" | **KISMİ** | başlangıç konusu "{{expo_name}} — we have received your request" (`system-mail/webform_thanks.en.json:4`; 093 tohumu) | konu hükme çekilir |
+>   | C.1-10 firma türü (10 değer) | **YOK** | `companies`'te tür alanı yok (0.17) | alan eklenir |
+>   | E6 kalıntı satırlar "Do not contact · suspected bot" | **YOK** | sebep değeri var (`utils/prospects.js:36`), elle konur; staging'de aday **3** satır — ikisi Sentez'in saydığı kalıplar, üçüncüsü firma adında yalnız bir kalın etiketi taşıyan web formu SAMPLE kaydı (listede değil) | 2 satır işaretlenir; 3.'sü raporda |
+>
+> - **0.17 FİRMA KARTI:** tablo `companies` (057 + `sector_id` 060 + `name_fold` 091): ad · ülke · ofis · vergi no · web · not · aktif · Zoho kimliği (yazanı yok) · sektör. **Adres · şehir ·
+>   posta kodu · telefon · faks · tür alanı YOK.** YAZANLAR: `routes/customers.js:82-117` (alan denetimi) · `:333-348` (yeni firma) · `:365-388` (düzenleme) · `routes/prospects.js:823-834`
+>   ("qualified" yaparken firma kartı açma — aynı ekleme fonksiyonu). OKUYANLAR: firma listesi / kartı (`routes/customers.js:149-158`) · teklif (`routes/quotes.js:148` · `:219`) · proforma
+>   (`utils/proforma.js:77`; kontrat yolunda firma kartı değil kontratın metin alanı `:103`) · Exhibitor Page (`utils/exhPage.js:170-171`) · firma kataloğu (`utils/exhCatalogue.js:83`) ·
+>   Data, arama, iletişim günlüğü, raporlar. İçe aktarma firma AÇMAZ (yalnız ada göre bağlar — `routes/prospects.js:549-552`). EKRANLAR: `sales-customers.html` (yeni firma formu) ·
+>   `sales-customer.html` (düzenleme) · `sales-quotes.html` (teklif açarken hızlı firma) · `sales-data.html` (qualify). BELGE: AF katılımcı kutusu `utils/quoteDocs.js:53` (telefon · faks ·
+>   adres boş) → `utils/afPdf.js:69-73`; "Your contact" `utils/quoteDocs.js:52`; antet `utils/docLayout.js:132-167` (AF ve Proforma ortak); kaşe görseli `utils/quoteDocs.js:36` →
+>   `utils/afPdf.js:107-111` (proforma kaşe çizmiyor); Proforma "Bill to" varsayılanı `utils/proforma.js:77` (adres boş), istek gövdesi ezer (`:138-141`).
+> - **0.18 GÖNDEREN ADRESİ:** kullanıcının gönderen satırı SAKLANMIYOR — her gönderimde kullanıcının oturum e-postasından türetiliyor (`utils/mailbox.js:52-57`): alan adı doğrulanmış
+>   listede ise e-posta o adresten, değilse sistem adresinden (görünen ad + reply-to). "Doğrulanmış" bilgisi yalnız ortam ayarından okunuyor (`utils/mailbox.js:48-51`); sağlayıcıya
+>   sorulmuyor. Compose / Reply (`routes/mailbox.js:149` → `utils/mailbox.js:113-169`) ve kampanya (`utils/salesCampaigns.js:196,227`) AYNI teslim fonksiyonunu kullanıyor; kampanya
+>   SAHİBİNİN adresiyle gider. Gelen cevap gönderen adresine DEĞİL, reply-to'daki anahtara göre eşleşiyor (`utils/mailbox.js:174-211`) — gönderen adresi değişse de eşleşme aynı kalır.
+>   Kullanıcı başına adres tablosu YOK; Mail'de "Settings" YOK.
+> - **0.19 MAIL GÖRÜNÜMLERİ — Teambox'ın dokunacağı yerler:** "All sent" `routes/communications.js:183-211` (yalnız Owner; başkası 409) · yazışmanın sahibi `mail_threads.owner_user_id`,
+>   kapsam `routes/mailbox.js:67-68` · `:97` · `:108-113` (yazışma yalnız sahibine; yönetici dahil başkasına 404) · kampanyanın sahibi `sales_campaigns.owner_user_id`, kapsam
+>   `routes/salesCampaigns.js:52` · `:59` (yalnız sahibi; yönetici dahil başkasına 404) · Data sahip süzgeci `owner = mine | unassigned | <kullanıcı>` (`routes/prospects.js:157-159`),
+>   okuma duvarı `utils/prospects.js:116-123` · Home yalnız çağıranın kendi işi (`routes/salesHome.js:9-10` · `utils/salesStats.js:86-111`) · Stats: yönetici olmayan başkasını isterse 409
+>   (`routes/salesStats.js:43-65`); "yönetici" = Owner ya da "satış yazma: all" (`utils/prospects.js:110-113`) · "team" kapsamı bugün kişinin kendisi (`utils/permissions.js:133`);
+>   bağlı yönetici alanı YOK. Ekranlar: `sales-mail.html:56-70` (görünümler; "All sent" `:63`) · `sales-campaigns.html:46-52` · `sales-data.html:91,95` · `sales-home.html:87-95` ·
+>   `sales-stats.html:60-62`.
+> - **0.20 KOTA:** sayaç = `sales_campaign_sends` satırları (kullanıcı × ofis günü) — **yalnız KAMPANYA e-postaları**; Compose ve sistem e-postaları sayılmıyor
+>   (`utils/salesCampaigns.js:61-66` · `:199`). Gün = ofisin saat dilimi → ofis ülkesinin saat dilimi → UTC (`:46`). Sınır = kişinin hakkı → kurum varsayılanı → 500 (`:59`); kişi hakkı TEK
+>   yerde (`users.daily_send_limit`), Sales settings'ten yazılıyor (`routes/salesCampaigns.js:133-142`). Gönderim döngüsü `utils/salesCampaigns.js:189-253` (kullanıcı başına kilit; hak
+>   bitene dek). **Geri dönüş olayı kampanyaya BAĞLANABİLİYOR:** olay → yazışma iletisi (`utils/mailbox.js:220-227`) → `sales_campaign_sends.message_id` → kampanya + adım (bugün bu
+>   bağ kurulmuyor). Sahte imzalı olayla sınama: yerel testte evet; staging'de olay ucunun anahtarı 1. aşamanın SAMPLE değişkenleriyle açık. Kampanyada "bekliyor / durdu" sebebi alanı YOK.
+> - **0.21 SAAT DİLİMİ — K4'ün dokunacağı yerler:** ofiste `timezone` · `weekend_days` (096; yalnız kampanya günü okuyor). Belge tarihleri: AF "Date" = gönderim anının UTC günü
+>   (`routes/quotes.js:218` → `utils/quoteDocs.js:50`) · taslak ön izlemesi UTC bugünü (`routes/quotes.js:866`) · "Valid until" varsayılanı veritabanının günü / UTC (`:328` · `:361-368`
+>   · `:234`); Send'de "Valid until ↔ bugün" karşılaştırması YOK (yalnız basılıyor) · proforma "Date" = UTC günü (`utils/proforma.js:157-159`), "Due date" = istek ya da plan kalemi
+>   (`:144`) · ödeme koşullarının "bugün"ü UTC (`utils/quoteTerms.js:24`). **Kontrat tarihi = teklifin imza günü** (`routes/quotes.js:905,935` → `utils/convertCore.js:182`); imza günü
+>   istekle gelir, gelmezse veritabanının günü (`:989`; uygulama oturum saat dilimi kurmuyor). Ekran biçimleyicileri saat dilimi çevirmiyor (`components.js:106-123` — sunucunun yazdığı UTC).
+>   Staging'de altı ofisin saat dilimi boş; ofissiz aktif kullanıcı 3.
+> - **0.22 HACİM ((I) C.1-11 — YERELDE, sentetik; staging'e satır yazılmadı):** 608.592 lead + 18.044 kişi + 7.384 Data = 634.020 kişi + **18.564 firma** (firma kartları 13.000 → 18.564).
+>   Kişi listesi / arama / segment — 66 durum (satışçı + yönetici): 1 sn üstü **4**, hepsi yöneticide: Stage sıralaması 1.160 ms · Country sıralaması 1.356 ms · bileşik süzgeç 1.679 ms ·
+>   "Contacted" aşaması (bütün fuarlar) 2.598 ms. Öbürleri: yönetici ilk sayfa 81 ms · arama 254–502 ms · segment sayımı 885 ms; satışçı 69–776 ms. Firma listesi 18.564 firmada:
+>   ilk sayfa 31–88 ms · arama 13–41 ms · firma kartı 9 ms.
+> - **0.23 SÜRE TABANI (YON-24 — staging · sunucu süresi · 5 koşu ortancası + en küçüğü · Owner araç hesabı):**
+>
+> | Uç | ortanca ms | en küçük ms |
+> |---|---|---|
+> | `/api/quotes` | 16 | 14 |
+> | `/api/quotes/:uuid` | 10 | 9 |
+> | `/api/quotes/options` | 7 | 6 |
+> | `/api/quotes/:uuid/products` | 984 | 972 |
+> | `/api/quotes/:uuid/pdf` | 9 | 8 |
+> | `/api/communications?quote_id=:uuid` | 7 | 6 |
+> | `/api/follow-ups?status=all&quote_id=:uuid` | 5 | 4 |
+> | `/api/mailbox/status` | 6 | 6 |
+> | `/api/mailbox/threads` | 4 | 4 |
+> | `/api/communications/sent` | 19 | 18 |
+> | `/api/sales-campaigns` | 4 | 4 |
+> | `/api/users` | 4 | 4 |
+> | `/api/users/options` | 8 | 8 |
+> | `/api/contracts/7903` | 11 | 10 |
+> | `/api/contracts/7903/schedule` | 6 | 5 |
+> | `/api/mail-templates` | 7 | 6 |
+> | `/api/commissions/agents` | 464 | 275 |
+> | `/api/sales-home` | 11 | 10 |
+> | `/api/customers` | 4 | 4 |
+> | `/api/user-auth/me` | 5 | 4 |
+> | `/api/quotes/:uuid` | 8 | 8 |
+> | `/api/proformas?quote_id=:uuid` | 16 | 14 |
+> | `/api/proformas?contract_id=7905` | 17 | 15 |
+> | `/api/proformas/1/pdf` | 6 | 6 |
+> | `/api/contracts/7905` | 12 | 11 |
+> | `/api/org-settings/quote-signed` | 5 | 5 |
+> | `/api/mailbox/unmatched` | 3 | 3 |
+> | `/api/mailbox/drafts` | 4 | 3 |
+> | `/api/mailbox/references` | 3 | 2 |
+> | `/api/communications/sent?view=all` | 74 | 42 |
+> | `/api/web-forms/unassigned` | 5 | 4 |
+> | `/api/sales-campaigns/options` | 43 | 7 |
+> | `/api/sales-campaigns/allowance` | 4 | 4 |
+> | `/api/sales-campaigns/settings` | 5 | 4 |
+> | `/api/prospects?list=1` | 10 | 9 |
+> | `/api/prospects/options` | 6 | 5 |
+> | `/api/prospects/segments` | 4 | 3 |
+> | `/api/users/:uuid` | 10 | 9 |
+> | `/api/user-auth/preferences` | 2 | 2 |
+> | `/api/sales-stats/options` | 5 | 4 |
+> | `/api/sales-stats/campaigns` | 5 | 4 |
+> | `/api/sales-stats/templates` | 6 | 5 |
+> | `/api/sales-stats/audience` | 6 | 6 |
+> | `/api/sales-stats/funnel` | 8 | 6 |
+> | `/api/sales-stats/web` | 11 | 11 |
+> | `/api/customers/options` | 6 | 5 |
+> | `/api/customers/10` | 5 | 4 |
+> | `/api/customers/10/card` | 12 | 10 |
+> | `/api/web-forms/routes` | 7 | 7 |
+> | `/api/quotes/:uuid/pdf` | 21 | 20 |
+> | `/api/reference-data/legal-entities` | 7 | 5 |
+> | `/api/reference-data/legal-entities/stamps/list` | 4 | 3 |
+>
+>   Not: "teklifin ürün listesi" (~1 sn) üçüncü promptun işi ((I-e) P8). `mailbox/references` parametresiz çağrıldı (200 dışı) — tabloda ama ölçü sayılmaz.
+> - **0.24 GÖÇ KODU:** Zoho çekimi `scripts/zoho/pull.js` (+ `lib/`); kişi modülü OKUNMUYOR; kontrat aktarımı alıcı alanına hiçbir şey yazmıyor (0.16). Alan adları kodda sabit değil:
+>   çekim modülün alan listesinden ETİKETLE çözüyor (`scripts/zoho/lib/fields.js:170-197`) → P7'nin yeni alanları (kişi e-postası · ikinci e-posta · firma e-postası · opt-out
+>   işareti ve biçimi) aynı yolla çözülür; **Zoho'ya alan listesi okuması GEREKMEDİ (çağrı 0)**. Keşif raporu (Drive: 05-ZOHO/ZOHO_KESIF_RAPORU_2026-11-28_1530.md) etiketleri veriyor.
+>   Opt-out şeması: kişide `dnc_at` · `dnc_reason` · `dnc_by` · `dnc_note`; sebep değerleri: not_expo_audience · wrong_region · requested_removal · suspected_bot · repeated_hard_bounce
+>   (`utils/prospects.js:36`; 090). Liste yükleme yardımcısı var, hiçbir ekran / araç çağırmıyor (`utils/prospects.js:304-322`).
+> - **Gözlem (bu dilimin konusu değil, kayda):** firma listesi ucu 500 satırı kapsam süzgecinden ÖNCE kesiyor — hacimde bir satışçı 18.564 firmanın ilk 500'ünden yalnız kendi
+>   kapsamındakileri görüyor (`routes/customers.js:173-184`).
+> - **Yardımcı ajan:** 1 (salt okuma kod envanteri; atıfları ayrıca tek tek doğrulandı). **Dış hesap okuması:** Zoho 0 · e-posta sağlayıcısı 0 · Render 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · Zoho alanlarının API adları (etiketle çözülecek; çağrı yapılmadı) · hacim süreleri staging'de (staging'e sentetik satır
+>   yazılmaz; ölçü yerel makinenin) · staging'de ofis saat dilimli belge günü (ofis satırlarına dokunulmaz) · gerçek e-posta gönderimi (her şey echo).
+> - **Bilinçle yapılmayanlar:** hiçbir kod / şema değişikliği · staging'e yazma · Zoho'ya çağrı · ortam değişkeni · P8–P9 için ölçüm ya da hazırlık · kütüğe yazma (KAPANIŞ'ta).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
