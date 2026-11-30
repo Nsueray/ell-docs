@@ -15989,6 +15989,81 @@
 >   Campaigns'te herkesi göstermek · takım kampanyasında sahibinin günlük hakkını göstermek · takım üyesinin taslaklarını (Mail · kampanya) göstermek · Data sayfasının 390 px
 >   taşmasını düzeltmek (bu parçanın kapsamı değil) · Sent listesinin satır başı kapsam sorgusunu toplu hale getirmek.
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6e: KÜÇÜKLER — fuar seçicileri = Home'un listesi · Sales › Companies → Data › Companies sekmesi · "1 reply" sayaç yardımcısı · teklif e-postası varsayılan konusu "Application Form …" (migration 105) · "Send reminder" düğmesi kalktı
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 15:30 (EK-1) — E1 · E3 · E5] + [defter:2026-11-30 SENTEZ 30 Kas 12:40 — K8 (iii) · P6] + Orchestrator U3 "P6e".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 16:59 +03, saat `date` ile okundu; P6e kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Fuar seçicileri (E1) — tek liste = Home'un listesi** (satışa açık VE bitmemiş; `utils/salesStats.saleExpos`). New campaign seçicisi yalnız o liste; Imports "For expo"
+>      seçicisi o liste + "— no expo —". Seçenek yanıtları listeyi taşır (kampanya seçenekleri: `expos` artık o liste · kişi seçenekleri: yeni alan, Imports onu okur).
+>      **Kural SEÇİCİDEDİR:** sunucunun kayıt anındaki fuar kabulü DEĞİŞMEZ (elle kurulan bir istek kurumun başka bir fuarını yine adlandırabilir) — hüküm seçicileri sayıyor; sunucuya
+>      ret eklemek var olan kayıt yollarını ve onlarca test kurulumunu değiştirirdi → genişletme Sentez'e (rapor).
+>   2. **Data "For expo" (kişi eklerken fuar)** aynı seçenek yanıtını paylaşıyor ama hüküm onu SAYMIYOR → DEĞİŞMEZ (bitmemiş her fuar, bugünkü gibi); rapora yazılır.
+>   3. **Var olan kayıt bozulmaz:** taslak kampanyanın fuarı artık listede değilse form o fuarı SEÇİLİ gösterir (kampanyanın kendi değeri seçeneklere eklenir); kural yalnız YENİ
+>      seçimi sınırlar. Var olan içe aktarmalara dokunulmaz. Data liste süzgeci ve Stats süzgeci veriye göre KALIR.
+>   4. **Companies menüsü (E3):** Sales menüsünden "Companies" girişi kalkar; firma listesi sayfası DURUR, Data › Companies sekmesinden açılır; gezinmede Data'nın alt sayfası olur
+>      (menüde Data işaretli kalır) ve Data'nın sekme şeridini taşır (Contacts · Companies · Imports — Companies seçili). Firma sayfası firma listesinin alt sayfası olarak kalır.
+>      Başka sayfalardan firma listesine / firmaya giden bağlantılar aynen çalışır.
+>   5. **"1 replies" (E5):** TEK ortak sayfa yardımcısı (sayı + tekil / çoğul sözcük); satış ekranlarında aynı kalıbı kullanan sayaçlar taranır ve onu kullanır (hangileri — kayıtta).
+>      Sunucunun ürettiği metinler (zaten tekil / çoğul ayıran yardımcıyla yazılıyor) değişmez.
+>   6. **Teklif e-postası varsayılan konusu (K8 iii):** EN "Application Form {{quote_number}} — {{expo_name}}" · FR "Bulletin d’inscription {{quote_number}} — {{expo_name}}" · TR
+>      "Başvuru Formu {{quote_number}} — {{expo_name}}" (FR / TR belge adı = Application Form sözlüğünün belge başlığı, cümle düzeninde yazılmış). **Yol: veri migration'ı (105),
+>      şablon deposunun sürüm kuralıyla** — her dil için YENİ SÜRÜM, yalnız O ANKİ sürümün konusu eski varsayılana TAM EŞİTSE ("Quotation … / Offre … / Teklif …"); gövdeye
+>      dokunulmaz; değiştirilmiş konu olduğu gibi kalır; eski sürüm silinmez (Admin › Templates'ten geri dönülebilir). Aynı dosya kesimde canlıda da koşar → aynı kural. Koddaki tek
+>      eski varsayılan 061'in tohumudur (kod içinde ayrı bir varsayılan metin yok — ölçüldü).
+>   7. **"Send reminder" düğmesi kalkar** (arkasında uç yok — ölçüldü; "bağlı değil" işaretli tek öğeydi). Sonrasında Quote sayfasında "not connected" işareti 0 (test sayar).
+>   8. **Hükümle değişen eski beklentiler** (Companies menü girişi · eski konu · eski seçenek listesi) hüküm notuyla güncellenir (E3 · K8 iii · E1); sayıları kayıtta.
+>   9. **(EK — 30 Kas 2026 17:01 +03, saat `date` ile okundu; koddan ÖNCE — karar 4'ü tamamlar)** Data sayfası yalnız İÇ kullanıcılara açık; DIŞ oturumun (acente) firma listesine
+>      tek yolu bugün menüdeki "Companies" girişi. Hüküm dış oturumu saymıyor → **dış oturumda "Companies" menü girişi KALIR** (yoksa liste onlar için ulaşılmaz olurdu); iç
+>      oturumda kalkar ve liste Data › Companies sekmesinden açılır. Sekme şeridi yalnız iç oturumda çizilir (dış oturum Data / Imports'u açamaz).
+> - **Ne yapıldı:**
+>   - **Fuar seçicileri (E1):** New campaign seçicisi ve Imports "For expo" seçicisi (+ "— no expo —") artık Home'un listesini gösterir — satışa açık VE bitmemiş fuarlar; liste
+>     tek yerde üretilir. Taslak kampanyanın fuarı listede değilse form onu seçili gösterir. Sunucunun kayıt anındaki fuar kabulü ve Data'nın kendi "For expo" seçicisi DEĞİŞMEDİ.
+>   - **Companies (E3):** iç oturumda Sales menüsünden "Companies" girişi kalktı; firma listesi Data'nın sekmesi (sayfa duruyor; menüde Data işaretli; sayfa Data'nın sekme şeridini
+>     taşıyor). Gezinme dosyasında bunun kendi anahtarı var ("şu sayfanın sekmesi"); dış oturum (Data'yı açamaz) "Companies" girişini KORUR.
+>   - **Sayaçlar (E5):** tek ortak yardımcı sayıyı sözcüğüyle yazar ("1 reply" · "2 replies"). Onu kullanan yerler: Stats › Campaigns "Replied" sütunu ve "Replies by step" çubukları
+>     (cevap + e-posta sayısı) · Stats › Templates "Replied" · Stats › Audience "Replied" (kişi) · Stats › Funnel "of the N companies" · Campaigns günlük hak satırı. Tarananlardan
+>     zaten tekil / çoğul ayıranlar (firma · teklif · kontrat · satır · gün sayaçları) değişmedi.
+>   - **Teklif e-postası konusu (K8 iii — migration 105, yalnız VERİ):** varsayılan konu üç dilde belgenin adını taşır (EN "Application Form …" · FR "Bulletin d’inscription …" · TR
+>     "Başvuru Formu …"); şablon deposunun kuralıyla YENİ SÜRÜM — yalnız o anki konu eski varsayılana tam eşitse; gövde aynı; eski sürüm duruyor.
+>   - **"Send reminder":** düğme kalktı (arkasında uç yoktu). Quote sayfasında "not connected" işareti 0.
+> - **Commit:** LEENA `eliza-next` `aba7f6d`. ell-docs: bu kayıt (+ ADR-023 maddesi).
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kq_p6e.js` **15 / 15** (E seçiciler 3 · N gezinme 4 — iç ve dış oturum için sayfa çizilerek · P sayaç yardımcısı 2 · Q migration 105'in kuralı 4 · S düğme
+>     1 · B TABAN; port 46188). Migration 105'in kuralı testte dosyanın KENDİSİ koşturularak sınandı: eski varsayılandaki metin yeni sürüm alıyor (üç dil, gövde aynı) · değiştirilmiş
+>     konu ve "varsayılana benzeyen" konu olduğu gibi · arşivli şablona dokunulmuyor · ikinci koşu bir şey eklemiyor. Tam zincir (PG 14, taze kurulum): **105 suite · 2059 / 2059**
+>     (önceki parça 104 · 2044).
+>   - **Hükümle değişen eski test beklentisi: 10 (6 suite)** — her birinin test satırında hüküm notu: **E3** `test_ui2_ledger_pages` U3 (iç oturumun Sales alt menüsünde Companies yok;
+>     13 → 12 bağlantı) · `test_ui_tam` A1 (aynı; dış oturumda giriş duruyor) · `test_kabuk2_shell` N3 ("menü sayfası" tanımı: başka sayfanın sekmesi olan sayfa menü sayfası
+>     değildir) · **"Send reminder"** `test_kq_p2` U2 ("beşinci işaret kalır" → "işaret 0") · `test_ui_tam` A1'in işaret kuralı (Quote sayfası işaretsiz) · **K8 (iii)**
+>     `test_b3_comm` L1 · E1 · C2 (konu metinleri; Owner'ın düzeltmesi artık sürüm 3) · `test_aralik2_templates` T1 · E1 · R13 (teklif e-postası üç dilde yeni sürüm; altın dosya
+>     karşılaştırmasında üç teklif e-postası YALNIZ konu satırında ayrışıyor — altın dosya yeniden üretilmedi, hükmün farkı karşılaştırmada uygulandı).
+>   - **Staging (yayında `aba7f6d`; 30 Kas 17:26 +03):** migration 105 — dry-run → apply → ikinci apply "Nothing to apply" (kayıt 106 → **107**). Varsayılan "Quote e-mail" şablonunun
+>     üç dili de sürüm 2'de yeni konuyla; sürüm 1 (eski konu) duruyor. **Seçiciler:** Home'un listesi 2 fuar; New campaign seçicisi ve Imports seçicisi AYNI 2 fuar; Data'nın kendi
+>     "For expo" seçicisi 32 fuar (değişmedi). Kurumda 213 fuar var: satışa açık 2, bitmiş 181. Var olan dört kampanya satışa açık bir fuarda (listede olmayan fuarlı kampanya
+>     staging'de yok — o durum yerel testte). Ekran turu (Companies · firma sayfası · Data · Imports · New campaign · Campaigns · Stats · Quote sayfası; Owner + satışçı + dış hesap;
+>     1280 · 1440 × A · B2 + 390 px): **75 durum · temiz olmayan 1** — bilinen Data 390 px taşması (P6d kaydı, Gözlem 1).
+>   - **EŞİTLİK (staging, P6e sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 107 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P6e; bu koşudan itibaren ölçüm bir ısınma çağrısıyla başlıyor):** 52 uç. Ortancası
+>     VE en küçüğü iki katına çıkan uç: **2** — kişi seçenekleri 6 (5) → 16 (11) ve (bu parçanın dokunmadığı) eşleşmeyen iletiler 3 (3) → 15 (6). 9 koşuyla yeniden ölçüldü (kişi seçenekleri dört, eşleşmeyenler iki kez):
+>     kişi seçenekleri **9 (5) · 9 (6) · 7 (6)** · 18 (11) · eşleşmeyenler 3 (3) · 7 (3) → kural TETİKLENMEDİ. Kişi seçenekleri bu parçada BİR sorgu kazandı (Home'un listesi):
+>     ortancası tabanın 1–3 ms üstünde. Kampanya seçenekleri 43 (7) → 31 (17); yeniden: **7 (6) · 8 (6) · 7 (6) · 10 (7)** — taban düzeyi. Öteki dokunulan uçlar: şablon listesi
+>     7 (6) → 8 (6) · kampanya listesi 4 (4) → 4 (3) · firma listesi 4 (4) → 4 (3) · Stats campaigns 5 (4) → 8 (4) · Stats funnel 8 (6) → 13 (6) · Home 11 (10) → 17 (8).
+> - **MOCKUP ↔ SENTEZ / rapora:** Data'nın kendi "For expo" seçicisi (kişi eklerken) hükümde sayılmadığı için eski listesinde kaldı (bitmemiş her fuar — satışa açık olmasa da);
+>   seçici kuralı sunucuda zorlanmıyor (karar 1). İkisi de Sentez'in genişletebileceği dar okumalardır.
+> - **ADR-023:** 2. aşama bloğuna P6e maddesi (migration 105 · satışa açık işaretli fuar yoksa New campaign ve Imports seçicileri BOŞ kalır → kesimde fuarların "satışa açık"
+>   işaretleri gözden geçirilir · iç kullanıcıda "Companies" menü girişi yok).
+> - **SAPMA:** (1) **Tam zincir dört kez koştu; ilk üçü kırmızıydı, hepsi İTMEDEN ÖNCE:** ilk koşu 10 kırmızı (6 suite) — bu parçanın hükümlerinin değiştirdiği eski beklentiler;
+>   zincirden önce arayıp bulmamıştım (kaynak taraması yapmadan koştum). Hüküm notlarıyla güncellendi. İkinci koşu 1 kırmızı — İLK düzeltmem yanlıştı: gezinme şemasının "ebeveynin
+>   ebeveyni olmaz" kuralına uymak için firma sayfasını Data'nın çocuğu yapmıştım; bu, "ayrıntı sayfasının ebeveyni listesidir" diyen başka bir eski beklentiyi bozdu. Tasarımı
+>   değiştirdim: "şu sayfanın sekmesi" kendi anahtarıyla yazıldı; ebeveyn kuralları ve o iki eski test AYNEN duruyor. Üçüncü koşu 1 kırmızı — kabuk suite'inin "menü sayfası" tanımı
+>   (E3'ün doğrudan sonucu; notla güncellendi). Dördüncü koşu yeşil (105 · 2059 / 2059). (2) Karar 9 (dış oturum) parça sırasında, koddan önce eklendi (17:01).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de konusu Owner tarafından değiştirilmiş bir teklif e-postası şablonu yok (dokunulmama kuralı yerel testte)
+>   · staging'de gerçek bir teklif e-postası gönderilmedi (konu, gönderim yolunun yerel testlerinde: yeni metinle) · listede olmayan fuarlı taslak kampanyanın formu tarayıcıda
+>   (yerelde kaynak + uç testi) · FR / TR konu metinlerinin dil doğruluğu bir konuşur tarafından okunmadı (Application Form sözlüğünün belge başlığı aynen alındı).
+> - **Bilinçle yapılmayanlar:** seçici kuralını sunucuda zorlamak · Data'nın "For expo" seçicisini değiştirmek · firma listesi sayfasını kaldırmak ya da Data'ya gömmek · dış
+>   oturumun menüsünü değiştirmek · altın e-posta dosyasını yeniden üretmek · arşivli şablonların konusunu değiştirmek · hatırlatma e-postası yazmak.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

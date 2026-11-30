@@ -317,3 +317,7 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   Owner o kullanıcıya bağlı kişileri atadıktan sonra dolar (P6a maddesi); atama yapılmadan yalnız Owner'ın Teambox'ı vardır (herkes). Owner'ın Mail'indeki "All sent" girişi
 >   Teambox › Sent olur (aynı satırlar; eski adres çalışır). Owner her kampanyayı duraklatıp durdurabilir; zincirdeki yönetici yalnız okur. Owner olmayan "satış yazma: all"
 >   kapsamlı kullanıcı Mail ve Campaigns'te başkasının kaydını OKUMAZ (zincirine bakar) — o rolde biri herkesi okuyacaksa Sentez hükmü gerekir.
+> - **P6e — küçükler (30 Kas):** migration 105 kesimde koşar (yalnız VERİ: "Quote e-mail" şablonunun konusu hâlâ eski varsayılana eşitse üç dilde YENİ SÜRÜM — "Application Form /
+>   Bulletin d’inscription / Başvuru Formu …"; Owner'ın canlıda değiştirdiği konuya dokunmaz; eski sürüm durur). **Kesimde gözden geçirilir:** fuarların "satışa açık" işareti —
+>   New campaign ve Imports "For expo" seçicileri yalnız satışa açık VE bitmemiş fuarları gösterir; işaretli fuar yoksa seçici BOŞ kalır. İç kullanıcının Sales menüsünde
+>   "Companies" girişi yoktur (firma listesi Data › Companies sekmesi); dış kullanıcıda giriş durur.
