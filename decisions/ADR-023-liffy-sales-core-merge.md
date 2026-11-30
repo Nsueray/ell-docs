@@ -296,3 +296,7 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   varsayılanla başlar: etkin Owner kullanıcıları). **Kesimden sonraki ilk imzadan itibaren Owner'lara GERÇEK e-posta gider** (canlıda echo yok) → alıcı kümesi kesimden ÖNCE
 >   gözden geçirilir (Admin › Organization › Sales settings › "Quote signed → recipients"). E-postadaki bağlantı ürünün izinli köken listesinden gelir; canlı alan adının listede
 >   olduğu kesimde doğrulanır (YON-23 — ölçülmedi). Kesimden önce imzalanmış teklifler için bildirim ÜRETİLMEZ (kayıt yalnız yeni imzada yazılır).
+>
+> **DİLİM KATALOG+QUOTE · 2. AŞAMA (30 Kas →; Sentez 30 Kas 12:40) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Güvenlik (GUV-09 — ayrıntı YALNIZ LEENA özel deposunda `docs/security/`):** **#6 staging'de KAPALI (30 Kas)**, canlıda kesimle kapanır — ayar gerekmez; kesim sonrası
+>   doğrulama adımı `docs/security/`'de. (1. aşama bloğundaki "#6 — AÇIK" sözünün güncel hali budur.)
