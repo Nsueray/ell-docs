@@ -308,3 +308,8 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   üretilen her proformanın tarihi, teklifin OFİSİNİN günüdür** (sunucunun günü değil); kesimden önce donmuş belgeler değişmez. Sıra: ofisin saat dilimi → ofis ülkesinin saat
 >   dilimi → kurum varsayılanı (ayar; boş = Europe/Istanbul). **Canlıda gözden geçirilir:** kurum varsayılan saat dilimi (Admin › Sales settings) · altı ofisin saat dilimi (Suer'in
 >   görevi; boş kalan ofis ülkesinden çözülür). Kampanya günü (hak sıfırlama · hafta sonu) aynı kuralı kullanır: ofissiz kullanıcı artık UTC'de değil kurumun gününde.
+> - **P6c — belge verisi (30 Kas):** migration 104 kesimde koşar (yalnız şema: firma kartına adres · şehir · posta kodu · telefon; tüzel kişi logosu tablosu — satır yazmaz; faks alanı
+>   YOK). **Canlıda Owner yükler:** her tüzel kişinin LOGOSU (Admin › Reference data › Legal entities › Logo; PNG / JPEG, en çok 1 MB) — yüklenmeden antet yalnız metindir.
+>   **Zoho göçü (KOD YOK — kesim maddesi):** Zoho Companies "Billing Street / City / Phone" alanları firma kartının adres / şehir / telefon alanlarına taşınır (posta kodu Zoho'da
+>   ayrı alan değilse boş kalır); taşınmayan firmada Application Form'un Address / Telephone kutuları boş basılır, proforma "Bill to" adresi formda elle yazılır. Kesimden önce donmuş
+>   belgeler değişmez; kesimden sonra gönderilen her Application Form'da Fax kutusu yoktur.

@@ -15788,6 +15788,88 @@
 > - **Bilinçle yapılmayanlar:** ofis satırlarına saat dilimi yazmak · kontrat tarihini değiştirmek · ödeme koşulu kuralının "bugün"ünü değiştirmek · ekranlardaki UTC saatlerini
 >   çevirmek · ülke → saat dilimi listesini genişletmek.
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6c: BELGE VERİSİ — firma kartına adres · şehir · posta kodu · telefon (faks YOK) · Application Form'dan Faks kutusu kalktı · tüzel kişi logosu (kaşe görselinin kalıbı) · "Your contact" telefonu
+>
+> - **Kriter kaynağı:** [defter:2026-11-30 SENTEZ 30 Kas 12:40 — K5 · K3 · P6 "telefon"] + Orchestrator U3 "P6c".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 13:52 +03, saat `date` ile okundu; P6c kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Firma kartı alanları (K5 — migration 104):** adres (serbest metin; en çok 2 satır, 300 karakter) · şehir (en çok 100) · posta kodu (en çok 20) · telefon (en çok 40). Hiçbiri
+>      zorunlu değil; hiçbir var olan firmaya değer YAZILMAZ. Faks alanı AÇILMAZ.
+>   2. **Nerede düzenlenir (0.17'deki yazanların hepsi):** firma sayfası (düzenleme) · yeni firma formu · teklif açarken hızlı firma · Data'da "qualified" yaparken açılan firma kartı
+>      (o yol yalnız ad + ülke alıyor — yeni alanlar oradan GİRİLMEZ, firma sayfasında tamamlanır; hızlı yol hızlı kalsın). Firma listesinde yeni sütun AÇILMAZ (liste dar).
+>   3. **Belgeye dolum — TEK birleştirme:** adres satır(lar)ı + "posta kodu şehir" virgülle tek metin (UX dosyasının örnek adresinin biçimi). Application Form "Address" kutusu ve
+>      "Telephone" kutusu firma kartından; Proforma "Bill to" adresinin VARSAYILANI firma kartından (ödeyen katılımcı firmayken; formda kullanıcı ezer — bugünkü serbest metin
+>      durur; üçüncü taraf ödeyende varsayılan boş). Teklifsiz kontratta firma kartı bağı varsa oradan, yoksa bugünkü gibi boş. Boş alan boş kalır.
+>   4. **Faks kutusu kalkar:** kutunun genişliği "Web" kutusuna katılır (Telephone 6 · Web 18 birim); satır sayısı değişmez. D1'den bilinçli sapma (hüküm K5) — "MOCKUP ↔ SENTEZ"
+>      tablosuna. Sözlüğün `f.fax` anahtarı sözlükte durur (UX dosyasının 54 anahtarı aynen), belgede kullanılmaz.
+>   5. **Logo (K3):** tüzel kişi başına TEK görsel; kaşe görselinin kalıbı aynen — PNG / JPEG, tür DOSYANIN İÇERİĞİNDEN, başka tür (SVG dahil) ret, en çok 1 MB, baytlar
+>      veritabanında, yükleme / kaldırma tüzel kişiyi düzenleme yetkisiyle (yeni yetki kodu yok), denetim kaydıyla (bayt yok). Saklama: kaşe tablosunun eşi ayrı bir tablo (kaşe
+>      tablosunun birincil anahtarına dokunulmaz).
+>   6. **Antette çizim:** D1 / D2'deki kutu — sol blokta 17 × 17 mm, yanında 4 mm boşluk, tüzel kişi metni kalan genişlikte (UX ölçüsü: sol blok 71 mm). Görsel kutuya ORANI KORUNARAK
+>      sığdırılır (kırpılmaz; kutunun içinde ortalanır). Görsel YOKSA antet bugünkü gibidir — kutu, çerçeve ya da yer tutucu çizilmez, metin tam genişlikte. Application Form ve
+>      Proforma aynı antet fonksiyonunu kullanır.
+>   7. **Donmuş belge değişmez:** logo / firma adresi sonradan değişince eski belgenin baytları aynı kalır (test). Görsel Send / üretim anında belgeye girer.
+>   8. **"Your contact" telefonu** = teklif sahibinin kullanıcı kaydındaki telefon (P6a); boşsa o parça basılmaz (bugünkü davranış).
+>   9. **Sayfa sayısı ölçütleri:** Faks'ın kalkması ve logo satır yüksekliğini değiştirebilir → 4 / 12 kalemli örnekler (23 ve 56 maddelik metinle) YENİDEN ölçülür; ölçüt
+>      (4 kalem + 56 madde → 3 sayfa · 12 kalemde son kalem + kapanış 2. sayfada) korunmalı — bozulursa düzen değil ÖLÇÜM raporlanır ve parça durur.
+>   10. **Staging SAMPLE:** bir SAMPLE logo (burada çizilen düz bir şekil — kimsenin logosu değil) uygulama ucundan yüklenir; bir SAMPLE firmaya adres / telefon uygulama ucundan
+>       girilir. Göç (Zoho firma adres / telefon) KOD YOK — ADR-023 kesim maddesi.
+> - **Ne yapıldı:**
+>   - **Firma kartı (migration 104 — yalnız şema, satır yazmaz):** adres (serbest metin; en çok 2 satır · 300 karakter) · şehir · posta kodu · telefon. Hiçbiri hiçbir yerde zorunlu
+>     değil. Yeni firma formu · firma sayfası (göster + düzenle) · teklif açarken hızlı firma formunda girilir / düzenlenir. **Faks alanı açılmadı.**
+>   - **TEK birleştirme (`utils/companyAddress.js`):** belgede adres tek metindir — satır(lar)ı + "posta kodu şehir". Belge kendisi adres birleştirmez.
+>   - **Dolum:** Application Form "Address" ve "Telephone" kutuları firma kartından · "Your contact" telefonu teklif SAHİBİNİN kullanıcı kaydındaki telefon (boşsa o parça basılmaz) ·
+>     Proforma "Bill to" adresinin VARSAYILANI firma kartından (teklifin firması; teklifsiz kontratta kontratın bağlı olduğu firma kartı — bağ yoksa bugünkü gibi boş). Formda
+>     kullanıcı ezebilir. **Üçüncü taraf ödeyen katılımcının adresini DEVRALMAZ** (ad başka firmaysa ve adres yazılmadıysa adres boş basılır — okuma kararı 3).
+>   - **Faks kutusu kalktı (K5 — D1'den bilinçli sapma):** katılımcı tablosunun ikinci satırı artık Telephone (6 birim) · Web (18 birim); satır sayısı değişmedi. Sözlüğün `f.fax`
+>     anahtarı sözlükte durur (UX dosyasının 54 anahtarı aynen), belgede çizilmez.
+>   - **Logo (K3 — migration 104, kaşe tablosunun eşi ayrı tablo):** tüzel kişi başına tek görsel; kaşe görselinin kalıbı aynen (PNG / JPEG içerikten tanınır · en çok 1 MB · SVG ve
+>     başka her tür ret · tüzel kişiyi düzenleme yetkisi — yeni yetki kodu yok · denetim kaydı, bayt yazmadan). Ekran: Admin › Reference data › Legal entities › "Logo" (kaşe
+>     bölümünün eşi; aynı liste yanıtından beslenir). Çizim: antetin solunda 17 × 17 mm kutu, görsel ORANI KORUNARAK bütün sığdırılır ve ortalanır; **görsel yoksa antet bugünkü gibi**
+>     (kutu / çerçeve çizilmez). Application Form ve Proforma aynı antet fonksiyonunu kullanır.
+>   - **Donmuş belge değişmez:** logo ya da firma adresi sonradan değişince gönderilmiş belgenin baytları aynı (test + staging).
+> - **Commit:** LEENA `eliza-next` `ec9a8b0`. ell-docs: bu kayıt (+ ADR-023 maddesi).
+> - **Ölçülenler:**
+>   - **Sayfa sayısı (yeniden ölçüldü — logosuz · kare · yatay · dikey logo; UX dosyalarının SAMPLE verisi):** Application Form 4 kalem → **2 sayfa** (23 madde) / **3 sayfa** (56 madde);
+>     12 kalem → 3 / 4 sayfa, son kalem + toplamlar + kapanış grubu 2. sayfada birlikte; beş taksit satırı → 4 sayfa (kapanış grubu toplamlarla 2. sayfada). Proforma 4 kalem → 1 ·
+>     12 kalem → 2 sayfa. **Dört logo durumunda da AYNI; taşan öğe 0.** Ölçüt BOZULMADI (okuma kararı 9).
+>   - **Test:** yeni suite `test_kq_p6c.js` **29 / 29** (A adres yardımcısı 2 · C firma kartı 5 · L logo 3 · D belgeler 14 · U sayfalar 4 · B TABAN; port 46186). Tam zincir (PG 14, taze
+>     kurulum): **103 suite · 2016 / 2016** (önceki parça 102 · 1987).
+>   - **Hükümle değişen eski test beklentisi: 1** — `test_kq_p3.js` L6 (boş alanlı form): "etiketli kutular arasında Fax VAR" → "Fax basılmaz, öteki kutular durur"; test satırında
+>     hüküm notu (K5, Sentez 30 Kas 12:40). Başka beklenti değişmedi (`test_kq_p3` 36 / 36 · `test_kq_p4` 25 / 25).
+>   - **Staging (yayında `ec9a8b0`; 30 Kas 14:35 +03):** migration 104 — dry-run → apply → ikinci apply "Nothing to apply" (kayıt 105 → **106**). **Logo:** SVG 415 · 1 MB üstü 413 ·
+>     satışçı 409 · Owner'ın yüklediği SAMPLE logo (burada çizilen düz şekil, 240 × 240 PNG) aynı baytlarla geri indi; liste yanıtı kaşe + logoyu birlikte taşıyor. **Firma kartı**
+>     (1. aşamanın SAMPLE firması): üç satırlı adres 400 · iki satırlı adres + şehir + posta kodu + telefon yazıldı. **Application Form ön izlemesi** (taslak QTR-200031): adres tek
+>     metin olarak ve telefon basılı · "Fax" etiketi YOK · "Your contact" telefonu basılı · logosu olmayan tüzel kişide antet metin (görsel 0); aynı taslak logolu tüzel kişiyle
+>     (uygulama ucundan geçici değiştirildi, sonra ESKİ değerine alındı) logoyu antette taşıyor — indirilen PDF gözle okundu. **Donmuş belgeler:** aynı firmanın gönderilmiş /
+>     imzalanmış dört Application Form'u bayt bayt AYNI, yeni adresi TAŞIMIYOR. **Proforma:** varsayılan "Bill to" adresi firma kartından geldi; üretilen proforma (e-posta YOK)
+>     adresi ve logoyu taşıyor; adres yazılmayan üçüncü taraf ödeyende adres BOŞ. Denetim kaydı: logo 1 · firma güncelleme 1; e-posta kuyruğuna satır 0. Ekran turu (Customers ·
+>     firma sayfası · Quotes · Reference data › Legal entities; Owner + SAMPLE satışçı; 1280 · 1440 × A · B2 + 390 px): **30 durum · temiz olmayan 0**. Staging'de KALAN: SAMPLE
+>     logo ("[SAMPLE] Legal Entity — Turkey") · o SAMPLE firmanın adresi / telefonu · iki SAMPLE proforma.
+>   - **EŞİTLİK (staging, P6c sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 106 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P6c):** 52 uç ölçüldü; ortancası VE en küçüğü iki katına çıkan uç: **0**. Bu parçanın dokunduğu
+>     uçlar ilk koşuda yükselmiş göründü (taslak ön izlemesi 21 (20) → 45 (29) · proforma listesi 16 (14) → 27 (21) · firma kartı 5 (4) → 9 (7)) — kural eşiğine varmıyor ama
+>     parçanın kendi uçları olduğu için 9 koşuyla ÜÇ kez yeniden ölçüldü: ön izleme 66 (26) · **24 (20)** · **22 (21)** · proforma listesi 45 (24) · **19 (17)** · **17 (14)** ·
+>     firma kartı 5 (5) · 9 (5) · **5 (4)** → staging o dakikalarda gürültülüydü (aynı koşularda en büyük değerler 105–287 ms; bir koşu bağlantı hatasıyla düştü); tabanla aynı
+>     düzeye iniyor, artış YOK. Öteki uçlar: teklif 10 (9) → 10 (9) · donmuş belge 9 (8) → 10 (9) · proforma PDF 6 (6) → 9 (7) (yeniden: 6 (6)) · tüzel kişi listesi 7 (5) → 8 (5) ·
+>     kaşe + logo listesi 4 (3) → 4 (3) · firma listesi 4 (4) → 7 (5) · teklifin ürün listesi 984 (972) → 967 (847).
+> - **KANIT (PDF — yerel, UX dosyalarının SAMPLE verisiyle; klasör `katalog-quote/pdf/`, ad başı "p6c_"):** Application Form + Proforma, EN + TR, adres · telefon · logo DOLU dört belge
+>   (`p6c_AF_en_filled_logo` · `p6c_AF_tr_filled_logo` · `p6c_PF_en_filled_logo` · `p6c_PF_tr_filled_logo`) ve boş alanlı / logosuz dört belge (`…_empty_no-logo`); staging'den
+>   indirilen ikisi (`p6c_staging_…`). Dolu İngilizce form gözle de okundu: logo antetin solunda, Telephone · Web tek satırda, Fax yok, adres tek satır, "Your contact" telefonu basılı.
+> - **MOCKUP ↔ SENTEZ (rapora tablo):** D1'deki **Fax kutusu YOK** (K5) · D1 / D2'deki logo kutusu artık ÇİZİLİYOR (görsel varken; 1. aşamadaki "logo kutusu çizilmiyor" satırı
+>   kapandı) · firma telefonu / adresi kutuları artık DOLU (1. aşamadaki "kutular boş" satırı kapandı; faks hariç) · proforma ödeyen adresi varsayılanı artık firma kartından
+>   (1. aşamadaki "varsayılanda boş" satırı kapandı).
+> - **ADR-023:** 2. aşama bloğuna P6c maddesi (migration 104 · tüzel kişi logoları canlıda Owner tarafından yüklenir · Zoho firma adresi / şehir / telefon göçü kesim maddesi — KOD YOK).
+> - **SAPMA:** (1) **İlk tam zincir 1 kırmızı verdi** (103 suite · 2015 / 2016): `test_satis1_ek1` F4, firma kartının TEK yerde eklendiğini kaynakta iki ekleme ifadesi
+>   sayarak denetliyor; P6c'de ekleme tek ifadeye indirilmişti. Test beklentisine DOKUNULMADI; ekleme yine tek fonksiyonda iki ifade olarak yazıldı (isteğe bağlı sütun taşımayan
+>   kart eski ifadeyle yazılır), tam zincir itmeden ÖNCE yeniden koştu (yeşil). (2) Yayın bekleme denetimim derlemesi süren satırı "yayında" sanıp erken çıktı; sıra yine de doğru
+>   (yayın 14:35:01, migration 14:35:26 +03 — zaman damgalarıyla doğrulandı), kalıp düzeltilecek. (3) P6c kodu çalışma ağacındayken oturum kesildi; devamda `git diff` baştan
+>   okundu — yarım düzenleme yoktu. Okuma kararları koddan ÖNCE yazıldı (13:52).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek bir logonun (saydam zeminli, çok renkli, büyük boyutlu) baskıdaki görünümü — yalnız burada çizilen düz
+>   şekillerle sınandı · Fransızca formda dolu örnek üretilmedi (EN + TR üretildi; etiket sözlüğü aynı yoldan) · yazıcıdan çıktı alınmadı (ekran görüntüsü okundu).
+> - **Bilinçle yapılmayanlar:** faks alanı · firma listesine adres sütunu · Data'da "qualified" yaparken açılan hızlı firma kartına adres alanları (firma sayfasında tamamlanır) ·
+>   var olan firmalara adres yazmak · Zoho'dan adres göçü (kesim maddesi) · logonun e-posta gövdesine / ekranlara konması (hüküm yalnız iki belgenin antetini sayıyor).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
