@@ -15630,6 +15630,164 @@
 >   #6'nın satır satır dökümü (kaba sayım 1. aşamadan; seçilen yol sınıfı tek yerde kapatıyor).
 > - **Bilinçle yapılmayanlar:** klasik dosyaları yeniden yazmak · sağlayıcı hesabında ayar · ortam değişkeni · canlıya temas · kütüğe yazma (KAPANIŞ'ta).
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6a: USERS — kullanıcının iş alanları: bağlı yönetici (B33 veritabanında + sunucuda) · dil · unvan · telefon · imza · günlük hak ve satış takımı TEK saklama yerinde
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — C.3 a · C.4 · C.2] + [defter:2026-11-30 SENTEZ 30 Kas 12:40 — C · P6 ("Users alanlarına TELEFON")] + Orchestrator U3 "P6a".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 13:29 +03, saat `date` ile okundu; P6a kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Alanlar ve saklama (migration 102, `users`):** bağlı yönetici · dil (EN / FR / TR; boş = seçilmemiş) · unvan · telefon · imza. Zaten bir yeri olan hiçbir bilgi için ikinci
+>      alan AÇILMAZ: ofis (bugünkü alan) · günlük e-posta hakkı (bugünkü alan — madde 6) · satış takımı (madde 7) · temsilci bağı (bugünkü bağ).
+>   2. **Bağlı yönetici kuralları — veritabanında VE sunucuda (B33):** kendine bağlanamaz · döngü kurulamaz (kendi altındakine bağlanamaz) · yönetici, atama anında aynı kurumun
+>      AKTİF, iç (internal), servis olmayan bir kullanıcısıdır · Owner'ın yöneticisi olmaz (Owner yapılan kullanıcının bağı kendiliğinden kalkar). Veritabanı: denetim kuralı +
+>      tetikleyici (aynı kurumdaki değişiklikler sıraya girer — iki eşzamanlı atama döngü kuramaz); sunucu: aynı retler açık kodlarla.
+>   3. **Bağlı yöneticiyi kim yazar:** YALNIZ Owner (hükmün sözü: "Owner Users sayfasından atar"). Gerekçe: bu alan yöneticinin NE OKUYACAĞINI genişletir (Teambox) — sayfanın olağan
+>      yazma yetkisi yetmez. Başkası 409.
+>   4. **Yöneticisi SONRADAN pasifleşen kullanıcı (hüküm yok):** bağ DURUR — hiçbir şey kendiliğinden yeniden yazılmaz; zincir pasif kullanıcının İÇİNDEN geçer (üstteki yönetici dalın
+>      tamamını, pasif kullanıcının kendi kayıtları dahil, görmeye devam eder — gözetim kopmaz); Users listesi ve sayfası "yönetici pasif" işareti gösterir, Owner yeniden atar.
+>      Bir kullanıcıyı pasifleştirmek ona bağlı olanların bağına dokunmaz.
+>   5. **Unvan · telefon · başkasının dili:** Users sayfasının BUGÜNKÜ yazma yetkisi (kapsamıyla), denetim kaydıyla. Telefon serbest metin (en çok 40), unvan en çok 120 karakter.
+>      Kullanıcı kendi unvanını / telefonunu DEĞİŞTİREMEZ (hüküm kendi düzenlediklerini sayıyor: dil · imza · adresler).
+>   6. **Günlük e-posta hakkı — TEK saklama:** Users sayfası, Sales settings'in yazdığı AYNI alanı okur / yazar (boş = kurum varsayılanı; aynı aralık denetimi). Users sayfasından yazmak,
+>      Sales settings'te bugün yazabilen yetkiyi ister (yeni yetki kodu yok; kim değiştirebiliyorsa o — genişleme yok). Denetim kaydı bugünkü eylem adıyla.
+>   7. **Satış takımı — TEK saklama:** bağlı temsilci kaydının bugünkü takım alanı (ölçüldü: staging'de 170 temsilci kaydının 151'inde dolu, 12 ayrı değer; hiçbir hesap okumuyor;
+>      kullanıcıya bağlı temsilci kaydı 3). Users sayfası o değeri gösterir; Owner oradan değiştirir (temsilci kaydına yazılır — Finance › Agents aynı değeri görür). Temsilci kaydına
+>      bağlı olmayan kullanıcının takımı OLMAZ (alan bunu söyler). Her değişiklik denetim kaydında (eski → yeni) — geçmiş budur. Sürümlü üyelik tablosu, takımı bir hesap OKUMAYA
+>      başladığında (S8: kesimde direktör doldurma) açılır; bugün açılmaz.
+>   8. **Temsilci bağı + varsayılan oranı:** bağ bugünkü alan. ORAN yalnız Owner'a döner (sunucuda — GUV-08); sayfada salt okunur (Finance › Agents'ta düzenlenir).
+>   9. **Dil — ölçüm Orchestrator okumasından AYRILIYOR:** ne Compose'da ne kampanyada dil seçicisi var; metnin dili ALICININ dilidir (ILT-02 — değişmez; `utils/salesCampaigns.js:134,223`
+>      · Compose şablon doldurması sunucuda). Kullanıcının dili bu yüzden yalnız şablon ekranlarının (Sales › Templates · Admin › Templates) açılış dil sekmesi olur — adres bir dil
+>      söylemiyorsa. Alıcıya giden hiçbir şeyi belirlemez.
+>   10. **İmza:** düz metin (en çok 2.000 karakter), kullanıcının kendi sözü. Compose YENİ e-postanın (ve boş açılan cevap formunun) gövdesinin sonuna koyar; kullanıcı siler /
+>       değiştirir; "Use template" doldurunca imza metnin altında kalır. Sunucu hiçbir e-postaya kendiliğinden imza EKLEMEZ; kampanya adımlarında ve sistem e-postalarında yok.
+>       Users sayfasında yönetici imzayı GÖRÜR, değiştiremez.
+>   11. **Kullanıcının kendi düzenledikleri:** dil · imza → kendi ucu (`/api/user-auth/profile`; istekte kullanıcı kimliği yok — yalnız oturumdaki kullanıcı). Ekran: Sales › Mail ›
+>       "Settings" görünümü (P6g adresleri aynı görünüme ekler). Başkasının kaydını Users ucu üzerinden değiştirme bugünkü yetki duvarıyla reddedilir (test).
+>   12. **Users listesi:** "Manager" sütunu + "yönetici pasif" işareti. Sayfa: yeni "Work details" bölümü (unvan · telefon · dil · yönetici · takım · günlük hak) + imza (salt okunur).
+>   13. **Faz 4 matrisi:** bugünkü "Role & permissions" bölümü olduğu gibi durur; yeni bölüm ondan ayrı — matris için yer o bölümdür. YAPILMAZ.
+> - **Ne yapıldı:**
+>   - **Şema (migration 102 — yalnız şema, satır yazmaz):** kullanıcıya beş alan — bağlı yönetici · dil · unvan · telefon · imza. Bağlı yönetici kuralları (B33) VERİTABANINDA: kendine
+>     bağlanamaz (denetim kuralı) · döngü kurulamaz · yönetici atama anında aynı kurumun aktif, iç, servis olmayan kullanıcısıdır · Owner'ın yöneticisi olmaz — Owner yapılan
+>     kullanıcının bağı aynı satırda kalkar (tetikleyici; aynı kurumun değişiklikleri sıraya girer).
+>   - **Zincirin TEK okuması:** `utils/team.js` — "bu kullanıcının altındaki herkes" (özyineli; pasif kullanıcının içinden geçer) + atama retleri (sunucunun okunur kodları:
+>     kendine · döngü · pasif · iç olmayan · bilinmeyen · Owner). P6d (Teambox) aynı dosyayı kullanacak.
+>   - **Users uçları:** `PUT /api/users/:id` unvan · telefon · dil (sayfanın bugünkü yetkisi) · bağlı yönetici (YALNIZ Owner) · günlük hak (Sales settings'in yazdığı AYNI alan;
+>     orada yazabilen yetkiyle) · satış takımı (bağlı temsilci kaydının kendi alanına yazılır; yalnız Owner; temsilci kaydı yoksa 409) alır. `GET /api/users/:id` "work" bloğu döner
+>     (yönetici · ona bağlı olanlar · temsilci kaydı · imza). **Temsilci kaydının varsayılan oranı yalnız Owner'ın yanıtında vardır (GUV-08)** — başkasının yanıtında alan hiç yok.
+>     Liste satırı yöneticiyi ve "yönetici pasif" bilgisini taşır.
+>   - **Kullanıcının kendi ucu:** `GET | PUT /api/user-auth/profile` — dil · imza. İstekte kullanıcı kimliği YOK: satır her zaman oturumdaki kullanıcınındır. İmza düz metindir
+>     (en çok 2.000 karakter).
+>   - **Ekranlar:** Admin › Users listesine "Manager" sütunu · kullanıcı sayfasına "Work details" bölümü (yazamayacağı alan pasif çizilir ve gönderilmez; imza görünür, değişmez) ·
+>     Sales › Mail › **Settings** görünümü (dil + imza; kendisine atananlar salt okunur) · Compose yeni e-postanın, boş cevap formunun ve doldurulan şablonun altına imzayı koyar
+>     (taslak kendi metnini korur) · şablon ekranları adres dil söylemiyorsa kullanıcının dil sekmesinde açılır · etiket sözlüğüne dil adları (kod ham basılmaz).
+> - **Commit:** LEENA `eliza-next` `3c8c4f7`. ell-docs: bu kayıt (+ ADR-023 maddesi).
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kq_p6a.js` **36 / 36** (M veritabanı kuralları 6 · T zincir 1 · S uçlar 13 · P kendi profili 10 · U sayfalar 5 · B TABAN; port 46184). Tam zincir (PG 14,
+>     taze kurulum): **101 suite · 1961 / 1961** (önceki parça 100 · 1925). Hükümle değişen eski test beklentisi: **YOK**.
+>   - **Staging (yayında `3c8c4f7`; 30 Kas 13:43 +03):** migration 102 — dry-run → apply → ikinci apply "Nothing to apply" (kayıt 103 → **104**). SAMPLE hesaplarla (uygulama
+>     uçlarından) 17 adım: Owner SAMPLE satışçıya SAMPLE yönetici atadı (200) · ters yönde atama 409 `MANAGER_LOOP` · kendine 409 `MANAGER_SELF` · Owner'a yönetici 409
+>     `OWNER_NO_MANAGER` · pasif kullanıcıyı yönetici yapma 409 `MANAGER_INACTIVE` · Owner olmayan (satış yöneticisi) atayamadı (409) · unvan / telefon / dil kaydı 200 · satışçı KENDİ
+>     imzasını yazdı (200; Mail durumu imzayı, oturum yanıtı dili taşıyor) · başka satışçı onun kaydını değiştiremedi (409) · günlük hak Users ucundan 300 yazıldı → Sales settings
+>     AYNI sayıyı gösterdi → yeniden boşaltıldı (ayar varsayılanda) · temsilci kaydı olmayana takım 409 `NO_SELLER_RECORD` · Owner'ın yanıtında oran alanı VAR (değer yazdırılmadı —
+>     GUV-08). Denetim kaydı: kullanıcı güncellemesi 2 · hak 2.
+>   - **Ekran turu (staging, gerçek tarayıcı; 1280 · 1440 × yerleşim A · B2 + 390 px):** beş ekran (Users listesi · kullanıcı sayfası · Mail › Settings · Compose · şablonlar) = **25 durum**
+>     — yatay taşma 0 · konsol hatası 0 · 36 px'ten küçük düğme 0. İlk koşuda 10 durum "temiz değil" göründü: turun kendi beklenen-metin denetimi alan etiketlerini
+>     arıyordu ve etiketler stil dosyasında büyük harfle çiziliyor (ekran doğru, denetim yanlış). Denetim büyük / küçük harfe duyarsız yapıldı; ikinci koşu: **25 durum · temiz olmayan 0**.
+>   - **EŞİTLİK (staging, P6a sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 104 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P6a):** 52 uç ölçüldü; ortancası VE en küçüğü iki katına çıkan uç **0**. Bu parçanın dokunduğu uçlar: kullanıcı listesi
+>     4 (4) → 6 (5) · kullanıcı seçenekleri 8 (8) → 12 (11) (üç yeni küçük okuma: yöneticiler · takımlar · hak varsayılanı) · kullanıcı sayfası 10 (9) → 96 (11) — ortanca sıçraması
+>     9 koşuyla iki kez yeniden ölçüldü: **9 (9)** ve **9 (8)** → gürültü · Mail durumu 6 (6) → 7 (6) · oturum yanıtı 5 (4) → 6 (5). Büyük uçlar: teklifin ürün listesi 984 (972) →
+>     867 (833) · Commissions 464 (275) → 390 (283) · gönderilenler (tümü) 74 (42) → 96 (48). Proforma listesi (kontrat) ortanca 17 → 296 ama en küçük 15 → 16 (bu parça o uca
+>     dokunmuyor) — beş koşudaki tek tük yavaş yanıt; kural tetiklenmedi.
+> - **Ölçümle hükümden / Orchestrator okumasından ayrılanlar:** (1) **Dil** — Orchestrator okuması "Compose ve kampanyada şablon dili seçicisinin varsayılanı" idi; ölçüldü: ikisinde de
+>   dil seçicisi YOK, metnin dili alıcınındır (okuma kararı 9) → kullanıcının dili yalnız şablon ekranlarının açılış sekmesi. (2) **Satış takımı** — S8 "ileriye dönük, SÜRÜMLÜ
+>   bir ayar" diyor; bugün takımı okuyan hesap yok → tek saklama yeri temsilci kaydı, geçmiş denetim kaydı; sürümlü tablo açılmadı (okuma kararı 7 — Sentez geri alabilir).
+> - **Staging'de bırakılan (hepsi SAMPLE; uygulama uçlarıyla):** SAMPLE Seller One → yöneticisi SAMPLE Seller Two (P6d'nin Teambox kanıtı bunu kullanacak) · Seller One'da unvan
+>   "SAMPLE Sales Executive" · sıfırlarla dolu telefon · dil TR · SAMPLE imza. SAMPLE hesaplar oturum sonuna kadar AKTİF (oturum sonunda yeniden pasif). Ayarlar varsayılanda.
+> - **ADR-023:** 2. aşama bloğuna P6a maddesi (migration 102 · bağlı yönetici atamaları, unvan / telefon / dil, kişi başı haklar ve satış takımları canlıda Owner tarafından girilir).
+> - **SAPMA:** bu defter kaydı parçanın commit'iyle AYNI turda yazılmadı: P6a'nın staging ölçümleri (tur · eşitlik · süre) koşarken P6b'ye geçildi; kayıt P6b'nin kaydıyla birlikte
+>   yazıldı (30 Kas 14:20 +03). Okuma kararları koddan ÖNCE yazıldı (13:29).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · iki eşzamanlı yönetici atamasının veritabanında sıraya girmesi (kilit kodda; yarış testle üretilmedi) · imzanın
+>   gerçek e-posta istemcisindeki görünümü (her şey echo; imza yalnız gövde metninin parçası) · 390 px'te taşma dışındaki ölçüler (hüküm gereği).
+> - **Bilinçle yapılmayanlar:** Faz 4 yetki matrisi (bugünkü "Role & permissions" bölümü olduğu gibi) · sürümlü takım üyeliği tablosu · kullanıcının kendi unvan / telefonunu
+>   düzenlemesi · sunucunun herhangi bir e-postaya kendiliğinden imza eklemesi · adresler (P6g) · Suer'in hesabına ya da gerçek kullanıcılara atama.
+>
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6b: SAAT DİLİMİ + BELGE GÜNÜ — kurum varsayılan saat dilimi ayarı (varsayılan Europe/Istanbul) · "ofisin günü" tek yardımcı · Application Form ve Proforma tarihi teklifin ofisinin günü (28 Kas 23:05 UTC → İstanbul ofisinde 29 Kas)
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 15:30 (EK-1) — E4] + [defter:2026-11-30 SENTEZ 30 Kas 12:40 — K4 · C · P6] + Orchestrator U3 "P6b".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 13:44 +03, saat `date` ile okundu; P6b kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Kurum varsayılan saat dilimi (E4):** `org_settings`'te tek alan (migration 103); boş / satır yok = **Europe/Istanbul** (hükmün varsayılanı). Geçerli bir saat dilimi adı olmalı
+>      (bugünkü ofis saat dilimi denetimiyle aynı fonksiyon). Yeri: ofis günü / hafta sonu ayarlarının durduğu sayfa (Admin › Organization › Sales settings); yazma yetkisi o sayfanın
+>      bugünkü yetkisi; denetim kaydıyla. Hiçbir satır YAZILMAZ — her kurum varsayılanla başlar.
+>   2. **TEK yardımcı "bu ofisin günü":** ofisin saat dilimi → ofis ÜLKESİNİN saat dilimi → kurum varsayılanı. **Ülke adımı KORUNUR** — hükmün sözü ("ofis saat dilimi boşsa kurum
+>      varsayılanı") ülke adımını anmıyor; bu, hükmün sözünden AYRILAN bir okumadır (Orchestrator'ın önerisi; gerekçe: bugünkü davranış ve ofisin gerçek gününe daha yakın). Geri
+>      alınması tek yardımcıda tek satırdır. Kampanya günü (hak sıfırlama · hafta sonu) AYNI yardımcıyı kullanır: değişen yalnız son basamaktır (UTC → kurum varsayılanı).
+>   3. **Ofissiz kullanıcının günü** = kurum varsayılanı (E4).
+>   4. **Belge günü (K4) — dokunulan yerler:** Application Form "Date" = gönderim ANININ, teklifin ofisindeki günü · taslak ön izlemesinde o anın ofis günü · "Valid until"
+>      varsayılanının "bugün"ü ve "+30 gün"ü (teklif açılırken; ölçüldü: Send'de ayrı bir "Valid until ↔ bugün" denetimi YOK — karşılaştırma yalnız bu varsayılanda) · proforma
+>      "Date" = üretildiği anın, teklifin ofisindeki günü; teklifsiz kontratta kontratın ofisi (P4 düzeltmesindeki türetme: Agent'ın satıcı kaydının ofisi, yoksa SR'ninki); ofis
+>      bulunamazsa kurum varsayılanı.
+>   5. **Proforma "Due date":** ölçüldü — vade ya istekle gelen tarihtir ya plan kaleminin kendi tarihidir; "bugün"e bağlı bir hesap ya da karşılaştırma YOK → değişecek bir şey yok,
+>      dokunulmaz (kayda).
+>   6. **Donmuş belgeler değişmez:** daha önce gönderilmiş teklifin / üretilmiş proformanın baytları ve içindeki tarih aynen kalır (test: bayt aynı). Ekranlardaki "UTC" etiketli
+>      saatler DEĞİŞMEZ.
+>   7. **Kontrat tarihi — DEĞİŞMEZ.** Ölçüldü: kontrat tarihi teklifin imza günüdür; imza günü ekrandaki "Signed on" alanından gelir (varsayılanı TARAYICININ yerel günü — ofiste
+>      oturan kullanıcı için ofisin günü); alan zorunlu. Yalnız istek gün taşımazsa veritabanının (UTC) günü yazılır — ekrandan gelen yolda belge günüyle ayrışma yok; uç doğrudan
+>      çağrılırsa ayrışabilir (raporda not; kod yok).
+>   8. **Ödeme koşullarının "bugün"ü** (standart kuralın "7 günden yakınsa tek kalem" eşiği) hükmün saydıkları arasında DEĞİL ve bir iş kuralının (PLN-02) parçası → UTC olarak kalır;
+>      raporda gözlem olarak.
+>   9. **Saatin teste verilmesi:** belge üreten iki yol (Send · proforma) "şimdi"yi tek küçük saat yardımcısından alır; test o yardımcıya an verir (sistem saatine bağlı test yok).
+>      Ürün davranışı değişmez: yardımcı varsayılan olarak gerçek saati döndürür; an yalnız süreç içinden (test) kurulabilir — ortam değişkeni ya da uç YOK.
+>   10. **Staging:** ofis satırlarının saat dilimi DOLDURULMAZ. Ölçülen sonuç: ülke adımı korunduğu için staging'deki Turkey ofisi ÜLKEDEN çözülür (TR → Europe/Istanbul) — staging'de
+>       belgenin günü ülke adımından gelir; kurum varsayılanı yolu staging'de OFİSSİZ kullanıcının gününde (hak) ve yerel testte (ülkesi listede olmayan ofis) görülür.
+> - **Ne yapıldı:**
+>   - **Ayar (migration 103 — yalnız şema, satır yazmaz):** kurum varsayılan saat dilimi; boş = Europe/Istanbul. Yeri Admin › Organization › Sales settings › "Office day"
+>     (ofis saat dilimi / hafta sonu satırlarının üstünde); her ofisin yanında saat diliminin NEREDEN geldiği yazar (kendi · ülkesinden · kurum varsayılanı). Uç:
+>     `PUT /api/sales-campaigns/settings/timezone` (sayfanın bugünkü yetkisi; geçersiz ad 400; denetim kaydı).
+>   - **TEK yardımcı — `utils/officeDay.js`:** ofisin saat dilimi → ofis ülkesinin saat dilimi → kurum varsayılanı → Europe/Istanbul. Kampanya günü (hak sıfırlama · hafta sonu)
+>     artık aynı yardımcıyı soruyor: son basamak UTC DEĞİL kurum varsayılanı; ofissiz kullanıcı kurumun gününde.
+>   - **Belge günü:** Application Form "Date" = gönderim anının teklifin OFİSİNDEKİ günü (taslak ön izlemesinde o anın ofis günü) · "Valid until" varsayılanının "bugün"ü ve
+>     "+30 gün"ü ofisin günü · proforma "Date" = üretim anının ofisteki günü (teklifsiz kontratta kontratın ofisi; ofis yoksa kurum varsayılanı). Belge üreten yollar "şimdi"yi tek
+>     saat yardımcısından (`utils/clock.js`) alır — Send artık gönderim anını o saatten yazar.
+>   - **DEĞİŞMEYENLER (bilerek):** donmuş belgelerin baytları · ekranlardaki "UTC" etiketli saatler · belgenin üretim damgası (UTC) · proforma "Due date" (verilen / plan kaleminin
+>     tarihi) · kontrat tarihi · ödeme koşulu standart kuralının "bugün"ü (PLN-02'nin parçası).
+> - **Commit:** LEENA `eliza-next` `aeba7b4`. ell-docs: bu kayıt (+ ADR-023 maddesi).
+> - **Ölçülenler:**
+>   - **KABUL testi (saat teste VERİLİR; sistem saatine bağlı test yok):** an = 28 Kas 2026 23:05 UTC → **Europe/Istanbul ofisinde belge "29 Nov 2026"** (ön izleme · donmuş Application
+>     Form · proforma) · ofisin kendi saat dilimi America/New_York iken aynı anda "28 Nov 2026" · saat dilimi boş ofiste ülke adımı (Turkey → 29 Kas) · ofissiz kayıtta kurum
+>     varsayılanı (ayarsız Europe/Istanbul → 29 Kas; ayar America/New_York → 28 Kas) · gün dönümü: 20:59:59 UTC → 28 Kas, 21:00:00 UTC → 29 Kas · "Valid until" varsayılanı ofisin
+>     bugününden 30 gün (29 Ara / New York ofisinde 28 Ara) · saat dilimi sonradan değişince donmuş Application Form ve proformanın baytları AYNI.
+>   - **Test:** yeni suite `test_kq_p6b.js` **26 / 26** (D yardımcı 5 · S ayar 3 · C kampanya günü 2 · Q teklif belgeleri 6 · F proforma 6 · U sayfa / kaynak taraması 3 · B TABAN; port
+>     46185). Tam zincir (PG 14, taze kurulum): **102 suite · 1987 / 1987** (önceki parça 101 · 1961). Hükümle değişen eski test beklentisi: **YOK**. İlk tam koşu 102 · 1981 idi: iki "göç öncesi şema" suite'i çöktü — ayar tablosu olmayan (077 öncesi) veritabanında kurum saat dilimi okunuyordu; okuma tablo
+>     yoksa varsayılana düşecek şekilde düzeltildi, itmeden ÖNCE tam zincir yeniden koştu (yeşil). O iki suite'in beklentisi DEĞİŞMEDİ.
+>   - **Staging (yayında `aeba7b4`; 30 Kas 13:59 +03):** migration 103 — dry-run → apply → ikinci apply "Nothing to apply" (kayıt 104 → **105**). Ayar hiç yazılmamışken: varsayılan Europe/Istanbul; beş ofisin
+>     hepsi saat dilimini ÜLKESİNDEN alıyor (ofis satırlarında saat dilimi 0 — dokunulmadı). **Kurum varsayılanı yolu:** ofissiz bir araç hesabının günü Europe/Istanbul gününde; Owner
+>     ayarı Pacific/Kiritimati (UTC+14) yaptı → aynı hesabın günü bir sonraki takvim gününe geçti (UTC'de hâlâ 30 Kas) · Turkey ofisindeki SAMPLE satışçının günü DEĞİŞMEDİ (ülke adımı)
+>     · geçersiz ad 400 · satışçı değiştiremedi (409) · ayar yeniden BOŞALTILDI (varsayılanda; denetim kaydı 2). **Belgeler:** bu parçadan önce gönderilmiş QTR-200032'nin donmuş
+>     Application Form'u bayt bayt AYNI ve hâlâ "28 Nov 2026" · bir taslağın ön izlemesi ofisin bugünüyle tarihli. Ekran turu (Sales settings; 1280 · 1440 × A · B2 + 390 px):
+>     5 durum · temiz olmayan 0.
+>   - **EŞİTLİK (staging, P6b sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 105 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P6b):** 52 uç ölçüldü. Ortancası VE en küçüğü iki katına çıkan uç: **1** — kontrat sayfası 12 (11) → 26 (23); aynı uç
+>     9 koşuyla iki kez yeniden ölçüldü: **10 (9)** ve **10 (9)** → ölçüm gürültüsü, kural TETİKLENMEDİ (bu parça o uca dokunmuyor). Bu parçanın dokunduğu uçlar: taslak ön
+>     izlemesi 21 (20) → 23 (21) · donmuş belge 9 (8) → 9 (8) · proforma listesi (teklif) 16 (14) → 15 (13) · (kontrat) 17 (15) → 17 (15) · hak 4 (4) → 4 (4) · Sales settings 5 (4) → 5 (4)
+>     · teklif 10 (9) → 8 (7) · Sales home 11 (10) → 10 (9). Büyük uçlar: teklifin ürün listesi 984 (972) → 1.101 (870) · Commissions 464 (275) → 391 (272) · teklif listesi 16 (14) →
+>     39 (12) (iki kipli — 1. aşamadan bilinen açık nokta).
+> - **HÜKMÜN SÖZÜNDEN AYRILAN OKUMA (ayrıca — Sentez kapanışta geri alabilir; tek yardımcıda tek satır):** hüküm "ofis saat dilimi boşsa kurum varsayılanı" diyor; uygulanan sıra
+>   **ofis → ofis ÜLKESİ → kurum varsayılanı** (ülke adımı korundu — okuma kararı 2). Sonucu: staging'de saat dilimi boş olan Turkey ofisi ülkeden çözülüyor (Europe/Istanbul);
+>   kurum varsayılanı yalnız ülkesi listede olmayan ofiste ve ofissiz kayıtta devreye giriyor.
+> - **Gözlem (kod yok):** (1) ödeme koşulu standart kuralının "bugün"ü (7 gün eşiği) hâlâ UTC — hükmün saydıkları arasında değil, PLN-02'nin parçası; gün dönümünde gönderilen
+>   teklifte belge günü ile bir gün ayrışabilir. (2) Kontrat tarihi ekrandaki "Signed on" alanından gelir (varsayılanı tarayıcının günü); uç gün taşımadan çağrılırsa veritabanının
+>   (UTC) günü yazılır — ekran yolunda ayrışma yok.
+> - **ADR-023:** 2. aşama bloğuna P6b maddesi (migration 103 · kurum saat dilimi ayarı canlıda gözden geçirilir · ofis saat dilimleri Suer'in görevi · kesimden sonra gönderilen
+>   her belgenin günü ofisin günüdür).
+> - **SAPMA:** bu kayıt commit'ten ~80 dakika sonra yazıldı (ölçümler arka planda koşarken P6c'nin kodu çalışma ağacında başlatıldı — commit'lenmedi); kural "aynı turda"dır.
+>   Okuma kararları koddan ÖNCE yazıldı (13:44).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de ofis saat dilimli belge günü (ofis satırlarına dokunulmaz — hüküm; ofis saat dilimli durum yerel testte)
+>   · staging'in saati kurulamaz → gün dönümü davranışı staging'de gözlenemez (yerel testte, saat verilerek) · yaz saati geçiş anları (kullanılan saat dilimi verisi çalışma
+>   ortamınınkidir; ayrıca sınanmadı).
+> - **Bilinçle yapılmayanlar:** ofis satırlarına saat dilimi yazmak · kontrat tarihini değiştirmek · ödeme koşulu kuralının "bugün"ünü değiştirmek · ekranlardaki UTC saatlerini
+>   çevirmek · ülke → saat dilimi listesini genişletmek.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

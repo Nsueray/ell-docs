@@ -300,3 +300,11 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > **DİLİM KATALOG+QUOTE · 2. AŞAMA (30 Kas →; Sentez 30 Kas 12:40) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
 > - **Güvenlik (GUV-09 — ayrıntı YALNIZ LEENA özel deposunda `docs/security/`):** **#6 staging'de KAPALI (30 Kas)**, canlıda kesimle kapanır — ayar gerekmez; kesim sonrası
 >   doğrulama adımı `docs/security/`'de. (1. aşama bloğundaki "#6 — AÇIK" sözünün güncel hali budur.)
+> - **P6a — kullanıcının iş alanları (30 Kas):** migration 102 kesimde koşar (yalnız şema: bağlı yönetici · dil · unvan · telefon · imza; bağlı yönetici kuralları veritabanında).
+>   **Canlıda Owner girer:** bağlı yönetici atamaları (Teambox'ın kimi göreceğini bu belirler) · unvan / telefon / dil · kişi başı günlük e-posta hakları · satış takımları (takım,
+>   bağlı temsilci kaydının alanıdır — kullanıcıya temsilci kaydı bağlanmadan takım yazılamaz). Atama yapılmadan hiçbir kullanıcının takımı yoktur (herkes yalnız kendini görür).
+>   Belgedeki "Your contact" telefonu kullanıcı kaydındaki telefondur — girilmeden o parça basılmaz. Staging'deki SAMPLE atamalar canlıda OLMAYACAK.
+> - **P6b — kurum saat dilimi + belge günü (30 Kas):** migration 103 kesimde koşar (yalnız şema: tek ayar alanı; satır yazmaz). **Kesimden sonra gönderilen her Application Form'un ve
+>   üretilen her proformanın tarihi, teklifin OFİSİNİN günüdür** (sunucunun günü değil); kesimden önce donmuş belgeler değişmez. Sıra: ofisin saat dilimi → ofis ülkesinin saat
+>   dilimi → kurum varsayılanı (ayar; boş = Europe/Istanbul). **Canlıda gözden geçirilir:** kurum varsayılan saat dilimi (Admin › Sales settings) · altı ofisin saat dilimi (Suer'in
+>   görevi; boş kalan ofis ülkesinden çözülür). Kampanya günü (hak sıfırlama · hafta sonu) aynı kuralı kullanır: ofissiz kullanıcı artık UTC'de değil kurumun gününde.
