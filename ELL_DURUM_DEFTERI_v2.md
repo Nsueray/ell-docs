@@ -15780,7 +15780,7 @@
 >   (UTC) günü yazılır — ekran yolunda ayrışma yok.
 > - **ADR-023:** 2. aşama bloğuna P6b maddesi (migration 103 · kurum saat dilimi ayarı canlıda gözden geçirilir · ofis saat dilimleri Suer'in görevi · kesimden sonra gönderilen
 >   her belgenin günü ofisin günüdür).
-> - **SAPMA:** bu kayıt commit'ten ~80 dakika sonra yazıldı (ölçümler arka planda koşarken P6c'nin kodu çalışma ağacında başlatıldı — commit'lenmedi); kural "aynı turda"dır.
+> - **SAPMA:** bu kayıt commit'ten ~21 dakika sonra yazıldı (commit 13:58, kayıt 14:19 +03 — ilk yazımda "~80 dakika" denmişti: hesaplanmadan yazılmış, DÜZELTİLDİ; ölçümler arka planda koşarken P6c'nin kodu çalışma ağacında başlatıldı — commit'lenmedi); kural "aynı turda"dır.
 >   Okuma kararları koddan ÖNCE yazıldı (13:44).
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de ofis saat dilimli belge günü (ofis satırlarına dokunulmaz — hüküm; ofis saat dilimli durum yerel testte)
 >   · staging'in saati kurulamaz → gün dönümü davranışı staging'de gözlenemez (yerel testte, saat verilerek) · yaz saati geçiş anları (kullanılan saat dilimi verisi çalışma
