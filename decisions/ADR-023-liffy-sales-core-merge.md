@@ -321,3 +321,8 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   Bulletin d’inscription / Başvuru Formu …"; Owner'ın canlıda değiştirdiği konuya dokunmaz; eski sürüm durur). **Kesimde gözden geçirilir:** fuarların "satışa açık" işareti —
 >   New campaign ve Imports "For expo" seçicileri yalnız satışa açık VE bitmemiş fuarları gösterir; işaretli fuar yoksa seçici BOŞ kalır. İç kullanıcının Sales menüsünde
 >   "Companies" girişi yoktur (firma listesi Data › Companies sekmesi); dış kullanıcıda giriş durur.
+> - **P6f — kota (30 Kas):** migration 106 kesimde koşar (yalnız şema: üç ayar alanı + frenli kampanya işareti + bir indeks; satır yazmaz — ayarlar boş kalır ve varsayılan okunur:
+>   günlük tavan 10.000 · fren %5 · en az 20 gönderim). **Canlıda Owner gözden geçirir:** üç ayar (Admin › Sales settings). **Kesimde dikkat — yayın geçişi:** yeni kod canlıya
+>   çıktıktan sonra kapanmakta olan ESKİ örnek bir zamanlayıcı adımı daha atabilir (staging'de ölçüldü: ~70 sn sonra, eski kodla — tavansız). Kampanya gönderen süreç canlıda ayrı
+>   bir süreçse (e-posta işçisi) o da yeni kodla yeniden başlatılmadan tavan / fren İŞLEMEZ → kesim sırası: (1) iki süreç de yeni kodda, (2) migration 106, (3) eski örnekler
+>   kapandıktan sonra kampanyalar başlatılır. Frenle duran kampanyayı yalnız Owner açar.

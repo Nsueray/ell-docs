@@ -16064,6 +16064,86 @@
 > - **Bilinçle yapılmayanlar:** seçici kuralını sunucuda zorlamak · Data'nın "For expo" seçicisini değiştirmek · firma listesi sayfasını kaldırmak ya da Data'ya gömmek · dış
 >   oturumun menüsünü değiştirmek · altın e-posta dosyasını yeniden üretmek · arşivli şablonların konusunu değiştirmek · hatırlatma e-postası yazmak.
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6f: KOTA — kurum günlük tavanı (varsayılan 10.000; dolunca kampanyalar ertesi güne bekler) · geri dönüş freni (%5'i aşan kampanya kendiliğinden durur, Owner açar) · üç ayar, migration 106
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — C.2] + [defter:2026-11-30 SENTEZ 30 Kas 12:40 — C · P6] + Orchestrator U3 "P6f" + [defter:2026-11-30 §0-b — 0.20 ölçümü].
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 17:48 +03, saat `date` ile okundu; P6f kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Kişi başı hak DEĞİŞMEZ:** varsayılan 500; kişi bazında değer P6a'daki TEK saklama yerinde (Users sayfası / Sales settings). Bu parça ona dokunmaz.
+>   2. **Kurum günlük tavanı — AYAR** (migration 106; boş = **10.000**; 1 – 1.000.000): Admin › Organization › Sales settings (varsayılan hakkın yanında; sayfanın bugünkü yetkisi).
+>   3. **Tavanın "günü" = kurum varsayılan saat diliminin günü** (P6b'nin yardımcısı). **Saydığı şey** kişi başı hakkın saydığıyla AYNI: giden kampanya e-postaları (aynı kayıt —
+>      yeni sayaç tanımı açılmadı), kurumun tamamında, gönderim ANI kurumun o gününe düşenler. (Kişi başı hak kullanıcının OFİS gününe göre sayar; iki "gün" saat dilimiyle
+>      ayrışabilir — her sayaç kendi gününü kullanır.)
+>   4. **Tavana gelince:** hata yok, satır yok; o kurum gününde başka kampanya e-postası çıkmaz, sırası gelenler sırada KALIR ve ertesi kurum gününde aynı kurallı sırayla çıkar.
+>      **Durum satırı "waiting: daily ceiling":** Campaigns (liste + kampanya sayfası), Home ve Review'ın bugün gösterdiği hak satırında; hak yanıtı kurum sayacını da taşır.
+>      Review'daki "ilk e-posta kaç iş günü" tahmini DEĞİŞMEZ (hüküm saymıyor).
+>   5. **Yarış:** kurum tavanını aynı anda tek bir zamanlayıcı adımı sayar (kullanıcının adımı içinde kuruma ait kilit) — paralel adımlar tavanı aşamaz (test).
+>   6. **Geri dönüş freni YAZILIR** (0.20: kalıcı geri dönüş olayı ileti kimliğini taşıyor, kampanya gönderimi de aynı ileti kimliğini → olay kampanyaya bağlanıyor). Kampanyanın
+>      "günü" = gönderimlerinin sayıldığı gün (sahibinin ofis günü). **Oran = kampanyanın BUGÜNKÜ gönderimlerinden kalıcı geri dönenler ÷ bugünkü gönderimleri.** Zamanlayıcı her
+>      adımda, o kullanıcı için göndermeden ÖNCE bakar. Oran eşiği AŞARSA ("aşınca" — eşit değil) ve gönderim sayısı en az sayıya ulaşmışsa kampanya kendiliğinden DURUR:
+>      durum "paused" + neden "bounce brake" (o andaki sayılar denetim kaydında). Yalnız KALICI geri dönüş sayılır (bugün kaydedilen tek geri dönüş türü — ölçüldü).
+>   7. **Eşik ve en az gönderim — AYAR** (migration 106): eşik varsayılan **%5** (1 – 100, tam sayı); **en az gönderim varsayılan 20** (1 – 10.000). Gerekçe: 20 gönderimde TEK geri
+>      dönüş tam %5'tir (aşmaz) — fren en az iki geri dönüş ister; 20'nin altında tek geri dönüş bir kampanyayı durdururdu (19'da 1 = %5,3).
+>   8. **Kim açar: YALNIZ Owner** (hükmün sözü "Owner açar"): kampanyanın sahibi neden durduğunu GÖRÜR, açamaz (409); Owner'ın açma yolu P6d'deki yoldur (kampanya sayfasındaki
+>      Resume). **Owner açtıktan sonra oran O ANDAN itibaren sayılır** — açmadan önceki gönderimler aynı gün freni yeniden tetiklemez; açıştan sonra eşik yeniden aşılırsa yeniden durur.
+>   9. Sahibinin elle duraklatması bugünkü gibidir (sahibi açar). Stop değişmez. Hafta sonu kuralı değişmez. Fren duran / duraklamış / bitmiş kampanyaya bakmaz.
+>   10. **106 uygulanmadan önce:** tavan da fren de YOK — kod bugünkü gibi çalışır (önce yayın, sonra migration).
+>   11. **Süre:** hak yanıtı BİR sayım kazanır (gönderim anına göre — 106 o sütuna indeks koyar); frenin sayımı yalnız zamanlayıcı adımında, çalışan kampanya başına bir sorgu.
+> - **Ne yapıldı:**
+>   - **Üç AYAR (migration 106 — yalnız şema; kodda sabit yok, varsayılanların tek yeri var):** kurum günlük tavanı (boş = 10.000) · fren eşiği (boş = %5) · frenin bakmaya
+>     başladığı en az gönderim (boş = 20). Ekran: Admin › Organization › Sales settings ("Organization — daily ceiling and bounce brake"; bugünkü kullanım da orada). Kişi başı hak
+>     (500 · kişi bazında) DEĞİŞMEDİ.
+>   - **Kurum tavanı:** zamanlayıcı kurumun o günkü kampanya e-postalarını sayar (kişi başı hakkın saydığı aynı kayıt; kurumun günü = kurum varsayılan saat diliminin günü).
+>     Tavana gelince o gün başka kampanya e-postası çıkmaz; sırası gelenler sırada kalır (kimse durdurulmaz, hata yok) ve ertesi kurum gününde kurallı sırayla çıkar. Hak satırı
+>     "waiting: daily ceiling" der (Campaigns · kampanya sayfası · Home). Paralel zamanlayıcı adımları tavanı birlikte aşamaz (kuruma ait kilit).
+>   - **Geri dönüş freni:** zamanlayıcı her adımda, göndermeden önce, kullanıcının çalışan her kampanyası için bugünkü gönderimlerine ve onlardan kalıcı geri dönenlere bakar
+>     (geri dönüş olayı iletiyi adlandırır → kampanya gönderimine bağlanır). En az gönderime ulaşılmış ve oran eşiği AŞMIŞSA kampanya kendiliğinden durur ("paused · bounce brake";
+>     o andaki sayılar denetim kaydında). **Yalnız Owner açar** (sahibi nedenini ve sayıları görür, açamaz — 409); açıştan sonra oran o andan itibaren sayılır.
+>   - Elle duraklatma · Stop · hafta sonu kuralı · kişi başı hak sayımı değişmedi.
+> - **Commit:** LEENA `eliza-next` `a4c4483` + `1e75c68` (hak yanıtının sorgu sayısını indiren düzeltme — aşağıda SÜRE). ell-docs: bu kayıt (+ ADR-023 maddesi).
+> - **Ölçülenler:**
+>   - **Test (saat teste VERİLİR — sistem saatine bağlı test yok):** yeni suite `test_kq_p6f.js` **20 / 20** (S ayarlar 1 · C tavan 7 · K fren 9 · U sayfa / kaynak 2 · B TABAN; port 46189).
+>     **Tavan:** tavan 6 iken iki satışçının beşer ilk e-postasından 6'sı çıktı, 4'ü BEKLEDİ (durdurulan 0, hata 0; ikinci adım 0) · kurumun gece yarısından bir dakika önce 0, bir
+>     dakika sonra bekleyen 4 çıktı (ertesi günün sayımına) · kurum saat dilimi değişince "gün" onunla değişiyor · aynı anda üç adım, 12 gönderim sırada, tavan 7 → tam 7 çıktı ·
+>     Mail'den tek kişiye yazılan e-posta sayılmıyor · ayar boşaltılınca bekleyenler sonraki adımda çıktı. **Fren:** 25 gönderimde 1 geri dönüş (%4) · 10 gönderimde 3 (%30 ama en
+>     az 20'nin altında) · 20 gönderimde 1 (tam %5 — aşmıyor) → üçü de ÇALIŞMAYA DEVAM; 25'te 2 (%8) → DURDU (neden + sayılar kayıtta; aynı kullanıcının öteki kampanyası sürdü) ·
+>     sahibi açamadı (409), başka satışçı için kampanya "yok", Owner açtı → aynı gün yeniden durmadı ve dört gün sonra ikinci e-posta geri dönmeyen 23 kişiye çıktı · açıştan sonra
+>     yeni aşım (23'te 2) yeniden durdurdu · elle duraklatmayı sahibi açtı · eşik %10 / en az 5 yapılınca 10'da 1 sürdürdü, 2 durdurdu · frenli kampanyayı sahibi Stop edebildi.
+>     Tam zincir (PG 14, taze kurulum): **106 suite · 2079 / 2079** (önceki parça 105 · 2059). Hükümle değişen eski test beklentisi: **YOK**.
+>   - **Staging (yayında `1e75c68`):** **106'dan ÖNCE** (yayın 18:01:29, migration 18:01:52 +03 — arada ölçüldü): hak yanıtı, ayar yanıtı, kampanya listesi / sayfası ve Home
+>     200 döndü (tavan alanı boş); ayarı yazma denemesi 503 → okuma kararı 10 gözlendi. **Migration 106:** dry-run → apply → ikinci apply "Nothing to apply" (kayıt 107 → **108**).
+>     Ayarlar varsayılanda (10.000 · %5 · 20); geçersiz değerler 400, satışçı 409. **Tavan uçtan uca (SAMPLE kampanya, üç SAMPLE kişi, echo — gerçek gönderim YOK):** tavan "bugünkü
+>     sayı + 1" yapıldı → kampanyanın 3 e-postasından **1'i çıktı, 2'si bekledi**; hak yanıtı "waiting: daily ceiling" (kişinin kendi hakkı duruyor); kampanya "running" kaldı;
+>     tavan boşaltılınca kalan 2 e-posta sonraki zamanlayıcı adımında çıktı, kampanya bitti. Ayarlar yeniden varsayılanda; frenle durmuş kampanya 0. Ekran turu (Sales settings ·
+>     Campaigns · kampanya sayfası · Home; Owner + satışçı; 1280 · 1440 × A · B2 + 390 px): **30 durum · temiz olmayan 0**.
+>   - **🔶 Staging'de İLK denemede tavan AŞILDI — neden bulundu, kod değil yayın geçişi:** ilk denemede tavan 1 iken SAMPLE kampanyanın üç e-postası birden çıktı (hepsi echo).
+>     Gönderim anı (15:02:39 UTC) yeni yayının zamanlayıcı ritmine değil, ÖNCEKİ yayının ritmine tam oturuyor (önceki yayın 14:26:40'ta açılmıştı: + 18 × 120 sn); ikinci denemenin
+>     gönderimleri (15:05:25 · 15:07:25) yeni yayının ritminde. Yani yeni yayın canlıya çıktıktan ~70 sn sonra, kapanmakta olan ESKİ örnek bir adım daha attı — eski kodla
+>     (tavansız). İkinci denemede (eski örnek gittikten sonra) tavan tuttu. Sonuç: **bir yayın geçişinde eski örneğin zamanlayıcısı bir adım daha atabilir** → kesim maddesi.
+>   - **EŞİTLİK (staging, P6f sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 108 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P6f):** 52 uç. Ortancası VE en küçüğü iki katına çıkan uç: **2** — proforma listesi
+>     16 (14) → 190 (94) ve Owner'ın eski "All sent" adresi 74 (42) → 214 (182); ikisine de bu parça dokunmuyor. 9 koşuyla ikişer kez yeniden ölçüldü: proforma listesi **26 (16) ·
+>     24 (16)** · "All sent" 104 (53) · 119 (42) (liste bu oturumda 43 → 49 satıra büyüdü; satır başı kapsam sorgusu — P6d Gözlem 2) → kural TETİKLENMEDİ. **Bu parçanın kendi
+>     uçları:** ilk yayında (`a4c4483`) hak yanıtı üç sorgu kazanmıştı — Home 11 (10) → 17 (15), ayar yanıtı 5 (4) → 13 (10); iki ayar okuması var olan kullanıcı sorgusuna katıldı
+>     (`1e75c68`), geriye TEK sayım kaldı. Sonrası (9 koşu × 2): Home **20 (11) · 12 (10)** · hak 6 (5) · 6 (5) (taban 4 (4)) · kampanya seçenekleri 9 (8) · 14 (8) (taban 43 (7)) ·
+>     ayar yanıtı 8 (7) · 8 (7) (taban 5 (4) — yönetim sayfası) · kampanya listesi 4 (4) · 5 (4).
+> - **ADR-023:** 2. aşama bloğuna P6f maddesi (migration 106 · üç ayar canlıda gözden geçirilir · yayın geçişinde eski örneğin zamanlayıcı adımı · canlıda zamanlayıcı ayrı
+>   süreçteyse onun da yeni kodla yeniden başlatılması).
+> - **SAPMA:** (1) **Staging'de bir ayarı yanlışlıkla değiştirdim:** kanıt betiğinin "migration'dan önce" kipini (içinde 503 bekleyen bir yazma denemesi var) migration'dan SONRA
+>   yeniden koşturdum; yazma bu kez başarılı oldu ve kurum tavanı 15:29:35–15:29:54 UTC arasında (19 saniye) 5 kaldı. Aynı dakikada uygulama ucundan boşaltıldı (doğrulandı:
+>   üç ayar boş, denetim kaydında iki satır); betiğe "sütun varsa yazma" koruması eklendi. O 19 saniyede zamanlayıcı adımı attıysa yalnız bekletme olurdu (silme / durdurma yok).
+>   (2) Yeni suite'in ilk koşusu 8 kırmızıydı: 1'i KOD (frenin açılış anı sistem saatinden alınıyordu — teste verilemiyordu; tek saat yardımcısına bağlandı), 7'si testin kendi
+>   kurulumu (önceki kampanyaların takip adımları sonraki sayımlara karışıyordu · sökme sırası). Commit'ten önce düzeltildi. (3) Parça iki commit: ilk itmeden SONRA süre ölçümü
+>   hak yanıtının üç sorgu kazandığını gösterdi; kural tetiklenmediği halde Home'un her açılışına binen maliyet olduğu için tek sayıma indirildi (tam zincir o itmeden önce de
+>   yeşil).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · **fren staging'de GÖZLENEMEDİ** — kalıcı geri dönüş olayı sağlayıcının imzalı bildirimiyle gelir; staging'de o
+>   bildirimi üretecek yol yok (yerel testte olay doğrudan yazılarak sınandı; olayın bildirimden yazılması 1. aşamanın testlerinde) · tavanın 10.000'lik gerçek hacimde davranışı
+>   (yerel testte küçük sayılarla; sayım indeksli — hacim ölçümü yapılmadı) · iki örneğin AYNI kodla aynı anda adım atması staging'de (yerel testte üç paralel adım) · yaz saati
+>   geçiş gününde kurum gününün dönüşü.
+> - **Bilinçle yapılmayanlar:** kişi başı hakkı değiştirmek · tavanı kullanıcı / ofis bazında bölmek · yumuşak geri dönüşleri saymak (kaydedilmiyor) · frenli kampanyayı sahibinin
+>   açabilmesi · frenin Review'da tahmini · tavan dolunca bildirim e-postası · "ilk e-posta kaç iş günü" tahminine tavanı katmak · yayın geçişinde eski örneğin adımını kodla
+>   engellemek (platform davranışı — kesim maddesi).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
