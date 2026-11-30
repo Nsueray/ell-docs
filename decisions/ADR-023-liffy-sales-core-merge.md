@@ -340,3 +340,25 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   adıyla söyler (o zaman ad ölçülüp düzeltilir, tahmin edilmez); (2) alıcılar yalnız göçün eklediği kontratlara ve dokunulmamış listeye yazılır — "to"suz kalan kontratları
 >   proje ekibi tamamlar; (3) kişi (lead) göçü yazılırken hazır iki kural çağrılır (aynı e-posta = tek kişi, en eski kalır · üç opt-out sınıfı → iki sebep); bir Zoho kaydının
 >   hangi sınıfa girdiği provada alanlar ölçülerek belirlenir. Zoho'nun "puan düzelince işaret kalkar" davranışı taşınmaz.
+>
+> **DİLİM KATALOG+QUOTE · 2. AŞAMA KAPANIŞI (30 Kas) — YALNIZ KAYIT olan kesim maddeleri (kod bu dilimde yok; canlıda hiçbir şey ölçülmedi — YON-23):**
+> - **Zoho açık teklifleri (Sentez 30 Kas 12:40 — kendi sözüyle, AYNEN):** "ZOHO AÇIK TEKLİFLERİ (0.10 sonrası Sentez kararı — kesim listesine, kod kesim diliminde):
+>   Signed · Converted · Invoice → taşınmaz (kontratları zaten var; kontrat kaydına "Zoho quote no" notu) · Lost → taşınmaz · Draft · Quote Delivered · Waiting Signature:
+>   son değişikliği 2026 olanlar (321 + 8 + 24 = 353) ELIZA'ya TASLAK olarak (sahibi · fuar · firma · kişi · kalemler · Zoho aşaması not olarak; belge yok — satışçı
+>   ELIZA'dan yeniden gönderir); 2025 ve öncesi taşınmaz (Zoho dışa aktarımı arşiv). Suer'in vetosu açık." Kod kesim diliminde.
+> - **Kesim listesi — Zoho Keşif §4.3 (Sentez 28 Kas 10:05 C.5, AYNEN; kapanışta ölçüldü: bu belgede yoktu):** "C.5 Kesim listesine (ADR-023) — Keşif §4.3 aynen:
+>   opt-out 40.121 (C.1-9) ilk iş · Transferred Out/In çiftleri · "Comission Paid" ↔ Expenses çift kayıt ölçümü · eski ekstra ekipman → ana kontrat bağı · Purchase Orders
+>   25 gider kaydı · Products/Expenses/Revenues/Contracts delta (S9) · Companies tipe dağıtım (Unknown 462 kontratlı → customer; kontratsız 2.738 + boş 858 → unknown +
+>   temizlik listesi) · Bodies/Expos alınmaz, 1.541 lead'in kaynak notuna düz yazı · Revenues "Advance from Head Office" (8) → iç aktarım · Expos durumu taşınmaz
+>   (tarihten türer; Cancelled → cancelled), "Plus Design" ×3 + tarihsiz 22 → fuar-dışı işareti · webhook kapatma İKİ yerde (CRM "Nigeria Visitors V3 API" hedef IP:3000 —
+>   hangi sunucu CC ölçer; Zoho Forms webhook'ları) · Data Status DB sayımı · Check-in / Price Books DB sayımı · aktif 30 temsilciden kullanıcı olacakların listesi (Suer;
+>   ELIZA'da koltuk ücreti yok — Zoho'daki Sales Agent modülü ücret kaçışıydı, Suer 28 Kas; YET-13 dış kullanıcı modeli hazır)."
+> - **Kesim tohumu (Sentez 28 Kas 10:05 C.1-7, AYNEN; kapanışta ölçüldü: bu belgede yoktu):** "7 Kesim tohumu: son 30 günde web formundan gelip cevap almamış talepler
+>   "Awaiting reply"ye (kesim listesi maddesi)."
+> - **Bu aşamanın doğurdukları nerede:** kurum saat dilimi ayarı ve ofis saat dilimleri → P6b maddesi · tüzel kişi logo görselleri ve Zoho firma adres / telefon göçü →
+>   P6c maddesi · kullanıcı alanları ve bağlı yönetici atamaları → P6a · P6d maddeleri · gönderim için doğrulanacak alan adları → P6g maddesi (adlar raporda) · kurum
+>   günlük tavanı ve fren eşiği → P6f maddesi · GUV #6'nın canlı kapanışı → bu bloğun ilk maddesi · göçte alıcılar, kişi kuralları, firma türü varsayılanı, teşekkür
+>   konusu → P7 maddesi.
+> - **Kesim sırası için migration listesi (2. aşama):** 102 (kullanıcı alanları) · 103 (kurum saat dilimi) · 104 (firma adresi / telefonu · logo) · 105 (teklif
+>   e-postası konusu — VERİ) · 106 (tavan · fren) · 107 (gönderen adresleri) · 108 (firma türü) · 109 (teşekkür konusu — VERİ). Hepsi yalnız göç koşucusuyla; 105 ve 109
+>   dışında hiçbiri satır yazmaz.

@@ -176,6 +176,11 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
 - **PLN-09** (eski K7) — Nakit öngörü raporunda plan satırı EUR'ya kontratın KENDİ kilitli kuruyla çevrilir (`amount × contracts.exchange_rate`); yeni/bugünkü kur kullanılmaz, plana kolon eklenmez. PLN-04'ün rapor-tarafı tamamlayıcısı. [defter:2026-07-30 PS3-B CANLIDA]
 - **PLN-10** (eski K8) — Tahsilat düşümü SATIR seviyesindedir: `Σ payments.amount_eur` (NET, reversal dahil, status filtresi yok) aktif satırlara `due_date ASC`, eşitlikte `item_no ASC` teleskopuyla düşülür (MOT `effective_pay` formülü, ikinci formül yazılmaz); `remaining` < 0 olmaz, fazla tahsilat ayrı sütunda. ⚠️ Hangi taksitin kapandığı KAYITLI DEĞİL (TAH-04) → ay dağılımı VARSAYIMDIR, toplam kalan doğrudur. PLN-06'nın satır-seviyesi genişletmesi. [defter:2026-07-30 PS3-B CANLIDA]
 - **PLN-11** (eski K14) — Plan satırı "vadesi geçmiş" sayılır: `due_date < bugün AND remaining > 0`. Satır bayrağı + ofis-içi alt toplam olarak gösterilir (ayrı üst grup DEĞİL); `remaining = 0` geçmiş satır overdue değildir ama gizlenmez. [defter:2026-07-30 PS3-B CANLIDA]
+- **PLN-12** (Sentez 30 Kas 12:40 K6, AYNEN; ID Sentez'den) — KONTRATIN PLANI TEKLİFİN KİLİTLİ KOŞULLARINDAN: "K6 = ONAY (üçü de): (1) iç yol convert, kontratın planını
+  teklifin kilitli koşullarından kontratla aynı işlemde kurar; servis kimlikli yol değişmez; eski (koşulsuz) tekliflerde bugünkü davranış · (2) "imzada" kalemi d1 =
+  kontrat tarihi + 7 gün (PLN-02'nin d1'i; belgede "due with this application", planda 7 gün tolerans — bilinçli) · (3) Send anında standart koşul teklife yazılır ve
+  kilitlenir. Kütüğe PLN-12 olarak (üç cümle)." Uygulama: teklifin ödeme koşulları Send'de kilitlenir; iç yol convert planı aynı işlemde bu koşullardan kurar; koşulsuz
+  eski teklif ve servis kimlikli yol bugünkü davranışta. [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-28/29 DİLİM KATALOG+QUOTE P2]
 
 ### OFS — ofis
 
@@ -311,6 +316,21 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   (3 koşu ortancası, sunucu süresi). Bir ucun sunucu süresi önceki parçaya göre 2 katına çıkarsa o parçada düzeltilir, sonraya bırakılmaz. Hız kuyruğu: Expo Finance · War
   Room · ekip kaydı sayfası — SATIŞ-1 kapanışında yeniden ölçülür; dilim konusu değil." [defter:2026-11-26 SENTEZ 26 Kas 16:30: "ARALIK-2 KABUL · HÜKÜMLER · DİLİM SATIŞ-1
   KRİTERLERİ"]
+- **YON-25** (Sentez 30 Kas 12:40 B.4, AYNEN; ID Sentez'den) — TEST VE SAĞLAYICI: "B.4 YENİ KURAL (YON-25 — test ve sağlayıcı): hiçbir test gerçek e-posta sağlayıcısını
+  / dış hesabı çağıramaz; testte sağlayıcı istemcisi her zaman stub/echo; gerçek çağrı yapan test kırmızıdır (CC'nin CLAUDE.md kuralı kütüğe)." Uygulama: sağlayıcıya
+  ulaşabilen her suite anahtarı BOŞ dizgeye kurar (silmez) ve sağlayıcı paketini kayıt modülüyle değiştirir; kural LEENA CLAUDE.md test bölümünde. [defter:2026-11-30
+  SENTEZ 30 Kas 12:40]
+- **YON-26** (Sentez 30 Kas 12:40 B.5, AYNEN; ID Sentez'den) — CLAUDE.md = İNDEKS + DEĞİŞMEZLER: "B.5 YENİ KURAL (YON-26 — CLAUDE.md boyutu): CLAUDE.md = indeks +
+  değişmezler (≤ 150.000 karakter, hedef ≤ 120.000); alan kuralları docs/CLAUDE_<alan>.md dosyalarında; her prompt hangi alan dosyalarının OKUNACAĞINI açıkça yazar ("o
+  yollara dokunmadan önce oku" notu yetmez). Exhibitor Page taşıması KABUL." Uygulama: alan kuralları `docs/CLAUDE_<alan>.md` dosyalarında (bayt bayt taşıma, başta
+  sha256); CLAUDE.md'de indeks tablosu + her oturumda geçerli üç kural; her parça kendi kuralını alan dosyasına yazar. [defter:2026-11-30 SENTEZ 30 Kas 12:40]
+  [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6-00]
+- **YON-27** (Suer 30 Kas — oturum içinde, kendi sözüyle AYNEN; ID'yi CC tahsis etti) — CC OTURUM BİÇİMİ: "Ara durum mesajı yazıp turu bitirme. Her tur bitişinde bana
+  bildirim geliyor ve bitti sanıyorum. - Uzun komutları mümkünse ön planda çalıştır. Arka plana attıysan, bitene kadar AYNI turda bekle (çıktısını ön plandaki bir bekleme
+  komutuyla izle); turu kapatıp komutun seni uyandırmasını bekleme. - Beklerken yapılacak başka iş varsa onu yap; yoksa bekle. - Turu yalnız üç durumda bitir: (1) bütün
+  iş bitti ve rapor yazıldı · (2) DUR kuralı işledi · (3) GÜVENLİ DURMA. - O son mesajın İLK satırı şunlardan biri olsun: "BİTTİ — rapor yazıldı" ya da "DURDUM — <tek
+  cümle neden>". Ara durumları mesaj olarak değil NOTES_B.md'ye yaz." Uygulama: prompt'la yürüyen her CC oturumunda geçerli; ara durum notlar dosyasına.
+  [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
 
 ### AD — adlandırma / marka
 
@@ -394,6 +414,50 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   first answer · "N of M signed contracts came through a web form"." Uygulama: bütün sayılar, oranlar ve cümleler sunucuda üretilir; satışçı kendi sayısını alır,
   başkasınınkini isteyen reddedilir; yönetici karşılığı hepsini / bir kişiyi; aşama · hak · dışarıda bırakma · posta görünümleri TEK tanımdan okunur. [defter:2026-11-26
   SENTEZ 26 Kas 16:30: "ARALIK-2 KABUL · HÜKÜMLER · DİLİM SATIŞ-1 KRİTERLERİ"]
+- **SAT-11** (Suer 28 Kas — Sentez 28 Kas 10:05 C.2 + 15:30 E4, AYNEN; ID'leri SAT-11 … SAT-15 CC tahsis etti) — KOTA: "C.2 KOTA (Suer 28 Kas — S14 kapandı): kişi başı
+  varsayılan 500 KALIR; Owner kişi bazında değiştirir (1.000 / 500 / 5.000 gibi) — Users sayfasından (C.4); Sales settings'teki tablo aynı değeri okur/yazar, TEK saklama
+  yeri. YENİ: kurum günlük tavanı AYAR (varsayılan 10.000 — Suer'in hedef kapasitesi); tavana gelince kampanyalar ertesi güne sarkar (hata değil, durum satırı "waiting:
+  daily ceiling"). Geri dönüş freni (Sentez hükmü; Suer itiraz etmedi, vetosu açık): bir kampanyanın gün içi geri dönüş oranı %5'i aşınca kampanya kendiliğinden DURUR,
+  Owner açar; eşik ayar. Hafta sonu kuralı değişmez. Sağlayıcı tarafı: aylık plan sınırı (3.000.000), günlük sağlayıcı sınırı yok (SATIŞ-1 §0.6) — sistem tavanı bizim
+  ayarımızdır." · E4: "E4 → P6 Kota'ya ek: ofissiz kullanıcının günü (hak sıfırlama · hafta sonu) kurum varsayılan saat dilimiyle hesaplanır — AYAR, varsayılan
+  Europe/Istanbul (bugün Owner'da "UTC" görünüyor)." Uygulama: kişi başı günlük hak kullanıcı kaydında; kurum günlük tavanı ve geri dönüş freni AYARDIR (tavan dolunca
+  kampanyalar ertesi güne bekler; fren kampanyayı durdurur, yalnız Owner açar); ofissiz kullanıcının günü kurum varsayılan saat dilimiyle. [defter:2026-11-28 SENTEZ 28
+  Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6b] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6f]
+- **SAT-12** (Suer 28 Kas — Sentez 28 Kas 10:05 A.4 ORCH-3 · C.3 a–c + 15:30 E2 + 30 Kas 12:40, AYNEN) — INBOX / TEAMBOX: "- ORCH-3 Owner görünürlüğü: Suer 28 Kas =
+  Inbox/Teambox modeli → C.3." · "a) Kullanıcı kaydına "bağlı olduğu yönetici" (reports_to) — LEENA users'ta BUGÜN YOK (YET-03: team = own); eklenir; Owner Users
+  sayfasından atar; kendine / kendi altına / pasif kullanıcıya bağlama yasak (B33). Owner'ın yöneticisi yoktur. b) Mail: "Inbox" = yalnız kendi yazışmaları (bugünkü).
+  "Teambox" = kendisi + altındaki herkes (reports_to zinciri, özyineli), SALT OKUMA: okur; cevap yazamaz, "Replied"/"Handled" işaretleyemez (sahibinin işi); her satırda
+  sahibi yazar. Owner'ın Teambox'ı = herkes; ILT-09 "All sent" ayrı sekme olmaktan çıkar, Teambox › Sent olur (davranış aynı: salt okuma). c) Campaigns: "My campaigns" +
+  "Team campaigns" (aynı zincir, salt okuma; Pause/Stop yalnız sahibi + Owner). Data: sahip süzgecine "My team" seçeneği." · E2: "E2 → P6 Teambox'a ek: Home'da yöneticide
+  (altı olan kullanıcı + Owner) "My funnel" yanında "Team funnel"; Campaigns "Team campaigns" (ana blok C.3c). §0'a 0.13: Stats'ın kapsamı — Owner dışı kullanıcı Stats'ta
+  yalnız kendi + altındakileri mi görüyor, ölç (bugün Owner herkesinkini görüyor, doğru; satışçı için kural = Teambox zinciri)." · "- 0.13 bulgusu: Stats'ta "yönetici" =
+  Owner ya da "satış yazma: all" — Teambox gelince kural reports_to zinciri olur; "all" yetkisi olan herkesi görmeye devam eder." Uygulama: takım = bağlı yönetici zinciri
+  (özyineli); yönetici takımının yazışmalarını, gönderdiklerini ve kampanyalarını OKUR — yazma yalnız sahibinde (kampanyada durdurma sahibi + Owner); zincir dışı kayıt
+  yok sayılır; Home'da Team funnel; kapsam tek fonksiyondan. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40]
+  [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6a] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6d]
+- **SAT-13** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-2 · 3 · 6 + 15:30 TEYİT · E6, AYNEN) — WEB FORMU: SEKTÖR · KOPYA · YÖNLENDİRME · KALINTI SATIRLAR:
+  "2 Web formunda Sector isteğe bağlı seçim (sektör listesi); fuara özel formda fuarın sektörü ön dolu/gizli; Ownership sorulmaz (ülke → ofis tablosundan)." · "3 Kopya:
+  web formu e-postayla eşler, var olan kişiye yeni talep eklenir (ikinci lead yok). Göçte aynı e-postalı lead'ler birleşir (en eski kalır; kaynak + fuar ilgileri
+  birleşir)." · "6 SAT-03 tablosu: Nigeria→Nigeria · Kenya→Kenya · Morocco→Morocco · China→China · diğer→Merkez; Türkiye satırı + kişiler Suer'den (Sales settings'ten
+  kendisi girer). Zoho "Représentant" koşulu taşınmaz." · "TEYİT: web formunda Sector (isteğe bağlı) ZATEN VAR → ana blok C.1-2 / P7'de yalnız teyit, kod yok." · "E6 →
+  P7: Data'daki güvenlik denemesi kalıntı satırları ("><img…", =HYPERLINK…, =1+1) uygulama yoluyla "Do not contact · suspected bot" işaretlenir (silme yok — SAT kuralı);
+  çalışma listelerinden düşer." Uygulama: fuarın tek sektörü varsa form sormaz ve talep o sektörle yazılır; birden çoksa yalnız onlar sunulur; hiç yoksa tam liste (kural
+  sunucuda); web formu e-postayla eşler, ikinci kişi açmaz; deneme kalıntıları silinmez, "Do not contact · suspected bot" işaretlenir. [defter:2026-11-28 SENTEZ 28 Kas
+  10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+- **SAT-14** (Sentez 28 Kas 15:30 EK-1 E1 · E3 · E5 · E7 · E8 + 30 Kas 12:40, AYNEN) — FUAR SEÇİCİLERİ VE KÜÇÜKLER: "E1 → P6 (yeni madde "Fuar seçicileri"): satış
+  tarafındaki fuar seçicileri tek listeyi okur = Home'un listesi ("satışa açık" fuarlar — published_to_liffy = "satışa açık", Sentez 5 Kas notu). Bugün Imports "For expo"
+  ve New campaign "Expo" BÜTÜN fuarları listeliyor (2016–2019, "B2B Consulting", "Plus Design" ×3 dahil). Kural: New campaign → yalnız satışa açık; Imports → satışa açık
+  + "— no expo —"; geçmiş fuar teklif edilmez. Stats fuar süzgeci veriye göre kalır (kaydı olan fuarlar)." · "E3 → P6 (küçük): Sales › Companies menü girişi Data ›
+  Companies sekmesine gider; sales-customers.html kalır (bağlantılar bozulmaz)." · "E5 → P6 (küçük): Stats metni "1 replies" → tekil/çoğul doğru." · "E7 → kayıt: Sales
+  şablonlarını yalnız Owner düzenliyor (U3c'de satışçılar Sales grubunu düzenlerdi) — bilinçli erteleme (Faz 4), değişmez. E8 → kayıt: Quote sayfasındaki 4 "NOT CONNECTED
+  YET" + tüzel kişi "—" → P2 (ana blokta var) · Stats "Opened · Clicked" → CC-3 ile kalkar · Inbox boş = DNS (Suer)." · "- "Send reminder" düğmesi KALDIRILIR (hatırlatma
+  yok; Home "Quotes to chase" + Mail "Write again" karşılar)." Uygulama: New campaign ve Imports "For expo" Home'un listesini okur (satışa açık ve bitmemiş); iç
+  kullanıcıda Companies, Data'nın sekmesidir (sayfa ve bağlantılar durur); sayaçlar sözcüğüyle tek yardımcıdan; teklif sayfasında "Send reminder" yok. [defter:2026-11-28
+  SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6e]
+- **SAT-15** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-10, AYNEN) — FİRMA TÜRÜ: "10 Firma türü alanı: customer · agency · supplier · employee · association
+  · press · government · partner · sponsor · unknown — §0'da alan var mı ölçülür; yoksa eklenir; ayrı modül yok." Uygulama: firma kartında isteğe bağlı tek alan, on
+  değer; boş = seçilmemiş, okuyan yer "unknown" sayar; migration hiçbir karta değer yazmaz — var olan firmaların varsayılanı kesim listesinde. [defter:2026-11-28 SENTEZ
+  28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
 
 ### YET — yetki, kullanıcı yönetimi, denetim (yeni grup, 2026-10-22, Paket 2)
 
@@ -439,6 +503,15 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
     denetim kaydına yalnız SON 4 hanesi girer (kural bu dilimde yazıldı; yalnız hesap kayıtlarına uygulanır — tüzel kişi banka alanlarının mevcut denetim yazımı
     numarayı tam yazıyor: 🔶). Transfer · gider · ödeme değişmez olaydır, dokunulmadı. Satıcı listesi: izni (`commissions.read`) olmayan oturum isteği HİÇ atmaz;
     sunucu duvarı aynen. [defter:2026-11-24 SENTEZ 24 Kas: "KABUK-2 KABUL + 3 KARAR + TEYİTLER + DİLİM ARALIK-1" + "ARALIK-1 EK"] · 2. PARÇA
+- **YET-27** (Suer 28 Kas — Sentez 28 Kas 10:05 C.4 + 30 Kas 12:40, AYNEN; ID'yi CC tahsis etti) — KULLANICININ İŞ ALANLARI TEK SAYFADA: "C.4 USERS SAYFASI (Suer: kişi
+  ayarları tek sayfada; yetkiler sonra): §0.11'de admin-users.html'in bugünkü alanları ölçülür; bu dilimde EKLENİR: bağlı yönetici (C.3a) · dil (EN/FR/TR; şablon dili
+  varsayılanı) · unvan · ofis (yoksa) · satış takımı (S8: direktör takımı; Owner düzenler) · günlük e-posta hakkı (C.2 ile tek saklama) · bağlı temsilci kaydı +
+  varsayılan oranı (salt okuma bağ; GUV-08: oran yalnız Owner'a görünür) · kullanıcının kendi düzenleyebildikleri: dil · imza · adresleri (C.3d). Modül görme/yazma/silme
+  matrisi FAZ 4 — aynı sayfaya eklenecek şekilde yer bırakılır, şimdi YAPILMAZ. Çalışma saatleri: ofis günü yeter, kişi başı yok." · "- Users alanlarına TELEFON eklenir
+  (AF "Your contact" telefonu buradan; C.4 listesi: bağlı yönetici · dil · unvan · telefon · ofis · satış takımı · günlük hak · temsilci bağı · imza)." Uygulama: bağlı
+  yönetici · dil · unvan · telefon · ofis · satış takımı · günlük hak Admin › Users'ta; bağlı yönetici kuralları veritabanında ve sunucuda; kullanıcı kendi profilinden
+  yalnız izin verilen kendi alanlarını değiştirir. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40]
+  [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6a]
 - **YET — AÇIK (Prompt 3):** ~~EMS iç kapıları (YET-25)~~ (KAPANDI 11 Kas — YET-25) · veri-girişi freelancer şablonu (YET-25) · "Komisyonlarım" ayrı ekranı (UI kuyruğu) · ofis süzgeçli ledger özeti / nakit öngörü / komisyon raporu (Paket 5a) · klasik giriş kullanıcılarının ui2'ye geçişi (karar 3 — SEM-05 notu, ADR-023 kesim maddesi). [defter:2026-11-06 PROMPT 3 (1)+(2): YET-KAPSAM-2 + TÜZEL KİŞİLİK] · **"Komisyonlarım" YAPILDI** (UI kuyruğu Q3, `fa24645`, 11 Kas — Sales › Overview › My commissions + `GET /api/sales-agents/mine`; staging) [defter:2026-11-11 EKSİK ENVANTERİ …]
 
 ### REF — referans veri (yeni grup, 2026-11-05, Prompt 2)
@@ -506,6 +579,30 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   ortam ayarından (doğrulanmış domain · gelen alan adı); gelen uç sağlayıcının imzasıyla doğrulanır, anahtar tanımlı değilse kapalıdır; görünümler türetilir (Inbox ·
   Awaiting reply · Waiting · Starred · Sent); iletişim günlüğü (ILT-03) firma kartı olmayan KİŞİYİ de hedef alır; ekler saklanmaz (ad + boyut). [defter:2026-11-26 SENTEZ
   26 Kas 16:30: "ARALIK-2 KABUL · HÜKÜMLER · DİLİM SATIŞ-1 KRİTERLERİ"]
+- **ILT-12** (Sentez 28 Kas 10:05 D · P5, AYNEN; ID'leri ILT-12 … ILT-15 CC tahsis etti) — "QUOTE SIGNED" İÇ BİLDİRİMİ: "P5 "QUOTE SIGNED" İÇ BİLDİRİMİ: imzada e-posta
+  (in-app altyapısı varsa + in-app) Owner + Project + Finance alıcı kümesine; küme ayar satırı "Quote signed → recipients" (kullanıcı seçimi; varsayılan yalnız Owner) —
+  bugünkü ayar sayfalarından uygun olanda; satış temsilcilerine gitmez (REQ 2.2); içerik: numara · firma · fuar · brüt · satışçı · kontrat numarası + link; echo'ya uyar;
+  iletişim günlüğüne DÜŞMEZ (iç bildirim)." Uygulama: imzada alıcı kümesine tek e-posta (kuyruktan; imza başına bir kez; günlüğe adres düşmez); küme AYARDIR, varsayılanı
+  hükümdeki; alıcı listesi sunucuda süzülür. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-29 DİLİM KATALOG+QUOTE P5]
+- **ILT-13** (Sentez 28 Kas 10:05 A.4 CC-1 · CC-3, AYNEN) — CEVAP ADRESİ · AÇILMA / TIKLAMA TAKİBİ YOK: "- CC-1 cevaplar: HEDEF (b) ELIZA'nın kendi gelen alt alan adı —
+  Suer DNS'i yapınca açılır. O güne kadar (a): reply-to satışçının adresi, "Replied" elle. Kod iki yolu da taşır, ayarla seçilir; ekranda "Replies: not connected" satırı
+  kalır, DNS gelince kendiliğinden düşer." · "- CC-3 açılma/tıklama takibi: (a) yapılmaz. "NOT CONNECTED YET" açılma/tıklama kutuları (Stats · Mail · Quote "Viewed by the
+  customer") KALDIRILIR — ölü yer tutucu kalmaz." Uygulama: açılma / tıklama ölçülmez, kutuları da çizilmez; cevap, alan adı kurulana kadar satışçının adresine gider.
+  [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)]
+- **ILT-14** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-4 · 5 · 8, AYNEN) — UNSUBSCRIBE SİSTEMİN · OPT-OUT ELLE KALKAR · TEŞEKKÜR KONUSU: "4 Unsubscribe
+  bağlantısını SİSTEM ekler (Campaign türü her e-postaya); şablon yazarı kaldıramaz; Reply ve sistem e-postasına eklenmez." · "5 Opt-out kaldırma: yalnız elle
+  "Reactivate" (sebep notu) ya da kişinin açık yeniden onayı; puan/otomatik kaldırma yok." · "8 Web form teşekkür: konu "We have received your request"; SAMPLE gövde
+  tohumu; Suer Templates'ten düzeltir." Uygulama: Campaign metni yer tutucusuz kaydedilirse sistem kapanış satırını ekler (kayıt · ön izleme · gönderim — tek yardımcı);
+  "Reactivate" sebep notu ister, hiçbir şey işareti kendiliğinden kaldırmaz; teşekkür konusu veri migration'ıyla (yalnız konu hâlâ eski varsayılansa yeni sürüm).
+  [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+- **ILT-15** (Suer 28 Kas — Sentez 28 Kas 10:05 C.3 d · e, AYNEN) — ADRESLERİM: "d) Adreslerim (Mail › Settings): kullanıcı kendi gönderen adreslerini ekler (fuar alan
+  adlı adresler, ortak sales@ adresi gibi). Ekleme = o adrese kod e-postasıyla sahiplik doğrulaması (ECHO'da kod ekranda). Alan adı sağlayıcıda doğrulanmışsa (bugün
+  leena.app · elanexpo.net) e-posta O ADRESTEN çıkar; doğrulanmamışsa (elan-expo.com ve fuar alan adları — DNS Suer/IT) sistem adresinden çıkar, görünen ad + reply-to o
+  adres (ILT-01/ILT-11 kuralı). Compose ve kampanyada gönderen adres seçilir; varsayılan kullanıcının işaretlediği. Aynı adres birden çok kullanıcıda olabilir (ortak
+  kutu); yazışmanın sahibi yazan kişidir. Doğrulanmamış alan adları raporda "DNS listesi" olarak Suer'e." · "e) KAPSAM DIŞI (ayrı ADR): dış posta kutusunun (Gmail vb.)
+  tamamını ELIZA'ya çekmek. Kural değişmedi (ILT-11): ELIZA'da yazılan + onun cevabı ELIZA'da." Uygulama: kullanıcı gönderen adresini ekler ve o adrese giden kodla
+  sahipliğini kanıtlar (kod yalnız park kipinde yanıtta); alan adı gönderim için kuruluysa e-posta o adresten, değilse sistem adresinden çıkar ve adres yanıt adresi olur;
+  ortak kutuda yazışmanın sahibi yazandır. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6g]
 - **ILT — KAPSAM DIŞI (sonraki paketler):** gelen e-postaların sisteme düşmesi ("B4 inbound") · 8 e-postalık operasyonel zincir (REQ §2.7, Paket 5 sonrası ayrı paket) · WhatsApp · pazarlama kampanyası. [defter:2026-11-05 SENTEZ: PROMPT 1b KABUL + 7 KARAR + PROMPT 2 DİREKTİFİ]
 
 ### UI — arayüz (yeni grup, 2026-10-22, Sentez — UI-0)
@@ -580,6 +677,10 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   atlanır, "All expos"ta görünür; staging'de "test" ve "[TEST] Reactivation Smoke" işaretlenir." Uygulama: işaret YALNIZ iki yeri etkiler (varsayılan fuar seçimi ·
   "Upcoming + ongoing" süzgeci); işaretli fuar elle seçilebilir kalır; bütün yaklaşan fuarlar işaretliyse yedek kural işaretsizler arasında işler. [defter:2026-11-26
   SENTEZ 26 Kas 16:30: "ARALIK-2 KABUL · HÜKÜMLER · DİLİM SATIŞ-1 KRİTERLERİ"]
+- **UI-22** (DİLİM KATALOG+QUOTE 1. aşama kapanış turu — kapanış listesindeki UI kuralı; ID'yi CC tahsis etti) — SÜTUN PAYI: "`C.cols` sütunu payında tutulur · liste +
+  form bölümü geniş sütunda durur". Uygulama: iki sütunlu sayfada içerik sütununu taşıramaz; liste + form taşıyan bölüm geniş sütuna konur. Ek (2. aşama kapanışı): liste
+  kaydırma kutusu içindekilerin kapsayıcı bloğudur — yalnız okunan metinler tabloyla kayar, dar ekranı genişletmez. [defter:2026-11-29 DİLİM KATALOG+QUOTE · 1. AŞAMA
+  KAPANIŞI (§0 + P1–P5)]
 
 ### KAT — katalog / quote → kontrat köprüsü (yeni grup, 2026-10-24, Paket 3)
 
@@ -602,6 +703,70 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
 - **KAT-06** (Paket 3 hüküm 5 — Suer S3, Sentez 24 Eki) — Bölge yasağı LEENA'da TABLODUR (`sellable_territories`: ofis × ülke; koda gömülmez — OFS-01/S-16r); Owner ui2 admin ekranından doldurur. LIFFY'de UYGULAMA Paket 4'tedir (tek giriş sonrası). SAT-04'ün tablo karşılığı. [defter:2026-10-24 PAKET 3 KRİTER TURU] · **Kesime kadar (ADR-023, 5 Kas):** köprü/sınır hükmü birleşme kesimine kadar geçerli; kesimde sökülür. [defter:2026-11-05 MİMARİ KARAR: BİRLEŞME]
 - **KAT-07** (Sentez 4 Kas, SAPMA 17/18 KABUL — "azaltma satırı kuralı"; ID'yi CC tahsis etti, Sentez 5 Kas: numara kalır) — Kaynaktaki azaltma satırı LEENA'da ayrı satır OLMAZ. Azaltma satırı: fiyat 0 + indirim → satır toplamı < 0 · negatif fiyat · sıfır adet + indirim. Neden: LEENA satırında 024 kısıtları var (`quantity > 0` · `unit_price ≥ 0` · indirim 0–100). Azaltma, RF DIŞI pozitif kalemlere net-orantılı ek indirim olarak katlanır; aşan kısım RF kalemine taşar (RF komisyonsuz — K7b). Sıfır fiyatlı gerçek kalem korunur. Gerekçe: Zoho'nun kendi SR komisyon alanı bu tabanla azaltmalı 564 kontratın 367'sinde tutuyor; "yok say" tabanıyla yalnız 5'inde. Uygulama: göç `54abcdb`; batch #2'de 1.425 satır katlandı. [defter:2026-10-27 PAKET 4 İKİNCİ TESLİM — AŞAMA 1] · [defter:2026-11-05 SENTEZ: PAKET 4 KAPANIŞ HÜKÜMLERİ]
 - **KAT-08** (Sentez 6 Kas TÜZEL KİŞİLİK — belge tüzel kişisi) — `quotes.legal_entity_id`: açılışta ofisin varsayılanı · taslakta değiştirilebilir (Suer örneği: Nigeria ofisi, Türkiye tüzel kişisiyle teklif) · Send'de KİLİT (DB trigger + API 409 NOT_DRAFT) · convert `contracts.legal_entity_id`'ye DONAR (iç yol; HMAC yolu girdi taşımaz → NULL). Göçmüş kontratlarda NULL (ofisten türetilir, YAZILMAZ — D2). Ofis değişince teklifin tüzel kişisi kendiliğinden DEĞİŞMEZ (ön-onaylı SAPMA). Uygulama 063 + `routes/quotes.js` + `utils/convertCore.js`. [defter:2026-11-06 SENTEZ: PROMPT 2 KABUL + 8 KARAR + PROMPT 3 DİREKTİFİ] · [defter:2026-11-06 PROMPT 3 (1)+(2): YET-KAPSAM-2 + TÜZEL KİŞİLİK]
+- **KAT-09** (Sentez 28 Kas 10:05 D · P2, AYNEN; ID'leri KAT-09 … KAT-13 CC tahsis etti) — TEKLİF SAYFASI: "P2 TEKLİF SAYFASI TAMAMLAMA: Subject otomatik
+  "{Fuar}-{Firma}-{m²}SQM" (elle ezme alanı; müşteri görmez) · Payment terms = vade ön izlemesi PLN-02 kuralından (%40 imzada + kalan ikinci tarihte), taslakta ezilebilir
+  (peşin % · kalan tarihi · en fazla 5 taksit), Send'de kilit; convert planı bu alandan tohumlar (PLN-01…03 korunur, Σ = gelir) · Legal entity açılışta ofis
+  varsayılanıyla DOLU (KAT-08); Send'de boşsa 422 LEGAL_ENTITY_REQUIRED — staging'de her ofise SAMPLE tüzel kişi varsayılanı tohumlanır (adı "[SAMPLE] …"; Suer gerçeğini
+  girince değiştirir; kesim listesine "tüzel kişiler canlıda girilir") · "Viewed by the customer" kutusu KALKAR · Commission preview = sahibinin KENDİ tahmini hak edişi
+  (0.5; başkasınınki görünmez; Owner herkesinkini görür) · Valid until varsayılanı = fuarın ödeme son tarihi (yoksa +30 gün)." Uygulama: ödeme koşulları teklifte modeldir
+  ve Send'de kilitlenir (→ PLN-12); Send tüzel kişi ister; Subject kuraldan türer, elle ezilebilir, müşteri görmez; komisyon ön izlemesinde ORAN yalnız Owner'a görünür.
+  [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-28/29 DİLİM KATALOG+QUOTE P2]
+- **KAT-10** (Sentez 28 Kas 10:05 D · P3 + 22:40 EK-2 hükümleri 1–9 + 23:10 üç ek hüküm, AYNEN) — APPLICATION FORM = TEKLİFİN BELGESİ: "P3 APPLICATION FORM BELGESİ (tek
+  şablon): PDF = Zoho AF'nin 9 bloğu, tek şablon; veri tüzel kişi + fuar + tekliften: başlık (tüzel kişi + "APPLICATION FORM" + numara + fuar) · exhibitor bloğu (firma +
+  kişi alanları; boşlar boş) · kalemler + toplamlar · ödeme koşulları (P2 alanından metinleşir) · banka bloğu (ILT-06) · NOTE + kısa şartlar · imza/kaşe kutuları (tüzel
+  kişinin kaşe/imza görseli — REF-04'e görsel alanı, Owner yükler; yoksa boş kutu) · 2. sayfa Agreement Conditions. Metinler: Templates › Documents (yeni grup): "AF
+  agreement conditions" + "AF short terms", tüzel kişi başına, EN/FR/TR, Owner düzenler (templates.write); SAMPLE tohum "[SAMPLE] …" (Suer Zoho şablonundan kopyalar).
+  Belge dili ILT-02 kuralı. Katılım bedeli açıklama bloğu (Zoho blok 3) ELIZA'da STATİK YOK — kalem tablosu yeter (Sentez hükmü; Zoho'da şablon başına el yazısıydı).
+  Dosya adı "Application-Form-<numara>.pdf"; eski "Quotation-" dosyaları değişmez (donmuş). Send'de ekli belge bu belgedir; imza sonrası AYNI belge (ILT-01)." · EK-2: "1.
+  P3 (Application Form) = D1, P4 (Proforma) = D2: blok sırası, tipografi, tablo düzeni, sayfalama. CC iki dosyayı bayt bayt LEENA docs/ux'e kopyalar, sha256 raporda (T8
+  yöntemi). 2. Sayfalama kuralları (D1 VARSAYIMLAR madde 2 a–d) ŞARTNAMEDİR: kalem satırı bölünmez; tablo sürerse başlık "(continued)"; toplamlar + kapanış grubu (ödeme
+  şartları · banka · not · beyan · imzalar) aynı sayfada, sığmazsa son kalemle birlikte sonraki sayfaya; şartlar yeni sayfada iki sütun; 2. sayfadan itibaren üstte
+  "Application Form No + fuar", her sayfanın altında tüzel kişi adı + "1 / 3". D2'de aynı mantık (toplamlar banka bloğuyla aynı sayfada). 3. §0'a 0.14: bugünkü PDF aracı
+  hangisi (dosya:satır) · Render'da HTML→PDF (Chromium) mümkün mü (bellek/ikili boyut) · değilse kurallar mevcut araçta uygulanır; karar CC'nin, raporda gerekçesiyle. 4.
+  Numara: Proforma "PF-{ISO}-{sıra}-{n}" (PF-TR-200024-1) — Q/A öneki numarayı değiştirmez; Reference'ta belgenin o günkü numarası (QTR-… / ATR-…). Ana bloktaki "PF-<AF
+  no>-<sıra>" bununla değişir. 5. Para birimi belgelerde her yerde ISO kodu (EUR · NGN · MAD · TRY), simge yok. Sayı ve tarih biçimi belge diline göre (EN 5,270.00 · FR 5
+  270,00 · TR 5.270,00); dil ILT-02 kuralı. 6. UX'e verilen 4 küçük revizyon CC'de DOĞRUDAN uygulanır (revize dosya beklenmez): R1 D1 başlıkta "Date" (gönderim günü) +
+  "Valid until"; R2 D1 satıcı bloğu altına "Your contact: satışçı adı · e-posta · telefon" (ILT-06); R3 ₦ yerine NGN kodu; R4 D2 taksit satırı "Installment 1 of 2 — 40%
+  of the grand total (EUR 5,270.00, tax included)" — taksit tabanı vergi dahil genel toplam. 7. Metin kaynakları: sabit etiketler ve sabit cümleler = sözlük tablosu (3
+  dil; koda sabit tablo olarak alınır, sözlükteki anahtarlar korunur) · değişken metinler = Templates › Documents (ana blok P3): "AF agreement conditions" + "AF short
+  terms", tüzel kişi + dil başına; D1'deki 23 örnek madde SAMPLE tohumdur ("[SAMPLE]" önekiyle). Tüzel kişi tekliften (KAT-08), para birimine bağlı değil; banka hesabı
+  tüzel kişinin hesaplarından para birimine göre (ILT-06). 8. Fontlar: repodaki kendi font dosyaları (GUV-06); mockup'taki gömülü kopyalar kullanılmaz; aile/ağırlık
+  eşleşmesi raporda (Space Grotesk 700 · Plex Sans 400/500/600 · Plex Mono 400/500). 9. Kabul ölçütüne ek: D1 ve D2'nin CC çıktısı pdftotext ile blok başlıkları + sayfa
+  sayısı (4 kalem → D1 3 sayfa, D2 1 sayfa; 12 kalem → D1 son kalem + kapanış 2. sayfada) + Türkçe karakter; EN/FR/TR üçer örnek raporda." · 23:10: "a) D1 Note bölümü iki
+  metin basar: önce teklifin notu, sonra tüzel kişinin kısa şartları (Templates › Documents "AF short terms"); ikisi de boşsa bölüm basılmaz. b) D2 Reference etiketi
+  imzadan sonra da "Application Form No" kalır; değer o günkü numara (QTR-… / ATR-…). c) Proforma numarasındaki ülke kodu = teklifin OFİS ISO kodu (QTR-200024 →
+  PF-TR-200024-1); n = o sıra numarası için proforma sayacı. Sözlük: D1 54 satır (+ doc.date · doc.valid · org.contact), D2 40 satır — koda bu anahtarlarla alınır."
+  Uygulama: belge kendi PDF yazıcımızla ve kendi font dosyalarımızla çizilir; numara = teklif numarası; gönderilen belge DONAR; sayfalama kuralları şartnamedir; belge
+  metinleri Templates › Documents'ta (tüzel kişi × dil, düz metin) — "AF agreement conditions" yoksa Send durur; kaşe / imza görseli tüzel kişide; para birimi ISO
+  koduyla, sayı ve tarih belge diline göre tek yardımcıdan. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-28 SENTEZ 28 Kas 23:10]
+  [defter:2026-11-29 DİLİM KATALOG+QUOTE P3]
+- **KAT-11** (Sentez 28 Kas 10:05 D · P4 + 30 Kas 12:40 K7, AYNEN) — PROFORMA INVOICE: "P4 PROFORMA INVOICE (Suer S5 — 1. öncelik): Teklif sayfasında (sent · signed) ve
+  kontrat sayfasında tek düğme "Proforma invoice": tutar = tam ya da plan taksiti (seçim) · ödeyen = varsayılan teklif firması, üçüncü taraf seçilebilir (ad · adres ·
+  vergi no — REQ 2.6 payer; Revenue'daki payer ile aynı sözlük) · tüzel kişi + banka bloğu (para birimine uyan hesap, ILT-06) · numara "PF-<AF no>-<sıra>" · PDF DONAR
+  (quote_documents kalıbı, sha256) · üst başlık "PROFORMA INVOICE — not a tax invoice" · tek tuşla e-posta kişiye (+ ödeyen e-postası cc, isteğe bağlı) operasyonel şablon
+  proforma_email EN/FR/TR (ILT-02 kalıbı; unsubscribe yok) · iletişim günlüğüne düşer (ILT-03) · belge listesinde görünür. İzin: teklifte sales.write (sahip kapsamı),
+  kontratta kontratı yazabilen + Owner; yeni izin kodu AÇILMAZ (CC var olandan seçer, raporda). Resmi fatura değildir, ledger'a yazmaz (Ç9)." · K7: "K7 = ONAY. Teklifsiz
+  (göçmüş) kontratta tüzel kişi: kontratınki → yoksa ofis varsayılanı → yoksa 422; numara kalıba uymuyorsa PF-<kontrat numarasının tamamı>-<n>." Uygulama: proforma ödeme
+  talebidir (vergi faturası değil; ledger'a yazmaz); numara PF-<ofis ISO>-<sıra>-<n>, teklif ve ondan doğan kontrat aynı sayacı paylaşır; belge donmuş saklanır, iptal
+  yok; e-postası tek şablon deposundan. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-29
+  DİLİM KATALOG+QUOTE P4]
+- **KAT-12** (Sentez 30 Kas 12:40 K3 · K4 · K5, AYNEN) — BELGE VERİSİ: LOGO · BELGE GÜNÜ · FİRMA ADRESİ / TELEFONU: "K3 = a. Tüzel kişiye LOGO görseli (kaşe görseliyle
+  aynı kalıp: PNG/JPEG, içerikten tanıma, ≤ 1 MB, denetim kaydı); AF ve Proforma antetinde D1/D2'deki kutuya çizilir; görsel yoksa antet bugünkü gibi yalnız yazı. Donmuş
+  belgeler değişmez." · "K4 = a. BELGE GÜNÜ = teklifin OFİSİNİN saat dilimine göre gün (Date · Valid until karşılaştırması · proforma Date · Due date); ofis saat dilimi
+  boşsa kurum varsayılanı (EK-1 E4 ayarı, varsayılan Europe/Istanbul). Ekranlardaki "UTC" etiketli saatler değişmez. Not: staging'de altı ofisin saat dilimi boş → Suer
+  görevi; E4 ayarı bu yüzden ŞART." · "K5 = a. Firma kartına ADRES + TELEFON: adres (serbest metin, 2 satır) · şehir · posta kodu · telefon; AF "Address / Telephone" ve
+  Proforma "Bill to" varsayılanı buradan dolar; FAKS kutusu AF'den KALKAR (alan açılmaz; D1'den bilinçli sapma, kayda). Göç: Zoho Companies Billing Street / City / Phone
+  → bu alanlara (kesim listesi — ADR-023 maddesi; kod kesim diliminde)." · 2. prompt eki: "- K4 ofis günü / kurum varsayılan saat dilimi ayarı (E4) bu parçada; belge günü
+  kuralı ona bağlanır. - K5 firma kartı alanları (adres · şehir · posta kodu · telefon) + AF / Proforma dolumu + Faks kutusunun kalkması. - K3 logo görseli + antet."
+  Uygulama: tüzel kişi logosu Reference data'da (kaşe görselinin ikizi); belge günü ofisin günü — ofis saat dilimi boşsa ülkesinden, o da yoksa kurum varsayılanı (AYAR,
+  varsayılan Europe/Istanbul); firma kartında adres (iki satır) · şehir · posta kodu · telefon, belgede Faks kutusu yok; üçüncü taraf ödeyen firmanın adresini devralmaz.
+  [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6b] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6c]
+- **KAT-13** (Sentez 30 Kas 12:40 K1 · K8, AYNEN) — BELGE VE E-POSTA METİNLERİ: "K1 = a. "4 kalem → 3 sayfa" ölçütü mockup'ın 56 maddelik metniyle okunur; sağlanıyor,
+  iş yok. Gerçek metin gelince sayfa sayısı ona göre." · "K8 METİNLER: (i) "Proforma e-mail" EN + FR/TR taslak ve (ii) üç ek sözlük cümlesi (pay.one · pay.one_date ·
+  pay.onsign) → Suer gözden geçirir (Templates'ten; iş değil) · (iii) teklif e-postasının konusu "Quotation …" → "Application Form {numara} — {fuar}" (3 dil; quote_email
+  varsayılan konusu; staging'de hâlâ eski varsayılana eşit olan satırlar güncellenir, Owner'ın değiştirdiği satır dokunulmaz) — P6 · (iv) "Quote signed" bildirimi sabit
+  İngilizce, şablon deposunda DEĞİL — KALIR (iç bildirim; şablon yok)." Uygulama: teklif e-postasının varsayılan konusu belgeyi adlandırır (veri migration'ı: yalnız konu
+  hâlâ eski varsayılansa yeni sürüm); metinler Templates'ten düzeltilir. [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6e]
 
 ### GOC — Zoho göçü (yeni grup, 2026-10-26, Paket 4)
 
@@ -675,6 +840,24 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   veri girişi için kurulmuştu): kayıtları LEAD katmanına, kaynak "Data entry (remote)", girişi yapan ve "Call Result / Next Follow-up" notu iletişim günlüğüne
   (ILT-03/04). Modül kopyalanmaz. Freelancer veri giriş formu ayrı madde, sonraki dilimlerde." Göçün KENDİSİ kesimdedir; SATIŞ-1 modeli karşılar (hacim ölçümü 634.020
   kişiyle yapıldı). Sahip atama kuralı HÜKÜMSÜZ (ADR-023). [defter:2026-11-26 SENTEZ 26 Kas 23:55: "SATIŞ-1 EK-1: Zoho Keşif turu 2 bulguları + Suer kararları S4–S6"]
+- **GOC-11** (Sentez 28 Kas 10:05 A.4 CC-2 + C.1-1, AYNEN; ID'leri GOC-11 … GOC-13 CC tahsis etti) — GOC-ALICI: GÖÇEN KONTRATIN ALICILARI: "- CC-2 GOC-ALICI: (a) Zoho
+  çekimine kişi modülünden e-posta okuma adımı (kimlikle; ad eşleştirme yok); kontrat aktarımı alıcıyı kişi e-postası (to) + kişinin ikinci e-postası + firma e-postası
+  (cc) olarak yazar. Şimdi elle doldurma YOK. Kod bu dilimde (P7), koşu kesim provasında; canlı DB'ye yazma yok, Zoho'ya yazma yok." · "1 GOC-ALICI kapsamı: kişi
+  e-postası (to) + kişinin ikinci e-postası + firma e-postası (cc); boş olan atlanır." Uygulama: çekime ayrı adım (kimlikle, yalnız e-posta alanları); yazım yalnız göçün
+  eklediği kontrata ve dokunulmamış alıcı listesine; alan adı çözülemezse adım durur. KOD yazıldı, KOŞU kesim provasında. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30
+  (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+- **GOC-12** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-3 · 7 · 9, AYNEN) — KİŞİ GÖÇÜ: BİRLEŞTİRME · OPT-OUT SEBEBİ · KESİM TOHUMU: "3 Kopya: web formu
+  e-postayla eşler, var olan kişiye yeni talep eklenir (ikinci lead yok). Göçte aynı e-postalı lead'ler birleşir (en eski kalır; kaynak + fuar ilgileri birleşir)." · "7
+  Kesim tohumu: son 30 günde web formundan gelip cevap almamış talepler "Awaiting reply"ye (kesim listesi maddesi)." · "9 S13 opt-out sebebi (Sentez hükmü): bağlantıdan
+  çıkan 5.363 → requested removal · geri dönen 27.152 → repeated hard bounce · belirsiz 7.606 → requested removal; Zoho'nun "puan düzelince işaret kalkar" davranışı
+  taşınmaz (kod = göç eşlemesi; koşu provada)." Uygulama: iki kural saf fonksiyon olarak hazır (aynı e-posta = tek kişi, en eski kalır · üç sınıf → iki sebep;
+  birleşenlerden biri opt-out ise kişi opt-out); Zoho'nun "puan düzelince işaret kalkar" davranışı taşınmaz; koşu kesim provasında. [defter:2026-11-28 SENTEZ 28 Kas 10:05
+  · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+- **GOC-13** (Sentez 30 Kas 12:40 — 0.10 sonrası karar, AYNEN) — ZOHO AÇIK TEKLİFLERİ: "ZOHO AÇIK TEKLİFLERİ (0.10 sonrası Sentez kararı — kesim listesine, kod kesim
+  diliminde): Signed · Converted · Invoice → taşınmaz (kontratları zaten var; kontrat kaydına "Zoho quote no" notu) · Lost → taşınmaz · Draft · Quote Delivered · Waiting
+  Signature: son değişikliği 2026 olanlar (321 + 8 + 24 = 353) ELIZA'ya TASLAK olarak (sahibi · fuar · firma · kişi · kalemler · Zoho aşaması not olarak; belge yok —
+  satışçı ELIZA'dan yeniden gönderir); 2025 ve öncesi taşınmaz (Zoho dışa aktarımı arşiv). Suer'in vetosu açık." Uygulama: kesim listesinin maddesi (ADR-023); kod kesim
+  diliminde. [defter:2026-11-30 SENTEZ 30 Kas 12:40]
 
 ### EMS — EMS kapıları: istemciden gelen kimliğe sahiplik (yeni grup, 2026-11-09, ara dilim)
 
@@ -780,6 +963,16 @@ Kesim provası direktifi (KES-01..05) aynen; GUV-04 dilimi provadan önce. Hotfi
   erişim loguna düşer. Bütün cihazlardan çıkış ve parola değişince oturum düşürme YOK (kuyruk). [defter:2026-11-24 SENTEZ 24 Kas: "KABUK-2 KABUL + 3 KARAR + TEYİTLER + DİLİM ARALIK-1" + "ARALIK-1 EK"] · 2. PARÇA
 - **GUV-08** (Sentez 24 Kas A "Gizlilik", AYNEN; ID'yi CC tahsis etti) — "Gizlilik: deftere "pay oranları ayarda" yazılır; isim ve değer yazılmaz. Genel kural (GUV'a): kişiye özel ayar değerleri (pay, oran, maaş) public deftere ve prompt'a
   girmez." Orchestrator eki (DİLİM TUR-1a): commit mesajına ve test fikstürüne de girmez; rapora kişi adıyla oran / pay / tutar yazılmaz; ekip kaydının TOPLU dağılımı yazılabilir. Testler uydurma / SAMPLE adlarla kurulur. [defter:2026-11-24 SENTEZ 24 Kas: "ARALIK-1 KABUL · 3 KARAR · TUR LİSTESİ HÜKÜMLERİ · DİLİM TUR-1 (+ ARALIK-2 §0 ÖLÇÜMLERİ)"]
+- **GUV-09** (Sentez 28 Kas 10:05 B.3 + 30 Kas 12:40 K9, AYNEN; ID Sentez'den) — GÜVENLİK BULGUSUNUN AYRINTISI YALNIZ LEENA docs/security/: "B.3 GUV-09 (YENİ KURAL):
+  güvenlik bulgusunun ayrıntısı (uç adı, dosya:satır, atlatma yolu) public ell-docs'a, Drive'a, prompt'a, commit mesajına, rapora GİRMEZ; yalnız "GUV bulgu #n —
+  açık/kapalı — tarih". Ayrıntı LEENA özel deposunda docs/security/ (CC yazar). Defterdeki mevcut 3 ipucu satırı aynı turda nötrlenir: satır silinmez, yerine "[GUV-09 ile
+  nötrlendi, 28 Kas]" yazılır; nötrleme tarihli defter kaydıyla." · UYGULAMASI: "K9 GUV-09 UYGULAMASI: (a) (I) KABUL bölümündeki "Güvenlik:" satırı ve raporun "ölçülmedi"
+  listesindeki satır public defterde NÖTRLENİR (aynı yöntem: satır yerine "[GUV-09 ile nötrlendi, 30 Kas]") — P6-0 ile aynı commit · (b) public deponun geçmişi YENİDEN
+  YAZILMAZ (kayda: eski satırlar geçmişte; ipucu düzeyinde) · (c) Drive bağlantıları public defterde: BIRAKILIR, ama yeni kural: Sentez/Orchestrator bloklarındaki Drive
+  bağlantıları deftere AYNEN alınırken "Drive: <klasör>/<dosya adı>" biçimine indirgenir (bağlantı yok) · (d) Drive'daki SATIŞ-1 raporu/promptu: silme yok, bırakılır;
+  bundan sonra raporların güvenlik bölümü yalnız "#n — durum — tarih" (GUV-09 zaten böyle)." Uygulama: bulgu dosyaları LEENA `docs/security/`; public defterde yalnız "GUV
+  bulgu #n — açık / kapalı — tarih"; bulgunun konu sözcükleri de ipucu sayılır; alan dosyası `docs/CLAUDE_SECURITY.md`. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30
+  (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40]
 
 ### EXH — exhibitor yüzü · proje ekibi ekranları · e-posta zinciri (yeni grup, 2026-11-11, Sentez 11 Kas PAKET UI-TAM-2 + EK-1 + EK-2 + EK-3)
 

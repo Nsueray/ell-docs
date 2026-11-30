@@ -16321,6 +16321,51 @@
 >   yazıyor — okuma kararı 5; Sentez'e) · FR / TR teşekkür konularını yeniden çevirmek · üçüncü kalıntı satırı işaretlemek · kişi (lead) göçünün çekim / yazım kodu · opt-out
 >   sınıflandırma kodu · Zoho'nun "puan düzelince işaret kalkar" davranışı · staging'de kampanya göndermek · unsubscribe satırının sözünü ayar yapmak (ürün metni; üç dil).
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA KAPANIŞI (P6-0 + P6 + P7): kapanış zincirleri PG 14 ×2 + PG 17 · kapanış turu (255 durum) · kapanışın bulduğu üç küçük düzeltme · KÜTÜK 24 madde · ADR-023 kapanış bloğu · SAMPLE araç hesapları yine pasif
+>
+> - **Kriter kaynağı:** [defter:2026-11-30 SENTEZ 30 Kas 12:40 — C · KAPANIŞ] + Orchestrator U4 · U5 (kapanış yalnız P6'nın yedi alt parçası ve P7 bittiyse — bitti).
+> - **Ne yapıldı:**
+>   - **Kapanış zincirleri (son kodla):** tam zincir PostgreSQL 14'te iki kez, PostgreSQL 17'de bir kez.
+>   - **Kapanış turu (staging, gerçek tarayıcı):** parçaların tur kümelerinin birleşimi — 51 sayfa × (1280 · 1440 × A · B2 + 390 px) = 255 durum; dört hesap (SAMPLE yönetici · SAMPLE
+>     satışçı · Owner araç hesabı · dış kullanıcı araç hesabı). Ayrıca kabul ölçütleri uygulama uçlarından yeniden ölçüldü (yalnız okuma ve reddedilmesi gereken yazmalar).
+>   - **Kapanışın bulduğu üç küçük düzeltme (her biri ayrı commit, ardından zincir):** (1) Data sayfası 390 px'te 280 px taşıyordu — geniş tablonun en sağındaki yalnız-okunan
+>     başlık metni (mutlak konumlu) kaydırma kutusundan kaçıyordu; kaydırma kutusu artık içindekilerin kapsayıcı bloğu. (2) Göçte alıcı satırlarının yazılma sırası PostgreSQL
+>     sürümüne göre değişebiliyordu (PG 17 zinciri buldu) — sıra artık planın sırası (to önce). (3) Owner'da Data sayfası 390 px'te 16 px taşıyordu — "ad · sahibi" biçimli uzun bir
+>     segment etiketi tek başına satırdan genişti; düğme grubundaki düğme artık satırından geniş olamaz (etiket düğmenin içinde kırılır).
+>   - **KÜTÜK (24 madde — yazmadan önce son numaralar ölçüldü: PLN-11 · YON-24 · GUV-08 · KAT-08 · ILT-11 · SAT-10 · UI-21 · GOC-10 · REF-04 · YET-26):** GUV-09 · PLN-12 · YON-25 ·
+>     YON-26 (dördünün numarası Sentez'den) · YON-27 · KAT-09 … KAT-13 · ILT-12 … ILT-15 · SAT-11 … SAT-15 · YET-27 · GOC-11 … GOC-13 · UI-22 (numaraları CC tahsis etti). Hükümler
+>     prompt / defter satır aralığından AYNEN alıntıdır (bağlantı taşıyan satır alıntılanmadı); "Uygulama" cümleleri CC'nindir. **Okuma kararları kütüğe girmedi.** YON-27 = Suer'in
+>     oturum içinde yazdığı çalışma biçimi isteği, kendi sözüyle (Sentez hükmü değil — yanlış yerdeyse tek madde silinir). 1. aşamanın "kütüğe kapanışta girecekler" listesinin
+>     kalemleri KAT-09 … KAT-11 · ILT-12 · UI-22 içinde.
+>   - **ADR-023 kapanış bloğu:** Zoho açık teklifleri kararı (Sentez'in kendi sözüyle, "Suer'in vetosu açık" dahil) · kesim listesi (Keşif §4.3 — ana blok C.5, AYNEN) · kesim tohumu
+>     (C.1-7, AYNEN) — son ikisi kapanışta ölçüldü: belgede YOKTU, eklendi · bu aşamanın doğurduklarının hangi maddede durduğu · 2. aşamanın migration listesi (102 – 109).
+>   - **SAMPLE araç hesapları:** oturum sonunda yine PASİF (dört hesap 21:43 +03'te uygulama ucundan pasifleştirildi; SAMPLE alan adındaki beş hesabın beşi de pasif — ölçüldü). Ayarlar varsayılanda (kurum saat dilimi boş · üç kota ayarı boş).
+> - **Commit:** LEENA `eliza-next` `9494186` (liste kaydırma kutusu) · `6e4db91` (alıcı sırası) · `9897964` (düğme grubu). ell-docs: bu kayıt + kütük + ADR-023.
+> - **Ölçülenler:**
+>   - **Kapanış zincirleri (son kod `9897964`; PG 14, taze kurulum ×2 · PG 17.10):** üçü de **108 suite · 2127 / 2127** (kırmızı yok). Önceki koşular: `6e4db91` üzerinde üçü de 108 suite · 2127 / 2127 idi; ondan
+>     önceki ilk PG 17 koşusu 1 kırmızı verdi (alıcı sırası — düzeltme 2).
+>   - **Kapanış turu:** 255 durum · temiz olmayan **4**: üçü parça turundan kalan bayat bir sayı beklentisi (yöneticinin "My team" listesinde kişi sayısı 202 → 206; ekran değil
+>     tur tanımı) · biri GERÇEK: Owner'da Data 390 px'te 16 px taşma (düzeltme 3). **Düzeltmeden sonra yeniden (staging, son kod):** 20 durum · temiz olmayan **0** (Owner'da Data · Campaigns · Teambox; yöneticide "My team" güncel sayıyla). Konsol hatası: 0 (255 durumun
+>     hepsinde). 36 px altı düğme: 0. Data sayfası 390 px'te (yönetici · satışçı): taşma 0 (önce 280 px).
+>   - **Kabul ölçütleri (staging, uygulama uçları):** yönetici Teambox'ında 22 yazışma (21'i bağlı satışçının) — satışçının yazışmasını AÇIYOR, cevap / işaret hakkı yok ("Read only");
+>     cevap · "handled" · yıldız denemeleri 404, yazışma değişmedi · satışçının Teambox'ı boş, yöneticinin yazışmasını açamıyor (404) · Owner'ın Teambox'ı herkes · Teambox › Sent
+>     yöneticide 29 satır (hepsi bağlı satışçının), Owner'da eski "All sent" adresiyle AYNI satırlar · Team campaigns yöneticide 5 (salt okuma; durdurma denemesi 404) · Data "My
+>     team" yöneticide 206 kişi, satışçıda 0 · Home'da Team funnel yöneticide VAR, satışçıda yok, Owner'da herkes · yeni kampanyanın fuar listesi = Home'un listesi (satışa açık ve
+>     bitmemiş 2 fuar; kurumda 213 fuar) · adres / telefon / logolu Application Form ön izlemesi: 2 sayfa · 3 görsel nesnesi · adres ve telefon basılı · "Fax" etiketi yok · belge
+>     günü: kurum varsayılanı UTC+14'e alınınca ofissiz hesabın günü ertesi gün oldu, Türkiye ofisi kendi gününde kaldı; ayar yeniden TEMİZLENDİ; önceden donmuş belge bayt bayt aynı.
+>   - **EŞİTLİK (staging, kapanıştan sonra):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 111 — beklenen). **Dilim başı = dilim sonu.**
+>   - **SÜRE:** kapanış commit'leri uç değiştirmedi (iki stil kuralı + göç betiğinde sıra); P7 sonrası tablo geçerli (52 uç · iki katına çıkan 0).
+>   - **Yönerge dosyaları (YON-26):** CLAUDE.md 85.116 karakter (oturum başı 147.589) · sekiz alan dosyası toplam ≈ 166.000 karakter.
+> - **SAPMA:** (1) Kapanış zincirleri üç tur koştu: ilk turda PG 17 bir kırmızı verdi (düzeltme 2), ikinci tur `6e4db91` üzerinde yeşildi, kapanış turunun bulduğu düzeltme 3'ten
+>   sonra üçüncü tur son kodla koştu. (2) Düzeltme 1'in ilk yazımı eski bir testin harfiyen sabitlediği stil satırını değiştirdi (1 kırmızı) — test değil benim yazımım uyduruldu
+>   (kural ayrı satırda). (3) Kapanış turunun üç "eksik metin" satırı bayat beklentiydi (yukarıda). (4) Rapordaki Drive klasörünü ararken bir komut 60 sn sınırını aşıp arka plana
+>   düştü; aynı turda beklendi.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek telefon (390 px tarayıcı penceresiyle ölçüldü) · "düğme satırından geniş olamaz" kuralının turdaki 51 sayfa
+>   dışındaki ui2 sayfalarına etkisi tarayıcıda ölçülmedi (kural yalnız tek başına satırdan geniş düğmede fark yaratır; zincirdeki sayfa testleri yeşil) · bulut (Drive) tarafında
+>   rapor kopyasının görünmesi (yerel klasöre yazıldı; doğrulama Orchestrator'da).
+> - **Bilinçle yapılmayanlar:** P8 – P9 (üçüncü prompt) · KB yüklemesi ve Orchestrator notu (CC'nin işi değil) · okuma kararlarını kütüğe yazmak · public deponun geçmişini yeniden
+>   yazmak (K9 b) · defterdeki eski Drive bağlantılarına dokunmak (K9 c: bırakılır) · staging'deki SAMPLE kanıt kayıtlarını silmek (kalır; listesi raporda).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
