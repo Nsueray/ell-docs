@@ -331,3 +331,12 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   DÖNMEZ** (yanıttaki kod yalnız staging'in park kipindedir). **Kesim öncesi DNS:** bir adresin e-postası ancak alan adı sağlayıcıda gönderim için kuruluysa O ADRESTEN çıkar;
 >   kurulu değilse sistem adresinden çıkar ve adres yalnız yanıt adresi olur. Hangi alan adlarının kurulu olduğu servisin ayarından okunur — canlının listesi kesimde gözden
 >   geçirilir (staging'de ofis alan adı kurulu DEĞİL; ayrıntı raporda).
+> - **P7 — keşif küçük kuralları (30 Kas):** migration 108 kesimde koşar (yalnız şema: firma kartına tür alanı; hiçbir karta değer yazmaz — var olan firmaların tür
+>   varsayılanı kesim listesinin maddesidir, ayrı hükümle). **Migration 109 canlıda VERİ yazar:** web formu teşekkür e-postasının konusu hâlâ eski varsayılansa o metne yeni
+>   sürüm açar (konu "We have received your request"; elle değiştirilmiş konuya dokunmaz) — kesimden sonra şablon bir kez gözden geçirilir. **Unsubscribe:** canlıdaki Campaign
+>   metinleri için veri taşıması GEREKMEZ — yer tutucusuz bir metin gönderimde sistemin satırını alır; sonraki kayıtta satır metne yazılır. **Reactivate artık sebep notu ister**
+>   (kullanıcılara duyurulur). **Kesim provasında koşacak göç kodu (bu dilimde yalnız yazıldı, Zoho'ya çağrı yapılmadı):** (1) tam çekimden SONRA alıcı adımı — ÖNCE alan listesi
+>   denetimi: kontrattaki kişi bağı ile kişi kaydının e-posta / ikinci e-posta alanlarının adları aday olarak yazıldı, gerçek listede tutmazsa adım kendiliğinden durur ve alanı
+>   adıyla söyler (o zaman ad ölçülüp düzeltilir, tahmin edilmez); (2) alıcılar yalnız göçün eklediği kontratlara ve dokunulmamış listeye yazılır — "to"suz kalan kontratları
+>   proje ekibi tamamlar; (3) kişi (lead) göçü yazılırken hazır iki kural çağrılır (aynı e-posta = tek kişi, en eski kalır · üç opt-out sınıfı → iki sebep); bir Zoho kaydının
+>   hangi sınıfa girdiği provada alanlar ölçülerek belirlenir. Zoho'nun "puan düzelince işaret kalkar" davranışı taşınmaz.

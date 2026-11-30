@@ -16219,6 +16219,108 @@
 >   (form varsayılanla açılır) · takım üyesinin kampanya sayfasında gönderen adresini göstermek · kod e-postasını şablon deposuna koymak · e-posta kuyruğunun gönderen sütununa
 >   sistem adresini yazmak (boş = sistem adresi, bugünkü gibi).
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P7: KEŞİF KÜÇÜK KURALLARI — unsubscribe satırını sistem ekler · Reactivate sebep notu · web formunda fuarın sektörü · teşekkür konusu · firma türü · göç kodu (alıcılar · kişi kuralları — KOŞU YOK) · migration 108 · 109
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — C.1 (1–5 · 8 · 9 · 10) · A.4 CC-2] + [defter:2026-11-28 SENTEZ 28 Kas — (I-b) E6] + Orchestrator U3 "P7" + [defter:2026-11-30 §0-b — 0.16 boşluk tablosu · 0.17].
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 19:45 +03, saat `date` ile okundu; P7 kodu bu satırdan SONRA; 0.16 tablosuna göre yalnız YOK / KISMİ maddeler; dar ve geri alınabilir):**
+>   1. **GOC-ALICI (C.1-1 · CC-2) — KOD, KOŞU YOK:** Zoho çekimine AYRI bir adım (komisyon alıcıları adımının kalıbı): var olan kontrat dosyalarındaki kişi ve firma KİMLİKLERİYLE
+>      kişi kaydının e-postası + ikinci e-postası ve firma e-postası okunur (ad eşleştirme YOK). Kontrat aktarımı alıcıyı yazar: kişi e-postası **to** · kişinin ikinci e-postası ve
+>      firma e-postası **cc**; boş ya da adres biçiminde olmayan atlanır; aynı adres bir kez. **Yalnız alıcı listesi HİÇ dokunulmamış kontrata yazar** (ekip listeyi boşalttıysa
+>      geri getirmez — bugünkü kural). Kişi e-postası boş ama cc'ler varsa yalnız cc yazılır ve o kontratlar SAYILIR (to'suz kontratı proje ekibi tamamlar — bugünkü gibi).
+>   2. **Zoho alan adları TAHMİN EDİLMEZ:** firma e-postasının etiketi ölçülmüştü (komisyon alıcıları adımı). Kontrattaki kişi bağı ve kişi kaydının iki e-posta alanı bu makinede
+>      ÖLÇÜLEMİYOR (ham çekim burada yok; bu oturumda Zoho'ya çağrı yok) → Zoho'nun STANDART adları ADAY olarak yazılır, isteğe bağlıdır; var olan çözücü, çekim anındaki gerçek
+>      alan listesinde bulamazsa adımı DURDURUR / alıcı yazmaz ve bunu söyler (sessiz tahmin yok). Provada önce alan listesi denetimi koşar.
+>   3. **Kopya — göçte birleştirme (C.1-3) ve opt-out sebep eşlemesi (C.1-9) — KURAL olarak yazılır:** kişi (lead) göçünün çekim / yazım kodu depoda YOK ve bu prompt onu
+>      istemiyor → iki kural, o göçün çağıracağı saf fonksiyonlar olarak yazılır ve sınanır: (a) aynı e-postalı kayıtlar TEK kişi olur — EN ESKİSİ kalır; kaynakları ve fuar
+>      ilgileri birleşir; e-postasız kayıtlar birleştirilmez; (b) üç Zoho sınıfı → iki değer: bağlantıdan çıkan → "requested removal" · geri dönen → "repeated hard bounce" ·
+>      belirsiz → "requested removal". Birleşen kayıtlardan HERHANGİ biri opt-out ise kişi opt-out'tur (geri dönen varsa sebep o). Zoho'nun "puan düzelince işaret kalkar"
+>      davranışı için kod YAZILMAZ (işaret yalnız Reactivate ile kalkar). Bir kaydın hangi sınıfa girdiğini Zoho alanlarından çıkaran kod YAZILMAZ (alanlar ölçülmedi) — provada.
+>   4. **Unsubscribe (C.1-4):** Campaign e-postası metni kaydedilirken bağlantının yer tutucusu YOKSA sistem metnin SONUNA kendi satırını ekler (o dilin kapanış satırı; yazar
+>      satırı taşıyabilir / sözünü değiştirebilir, yer tutucuyu SİLEMEZ — sildiği kayıtta yeniden eklenir). "Kaydı durdur" kuralı kalkar. Gönderimde de güvence: bir Campaign
+>      e-postası bağlantısız çıkamaz (yer tutucusuz eski bir metin olsa bile sistem ekler). Reply ve sistem e-postalarına eklenmez (bugünkü gibi).
+>   5. **Opt-out kaldırma (C.1-5):** "Reactivate" SEBEP NOTU olmadan çalışmaz (400); Data sayfası notu sorar. Mail'deki "kendi 'ilgisiz — hiçbir fuar' işaretimi geri al" yolu
+>      DURUR (elle, işareti koyan kişinin kendi geri alması) ama geçmişe SABİT bir not yazar — her kaldırma sebep taşır. Otomatik kaldırma yok (zaten yok).
+>   6. **Teşekkür konusu (C.1-8):** İngilizce varsayılan konu "We have received your request". FR / TR varsayılanları aynı işlemle fuar adı önekini bırakır (sözleri bugünkü
+>      metnin tire sonrası: "Nous avons bien reçu votre demande" · "Talebinizi aldık" — yeni çeviri yazılmadı). **Yol P6e'deki kalıp:** veri migration'ı, yalnız o anki konu eski
+>      varsayılana TAM eşitse YENİ SÜRÜM; gövde (SAMPLE) aynen; ürünün başlangıç dosyaları da güncellenir (yeni kurum aynı konuyla başlar).
+>   7. **Web formunda sektör (C.1-2):** bütün web formları bir FUARIN formudur. Fuarın TEK sektörü tanımlıysa form sektörü SORMAZ ve talep o sektörle yazılır (tarayıcının
+>      gönderdiği değere bakılmaz); birden çok sektörü varsa seçim yalnız fuarın sektörlerini sunar (isteğe bağlı); hiç yoksa bugünkü tam liste (isteğe bağlı).
+>   8. **Firma türü (C.1-10):** firma kartına tek alan (migration 108): customer · agency · supplier · employee · association · press · government · partner · sponsor · unknown.
+>      Var olan firmalara değer YAZILMAZ; boş = "seçilmemiş" olarak gösterilir ve okuyan her yer onu "unknown" sayar (kesim listesi varsayılanı ayrıca verecek). Formlarda isteğe
+>      bağlı seçim; ayrı modül / ayrı liste sayfası yok.
+>   9. **Kalıntı satırlar (E6):** staging'de yeniden SAYILIR ve listelenir; yalnız Sentez'in saydığı iki kalıp (kimlik 21 · 23) uygulama ucundan "Do not contact · suspected bot"
+>      işaretlenir (silme yok). Üçüncü aday (kimlik 197 — firma adında yalnız bir kalın etiketi) İŞARETLENMEZ; raporda.
+>   10. Zoho'ya çağrı YOK · canlıya yazma YOK · gerçek e-posta YOK. Göç kodunun testleri sahte Zoho yanıtıyla, sağlayıcı paketi kayıt modülüyle (YON-25).
+> - **Ne yapıldı (0.16 tablosuna göre yalnız YOK / KISMİ maddelere kod):**
+>   - **Unsubscribe (C.1-4 — KISMİ idi):** Campaign e-postası metni bağlantının yer tutucusu olmadan kaydedilirse sistem metnin sonuna o dilin kapanış satırını ekler (EN · FR · TR);
+>     kayıt yanıtı neyin eklendiğini söyler, ekran yazara bildirir. Yazar satırı taşıyabilir ve sözünü değiştirebilir; yer tutucuyu silerse kayıtta yeniden eklenir. Ön izleme de
+>     satırla gösterir (artık "kaydedilmez" uyarısı değil). **Son güvence gönderimde:** yer tutucusuz saklanmış bir Campaign metni de bağlantısız çıkamaz. Tek yardımcı, üç çağıran.
+>     Eski "bağlantısız metin kaydedilmez" reddi KALKTI. Reply ve sistem e-postalarına eklenmez (Reply paleti yer tutucuyu hâlâ reddeder).
+>   - **Opt-out kaldırma (C.1-5 — KISMİ idi):** "Reactivate" sebep notu olmadan çalışmaz (400; işaret durur); Data sayfası notu sorar; not geçmişe yazılır. İşareti olmayan kişide
+>     "değişmedi". Mail'deki kendi geri alma yolu sabit notla durur. Kodda işareti kaldıran tek fonksiyonun iki çağıranı var; otomatik kaldırma yok.
+>   - **Web formunda sektör (C.1-2 — "fuarın sektörü" kısmı YOK idi):** fuarın tek sektörü varsa form sormaz, talep (ve doğan kişi) o sektörle yazılır — tarayıcının gönderdiğine
+>     bakılmaz; birden çok sektörü varsa yalnız onlar sunulur, başka sektör 422; hiç yoksa bugünkü tam liste. Kural sunucuda.
+>   - **Teşekkür konusu (C.1-8 — konu farklıydı):** varsayılan konu "We have received your request" (FR · TR: bugünkü metnin tire sonrası; yeni çeviri yazılmadı). **Migration 109
+>     (yalnız veri; P6e'deki kalıp):** o anki konusu eski varsayılana TAM eşit olan metne YENİ SÜRÜM; gövde aynen; elle değiştirilmiş konuya ve arşivli şablona dokunmaz. Ürünün
+>     başlangıç dosyaları da aynı konuyu taşıyor (yeni kurum aynı konuyla başlar).
+>   - **Firma türü (C.1-10 — YOK idi):** firma kartına isteğe bağlı tek alan, on değer (**migration 108 — yalnız şema; hiçbir var olan karta değer yazmaz**). Boş = "seçilmemiş",
+>     okuyan yer "unknown" sayar. Yeni firma ve firma düzenleme formlarında seçim; kart sayfasında satır; etiket sözlüğünde on ad. Ayrı modül / liste yok.
+>   - **GOC-ALICI (C.1-1 · CC-2 — YOK idi) — KOD, KOŞU YOK:** Zoho çekimine ayrı adım: çekilmiş kontratların kişi ve firma KİMLİKLERİYLE yalnız e-posta alanları okunur (ad
+>     eşleştirme yok; dosyalar depo dışında, 0600; günlükte yalnız sayı). Plan: kişi e-postası **to** · kişinin ikinci e-postası + firma e-postası **cc**; boş / adres olmayan
+>     atlanır; aynı adres bir kez. Yazım: yalnız o koşunun eklediği kontratlara ve alıcı listesi HİÇ dokunulmamışsa. Alan adı çözülemezse adım DURUR (tahmin yok).
+>   - **Kişi göçünün iki kuralı (C.1-3 · C.1-9) — saf fonksiyon + test:** aynı e-postalı kayıtlar tek kişi (en eski kalır; kaynak + fuar ilgileri birleşir; e-postasız kayıt
+>     birleşmez) · üç opt-out sınıfı → iki sebep; birleşenlerden biri opt-out ise kişi opt-out (geri dönen varsa sebep o); bilinmeyen sınıf hata. Kişi göçünün çekim / yazım kodu yok.
+>   - **Kalıntı satırlar (E6):** aşağıda (staging).
+> - **Commit:** LEENA `eliza-next` `6709449`. ell-docs: bu kayıt (+ ADR-023 maddesi).
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kq_p7.js` **25 / 25** (U unsubscribe 6 · R Reactivate 3 · S web formu sektörü 3 · T teşekkür konusu 4 · Y firma türü 2 · Z göç kodu 6 · B TABAN;
+>     port 46191). **Göç kodu SAHTE Zoho yanıtıyla:** beş kontrat için iki çağrı (kişiler · firmalar), yalnız e-posta / ad alanları istendi; ikinci koşu yalnız Zoho'nun
+>     döndürmediği kimliği sordu; günlükte adres / ad yok; etiketi tutmayan alan ve kontratta kişi bağı olmayan alan listesi adımı durdurdu (kayıt sorulmadı, dosya yazılmadı);
+>     alıcı yazımı dokunulmuş listeyi (boşaltılmış olsa da) geri doldurmadı; ikinci yazım 0 satır. Sağlayıcıya çağrı 0 (kayıt modülü — YON-25). Tam zincir (PG 14, taze kurulum):
+>     **108 suite · 2127 / 2127** (önceki parça 107 · 2102).
+>   - **Hükümle değişen eski test beklentileri (her satırda hüküm notu):** `test_satis1_p3` T2 · R1 (C.1-4: "kaydedilmez" → "sistem satırıyla kaydedilir"; iki istek kendi
+>     şablonuna alındı) · `test_satis1_ek1` D3 ve `test_satis1_p2_data` D1 (C.1-5: Reactivate çağrısı not gönderiyor; beklenti metni aynı) · `test_aralik2_templates` T1 ve
+>     `test_satis1_p5` R3 (C.1-8: teşekkür şablonunun üç dili yeni sürüm aldı; konu fuar adını taşımıyor, gövde taşıyor).
+>   - **Staging (yayında `6709449`, canlı 20:11:24 +03):** **108'den ÖNCE** (20:13:08; migration 20:13:28 — arada ölçüldü): firma seçenekleri 200, tür listesi BOŞ (form alanı
+>     çizilmez) · firma listesi 200 · türle gönderilen SAMPLE firma oluştu (201; tür yok sayıldı) · türle düzenleme 200 (öbür alan kaydedildi). **Migration 108 + 109:** dry-run →
+>     apply → ikinci apply "Nothing to apply" (kayıt 109 → **111**). **Sonra:** tür taşıyan kart **0 / 12** (migration değer yazmadı) → seçenekler on değer · listede olmayan değer
+>     400 · SAMPLE firmaya tür verildi (tür taşıyan kart 1). Unsubscribe: yer tutucusuz SAMPLE Campaign metni kaydedildi (200; eklenen bildirildi; son satır sistem satırı; yazılan
+>     satırlar aynen) → satır silinip yeniden kaydedildi: yeniden eklendi, yeni sürüm yok → satışçının Fransızca ön izlemesi Fransızca satırla, sorun yok → Reply metnine eklenmedi →
+>     iki SAMPLE şablon arşivlendi. Reactivate: notsuz 400 (işaret durdu) → notla 200 → geçmişte not. Web formu: staging'deki tek formun fuarı İKİ sektörlü → form 26 sektörden
+>     yalnız o ikisini sunuyor; başka sektörle istek 422 (kayıt 0); fuarın sektörüyle SAMPLE istek 200, sektör yazıldı. **Teşekkür:** varsayılan şablonun üç dili sürüm 2, konu
+>     hükümdeki; o SAMPLE isteğin teşekkür e-postası park edildi (echo), konusu "We have received your request".
+>   - **KALINTI SATIRLAR (E6) — önce sayıldı ve listelendi (salt okuma; metinler yazdırılmadı, yalnız kalıp sınıfı):** geniş aramaya 7 kişi satırı takıldı; 4'ü yalnız telefonu "+"
+>     ile başladığı için (kalıntı değil). Deneme metni taşıyan **3 satır** var, üçü de SAMPLE deneme satırı (içe aktarma / web formu; SAMPLE adres alan adı; 26–27 Kas). Sentez'in
+>     saydığı kalıpları taşıyan **2 satır** (adında görsel etiketi olan · adında HYPERLINK formülü, firmasında "=1+1" olan) Owner araç hesabıyla UYGULAMA ucundan "Do not contact ·
+>     suspected bot" işaretlendi (silme yok; ikisi de çalışma listesinden düştü). **Üçüncü satır İŞARETLENMEDİ** (firma metninde yalnız bir kalın etiketi — üç kalıptan biri değil;
+>     Sentez'e). Firma kartlarında bu kalıplarla ad: 0.
+>   - **Ekran turu (şablon düzenleyicisi · yeni firma · firma kartı · Data "Do not contact"; Owner araç hesabı + SAMPLE satışçı; 1280 · 1440 × A · B2 + 390 px):** 20 durum ·
+>     temiz olmayan **1** — Data sayfası 390 px'te 280 px taşıyor (P6d'den beri bilinen, her hesapta; bu parçadan değil — kapanışta ele alınır). Konsol hatası 0.
+>   - **EŞİTLİK (staging, P7 sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 111 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P7):** 52 uç; işaretlenen 2 (Mail durumu · taslaklar — bu parçanın dokunmadığı uçlar):
+>     9 koşuyla iki kez yeniden ölçüldü → 8 (5) · 7 (5) ve 3 (3) · 4 (3) — gürültü. Bu parçanın dokunduğu uçlar: firma seçenekleri 6 (5) → 6 (5) · firma kartı 5 (4) → 5 (4) ·
+>     firma listesi 4 (4) → 4 (4) · şablon listesi 7 (6) → 6 (6) · Data listesi 10 (9) → 9 (9). İki katına çıkan uç: **0**.
+> - **ADR-023:** 2. aşama bloğuna P7 maddesi (108 şema · 109 canlıda veri yazar · var olan firmaların tür varsayılanı kesim listesinde · GOC-ALICI ve kişi kurallarının provada
+>   koşusu — önce alan listesi denetimi · Reactivate notu kullanıcılara duyurulur).
+> - **SAPMA:** (1) İlk tam zincir 3 kırmızı: ikisi hükümle değişen eski beklenti (yukarıda; notla güncellendi), biri P6c suite'inin kaynak biçimi denetimi — test değil BENİM
+>   kodum eski biçime uyduruldu (tür alanı listeye ayrı eklendi). (2) Yeni suite ilk koşularında iki kez çöktü: yerel deneme veritabanında fuar sektörleri tablosu yok (suite
+>   artık yoksa kendisi kuruyor) ve çekim betiğinde eksik bir içe alma — ikisi de commit'ten önce. (3) Ekran turunun ilk koşusundaki "eksik metin" satırları benim tur tanımımdı
+>   (yanlış sayfa parametresi; düzenleyicinin metni sayfa metni değil alan değeri) — düzeltilip yeniden koşuldu. (4) Bir kod dosyasına ilk yazdığım Türkçe açıklama bloğu commit'ten
+>   önce İngilizceye çevrildi (dil kuralı). (5) Oturumun bağlamı P7'de, okuma kararları yazıldıktan sonra ve koddan önce özetlendi; iş diskteki notlardan ve karar dosyasından
+>   sürdü. Okuma kararları koddan ÖNCE yazıldı (19:45; ilk kod dosyası 19:48). (6) "Gövde SAMPLE ise uygulama ucundan" satırı şöyle okundu: 109 yalnız KONUYU değiştirir, gövdeyi
+>   aynen kopyalar (yeni SAMPLE metin tohumlamaz); gövdeye bu parçada dokunulmadı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · **Zoho'ya hiçbir çağrı yapılmadı** — alıcı adımı ve kişi kuralları gerçek Zoho verisiyle hiç koşmadı · kontrattaki
+>   kişi bağının ve kişi kaydının iki e-posta alanının gerçek adları ÖLÇÜLMEDİ (ham çekim bu makinede yok): Zoho'nun standart adları ADAY olarak yazıldı, çözücü çekim anında
+>   denetler · bir Zoho kaydının üç opt-out sınıfından hangisine girdiği (hangi alanlardan) · **gönderimdeki son güvence staging'de gözlenmedi** (bu parçada staging'de kampanya
+>   gönderilmedi; yerel testte) — staging'de güncel sürümü yer tutucusuz Campaign metni 0 · web formunun "tek sektör" ve "sektörsüz" halleri staging'de gözlenmedi (tek formun
+>   fuarı iki sektörlü; fuarın sektörleri kanıt için değiştirilmedi; yerel testte üç hal) · herkese açık form sayfasının süresi (tabloda yok; sayfa bir ek sorgu atıyor) ·
+>   109'un canlıda kaç metne yeni sürüm vereceği.
+> - **Bilinçle yapılmayanlar:** var olan firmalara tür yazmak (kesim listesi C.5) · teklif sayfasındaki hızlı firma açma ve Data "qualify" formlarına tür alanı (kart formunda
+>   var) · türe göre süzgeç / sütun · "kişinin açık yeniden onayı" yolu (üründe böyle bir akış yok; uydurulmadı — Sentez'e) · Mail'deki kendi geri almasına not sormak (sabit not
+>   yazıyor — okuma kararı 5; Sentez'e) · FR / TR teşekkür konularını yeniden çevirmek · üçüncü kalıntı satırı işaretlemek · kişi (lead) göçünün çekim / yazım kodu · opt-out
+>   sınıflandırma kodu · Zoho'nun "puan düzelince işaret kalkar" davranışı · staging'de kampanya göndermek · unsubscribe satırının sözünü ayar yapmak (ürün metni; üç dil).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
