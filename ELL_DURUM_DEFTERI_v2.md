@@ -15537,6 +15537,54 @@
 >   yazılmaz; ölçü yerel makinenin) · staging'de ofis saat dilimli belge günü (ofis satırlarına dokunulmaz) · gerçek e-posta gönderimi (her şey echo).
 > - **Bilinçle yapılmayanlar:** hiçbir kod / şema değişikliği · staging'e yazma · Zoho'ya çağrı · ortam değişkeni · P8–P9 için ölçüm ya da hazırlık · kütüğe yazma (KAPANIŞ'ta).
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6-00: YON-26 TAŞIMASI — CLAUDE.md = indeks + değişmezler (147.589 → 81.306 karakter) · 16 bölüm altı alan dosyasına BAYT BAYT · başta "ALAN DOSYALARI" tablosu · kod yok
+>
+> - **Kriter kaynağı:** [defter:2026-11-30 SENTEZ 30 Kas 12:40 — B.5 (YON-26)] + Orchestrator U3 "P6-00" (ilk iş; tek commit; kod yok).
+> - **OKUMA KARARLARI (yazıldığı an: 30 Kas 2026 13:18 +03 — saat `date` ile okundu; commit'ten ÖNCE. SAPMA: taşıma çalışma ağacına bu satırlardan önce uygulanmıştı —
+>   §0-b ölçümleri sürerken hazırlandı, commit'lenmeden; kararlar o an taşıma betiğinin içinde yazılıydı. Hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Bölünen birim = CLAUDE.md'nin "###" bölümü, BÜTÜN olarak.** Bir bölümün içinden cümle ayıklanmaz (kanıt bölüm başına tek sha256 olsun diye). Bölümler alanına göre altı
+>      dosyaya gider; iki eski alan dosyası (`CLAUDE_EXHIBITOR.md` · `CLAUDE_GOTCHAS.md`) olduğu gibi durur (başlarındaki sha256 notu bozulmasın).
+>   2. **Taşınanlar = ui2 / ELIZA tarafının dilim bölümleri** ("API Endpoint Özeti"nin içindekiler). **Kalanlar:** finans "önce bunu oku" bölümü · sabit sınırlar · TABAN değerleri ·
+>      test koşumu · defter biçimi · çalışma kuralları · ana kurallar · klasik EMS başvurusu (dizin · şema · kimlik doğrulama · veri akışları · klasik uç listesi · bilinen sorunlar ·
+>      geliştirme kuralları) · EMS iç kapısı.
+>   3. **Güvenlik:** "Security (GUV — erişim günlüğü · olaylar · `/api/security`)" bölümü alan dosyasına gider; **"Security rules added by DİLİM KATALOG+QUOTE P1" bölümü CLAUDE.md'de
+>      KALIR** — her oturumun bozmaması gereken kurallar (yeni yol · yeni sayfa · yeni günlük satırı · bağımlılık kurulumu) alan seçimine bırakılamaz.
+>   4. **Taşınan bölümlerin içindeki HER OTURUMDA geçerli üç kural CLAUDE.md'ye AYNEN KOPYALANIR** (asıl metin alan dosyasında da durur — kopya, özet değil): iş parametresi
+>      ayardan gelir (YON-22) · kişiye özel değer kurallar (GUV-08) · migration var olan bir adı yeniden kullanmaz. Gerekçe: bu üçü bir alanın değil her işin kuralı.
+>   5. **Dosya adları ve bölünüş:** `CLAUDE_UI2.md` (kabuk · biçimleyici · liste kalıbı · fuar seçimi · fontlar) · `CLAUDE_OPERATIONS.md` (Operations ekranları · Expo settings · KABUK-2
+>      menü ekleri) · `CLAUDE_ARALIK.md` (ARALIK-1 + ARALIK-2: TEK şablon deposu · oturum kapatma · denetim kaydı · komisyon oranı / havuz işaretleri · dekont ↔ ödeme) ·
+>      `CLAUDE_SALES.md` (SATIŞ-1 · teklif sayfası · "Quote signed") · `CLAUDE_DOCUMENTS.md` (Application Form · Proforma) · `CLAUDE_SECURITY.md`. ARALIK dosyası iki karışık dilimi
+>      olduğu gibi taşır (içinden alan ayıklanmadı — madde 1); tablo satırı kapsadığı yolları tek tek sayar.
+>   6. **Tablo:** CLAUDE.md'nin başında, finans bölümünden ÖNCE: dosya · kapsadığı yollar / ekranlar · bölümler · boyut (bayt). Boyut hücresi dosya büyüdükçe bayatlar → her LEENA
+>      commit'inden önce gerçek boyuttan yeniden yazılır (repo dışı araç). Eski yerlerde iki kısa işaret bölümü kalır ("… → area files"), `CLAUDE_GOTCHAS.md` deseninde.
+>   7. **Bu oturumun yeni kuralları** (P6-0 … P7) doğrudan alan dosyasına, taşınan bölümlerin ALTINA yazılır; CLAUDE.md'ye yalnız tablo satırı değişikliği.
+> - **Ne yapıldı:** 16 bölüm (72.762 karakter) altı yeni dosyaya taşındı; CLAUDE.md'nin başına "ALAN DOSYALARI" tablosu (8 satır: altı yeni + iki eski dosya) ve üç kuralın aynen
+>   kopyası kondu; iki işaret bölümü bırakıldı. Hiçbir kural cümlesi değişmedi, silinmedi, özetlenmedi. Kod, test, şema değişmedi.
+>
+>   | Dosya (`docs/`) | Taşınan bölümler | Karakter |
+>   |---|---|---|
+>   | `CLAUDE_UI2.md` | PAKET KABUK-2 §1 · §2 · §3 · DİLİM TUR-1a · TUR-1b | 24.851 |
+>   | `CLAUDE_OPERATIONS.md` | Operations summaries · Expo settings + Equipped package rule · PAKET KABUK-2 §4 | 11.569 |
+>   | `CLAUDE_ARALIK.md` | DİLİM ARALIK-1 · ARALIK-2 | 14.840 |
+>   | `CLAUDE_SALES.md` | DİLİM SATIŞ-1 · DİLİM KATALOG+QUOTE P2 · P5 | 10.870 |
+>   | `CLAUDE_DOCUMENTS.md` | DİLİM KATALOG+QUOTE P3 · P4 | 8.811 |
+>   | `CLAUDE_SECURITY.md` | Security (GUV — 2026-11-10, migration 069) | 1.821 |
+>
+> - **Commit:** LEENA `eliza-next` `6136db4` (yalnız `CLAUDE.md` + altı `docs/CLAUDE_*.md`). ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Bayt bayt kanıtı:** taşınan 16 bölümün her biri için kaynak metnin sha256'sı = hedef dosyadaki metnin sha256'sı — **16 / 16 EŞİT** (her alan dosyasının başında bölüm · karakter ·
+>     sha256 tablosu). Eski CLAUDE.md'nin satırlarından yeni CLAUDE.md'de ya da gittiği alan dosyasında bulunmayan: **0**. Üç kopya kuralın her biri CLAUDE.md'de tam 1 kez.
+>   - **Boyut:** CLAUDE.md **147.589 → 81.306 karakter** (hedef ≤ 120.000; sınır 150.000). Alan dosyaları (bayt): UI2 27.141 · OPERATIONS 13.418 · ARALIK 16.861 · SALES 12.958 · DOCUMENTS 10.561 · SECURITY 3.273 · EXHIBITOR 15.847 · GOTCHAS 30.904.
+>   - **Zincir (PG 14, taze kurulum, taşınmış ağaçta):** **99 suite · 1900 / 1900** — CLAUDE.md'de metin arayan test yok (tarandı: testlerde dosyaya yalnız yorum satırlarında atıf var).
+>   - **Staging:** yalnız belge dosyaları — uygulama davranışı değişmedi; migration yok. **EŞİTLİK:** ölçülmedi — bu commit kod / şema / veri değiştirmiyor; taban (§0-b) geçerli:
+>     toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT.
+> - **SAPMA:** okuma kararları deftere, taşıma çalışma ağacına uygulandıktan SONRA (commit'ten önce) yazıldı — yukarıda. Taşıma §0-b defter kaydı itilmeden önce çalışma
+>   ağacında hazırlandı; commit sırası korundu (§0-b kaydı → P6-00).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** alan dosyalarının sonraki oturumlarda gerçekten okunduğu (bu, promptun işi — tablo bunun için) · tablo satırlarının kapsadığı yol listesinin
+>   eksiksizliği (elle yazıldı; taşınan her bölüm bir satırla karşılandı — 16 / 16 — ama bir bölümün İÇİNDEKİ her yol tek tek sayılmadı).
+> - **Bilinçle yapılmayanlar:** klasik EMS başvuru bölümlerinin taşınması (hedef zaten sağlandı; ayrı karar) · taşınan metinlerin içindeki "aşağıda … bölümüne bak" atıflarının
+>   yeniden yazılması (cümle değişmesin diye; işaret bölümü ve tablo karşılıyor) · arşiv dosyasına dokunma · kütüğe yazma (YON-26 KAPANIŞ'ta).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
