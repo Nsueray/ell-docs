@@ -16144,6 +16144,81 @@
 >   açabilmesi · frenin Review'da tahmini · tavan dolunca bildirim e-postası · "ilk e-posta kaç iş günü" tahminine tavanı katmak · yayın geçişinde eski örneğin adımını kodla
 >   engellemek (platform davranışı — kesim maddesi).
 >
+> ## ✅ 2026-11-30 — DİLİM KATALOG+QUOTE · 2. AŞAMA P6g: ADRESLERİM — kullanıcı kendi gönderen adreslerini ekler · sahiplik kodu (yalnız echo kipinde yanıtta) · Compose ve kampanyada "From" seçimi · migration 107
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — C.3 d · e] + [defter:2026-11-30 SENTEZ 30 Kas 12:40 — C · P6] + Orchestrator U3 "P6g" + [defter:2026-11-30 §0-b — 0.18 ölçümü].
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 30 Kas 2026 18:32 +03, saat `date` ile okundu; P6g kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Gönderen adresi = kullanıcının kendi eklediği adres** (Mail › Settings › "My addresses"; migration 107). Kullanıcının HESAP adresi her zaman listededir ve kod istemez
+>      (daveti o adresten kabul etmiştir); hiçbir adres varsayılan işaretlenmediyse varsayılan odur — bugünkü davranış aynen.
+>   2. **Sahiplik doğrulaması — ürünün var olan "e-postayla kod" değerleriyle** (katılımcı sayfasının ödeme kodu): **6 hane · 10 dakika geçerli · tek kullanımlık · 5 yanlış deneme
+>      → 15 dakika kilit**; yeni kod istenince eskisi geçersiz. Kod veritabanında yalnız özetiyle durur; karşılaştırma sabit sürelidir; kod ve adres uygulama günlüğüne yazılmaz.
+>   3. **Kod e-postası kötüye kullanılamasın** (hüküm yok — dar sınır): aynı adrese iki kod arası en az 60 saniye; bir kullanıcı saatte en çok 5 kod e-postası isteyebilir.
+>      Aşımda 429 (hata metni süreyi söyler).
+>   4. **Kod YALNIZ echo kipinde yanıtta döner** (e-posta kuyruğunun echo kipi — staging; o kipte e-posta gitmez, yanıttaki kod turu mümkün kılar). Echo değilken yanıtta kod
+>      alanı HİÇ yoktur (test iki kipi de sınar). Kod e-postası bir SİSTEM e-postasıdır (davet ve ödeme kodu e-postaları gibi metni koddadır; şablon deposuna girmez), İngilizce,
+>      sistem adresinden çıkar, kuyruktan gider.
+>   5. **Alan adı doğrulanmış mı — bugünkü kaynak** (servisin ortam ayarındaki doğrulanmış alan adları listesi; 0.18). Sağlayıcıya SORULMAZ, yeni kaynak açılmaz. Kural bugünkü
+>      dört satırın aynısıdır, yalnız "kullanıcının hesap adresi" yerine SEÇİLEN adrese uygulanır: alan adı doğrulanmışsa e-posta O ADRESTEN çıkar; değilse sistem adresinden çıkar,
+>      görünen ad kullanıcının adı, yanıt adresi o adrestir.
+>   6. **Seçim:** Compose (yeni e-posta ve cevap) ve kampanya taslağında "From" seçilir; varsayılan = kullanıcının işaretlediği (yoksa hesap adresi). Seçenek yalnız DOĞRULANMIŞ
+>      (kodu girilmiş) adreslerdir. **Doğrulanmamış ya da başkasına ait adresle gönderim sunucuda reddedilir** (409). Kampanyanın adresi sonradan silinirse zamanlayıcı gönderimi
+>      DURDURMAZ: varsayılana düşer (kampanya kişiseldir; e-posta yine sahibinden çıkar).
+>   7. **Ortak kutu:** aynı adresi birden çok kullanıcı ekleyebilir; her biri kendi kodunu girer. Yazışmanın sahibi YAZAN kişidir (değişmez).
+>   8. **Gelen cevap:** cevabın yazışmaya bağlanması gönderen adresine değil yanıt anahtarına dayanır (1. aşama) — seçilen adresle de aynı yol; test seçilmiş bir adresle gönderip
+>      cevabı bildirim ucundan alır.
+>   9. **Denetim kaydı** adresin TAMAMINI taşımaz (yalnız alan adı): ekleme · doğrulama · varsayılan yapma · silme.
+>   10. **Rapor — "DNS listesi":** staging'de eklenmiş adreslerin ve iç kullanıcı hesap adreslerinin alan adları, doğrulanmış / doğrulanmamış diye ADIYLA (adres değil, alan adı).
+>   11. **Kapsam dışı:** dış posta kutusunu çekmek ((I) C.3 e) · adres başına ayrı görünen ad · adresin başka kullanıcıya devri.
+> - **Ne yapıldı:**
+>   - **Mail › Settings › "My addresses" (migration 107 — yalnız şema):** kullanıcı gönderen adresi ekler. Hesap adresi her zaman listededir, kod istemez, başka adres işaretlenmedikçe
+>     varsayılandır. Eklenen adres, sahipliği kanıtlanana kadar KULLANILAMAZ.
+>   - **Sahiplik kodu:** adrese kod e-postası kuyruktan gider; kullanıcı kodu yazar. Değerler ürünün var olan "e-postayla kod" değerleri (6 hane · 10 dakika · tek kullanım · 5
+>     yanlış → 15 dakika kilit · yeni kod eskisini geçersiz kılar) + kötüye kullanım sınırı (aynı adrese 60 saniyede bir · kullanıcı başına saatte 5). **Kod yalnız echo kipinde
+>     yanıtta döner**; echo değilken yanıtta kod alanı yoktur. Veritabanında yalnız anahtarlı özeti durur; yanlış deneme, yanıt ret olsa da KAYDEDİLİR.
+>   - **Alan adı kurulu mu:** bugünkü kaynaktan (servisin ayarı) okunur; sağlayıcıya sorulmaz, ayrı kayıt tutulmaz. Kurulu alan adındaki adres → e-posta O ADRESTEN çıkar; değilse
+>     sistem adresinden çıkar, görünen ad kullanıcının adı, yanıt adresi o adrestir. Liste her adresin nasıl gönderdiğini söyler.
+>   - **Seçim:** Compose / cevap formunda "From", kampanya taslağında "Send from" (birden çok kullanılabilir adres varsa çizilir); varsayılan kullanıcının işaretlediği.
+>     Doğrulanmamış ya da başkasına ait adresle gönderim SUNUCUDA reddedilir. Kampanyanın adresi sonradan silinirse zamanlayıcı varsayılana düşer (kampanya durmaz).
+>   - **Ortak kutu:** aynı adresi birden çok kullanıcı ekleyip her biri kendi kodunu girebilir; yazışmanın sahibi yazan kişidir. Gelen cevap yanıt anahtarıyla yazışmasını bulur.
+> - **Commit:** LEENA `eliza-next` `39499f7`. ell-docs: bu kayıt (+ ADR-023 maddesi).
+> - **Ölçülenler:**
+>   - **Test (kod kurallarının saati teste verilir):** yeni suite `test_kq_p6g.js` **23 / 23** (A adresler 3 · V kod 8 · F "From" 6 · K kampanya 3 · U sayfa / kaynak 2 · B TABAN; port 46190).
+>     **KABUL — "kod yalnız echo kipinde":** echo AÇIKKEN yanıt kodu taşıyor ve kuyruk satırı "echo"; echo KAPALIYKEN yanıtta kod alanı YOK, kodun rakamları yanıtın hiçbir yerinde
+>     geçmiyor, kuyruk satırı gerçek gönderime ("pending") — iki kip aynı testte. Ayrıca: 60 saniye içinde ikinci kod 429 · yeni kod eskisini geçersiz kılıyor · beşinci yanlışta
+>     kilit (canlı kod yok ediliyor; kilitliyken DOĞRU kod ve yeni kod isteği de ret) · 11. dakikada kod geçersiz · doğru kod (boşluklu yazılsa da) doğruluyor, tek kullanım ·
+>     saatte altıncı kod 429 · başkasının adres kimliği her eylemde 404. **"From":** kurulu alan adındaki adres → kuyruk satırının göndereni o adres, yanıt adresi yazışma anahtarı;
+>     kurulu OLMAYAN alan adındaki adres → gönderen boş (sistem adresi), görünen ad kullanıcı, yanıt adresi o adres; varsayılan işaretlenince seçimsiz e-posta ondan çıkıyor.
+>     **Gelen cevap** (sağlayıcının imzalı bildirimi, testin kendi anahtarıyla): seçilmiş adresle gönderilen e-postanın cevabı AYNI yazışmaya düştü; ortak kutuda ikinci kullanıcının
+>     cevabı onun yazışmasına. **Kampanya:** doğrulanmamış adres 409, başkasınınki 400; seçilen adresten üç e-posta çıktı; adres silinince sonraki adımın üç e-postası hesap
+>     adresinden çıktı. Tam zincir (PG 14, taze kurulum): **107 suite · 2102 / 2102** (önceki parça 106 · 2079). Hükümle değişen eski test beklentisi: **YOK**.
+>   - **Staging (yayında `39499f7`):** **107'den ÖNCE** (yayın 19:29:00, migration 19:29:31 +03 — arada ölçüldü): adres listesi 200 (yalnız hesap adresi), kampanya seçenekleri ve
+>     Mail durumu 200; adres ekleme 503. **Migration 107:** dry-run → apply → ikinci apply "Nothing to apply" (kayıt 108 → **109**). **Akış (SAMPLE satışçı; echo):** SAMPLE adres
+>     eklendi (doğrulanmamış) → onunla gönderim 409 → kod istendi: yanıt kodu taşıyor (staging echo kipinde), kuyruk satırı "echo", veritabanında 64 haneli özet (koda eşit değil) →
+>     hemen ikinci kod 429 → yanlış kod 409 (kalan 4) → BAŞKA kullanıcı aynı kimliğe doğru kodu yazdı: 404 → doğru kod: doğrulandı ("sistem adresinden gönderir") → o adresle
+>     e-posta: kuyrukta gönderen BOŞ (sistem adresi), yanıt adresi o adres → varsayılan yapıldı, seçimsiz e-posta onu kullandı → varsayılan yeniden hesap adresi. Kampanya "Send
+>     from" iki seçenek sunuyor. Denetim kayıtları adres TAŞIMIYOR (yalnız alan adı). Ekran turu (Mail › Settings · Compose · New campaign; iki SAMPLE satışçı; 1280 · 1440 × A ·
+>     B2 + 390 px): **20 durum · temiz olmayan 0**. Staging'de KALAN: SAMPLE satışçının doğrulanmış bir SAMPLE adresi (varsayılan değil) ve iki park edilmiş (echo) e-posta.
+>   - **DNS LİSTESİ (alan adları ADIYLA rapordadır — bu deftere yazılmaz; staging'in ayarına göre):** iç kullanıcıların hesap adreslerinde 3 alan adı var: 1'i gönderim için
+>     KURULU DEĞİL (4 kullanıcı — e-postaları sistem adresinden çıkar, yanıt adresi kendilerininki) · 1'i kurulu (4 SAMPLE kullanıcı) · 1'i yoklanmadı (servis hesabı). Eklenen
+>     adreslerde 1 alan adı var (SAMPLE), kurulu değil. Canlının listesi canlının ayarından okunur (ölçülmedi — YON-23).
+>   - **EŞİTLİK (staging, P6g sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Para satırlarının hepsi EŞİT; tek fark kayıt sayısı (103 → 109 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-b tabanı → P6g):** 52 uç; ortancası VE en küçüğü iki katına çıkan uç: **0**. Bu parçanın
+>     dokunduğu uçlar: Mail durumu 6 (6) → 6 (5) · Inbox 4 (4) → 5 (4) · taslaklar 4 (3) → 5 (3) · kampanya listesi 4 (4) → 6 (4) · kampanya seçenekleri 43 (7) → 8 (7) (bir sorgu
+>     kazandı: adres seçenekleri) · hak 4 (4) → 5 (5). Yeni uç: adres listesi **3 (3)**. Yazışma / Compose görünümü "From" seçenekleri için BİR ek istek atar (o uç).
+> - **ADR-023:** 2. aşama bloğuna P6g maddesi (migration 107 · canlıda kimse adres eklemiş olmayacak · DNS: gönderim için kurulu alan adları canlının ayarından · kod e-postasının
+>   canlıda GERÇEKTEN gitmesi — echo kapalı).
+> - **SAPMA:** (1) Yeni suite'in ilk koşusu 1 çöküşle bitti — testin kendi sırası (ikinci kullanıcının kodu, saat ileri alındıktan SONRA yazılıyordu; süresi dolmuştu). Kod değil;
+>   commit'ten önce düzeltildi. (2) Oturum iki kez benim cevabım araç çağrısı içermediği için durdu (P6d ve P6g ortasında); kullanıcı "devam" dedi, iş kaldığı yerden sürdü —
+>   yarım düzenleme yoktu. Okuma kararları koddan ÖNCE yazıldı (18:32; ilk kod dosyası 18:33).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · **echo KAPALI kip staging'de gözlenemedi** (staging echo kipinde; ortam değişkeni yazma izni yok) — "yanıtta kod
+>   yok" kuralı yerel testte, iki kiple · kod e-postasının gerçek bir posta kutusuna ulaşması (hiçbir ortamda gerçek e-posta gönderilmedi) · kurulu alan adındaki EKLENMİŞ adresten
+>   gönderim staging'de (staging'de kurulu tek alan adı SAMPLE hesapların alan adı; yerel testte) · gelen cevabın staging'de seçilmiş adresle eşleşmesi (imzalı bildirim yolu —
+>   yerel testte) · bir adresi eklemiş kullanıcı pasifleştirilince davranış.
+> - **Bilinçle yapılmayanlar:** dış posta kutusunu çekmek ((I) C.3 e — kapsam dışı) · alan adını sağlayıcıya sormak · adres başına ayrı görünen ad · taslakta seçilen adresi saklamak
+>   (form varsayılanla açılır) · takım üyesinin kampanya sayfasında gönderen adresini göstermek · kod e-postasını şablon deposuna koymak · e-posta kuyruğunun gönderen sütununa
+>   sistem adresini yazmak (boş = sistem adresi, bugünkü gibi).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

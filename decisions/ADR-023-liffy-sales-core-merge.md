@@ -326,3 +326,8 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   çıktıktan sonra kapanmakta olan ESKİ örnek bir zamanlayıcı adımı daha atabilir (staging'de ölçüldü: ~70 sn sonra, eski kodla — tavansız). Kampanya gönderen süreç canlıda ayrı
 >   bir süreçse (e-posta işçisi) o da yeni kodla yeniden başlatılmadan tavan / fren İŞLEMEZ → kesim sırası: (1) iki süreç de yeni kodda, (2) migration 106, (3) eski örnekler
 >   kapandıktan sonra kampanyalar başlatılır. Frenle duran kampanyayı yalnız Owner açar.
+> - **P6g — adreslerim (30 Kas):** migration 107 kesimde koşar (yalnız şema: kullanıcının gönderen adresleri + kod isteği sayacı + kampanyanın gönderen adresi alanı; satır yazmaz).
+>   Kesimden sonra her kullanıcı yalnız HESAP adresiyle başlar; ek adresini kendisi ekler ve o adrese giden kodu yazar — **canlıda kod e-postası gerçekten GİDER ve yanıtta kod
+>   DÖNMEZ** (yanıttaki kod yalnız staging'in park kipindedir). **Kesim öncesi DNS:** bir adresin e-postası ancak alan adı sağlayıcıda gönderim için kuruluysa O ADRESTEN çıkar;
+>   kurulu değilse sistem adresinden çıkar ve adres yalnız yanıt adresi olur. Hangi alan adlarının kurulu olduğu servisin ayarından okunur — canlının listesi kesimde gözden
+>   geçirilir (staging'de ofis alan adı kurulu DEĞİL; ayrıntı raporda).
