@@ -16715,6 +16715,61 @@
 >   görseli — burada çizilmiş düz renkli resimler) + o kontratın sayfa bağlantısı kaydı (ön izleme için üretildi; kimseye gönderilmedi). Grup listesi (32 ad × 2 kiracı) ürünün
 >   başlangıç verisidir (migration), SAMPLE değil.
 >
+> ## ✅ 2026-12-01 — DİLİM KATALOG+QUOTE · 3. AŞAMA P8c: TEKLİFİN ÜRÜN LİSTESİ TEK SORGU — çağrı başına 452 sorgu → ürün sayısından bağımsız · staging'de 985 ms → 7–48 ms (hedef < 200 ms) · fiyat kuralı hâlâ tek yerde · yanıt alan alan aynı (aynı adlı üç ürünün kendi arasındaki sırası artık tanımlı)
+>
+> - **Kriter kaynağı:** [defter:2026-11-30 2. AŞAMA §0-b — SENTEZ 30 Kas 12:40 — P8: "ürün başına ayrı fiyat sorgusu → tek sorguya; hedef < 200 ms"] + [defter:2026-12-01 3. AŞAMA §0-c —
+>   SENTEZ 30 Kas 22:25 C.1 · C.4 ("teklifin ürün listesi ortanca < 200 ms"); ölçüm 0.27] + kütük KAT-01 + Orchestrator U3 "P8c".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 12:03 +03, saat `date` ile okundu; P8c kodu bu satırdan SONRA; dar ve geri alınabilir):**
+>   1. **Fiyat kuralının TEK yeri değişmez** (`utils/catalog.js` — KAT-01: "ikinci çözüm yazılmaz"). Kuralın seçim cümlesi (teklifin ofisi + para birimi → varsayılan liste fiyatı +
+>      para birimi → yok) dosyada BİR kez yazılır; tek ürün çözümü de liste de aynı cümleyi kullanır. İkisinin eşitliği testle tutulur (her ürün × her ofis × para birimi).
+>   2. **Liste tek sorgu:** aktif ürünler ve her birinin çözülmüş fiyatı tek cümlede. Çağrı başına sorgu sayısı ürün sayısından BAĞIMSIZ olur (bugün 2 + 2 × ürün).
+>   3. **Yanıtın biçimi değişmez:** aynı alanlar, aynı sıra, aynı değerler (`price` · `price_source` · `zero` · `no_price` · `reason` · `priced`); sayfa kodu değişmez.
+>   4. **Sıra:** bugünkü sıra kategori → ad. Aynı kategoride aynı adı taşıyan ürünlerin (ör. iki "Participation with Equipped Stand") kendi aralarındaki sırası bugün TANIMSIZ
+>      (sorgu planına bağlı). Sıra tanımlı olsun diye son anahtar olarak ürün kimliği eklenir; staging'de "önce = sonra" karşılaştırması bu yüzden sıra farkı gösterirse fark kayıt
+>      kayıt yazılır (içerik farkı değildir).
+>   5. **Önbellek YOK · kural gevşetme YOK.** Hedef (< 200 ms) tutmazsa kalan sürenin nerede olduğu ölçülür ve raporlanır.
+>   6. **Kapsam yalnız "teklifin ürün listesi".** Aynı fiyat çözümünü tek tek çağıran öbür yerlere (satır ekleme · convert denetimi · ekstra ekipman fiyat listesi) DOKUNULMAZ —
+>      ilk ikisi tek ürün içindir; üçüncüsü fuarın kendi (kısa) listesidir ve bu hükümde yoktur. Gözlem olarak rapora.
+> - **Ne yapıldı:**
+>   - **Fiyat kuralının seçim cümlesi dosyada BİR kez** (`utils/catalog.js` — `pricePick`): teklifin ofis fiyatı, yoksa varsayılan liste fiyatı, teklifin para biriminde. Tek ürün
+>     çözümü (`resolvePrice`) ve yeni liste (`listPrices`) cümlelerini ondan kurar.
+>   - **Liste tek cümle:** aktif ürünler + her birinin çözülmüş fiyatı. Uç (`GET /api/quotes/:id/products`) listeyi BİR kez ister; yanıtı eskisiyle aynı alanlarla kurar.
+>   - **Sıra:** kategori → ad → ürün kimliği (karar 4). Önbellek yok. Sayfa kodu değişmedi. Tek ürün çözümünü çağıran öbür yerlere dokunulmadı.
+> - **Commit:** LEENA `eliza-next` `83c5531` (`utils/catalog.js` · `routes/quotes.js` · `tests/test_kq_p8c.js` · `docs/CLAUDE_SALES.md` bölümü · CLAUDE.md).
+> - **Ölçülenler:**
+>   - **Test (PG 14, taze kurulum):** zincir **111 suite · 2173 / 2173** — ilk koşuda yeşil; hükümle değişen eski beklenti 0. Yeni suite `test_kq_p8c.js` 11 test (port 46194):
+>     E1 liste = tek ürün kuralı, **14.520 durum** (her ürün × ofissiz + her ofis × her para birimi; fiyat · kaynak · fiyat satırının kendisi; pasif ürün listede yok) · E2 biçimler
+>     (ofis fiyatı yalnız O ofiste öne geçer · başka ofisin fiyatı fiyat değildir · 0 bir fiyattır · başka para birimi fiyat değildir) · E3 ucun yanıtı, eski döngünün (testte referans
+>     olarak yazıldı) yanıtıyla METİN olarak aynı — iki ofisin ve ikinci para biriminin teklifinde · E4 sayfanın okuduğu işaretler · N1 istek başına cümle sayısı 25 ürün eklenince
+>     DEĞİŞMİYOR (4 = 4; ürün / fiyat tablosuna dokunan cümle 1) · N2 uçta ürün başına çağrı yok · O1 sıra · R1 seçim cümlesi tek yerde · R2 satır ekleme aynı (fiyatsız 400 · pasif
+>     400 · ofis fiyatı) · R3 kapılar · B1 TABAN.
+>   - **Staging — sıra (1 Ara, +03):** "önce" fotoğrafı 12:02 (dört SAMPLE teklif; iki kez alındı, kendi içinde bayt bayt aynı) → itiş 12:09:44 → yayın `83c5531` canlı 12:10:15 →
+>     100 sn bekleme → "sonra" fotoğrafı. Migration yok (kayıt 113).
+>   - **Yanıt önce = sonra (dört SAMPLE teklif; hepsi aynı ofis + EUR):** satır 229 = 229 · alanlar ve alan sırası aynı · değeri değişen alan **0** · `priced` 192 = 192 · bayt sayısı
+>     53.782 = 53.782 · kaynak dağılımı aynı (fiyatsız 37 · varsayılan 159 + sıfır fiyatlı 29 · ofis 3 + sıfır 1). **Tek fark SIRA, üç satırda (194–196):** aynı kategori ve aynı adı
+>     taşıyan üç ürün — "Participation Space Only": önce PSO 390 → PSO 370 → POS-MC 410 (planın verdiği sıra), sonra PSO 370 → POS-MC 410 → PSO 390 (kimlik sırası). Yer değiştiren her
+>     konumdaki ürünün kategorisi ve adı önce / sonra aynı (yalnız eşit anahtarlı satırlar). Karar 4'te öngörülmüştü; içerik farkı değil.
+>   - **Sayfada (staging, gerçek tarayıcı):** SAMPLE taslak teklifin ürün seçicisi 230 seçenek (229 ürün + boş) · 37'si seçilemez ("no EUR price") · Single Sofa C "EUR 100.00" ·
+>     PES-450 "EUR 450.00" · iki Reels paketi seçilemez. Ekran turu (Owner araç hesabı; 1280 · 1440 × A · B2 + 390 px): SAMPLE taslak teklif · eski SAMPLE taslak teklif · teklif
+>     listesi — **15 durum · temiz olmayan 0**.
+>   - **SÜRE — teklifin ürün listesi (YON-24; staging · sunucu süresi · ortanca (en küçük) ms; her ölçüm bir ısınma çağrısıyla):** taban **985 (910)** → P8c sonrası dört ölçüm:
+>     5 koşu **9 (7)** · 5 koşu (başka SAMPLE teklif) **7 (6)** · 9 koşu **7 (6)** · tam tablo koşusunun içinde 5 koşu **48 (6)** (en büyük 144; o koşuda komşu uçlar da
+>     gürültülüydü). Dördü de hedefin (< 200 ms) altında.
+>   - **SÜRE — tam tablo (§0-c tabanı → P8c):** 56 uç · ortancası VE en küçüğü iki katına çıkan uç **0**.
+>   - **EŞİTLİK (staging, P8c sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · farklı ekstre 0 / 48 ·
+>     **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07).
+> - **MOCKUP ↔ SENTEZ / rapora:** "yanıt önce = sonra" ölçütü İÇERİKTE tuttu, SIRADA üç satırda tutmadı (yukarıda kayıt kayıt). Sebep benim kararım (4): eşit adlı ürünlerin sırası
+>   artık tanımlı. Sentez eski (tanımsız) sırayı isterse son sıra anahtarı tek satırla kaldırılır; o zaman sıra yine sorgu planına bağlı olur.
+> - **Gözlem (bu parçanın konusu değil):** aynı fiyat çözümünü ürün başına çağıran bir liste daha var — Exhibitor Page'in ekstra ekipman fiyat listesi (`utils/exhOrders.js:69`); fuarın
+>   kendi (kısa) listesi üzerinde. Ölçülmedi, dokunulmadı.
+> - **SAPMA:** yok (yeni suite'in ilk yazımındaki sıra denetimi koşmadan önce düzeltildi; zincir ilk koşuda yeşil).
+> - **Dış hesap okuması:** Zoho 0 · Render: yayın durumu okuması · e-posta sağlayıcısı 0 · canlı 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de başka ofisin ya da başka para biriminin teklifinde "önce = sonra" (SAMPLE tekliflerin dördü aynı ofis +
+>   EUR; öbür ofisler ve ikinci para birimi yerel testte, eski döngüye karşı) · büyük katalogda süre (staging 229 aktif ürün; cümle sayısı testte ürün sayısından bağımsız) ·
+>   ekstra ekipman fiyat listesinin süresi.
+> - **Bilinçle yapılmayanlar:** önbellek · fiyat kuralında herhangi bir değişiklik · yanıta alan eklemek / çıkarmak · satır ekleme, convert denetimi ve ekstra ekipman listesindeki
+>   tek tek çözümü değiştirmek · sayfa kodu.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
