@@ -17917,6 +17917,60 @@
 > - **Bilinçle yapılmayanlar:** ADR-023'e blok eklemek (hüküm: değişiklik yok) · bekçiyi yeniden başlatmak / çift tıklamak · staging'de SAMPLE veri bırakmak · `leena/todo.md` ve
 >   depolarda bu oturumdan önce duran öteki değişikliklere dokunmak · canlıya temas.
 >
+> ## ✅ 2026-12-01/02 — ENVANTER-2: EKSİK ENVANTERİNİN YENİDEN ÖLÇÜMÜ (salt okuma; ürün kodu, LEENA commit'i ve migration YOK) — 11 Kas'ın 151 satırının 40'ı durum değiştirdi (geriye giden 0) · ★ YOK 5 → 0 · Sentez ❓ listesinin 8 maddesi cevaplandı · belge `docs/audits/EKSIK_ENVANTERI_2026-12-02.md`
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Orchestrator / Sentez promptu `PROMPT_ENVANTER-2.md` (sha256 `9f380f2ca29aabe2f1be0ec8abd3a697ae5e43a54b892191295777e680d7c9af` · 11.202 bayt — başlamadan
+>   ölçüldü, beklenenle AYNI). Öncelik: (I-a) > (I-b) > uygulama. Uygulama bölümü deftere KOPYALANMADI. Alıntılar promptun (I-a) ve (I-b) bölümleridir, AYNEN.
+> - **SENTEZ 11 Kas 2026 — "4. CC'YE ÖLÇÜM LİSTESİ" (❓ satırları), AYNEN (8 satır):**
+>
+> ```
+> 1. 2.2-06 teklif konusu alanı var mı, otomatik mi · 2.2-08 ödeme koşulu/yöntemi teklifte · 2.2-12 geçerlilik süresi (058).
+> 2. 2.3-03 ui2 kontrat detayında Transfer düğmesi · 2.3-04 Sales Type alanı · 2.3-05/18 Proje alanları (stand tipi, m², satış grubu, free m², nakliye, katalog sayfası, stand tasarım linki, tarama linki) ui2'de düzenlenebilir mi, `stand_design_link` kolonu var mı · 2.3-17 iptal sebebi.
+> 3. 2.5-06 floor plan için nav.json `legacy` köprüsü kullanıldı mı (Suer göremiyor).
+> 4. 2.6-04 gider formunda owner cari hesabı akışı · 2.6-09 ui2'de tek "gelir listesi" · 2.6-11 kategori bazında varyans · 2.6-18 owner cari kartı · 2.8-16 tek P&L ekranı.
+> 5. 2.8-12 her stat-card kayda iniyor mu · 3.7-03 ilişkili kayıt bağlantıları.
+> 6. 3.1-05 "başkasının matrisini düzenleme" izin kodu · 3.2-05 agent silme engeli · 3.2-06 EMS tablolarında created_by · 3.6-02 kontrat durum/ödeme denetimi · 3.6-03 denetim saklama.
+> 7. 3.5-04 stand tipi / satış grubu serbest metin mi · 2.4-01 `expo_exhibitors` alanları.
+> 8. 2.1-05 LIFFY Excel içe aktarma yolu · 2.1-14 LEENA firma/kişi tekillik kuralı.
+> ```
+>
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (1 satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+>
+> - **Ne yapıldı:** 11 Kas belgesi (`EKSIK_ENVANTERI_2026-11-11.md`, LEENA `0d70d4d`) bugünkü kodda (LEENA `eliza-next` `6030e26`) satır satır yeniden ölçüldü — §0 Suer tablosu (60) · §1 tam
+>   envanter (§2.1–2.8 + Part 3, 151 satır; dosya farkı olmayan satırlarda yeniden tarama yok) · §2 kullanım sinyali · §3 ölçülmedi / bulamadım · §4 UI kuyruğu (U1–U29) · §5 operations
+>   taşıma planı + §6 (I-a) cevapları · §7 kat planı kroki belgesinin (`Claude outputs/ELIZA_Kat_Plani_Ortak_Mimari_Kararlar_v0_3.pdf`) kod atıfları eşlemesi · §8 büyük eksik adayları
+>   (12 madde; sıralama yok) · §9 Yaprak'ın paralel kullanımı için operasyon işleri ↔ ELIZA · §10 değişenler. §2.4/2.5/2.7 ve §2.8/Part 3 iki yardımcı ajanla paralel okundu
+>   (salt okuma; çıktıları elle denetlendi, iki atıf düzeltildi).
+> - **commit:** ell-docs — belge + bu kayıt (tek commit). LEENA'da commit YOK (`eliza-next` `6030e26` = origin; `origin/main` `2db0131` dokunulmadı).
+> - **Ölçülenler:**
+>   - Başlar: LEENA `eliza-next` = origin `6030e26` (KÜÇÜKLER-2 raporu §9 ile AYNI) · ell-docs `main` = origin `081e53d` · staging yayında `a6d6d45` (6030e26 yalnız belge) ·
+>     staging migration kaydı 113 (son `111_kq_product_groups`). Fark `0d70d4d..6030e26`: 159 commit · 575 dosya.
+>   - §1: 151 satır — ui2 VAR 21 → 53 · KISMİ 73 → 66 · klasik VAR 17 → 12 · YOK 32 → 16 · LIFFY VAR 5 → 1 · eliza-legacy 3 → 3. Değişen 40: YOK → ui2 VAR 11 · YOK → KISMİ 5 ·
+>     KISMİ → ui2 VAR 15 · klasik VAR → ui2 VAR 3 · klasik VAR → KISMİ 2 · LIFFY VAR → ui2 VAR 3 · LIFFY VAR → KISMİ 1. Bölüm başına: §2.1 6/13 · §2.2 5/12 · §2.3 4/11 · §2.4 6/10 ·
+>     §2.5 6/30 · §2.6 2/15 · §2.7 8/15 · §2.8 0/11 · Part 3 3/34.
+>   - §0: 60 satırın 19'u değişti (+ satır 60'ın bir parçası) · ★ 11 satırın 7'si · ★ YOK 5 → 0. UI kuyruğu: 8 YAPILDI · 6 ilerledi · 9 açık / ölçülmedi · 1 anlamsızlaştı.
+>   - (I-a) özet: teklif konusu VAR (otomatik) · ödeme koşulu VAR, yöntem alanı YOK · geçerlilik VAR · ui2'de Transfer düğmesi YOK · Sales Type YOK · proje alanları ui2'de düzenlenir,
+>     `stand_design_link` kolonu VAR · iptal sebebi YOK · kat planı köprüsü VAR (menü satırı değil, Floor plan sayfasında düğme) · owner cari akışı / gelir listesi / kategori varyansı /
+>     owner cari kartı / P&L ekranı VAR · stat-card'lar KISMİ · kayıt bağlantıları KISMİ · matris kodu `permissions.write` · agent silme yolu yok · EMS `created_by` KISMİ ·
+>     kontrat durum / ödeme denetimi YOK · denetim saklama YOK · stand tipi / satış grubu liste (kontrat kolonu metin) · `expo_exhibitors` kullanılmıyor · LEENA içe aktarma VAR ·
+>     tekillik e-posta + ad × ülke.
+>   - Staging (`claude_readonly` + `BEGIN READ ONLY`): 86 tablo sayıldı; kroki modülü salon 6 · sürüm 8 · stand 11 · hücre 932 (son 2026-04-21, kontrat bağı 0).
+>   - Ekran turu (Owner araç hesabı, 1280 px, yalnız gezinme, 70 sayfa): hata durumu 0 · konsol hatası 0 · "Not connected yet" işareti 114 — bayat işaretler bulundu (Ops Dashboard ·
+>     Expo reports · On-site Home "onboarding / zincir not built"; Pipeline "lead stages"; Finance Summary "Commission payable" yer tutucuya gider) — öneri, kod değişmedi.
+> - **Okuma kararları:** (1) REQ 23 Kas amendment ile +14 satır kaydı — 11 Kas satır numaraları korundu, belgede not. (2) Sentez'in ❓ numaraları (2.2-06 …) REQ bölüm ×
+>   madde numarasıdır; envanter satırlarına eşlenerek cevaplandı. (3) LIFFY / eliza-legacy satırları 11 Kas atfıyla taşındı (yeni ölçüm yok). (4) Exhibitor Page "ui2 VAR" altında
+>   sayıldı. (5) Staging gelen-kanca anahtarının bugünkü durumu okunmadı (K4) — ÖLÇÜLMEDİ.
+> - **SAPMA:** REQ Part 2 / Part 3 metni baştan sona yeniden okunmadı: 11 Kas'tan beri tek değişikliği 23 Kas amendment'ı (14 satır, başka cümle değişmedi — git farkı) olduğu
+>   ölçüldü; satır atıfları 11 Kas envanterinden ve gerektiğinde ilgili bölümden.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** LIFFY ve eliza-legacy · canlı (YON-23; yalnız yerel `origin/main` ref'i) · Render günlükleri · staging ortam değişkenleri · Exhibitor Page `/x`
+>   ekranı (anahtar gerekir) · tıklama ve form akışları · gerçek bounce · `core_countries` varsayılan dil doluluğu · UI kuyruğu U17 · U27.
+> - **Bilinçle yapılmayanlar:** ürün kodu / bayat işaret düzeltmesi (bu dilim yalnız ölçer) · büyük eksikleri sıralamak (Sentez / Suer) · Zoho çağrısı · staging'e yazma · SAMPLE
+>   hesap etkinleştirme · kütük değişikliği · `leena/todo.md` ve depolardaki öteki değişikliklere dokunmak · GO / MSG dosyası.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
