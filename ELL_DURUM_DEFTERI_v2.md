@@ -17092,6 +17092,107 @@
 > - **Bilinçle yapılmayanlar:** hiçbir kod, hiçbir ayar, hiçbir staging yazması · SAMPLE hesapların etkinleştirilmesi (İŞ 1'de) · CC ayar dosyalarına yazma · bekçi klasörüne yazma ·
 >   Drive uygulamasının / macOS'un ayarı.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-1 · İŞ 1: TEAMBOX / CAMPAIGNS "HERKES" — "satış yazma: all" kapsamlı Owner-olmayan kullanıcı (satış müdürü) Mail'in Teambox'ında (bütün görünümler · Teambox › Sent) ve Team campaigns'te HERKESİ okur, salt okuma; yazma hakları değişmedi (H1 = b — Suer 1 Ara) · zincir 114 · 2242 / 2242 · eşitlik EŞİT
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-1 · §0-k] içindeki Sentez alıntıları — 1 Ara 13:28 madde 1 ("H1 (🔶1) DEĞİŞTİ → (b)") · 1 Ara 14:20 K7 · 1 Ara 14:56 C.5.5 — + Orchestrator
+>   promptu U3 "İŞ 1". Bu kayıt 2. aşama P6d'nin karar 11'ini ([defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6d] "HÜKMÜ DARALTAN OKUMA") ve kütük SAT-12 ekinin 30 Kas tarihli (a)
+>   okumasını DEĞİŞTİRİR; kütük eki KAPANIŞ kaydında.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 16:07 +0300, saat `date` ile okundu; İŞ 1 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Tek karar yeri DEĞİŞMEZ:** "bu oturum takımı olarak kimin kaydını okur" sorusu yine `utils/team.js`'in tek fonksiyonunda (`scopeOf` · `shows` · `reads`). Fonksiyonun KENDİSİNE
+>      dokunulmaz; var olan kapsam parametresi (2. aşama P6d karar 11'deki iki okuma) kullanılır: Mail (Teambox · Teambox › Sent) ve Campaigns (Team campaigns) artık Data · Home · Stats
+>      ile AYNI okumayı ister. İkinci bir kural yeri açılmaz; geri almak = sekiz çağrı yerinden parametreyi silmek.
+>   2. **"Satış yazma: all" = o parametrenin bugünkü tanımı** (`sales.write` kapsamı `all`; Data'daki "yönetici" tanımıyla aynı ifade). Yalnız `sales.read` kapsamı `all` olan ama
+>      yazma kapsamı dar bir oturum bu okumayı ALMAZ (hükmün sözü "satış yazma: all").
+>   3. **SALT OKUMA — zincirdeki yöneticiye açılanın AYNISI, fazlası değil:** Teambox listesi + görünümleri + başkasının yazışmasını açıp okuma · Team campaigns listesi + bir kampanyayı
+>      açıp okuma. Taslak kampanya ve posta taslağı yine yalnız sahibinin (Owner da görmüyor — "Owner'la aynı görünüm").
+>   4. **YAZMA HAKLARI DEĞİŞMEZ:** postadaki her yazma ucu (cevap · şablonla başlat · taslak · "handled" · yıldız · takip · "not interested") yine yalnız yazışmanın SAHİBİNE açık —
+>      başkasına bugünkü yanıt (404). Kampanyada düzenleme / başlatma yalnız sahibinde; duraklat / sürdür / durdur sahibi + kurumun Owner'ı — "all" oturumu Owner DEĞİLDİR: o üç uç ona
+>      404, salt okunur yanıttaki `can` alanlarının hepsi `false`. Frenle duran kampanyayı yine yalnız Owner açar.
+>   5. **Teambox › Sent:** "all" oturumunda satırlar, zincirdeki yöneticide olduğu gibi "göndereni takımımda" olduğu için LİSTELENİR (takımı = herkes → Owner'ın satırlarıyla aynı
+>      küme); bir satırın E-POSTA METNİ ucu kaydın kendi kapsam kuralında kalır (teklifi okuyamayan, teklif e-postasının metnini açamaz). Eski "All sent" adresi (`?view=all`) Owner'a
+>      özel kalır (409) — hüküm Teambox › Sent'i adlandırıyor, eski adresi değil.
+>   6. **Değişmeyenler (testle tutulur):** zincirdeki yönetici (reports_to) · kapsamı `all` OLMAYAN satışçı · Inbox / My campaigns · Unmatched kuyruğu · Data · Home · Stats.
+>   7. **Ekran:** sayfalar sunucunun dediğini çiziyor (`can.team`); yalnız "all" oturumu için YANLIŞ kalan bir metin varsa düzeltilir (ölçülecek), yeni öğe yok.
+>   8. **Güvenlik okuması (docs/security/README.md):** değişiklik bir görünürlük genişlemesidir ve hükümle gelir; bulgu sınıfında bir şey çıkarsa ayrıntısı yalnız LEENA deposunda,
+>      başka her yerde tek satır (GUV-09).
+> - **Ne yapıldı:**
+>   - **Kural (tek yer, aynı fonksiyon):** `utils/team.js`'in kuralına dokunulmadı. Mail (`routes/mailbox.js` — 3 çağrı), Campaigns (`routes/salesCampaigns.js` — 3) ve Sent listesi
+>     (`routes/communications.js` — 2) artık takım sorusunu Data · Home · Stats'ın sorduğu okumayla soruyor (kapsam parametresi). Sonuç: `sales.write` kapsamı `all` olan, Owner
+>     OLMAYAN oturumun takımı = HERKES — Teambox'ın her görünümü (All · Inbox · Awaiting reply · Waiting for their reply), başkasının yazışmasını açıp okuma, Teambox › Sent, Team
+>     campaigns listesi ve bir kampanyayı açıp okuma. Hepsi SALT OKUMA.
+>   - **Yazma hakları (kod DEĞİŞMEDİ, testle tutuluyor):** postada her yazma yazışmanın sahibini soruyor (başkasına 404); kampanyada düzenle · başlat · gözden geçir yalnız sahibi;
+>     duraklat · sürdür · durdur sahibi + kurumun Owner'ı — satış müdürü Owner değildir (404; salt okunur yanıtta `can` alanlarının hepsi `false`).
+>   - **Teambox › Sent:** Owner olmayan her oturumun takım görünümünde satır "göndereni takımda" olduğu için listelenir (zincirdeki yöneticideki kural; satış müdürü için takım =
+>     herkes → Owner'ın satırları). E-postanın METNİ kaydın kendi kapsam kuralında kaldı. Takım yanıtı, takımın herkes olduğunu söylüyor (`views.everybody`); Mail sayfası görünümün
+>     metnini ("sent by anyone from ELIZA") bu yanıttan yazıyor. Eski "All sent" adresi Owner'a özel kaldı (409).
+>   - **Sayfa:** Mail sayfası artık her açılışta Sent listesini yalnız "Owner mı" diye sormuyor (o çağrının tek okuyanı buydu) — her Mail açılışında bir istek eksik. Başka ekran
+>     değişikliği yok: sayfalar zaten sunucunun dediğini çiziyor ("the threads of your team · read only unless yours").
+>   - **Belgeler:** `docs/CLAUDE_SALES.md` — P6d bölümündeki "Mail ve Campaigns'te parametreyi GEÇME" uyarısı hükümle geri alındı (yerinde not) + sona yeni bölüm; `CLAUDE.md` indeks
+>     satırı · test sayısı · sıradaki test portu (46198).
+> - **commit:** LEENA `eliza-next` `696f743` (itildi 1 Ara 16:49 +03; staging 16:50:33'te yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k1_i1.js` **35 / 35** (A satış müdürünün okuduğu = Owner'ın gördüğü 8 · W yazma uçları TEK TEK 16 · C hükmün adlandırmadığı oturumlar 5 · U kod ve
+>     sayfa 5 · B TABAN; port 46197). Yazma uçları için ayrı beklentiler: Mail — gönder · şablonla başlat · taslak · "handled" · yıldız · takip · "not interested" (7 uç, hepsi 404 +
+>     "yazışma değişmedi"); Campaigns — düzenle · başlat · gözden geçir · duraklat · sürdür · durdur (6 uç, hepsi 404 + "kampanya değişmedi", denetim kaydı yok); Data'nın atama kuralı
+>     bugünkü gibi (zincir yöneticisi 409, "all" oturumu atar — bu hükmün değil). Değişmeyenler: zincirdeki yönetici (reports_to) · kapsamı `all` olmayan satışçı · YALNIZ okuma
+>     kapsamı `all` olan oturum (takım görünümü YOK) · Owner · satış müdürünün kendi Inbox / My campaigns / Sent'i. Sayfa tarayıcısız çizilerek: müdürde Teambox + "sent by anyone
+>     from ELIZA", zincir yöneticisinde "sent by your team", tek başına satışçıda Teambox yok. Tam zincir (PG 14, taze kurulum): **114 suite · 2242 / 2242** (taban 113 · 2207).
+>   - **Hükümle değişen eski test beklentisi: 6** (her birinin test satırında hüküm notu — Sentez 1 Ara 13:28 madde 1): `test_kq_p6d.js` M1 (Teambox "all" oturumunda çizilmez →
+>     çizilir) · M3 (boş liste → Owner'ın listesi) · M6 (başkasının yazışması 404 → salt okunur 200) · C1 (Team campaigns boş → herkesinki) · C2 (başkasının kampanyası 404 → salt
+>     okunur 200; taslak yine 404) · `test_ui_tam_sales.js` M4'ün kaynak taraması (takım görünümünde "takıma göre listele" koşulu: yalnız zincir kümesi → Owner dışındaki her takım
+>     görünümü). Başka beklenti değişmedi; C3'ün "all" oturumu satırı (duraklatma 404) olduğu gibi duruyor.
+>   - **Staging — ÖNCE (yayında `acb7619`; 16:30) / SONRA (yayında `696f743`; 16:53) — SAMPLE Sales Manager (rol Sales + kişi başı `sales.read` / `sales.write` = all; Owner değil;
+>     kimse ona bağlı değil) ile Owner araç hesabı yan yana:**
+>
+>     | Ölçüm | ÖNCE (müdür / Owner) | SONRA (müdür / Owner) |
+>     |---|---|---|
+>     | Teambox çiziliyor mu | hayır / evet | **evet / evet** |
+>     | Teambox · All | 0 / 22 | **22 / 22 — aynı satırlar** |
+>     | Teambox · Inbox · Awaiting · Waiting | 0 / 4 · 0 / 4 · 0 / 18 | **4 / 4 · 4 / 4 · 18 / 18 — aynı satırlar** |
+>     | Başkasının yazışmasını açma | 404 | **200 · salt okuma (cevap ve işaret yok) · sahibi yazıyor** |
+>     | O yazışmada 7 yazma ucu | 7 × 404 | **7 × 404 · yazışma değişmedi** |
+>     | Teambox › Sent | 0 / 59 | **59 / 59 — aynı satırlar** |
+>     | Eski "All sent" adresi | 409 | 409 |
+>     | Team campaigns | 0 / 5 | **5 / 5 — aynı satırlar** |
+>     | Başkasının kampanyasını açma | 404 | **200 · salt okuma · bütün eylemler kapalı** |
+>     | O kampanyada duraklat · sürdür · durdur · başlat · düzenle | 5 × 404 | **5 × 404 · kampanya değişmedi** |
+>     | Başkasının TASLAK kampanyası | 404 | 404 |
+>
+>     Değişmeyenler (SONRA): kapsamı `all` olmayan SAMPLE Seller One — Teambox çizilmiyor, takım listeleri boş, başkasının yazışması 404 · zincirdeki yönetici SAMPLE Seller Two —
+>     Teambox 22 (öncekiyle aynı; staging'deki bütün yazışmalar onun zincirinde) · müdürün kendi Inbox / Sent / kampanya listeleri 0 (kendi kaydı yok) · Data ve Home yanıtları aynı.
+>     Koşu sırasında e-posta kuyruğuna eklenen satır 0 · eklenen ileti 0.
+>   - **EŞİTLİK (staging, İŞ 1 sonrası 16:54):** oturum başı tablosuyla her satır EŞİT — toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci 0 / 27 · farklı
+>     kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; oturum başı → İŞ 1):** 59 uç ölçüldü. Ortancası VE en küçüğü iki katına çıkan uç: **1** — Owner'ın KENDİ "Sent"
+>     listesi 24 (22) → 97 (80). 9 koşuyla üç kez yeniden ölçüldü: 94 (69) · 81 (31) · 92 (55). Bu yolun kodu DEĞİŞMEDİ; **nedeni ölçüldü:** eski (`acb7619`) ve yeni işleyici aynı süreçte,
+>     staging'in salt-okuma veritabanına karşı YAN YANA koşturuldu — Owner'ın üç görünümünde de AYNI sorgular (kendi Sent 20 · All sent 61 · Teambox › Sent 61; sorgu metinlerinin özeti
+>     aynı), aynı satırlar, süreler eşit (4.315 / 4.443 · 13.226 / 13.106 · 13.409 / 13.152 ms — Mac'ten, sorgu başına ağ gecikmesiyle). Fark kodun değil: liste her satırı kaydının
+>     kapsamıyla ayrı sorguyla sınıyor (2. aşama P6d Gözlem 2) ve süre o anki sorgu başı gecikmeyle çarpılıyor — 20 sorgu × ~1,1 ms ≈ 22 ms (taban koşusu) ↔ 20 × ~4,5 ms ≈ 90 ms. Aynı uç
+>     bu oturumun yarıda kalan İLK taban koşusunda, ESKİ kodla da 98 (77) ölçülmüştü; 3. aşama kapanışında 66 (23). O sorgu "SIRAYA ALINANLAR"da — bu işte çözülmedi (prompt U3).
+>     Dokunulan öteki uçlar (Owner): Mail durumu 11 (11) → 6 (5) · Inbox 4 (4) → 4 (4) · Teambox 59 (6) → 6 (5) · Teambox › Sent 185 (149) → 242 (147) · All sent 180 (168) → 272 (271) ·
+>     kampanya listesi 4 (4) → 4 (3) · Team campaigns 5 (4) → 4 (4). **Yeni görünümler, satış müdürü hesabıyla:** Mail durumu 7 (6) · Teambox 6 (6) · Teambox › Sent **13 (12)** (59 satır;
+>     Owner olmayan oturumda satır başı sorgu yok) · Team campaigns 6 (5). Liste uçlarında "iki katına çıkma" yok.
+>   - **Ekran turu (gerçek tarayıcı, staging; 1280 · 1440 × A · B2 + 390 px):** satış müdürü (Mail: Inbox · Teambox · salt okunur yazışma · Awaiting reply · Waiting · Teambox ›
+>     Sent; Campaigns: liste · çalışan ve bitmiş kampanya salt okunur) · Owner (Teambox · Teambox › Sent · eski "All sent" adresi · Campaigns · kampanya) · zincirdeki yönetici · kapsamı
+>     `all` olmayan satışçı — 20 sayfa × 5 = **100 durum · temiz olmayan 0** (yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0). Sayfaların yazdığı metinler arandı: müdürde ve
+>     Owner'da "sent by anyone from ELIZA", zincir yöneticisinde "sent by your team from ELIZA", salt okunur yazışmada "Read only — this conversation belongs to SAMPLE Seller One".
+>   - **K9 kanıtı (staging, oturum başından beri yazılanlar, tablo → sayı):** denetim kaydı 4 (SAMPLE araç hesaplarının etkinleştirilmesi — Owner araç hesabı, uygulama ucundan) ·
+>     firma · kişi · teklif · kontrat · ödeme · yazışma · ileti · kampanya · iletişim kaydı · kişi başı yetki · kullanıcı · e-posta kuyruğu · convert kaydı: **0**. Araç / SAMPLE hesabı
+>     olmayan birinin bu aralıkta yazdığı satır: 0. SAMPLE olmayan kayda dokunan adım: 0. SAMPLE Sales Manager'ın rol / kapsam ayarı DEĞİŞTİRİLMEDİ (ayar 26 Kas'tan beri duruyor:
+>     `sales.read` + `sales.write` = all) — "eski haline döndürme" gerekmedi; hesaplar oturum sonunda pasiflenecek (KAPANIŞ kaydı).
+> - **SAPMA:** (1) hükümle değişen altı test beklentisi (yukarıda; her satırda not). (2) Mail sayfasının açılıştaki Sent çağrısı kaldırıldı — hüküm istemedi; çağrının tek okuyanı
+>   (Owner metni) yanıta taşındığı için ölü kalıyordu. (3) §0-k kanıt betiğimin son sorgusu e-posta kuyruğunu tarıyordu ve staging'de dakikalarca sürdü (kendi hatam): betik
+>   durduruldu, sorgu birincil anahtarla sayıma çevrildi; uygulamaya etkisi ölçülmedi (salt okuma; aynı dakikalarda sağlık ucu 0,26 sn'de yanıt verdi).
+> - **Güvenlik okuması (GUV-09):** değişiklik bir görünürlük GENİŞLEMESİDİR ve hükümle geldi; bulgu sınıfında bir şey çıkmadı. Kayda: satış müdürü tanımı YAZMA kapsamıdır — bir
+>   kullanıcıya kişi başı `sales.write = all` vermek artık herkesin yazışmasını ve kampanyasını OKUMA hakkını da verir (Users sayfasında bu yetkiyi veren Owner bunu bilmeli → raporda
+>   SORU).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de başkasının ÇALIŞAN bir kampanyasında duraklatma denemesi yalnız 404 yanıtıyla görüldü (denenen kampanya
+>   "finished"; çalışan / duraklamış kampanyada ret yerel testte) · `sales.write = all` olup `sales.read` kapsamı dar olan oturum staging'de yok (yerel testte de kurulmadı; kural
+>   yazma kapsamına bakıyor) · satış müdürünün `communications.read` kapsamı dar olduğunda Teambox › Sent'teki bir teklif e-postasının METNİ staging'de açılmadı (yerel testte "kaydın
+>   kendi kapsamı ne diyorsa o" olarak sabit) · sayfa tarayıcıda yalnız ilk çizimde ölçüldü (tıklama akışı yok).
+> - **Bilinçle yapılmayanlar:** `utils/team.js` kuralının kendisi · yazma uçlarının hiçbiri · eski "All sent" adresinin açılması · Stats'ın "By salesperson" kırılımı · Sent listesinin
+>   satır başına kapsam sorgusu (Owner'ın yolu aynen; "SIRAYA ALINANLAR") · migration (yok).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
