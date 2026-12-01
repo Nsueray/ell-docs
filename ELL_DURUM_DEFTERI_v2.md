@@ -18307,6 +18307,81 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · kapanış zincirinin 03:00'ten sonra yeşil koşusu (oturum o saatte bitmiş olacak — ilk iş olarak önerilir) · raporun buluttaki
 >   kopyasının içeriği (bağlayıcı geri okunmadı).
 >
+> ## ✅ 2026-12-02 — KATALOG-ÇIKTI-1 · §0-m: ÖLÇÜM (salt okuma) — katalog kaydı sürümlü ve değişmez (`exh_submissions`), "onaylı" tek tanım (sürümün son inceleme olayı) · katalog formunda alan başına "yayımlanır" işareti YOK (tek genel cümle) · depoda ZIP kütüphanesi YOK (XLSX var) · fuar ayarında yayın anahtarı için kolon YOK (migration gerekir, yalnız ekleme) · fuarın `slug`'ı tekil ve dolu (214'ün 213'ü) · staging SAMPLE fuarında (15) onaylı katalog kaydı 1 — SUER 1 Ara 22:58 + SENTEZ 1 Ara 22:59 · 14:20 (AYNEN)
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Orchestrator / Sentez promptu `PROMPT_KATALOG-CIKTI-1.md` (sha256 `bc4022ce71dec08f6d9a6f05eaacc1f1899f30c6a2d25cfc69bf8c383fbf54d5` · 17.173 bayt ·
+>   137 satır — başlamadan önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar promptun (I-a) ve (I-b)
+>   bölümleridir, AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (K1 temiz dışa aktarım) → İŞ 2 (K2 yayın anahtarı + herkese açık web katalog) → İŞ 3 (Operations giriş noktaları + belgeler) →
+>   KAPANIŞ → RAPOR. Migration gerekirse YALNIZ EKLEME. Suer'in staging kayıtları SAMPLE değildir (K9); Suer'in fuarında yayın anahtarı AÇILMAZ. Staging ortam değişkeni yazma YOK · Zoho
+>   çağrısı YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 1 Ara 22:59 — bölüm 1–3 (Suer kararı · Suer kuralı · KATALOG-ÇIKTI-1 kriterleri), AYNEN (23 satır; üçü boş):**
+>
+> ```
+> ## 1. SUER KARARI (1 Ara 22:58)
+> Soru (Sentez 22:51): "Büyük eksiklerden hangisine önce başlayalım? a) Yaprak'ın eksikleri: katalog dökümü (matbaa PDF'i ve web katalog) ve katılımcı cevaplarının kayda düşmesi · b) Kat planının kontratlara bağlanması (Cuma'dan sonra, Fable ile) · c) Ziyaretçi ekranları ve bildirim merkezi." Öneri a.
+> Suer: **"a"**. Sıra: KATALOG-ÇIKTI-1 → GELEN-1 (katılımcı cevapları → kontrat geçmişi) → sonra b / c.
+>
+> ## 2. SUER KURALI (1 Ara 22:58, AYNEN)
+> "Evet, devam edelim. Boş kalmayalım. Sürekli çalışalım. Yani bana sormana da gerek yok bunlara. Sen ben karar almadan ne yapabiliyorsan yap, boş kalırsa. Ben cevap vermem uzun sürebilir bazen. Sen yap. Yapılacaklar belli zaten. Devam et, devam et, devam et."
+> Sentez okuması: Suer'in kararını gerektiren iş (içerik metni · fiyat/liste · canlıya çıkış · para politikası · geri alınamaz şey) beklerken bekçi BOŞ KALMAZ; Sentez, karar gerektirmeyen işi sıraya koyar. Kilitli sınırlar aynen (canlı yok · TABAN · migration staging'de · push Suer'de değil — LEENA eliza-next ve ell-docs itişleri dilimlerin olağan akışı).
+>
+> ## 3. KATALOG-ÇIKTI-1 — KRİTERLER (REQ §2.4 + 23 Kas amendment "2.4 Catalogue production")
+> Amendment (AYNEN alıntı): "Kept in ELL: submission form, review/approve, per-expo deadline lock with override, missing-submission counter, audit, clean export (table + assets), public web catalogue. Not built in ELL: template editor, print-grade PDF engine, inline page comments. Layout = a few master templates designed up front by a designer; per-expo output generated automatically in an external tool from ELL's export — no manual page layout."
+> K1 TEMİZ DIŞA AKTARIM (tablo + varlıklar), fuar başına, tek tık (Operations, Project ekibi):
+>   - Tablo (CSV + XLSX): bir satır = kataloğa girecek bir katılımcı (onaylı katalog kaydı olan ana kontrat). Sütunlar: kontrattan (stand no · salon/m² · stand tipi · AF no) + katalog kaydından (katalogdaki firma adı · profil metni · markalar · ürün grupları · web · e-posta · telefon · adres · şehir · ülke · sosyal medya) + varlık dosya adları. Sıralama: katalogdaki firma adı (A→Z); ikinci sıralama seçeneği stand no.
+>   - Varlıklar: logo + ürün görselleri, öngörülebilir dosya adıyla (ör. <sıra>_<firma-kısa>_logo.<uzantı>), tablo ile aynı ZIP'te. Eksik varlık = boş hücre + "eksik" sayacı.
+>   - Onaysız / eksik kayıtlar tabloya GİRMEZ; ayrı "eksik" listesi (kim, ne eksik) aynı ZIP'te.
+>   - Dış araç (InDesign Data Merge / benzeri) doğrudan okuyabilmeli: UTF-8 (BOM'lu CSV), sabit sütun adları (İngilizce), görsel yolları ZIP içi göreli.
+> K2 HERKESE AÇIK WEB KATALOG (fuar başına):
+>   - Adres kalıbı uygulamanın kendi alanında (ör. /c/<fuar-kısa-ad>); alan adı (catalogue.elan-expo.com) Suer DNS işi — bu dilimde yok.
+>   - Fuar başına YAYIN ANAHTARI, varsayılan KAPALI; açma/kapama Project/Owner (denetim kaydıyla). Kapalıyken adres 404 (varlığını bile söylemez).
+>   - Yalnız onaylı katalog kayıtları; mobil uyumlu; ad / marka / ürün grubu / ülke ile arama; her katılımcıya kalıcı bağlantı (permalink).
+>   - KİŞİSEL VERİ: yalnız katılımcının KATALOG İÇİN verdiği alanlar. Katalog formunda kişi alanı (ad-soyad, kişisel cep) varsa ve formda "katalogda yayımlanır" diye belirtilmemişse yayımlanmaz — okuma kararı, GUV okumasıyla.
+>   - Arama motoru dizinleme: fuar ayarı (varsayılan izin VERİLMEZ — noindex); güvenlik başlıkları; hız sınırı.
+> K3 KAPSAM DIŞI (bu dilim): şablon editörü · baskı PDF motoru · alan adı · tasarımcı şablonları (Suer/tasarımcı işi; dış araçta).
+> K4 Kabul: zincir ≥ önceki · TABAN · eşitlik · K9 · yeni uçlarda yetki testi (Project/Owner dışında dışa aktarım 403/409) · web katalogda onaysız kayıt 0 · kapalı fuarda 404 · GUV okuması · staging'de SAMPLE fuarla uçtan uca (ZIP indir → tablo satır sayısı = onaylı kayıt sayısı; web katalog sayfası açılır) · migration gerekirse yalnız ekleme (ADR-023 kaydı).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 00:38–00:52 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `1ce91f2` · `origin/main` `2db0131` · ell-docs `main` =
+>   `origin/main` = `36588c2` · CLAUDE.md 90.731 karakter · sıradaki migration 112 · sıradaki test portu 46204 · staging migration kaydı 113 (son `111_kq_product_groups`) · staging yayında
+>   `1ce91f2` (2 Ara 00:03) — hepsi KÜÇÜKLER-3 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 23 izlenmeyen dosya ·
+>   ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana kopya + PG 14 (5432) + PG 17 (5433) + Playwright Chromium + staging izin listesi sarmalayıcısı.
+> - **EŞİTLİK tabanı (staging, 00:39 → 00:44):** `eq-kc1_0` = KÜÇÜKLER-3 kapanış tablosu (`k3_close`), her satır EŞİT — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2
+>   EŞİT** (K3'ün açıkladığı SAMPLE farkı `7910:sr` tabloda zaten var).
+> - **0.60 KATALOG VERİSİ:** katalog kaydı = `exh_submissions` (072; `section = 'catalogue'`, sürümlü, yalnız eklenir — tetikleyici) + taslak `exh_drafts` + olay kaydı `exh_events`. Durum
+>   kolonu YOK; "onaylı" = sürümün SON inceleme olayı `approved` (`utils/exhState.js:239` `reviewOf` · `utils/exhCatalogue.js:11` `APPROVED_SQL` — aynı kural). Alan listesi
+>   `utils/exhState.js:35–44` `CATALOGUE_FIELDS` (zorunlu: katalog adı · profil · unvan · ad · soyad · görev · web · telefon · mobil · e-posta · sokak · şehir · ülke + ürün grubu ya da metni;
+>   isteğe bağlı: markalar · adres 2 · dört sosyal medya) + logo + 3 ürün fotoğrafı (`:47`). **"Katalogda yayımlanır" işareti:** alan başına YOK — formda tek genel cümle
+>   (`exhibitor-page/i18n.js:51` `cat.warning` "These details will be printed and published.", `page.js:357` bölümün başında). Varlıklar: `exh_files` (bytea, `section = 'catalogue'`,
+>   tür içerikten — PNG · JPEG · WebP; `utils/exhFiles.js:17–20`), kayıt dosyaya kimlikle bağlanır (`logo_file_id` · `photo_file_ids`); okuma yolu ekipte `GET /api/exh-team/contracts/:id/files/:fileId`,
+>   firmada `exhCatalogue.approvedFile`. Ürün grupları: `product_groups` tablosu (111) + kaydın yükünde kimlik listesi, tek okuyucu `exhState.groupsOf`.
+> - **0.61 KONTRAT TARAFI:** katılımcı = fuarın ANA kontratı (`parent_contract_id IS NULL`; sipariş kontratı sütun — `utils/exhList.js:44`); durum `contracts.status` (`Active` · `On Hold` ·
+>   `Cancelled` · `Transferred`; türetilmiş yaşam döngüsü `exhState.lifecycleOf` — fuar bitince `ended`). Stand no = `contracts.stand_no` (yazılan metin, kat planına bağ yok — EXH-20) ·
+>   m² = Exhibitors listesinin `stand.m2` (satır kalemlerinden, yoksa `sqm`; + bedava m²) · stand tipi `contracts.stand_type` (liste değeri) · **salon (hall) alanı kontratta YOK** · AF no
+>   `contracts.af_number`.
+> - **0.62 VAR OLAN DIŞA AKTARIMLAR:** tek yardımcı `utils/exportList.js` (`?export=csv|xlsx`; CSV UTF-8 BOM + RFC 4180 + formül önleme `:39`; XLSX depodaki `xlsx` paketi — `vendor/xlsx-0.20.3.tgz`) ·
+>   stand yüklenicisi listesi `routes/exhTeam.js:469` (`?list=stand-sheet`) · ödemeler `routes/analytics.js` · erişim günlüğü `routes/security.js`. **ZIP kütüphanesi depoda YOK** (bağımlılık
+>   listesinde 15 paket; zip / archiver / jszip yok). İndirme kalıbı: aynı uç + kapı + kapsam, `Content-Disposition: attachment`, `no-store`; **var olan hiçbir dışa aktarım denetim satırı
+>   yazmıyor** (taranan eylem adları).
+> - **0.63 HERKESE AÇIK YÜZLER:** `/x` (`routes/exhStatic.js`: anahtar URL parçasında; başlıklar `Referrer-Policy: no-referrer` · `X-Robots-Tag: noindex, nofollow, noarchive` · `nosniff` ·
+>   `X-Frame-Options: DENY` · yalnız kendi kökenine izin veren CSP; HTML `no-store`; sır yoksa 503) · `/f/:formId/:kind` (`routes/webFormsPublic.js`: `index.js:59`, istek günlüğünden ve
+>   `/api`'den önce; oturum okumaz; hız sınırı `exhKeys.hit` + `exh_rate_events` (ağ adresi `utils/clientIp`), meta + başlık `noindex`; kapalı / olmayan için nötr sayfa) · çerçeve koruması
+>   `middleware/frameGuard.js` (istisna listesi `/x` · `/f`; başka her yol DENY). Yeni `/c` aynı kalıba oturur (çerçeve istisnası gerekmez).
+> - **0.64 FUAR AYARI:** `expo_exh_settings` (072; fuar başına bir satır, AYAR BAŞINA KOLON — `chain_auto` gibi; serbest jsonb anahtarı yok; `first_send` / `reminders` başka işin) ·
+>   klasik `expos.settings` jsonb'ı klasik ekranın beyaz listesiyle yazılır (`routes/expos.js:375–404`, bilinmeyen anahtar 400). → yayın anahtarı ve dizinleme izni **migration'sız
+>   SIĞMAZ**; çözüm yalnız ekleme migration'ı (112). Fuarın kısa adı: `expos.slug` VAR (staging tekil indeks `expos_slug_key`; 214 fuarın 213'ünde dolu).
+> - **0.65 STAGING:** katalog sürümü 2 (ikisi de onaylı, ikisi de SAMPLE firmanın: SAMPLE fuarı 15'te ATR-200002 · fuar 11'de bir tane) · stand sürümü 5 · onaylı kaydın varlıkları logo 1 +
+>   foto 3 (her biri). SAMPLE fuarı = 15 ("test", slug `test`; önceki dilimlerin SAMPLE fuarı) — ana kontrat 5 (biri TABAN kontratı 4), sipariş 2, pavyon 1 (co-exhibitor 2). Suer'in fuarları =
+>   Zoho'dan gelen gerçek fuarlar → K9: dokunulmaz, yayın anahtarı açılmaz.
+> - **0.66 SÜRE TABANI (00:44 → 00:52; staging · sunucu süresi · 5 örnek · grup başına ısınma çağrısı):** KÜÇÜKLER-3'ün 59 ucu + ısınma çağrıları (64 ölçüm), düşen grup 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de büyük bir fuarın katalog varlık hacmi (staging'de onaylı kayıt 2) · Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
