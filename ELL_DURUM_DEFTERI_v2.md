@@ -18268,6 +18268,24 @@
 > - **Bilinçle yapılmayanlar (rapora aday):** listelerdeki adlar (kontrat · ödeme · katılımcı listeleri) · Ops › Exhibitor'daki satışçı adı (yanıtında temsilci kimliği yok — yanıt değiştirilmedi) ·
 >   yeni kayıt sayfası.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-3 · İŞ 7: AYARLAR (YON-22) — web isteği SLA'sı (7 gün) ve zincirin varsayılan ilk gönderim günleri ayara TAŞINMADI: kurum ayarında serbest alan yok, ikisi de yeni kolon = MIGRATION ister → rapora aday; erişim günlüğü 90 gün KALIR (Sentez 1 Ara 22:48, H4) · kod değişikliği YOK
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-3 · §0-m] içindeki (I-b) alıntısı — H4 "YON-22 sabitleri: web isteği SLA (7 gün) ve zincirin varsayılan ilk gönderim günleri AYARA taşınır —
+>   var olan ayar düzeneğiyle, migration GEREKMİYORSA KÜÇÜKLER-3'te; migration gerekiyorsa yapılmaz, rapora aday. Erişim günlüğü 90 gün KALIR (güvenlik kuralı; YON-22 istisnası olarak
+>   kütükte not)." + Orchestrator promptu U3 "İŞ 7".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 22:59 +0300):** "var olan ayar düzeneği" = kurum ayarı (`org_settings` — ayar başına KOLON; serbest jsonb kolonu YOK, 077 · 094–106
+>   ölçüldü) · fuar ayarı (`expo_exh_settings.first_send` jsonb — fuarın KENDİ değeri zaten ayar). SLA (7 gün) kurum düzeyinde bir değerdir → yeni kolon = migration. Zincirin varsayılan
+>   ilk gönderim günü (45) fuar ayarı BOŞKEN okunan kurum düzeyi varsayılandır → yeni kolon = migration. İkisi de bu dilimde YAPILMAZ → rapora "aday (migration gerekir)". Erişim
+>   günlüğü 90 gün KALIR; kütük YON-22 eki.
+> - **Ölçülen (0.55):** kurum ayarı `org_settings` — ayar başına KOLON (077 `font_set` · 094 `sales_hard_bounce_limit` · 095 `webform_ip_per_hour` · `webform_thanks_hours` · 096 `sales_daily_limit` ·
+>   101 `quote_signed_recipients` · 103 `default_timezone` · 106 kota kolonları); serbest jsonb kolonu YOK. SLA `utils/mailbox.js:263` (okuyan `utils/salesStats.js` dört yer) kurum düzeyinde
+>   bir değerdir → yeni kolon. Zincirin ilk gönderim günü varsayılanı `utils/expoSettings.js:59` fuarın kendi değeri (`expo_exh_settings.first_send` — zaten ayar) BOŞKEN okunan kurum
+>   düzeyi değerdir → yeni kolon. **İkisi de migration ister → bu dilimde YAPILMADI** (prompt: "migration YOK").
+> - **Aday (migration gerekir):** `org_settings.web_request_sla_days` (varsayılan 7) · `org_settings.chain_first_send_days` (jsonb ya da iki kolon; varsayılan stand 45 · catalogue 45) —
+>   Admin › Sales settings / Expo settings ayar ekranıyla; değer bugünküyle aynı başlar (davranış değişmez).
+> - **Kütük:** YON-22 eki (KAPANIŞ kaydıyla) — "Erişim günlüğü saklama süresi (90 gün) güvenlik kuralıdır; ayara taşınmaz." + bu iki maddenin "aday (migration)" durumu.
+> - **commit:** LEENA yok · ell-docs: bu kayıt.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
