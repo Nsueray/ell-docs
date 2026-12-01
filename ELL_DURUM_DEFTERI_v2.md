@@ -18203,6 +18203,50 @@
 >   (aktör boş kalır; bu uçlar kontrat kapsamı ister).
 > - **Bilinçle yapılmayanlar (rapora aday):** transfer (durum `Transferred` + taşınan ödemeler) · atama · ödeme planı · payout · temsilci açma · ofis — E1'in sözü dışında.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-3 · İŞ 4 + İŞ 5: "Commission payable" kutusu Commissions sayfasına gidiyor (H2) · bayat "not built / not kept" işaretleri, verisi VAR olan yerde var olan uçların gerçek değerine bağlandı; verisi olmayan işaret adıyla kaldı (H1) — yeni uç yok · zincir 121 · 2341 / 2341
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-3 · §0-m] içindeki (I-b) alıntısı — H1 "(a) — verisi bugün VAR olan yerde işaret gerçek veriye bağlanır (onboarding sayaçları exhList'te);
+>   verisi olmayan yerde yalnız metin doğrulanır. Yeni uç / şema yok." · H2 "(a) — finance-commissions.html'e bağlanır (tek satır)." + Orchestrator promptu U3 "İŞ 4" · "İŞ 5".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 22:59 +0300):** kutunun bağı `finance-commissions.html` (hüküm). Sayfanın kendi izni (`commissions.read`) — bağ yetki vermez; kutuyu
+>   gören ama o izni olmayan oturum sayfanın kendi cevabına düşer. Başka kutuya dokunulmaz.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 22:59 +0300, saat `date` ile okundu):**
+>   1. **Veri kaynağı yalnız var olan uçlar:** fuarın katılımcı sayaçları `GET /api/exh-team/exhibitors?expo=<id>` (`single.counters` · `views` — `utils/exhList.counters`, listenin
+>      kendi sayaçları); zincir `GET /api/exh-team/expos/:id/chain`'in sayfası Chain status (bağ). Yeni uç / şema YOK. Sayfa sayacı ek istekle sorar (sayfanın öteki istekleri değişmez);
+>      o istek reddedilirse işaret yerine "erişim yok" cümlesi.
+>   2. **"Onboarding" sözcüğü ürünün tanımı değil:** sayaçlar ürünün kendi adlarıyla yazılır (catalogue / stand: sıra katılımcıda · badge: 0 rozetli · aktif · stuck · waiting for us).
+>      Kurulumun (build-up) katılımcı başına durumu YOK → o satır işaretli kalır, metni "katılımcı başına kurulum durumu tutulmuyor" olur.
+>   3. **Gerçekten olmayanlar adıyla kalır** (metin doğrulanır): kat planı ↔ kontrat bağı · ziyaretçi hedefi · oturum kapasitesi · cluster toplamı — her biri koddan ölçülerek.
+>   4. **Pipeline:** ön aşamalar SATIŞ-1'den beri VAR (`contacts` aşaması · Home "My funnel" · Stats › Funnel) → yanlış "kept in ELIZA değil" cümlesi kalkar; kutu Stats › Funnel'a bağlanır
+>      ve sayıları var olan `GET /api/sales-stats/funnel`'dan okur (yeni uç yok); okuyamazsa yalnız bağ.
+> - **Ne yapıldı:**
+>   - **İŞ 4:** `finance-summary.html` "Commission payable" kutusunun bağı `placeholder.html?id=commissions` → `finance-commissions.html` (tek satır).
+>   - **İŞ 5 — Ops Dashboard:** "Exhibitors" kutusunun altı (`no onboarding status yet` işareti) → "N active · N stuck · N waiting for us" · "Exhibitor onboarding pipeline" kutusu (`no onboarding
+>     data … not built`) → katalog / stand tasarımı "sıra katılımcıda" sayısı (+ son gün) · stand tipi olmayan · rozeti hiç olmayan sayısı · build-up satırı İŞARETLİ kaldı ("no per-exhibitor
+>     build-up status") · "Pending operational e-mail" (`the 8-step operational e-mail chain is not built`) → zincirin otomatik anahtarı (açık / kapalı) + ayar yüzünden bekleyen katılımcı
+>     sayısı + "Open Chain status →". Kaynak: `GET /api/exh-team/exhibitors?expo=<id>` (`single.counters` · `views` — Exhibitors listesinin kendi sayaçları).
+>   - **Expo reports:** "Exhibitors" kutusu altı + "Exhibitor status" (Onboarded / In progress / Blocked — üç işaret) → Signed · Active · Stuck · Waiting for us (aynı sayaçlar) + "Open Exhibitors →".
+>   - **On-site home:** "Exhibitors" kutusu altı → "N stuck · N active" (aynı sayaçlar), kutu Exhibitors listesine gidiyor.
+>   - **Pipeline:** "lead stages are not kept in ELIZA" kutusu → "Before the quote — lead stages": Lead · Contacted · Replied · Qualified sayıları `GET /api/sales-stats/funnel`'dan
+>     (oturumun kendi kapsamı) + "Open the funnel →" (Stats › Funnel). Reddedilen yanıt: tek cümle.
+>   - **Kalan işaretler (verisi olmayan, ölçülerek):** katılımcı başına build-up durumu · stand ↔ kontrat bağı (salon doluluğu) · ziyaretçi hedefi · oturum kapasitesi · cluster toplamı.
+>   - Belgeler: `docs/CLAUDE_UI2.md` (sona bölüm) · `CLAUDE.md` (indeks satırı · test sayısı).
+> - **commit:** LEENA `eliza-next` `97f51ef` (itildi 1 Ara 23:47:23 +03; staging 23:47:49'da yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k3_i5.js` **8 / 8** (L kutu 1 · M işaretler 5 · E yalnız var olan uçlar 1 · B TABAN; kaynak taraması — sayfanın sonradan yazdığı değeri tarayıcısız çizici
+>     göremiyor; değerleri staging turu okudu). **Suite eski sayfalarda KIRMIZI:** 7 beklenti düşüyor (L1 · M1 – M5 · E1).
+>   - **Hükümle değişen eski beklenti: 0.** İlk zincirde `test_ui_tam.js` 3 beklentisi düştü (O3 · A1 · M1): sayfa başlığındaki "BAĞLI / İŞARETLİ (UI-07)" döküm satırının anahtar
+>     sözcüğünü İngilizceye çevirmiştim — anahtar sözcük geri kondu (açıklama İngilizce), test DEĞİŞMEDİ.
+>   - **Tam zincir (PG 14, taze kurulum; 23:41:06 → 23:45:46):** **121 suite · 2341 / 2341**, kırmızı yok (ilk koşu 23:36 → 23:40: 2338 / 2341 — yukarıdaki üç beklenti).
+>   - **Staging ekran turu (gerçek tarayıcı; yayında `97f51ef`; 1280 · 1440 × A · B2 + 390 px; beklenen metinlerle):** Owner — Ops Dashboard · Expo reports · On-site home (SAMPLE olmayan, 17 aktif kontratlı yaklaşan fuar; yalnız okuma) · Finance Summary · Pipeline; Project — Ops Dashboard; SAMPLE Seller One — Pipeline: 7 sayfa × 5 = **35 durum** · yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0 · beklenen metin: Expo reports ("Exhibitor status" · "Waiting for us" · "Stuck" · "Active") · On-site ("stuck ·") · Finance Summary · Pipeline ("Before the quote — lead stages" · "Contacted" · "Qualified" · "Open the funnel"; satışçıda "Lead") TAMAM; Ops Dashboard'da "Catalogue — exhibitor's turn" · "Badges — none issued" · "Open Chain status" · "waiting for us" TAMAM, **temiz olmayan 5** = Ops Dashboard × 5 durum "no per-exhibitor build-up status" metni yok — işaretin nedeni `title` özniteliğinde (görünen metin "Not connected yet"; `components.js:347`), beklentim yanlıştı (SAPMA 3); düzeltilmiş beklentiyle KAPANIŞ turunda.
+>   - **EŞİTLİK:** İŞ 4 + İŞ 5 sonrası (23:58 → 00:02) oturum başı tablosuyla: toplam hak ediş **286.580,52 = 286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** · FARKLI 9 satır = İŞ 3 kaydındaki SAMPLE kontrat (7910:sr; SAMPLE ödeme + storno) — bu iş yeni fark eklemedi.
+>   - **SÜRE:** 59 okuma ucu (23:51 → 23:58). İşaretlenen 1: `/api/customers/3/catalogue` (dokunulmayan; İŞ 3 kaydındaki üç yeniden ölçümde iki katında kalmamıştı). Sayfaların yeni istekleri (`exh-team/exhibitors` · `sales-stats/funnel`) var olan uçlardır; ölçü listesindeki biçimleriyle değişmediler.
+>   - **K9:** İŞ 3 kaydındakiyle AYNI (denetim 8 · ödeme 2 SAMPLE · kuyruk 2 echo); bu işin staging'e yazdığı satır 0 (yalnız sayfa okuması).
+> - **SAPMA:** (1) İŞ 4 ile İŞ 5 tek commit'te (aynı zincirle sınandı). (2) Sayfa başlığındaki döküm satırının anahtar sözcüğü (yukarıda). (3) Turun ilk koşusunda Ops Dashboard'un beş
+>   durumu "beklenen metin eksik" verdi: işaretin nedeni `title` özniteliğinde duruyor, görünen metin "Not connected yet" — beklentim yanlıştı, sayfa düzeltilmiş beklentiyle yeniden turlandı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · sayaçların değerinin Exhibitors listesindeki sayılarla tek tek eşitliği staging'de (aynı yanıtın alanları — yerelde kaynakla) ·
+>   `contracts.read`'i olmayan oturumda yeni cümlenin çizimi (staging'de böyle bir araç hesabı yok).
+> - **Bilinçle yapılmayanlar:** yeni uç · "onboarding" diye yeni bir ürün tanımı · Ops Dashboard'a çok fuarlı görünüm · Pipeline'a aşama sütunları (kartlar teklifle başlıyor).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
