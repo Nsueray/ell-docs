@@ -17503,6 +17503,48 @@
 > - **Bilinçle yapılmayanlar:** hiçbir kod, hiçbir ayar · staging'de SAMPLE hesapların etkinleştirilmesi DIŞINDA yazma (dört hesap uygulama ucundan etkinleştirildi; oturum sonunda
 >   pasiflenecek) · Drive aracının çağrılması · bekçiye, `go/` · `status/` · `log/` klasörlerine dokunma.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-2 · İŞ 1: BEKÇİ — GO dosyasına isteğe bağlı `model` ve `effort` alanları (yoksa sabitler; geçersiz değer = ret); başlatma komutu, günlük ve durum satırı ETKİN değerleri taşıyor · yalnız `bekci_yeni.py` — çalışan bekçiye DOKUNULMADI
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] içindeki alıntılar — Sentez 1 Ara 18:50 C.1 ("GO dosyasına isteğe bağlı "model" ve "effort" alanları (bekci_yeni.py; yoksa
+>   sabitler)") · Suer kararı A.1 (SORU 3 = a) — + Orchestrator promptu U3 "İŞ 1". Bu işin LEENA'da commit'i YOK (ürün kodu değil); dosyalar Mac'teki bekçi klasöründe.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 19:30 +0300, saat `date` ile okundu; İŞ 1 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Yalnız `bekci_yeni.py` değişir** (+ birim testi · README); çalışan `bekci.py` bayt bayt aynı kalır (sha başta = sonda).
+>   2. **İki alan İSTEĞE BAĞLI:** GO'da `model` / `effort` anahtarı YOKSA sabitler geçerli. Anahtar VAR ama değeri boş (null) ya da dizgi değilse "yok" sayılmaz — geçersizdir.
+>   3. **`model`:** dizgi; "claude-" ile başlar; yalnız harf · rakam · nokta · alt çizgi · tire; en çok 64 karakter (komut satırına giden bir ad — boşluk, köşeli ayraç, başka
+>      işaret reddedilir). Adın gerçekten var olan bir model olup olmadığını bekçi DENETLEMEZ (bilemez): yanlış ad başlatmada "hata — başlatılamadı" olarak görünür.
+>   4. **`effort`:** tam olarak low · medium · high · xhigh'den biri (hükmün listesi; başka değer — "max" dahil — reddedilir).
+>   5. **Ret kalıbı öteki retlerle AYNI:** sebep "model alanı geçersiz" / "effort alanı geçersiz"; günlükte REDDEDİLDİ, durum satırında "reddedildi — …", GO arşive RET etiketiyle gider
+>      (promptun "HATA arşivi — öteki ret kalıbıyla aynı" cümlesi "reddedilen GO'ların gittiği arşiv, öteki retlerle aynı kalıp" diye okundu; iki ret için ayrı etiket açılmadı).
+>      Denetim sırası: öteki alan biçimi denetimleriyle birlikte (yol · bayt · sha256 denetimlerinden ÖNCE).
+>   6. **Başlatma:** komut satırındaki `--model` · `--effort` etkin değerlerle; BAŞLATILDI günlük satırı ve "koşuyor — …" durum satırı ETKİN model · effort'u yazar; `--denetle`
+>      çıktısı da. Komutun gerisi, izin kipi denetimi, izinli klasör listesi, ilk mesaj kalıbı DEĞİŞMEZ; izin kipini genişleten hiçbir bayrak eklenmez.
+>   7. **`--sina` ve birim testi:** iyi alanlar kabul (başlatma komutunda o değerler) · kötü alanlar ret · alan yokken sabitler.
+> - **Ne yapıldı (bekçi klasöründe; çalışan `bekci.py` AYNI):**
+>   - **GO denetimi:** `model` ve `effort` İSTEĞE BAĞLI. Alan yoksa bekçinin sabitleri (`claude-fable-5-2` · `xhigh`). `model` = "claude-" ile başlayan ad (yalnız harf · rakam · nokta ·
+>     alt çizgi · tire; en çok 64 karakter); `effort` = low · medium · high · xhigh'den biri. Biçimi tutmayan alan (null · sayı · liste · boş dizgi · başka ad dahil) → GO reddi: "model alanı
+>     geçersiz" / "effort alanı geçersiz" — öteki retlerle aynı kalıp (günlükte REDDEDİLDİ · durumda "reddedildi — …" · arşivde RET). Denetim öteki alan biçimi denetimleriyle aynı yerde:
+>     prompt dosyasına, sha256'ya bakılmadan önce.
+>   - **Başlatma:** komut satırında `--model` · `--effort` etkin değerlerle; BAŞLATILDI günlük satırı ve "koşuyor — başlangıç …" durum satırı (03-CC kopyası dahil) "model=… · effort=…"
+>     yazıyor (durum satırı bugüne dek model / effort yazmıyordu); koşu kaydı da taşıyor; `--denetle` çıktısı "KABUL — … · model=… · effort=…".
+>   - **Değişmeyenler:** altı zorunlu alan · yol / bayt / sha256 denetimi · izin kipi denetimi (yalnız `auto`) · izinli klasör listesi · ilk mesaj kalıbı · komutun öteki sözcükleri
+>     (`--bg` · `--name` · `--settings`). İzin kipini genişleten hiçbir sözcük eklenmedi.
+> - **commit:** yalnız bu defter kaydı (ell-docs). Dosyanın sha256'sı İŞ 2 kaydında (iki iş aynı dosyada).
+> - **Ölçülenler:**
+>   - **`bekci.py` işin başında ve sonunda:** sha256 `4d656e990cb927fac6916a0ec5dd8b122e5ac32caf34df746ad5063d6a156445` — AYNI (28.892 bayt).
+>   - **Birim testi — GO alanları 6 / 6** (geçici klasörde; CC çağrısı sahte): alan yokken sabitler (denetim + başlatma komutu + günlük + durum + koşu kaydı) · iyi alanlar kabul ve başlatma
+>     komutunda (dört model × effort çifti; yalnız biri verilmişse öteki sabit) · kötü alanlar ret (16 kötü model · 10 kötü effort) · kötü alanlı GO ret kalıbıyla arşive gidiyor, hiçbir şey
+>     başlamıyor · alan denetimi yol / sha256 denetiminden önce (iyi alanlar öteki denetimleri atlatmıyor) · `--denetle` etkin değerleri yazıyor. Tam birim testi 41 / 41 (İŞ 2 ile birlikte).
+>   - **Değişmeyenler testle sabit:** GO denetimi fonksiyonunda çalışan dosyaya göre ÇIKAN tek satır dönüş sözlüğünün son satırı; EKLENEN altı satır = iki alanın denetimi + sözlüğe iki
+>     anahtar (satır satır karşılaştırılıyor). Başlatma fonksiyonunda değişen yalnız iki değerin kaynağı ve iki yazı satırı; komut çağrısı tek ve biçimi aynı.
+>   - **`--sina` (kendi kendine sınama):** "SINAMA TAMAM" — alan yokken sabitler · iyi model / effort kabul ve başlatma komutunda · dokuz kötü model + altı kötü effort ret · kötü alanlı GO
+>     RET olarak arşivde (toplam 66 denetim, İŞ 2'ninkilerle).
+>   - **Bozma denemesi:** dosyanın geçici kopyasında "her effort kabul" · "her model kabul" · "başlatma komutunda sabitler" bozmaları — üçü de birim testinde VE `--sina`da yakalandı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** alanların GERÇEK bir başlatmada kullanılması (bekçi yeni kodla çalışmıyor; gerçek CC başlatılmadı) · verilen model adının hesapta gerçekten
+>   kullanılabilir olup olmadığı (bekçi denetlemiyor — yanlış ad başlatmada "hata — başlatılamadı" olur; görülmedi) · başka bir modelin ayrı limitten düşüp düşmediği (kullanım sayfası
+>   Suer'de).
+> - **Bilinçle yapılmayanlar:** çalışan `bekci.py`'ye dokunmak · GO / MSG yazmak · bekçiyi durdurmak / yeniden başlatmak · model adını bir listeyle sınırlamak (liste kodda sabit olurdu) ·
+>   "max" gibi başka effort değerlerini kabul etmek (hükmün listesi dört değer).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
