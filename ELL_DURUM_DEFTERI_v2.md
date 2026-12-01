@@ -16366,6 +16366,197 @@
 > - **Bilinçle yapılmayanlar:** P8 – P9 (üçüncü prompt) · KB yüklemesi ve Orchestrator notu (CC'nin işi değil) · okuma kararlarını kütüğe yazmak · public deponun geçmişini yeniden
 >   yazmak (K9 b) · defterdeki eski Drive bağlantılarına dokunmak (K9 c: bırakılır) · staging'deki SAMPLE kanıt kayıtlarını silmek (kalır; listesi raporda).
 >
+> ## ✅ 2026-12-01 — DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c: ÖLÇÜM (salt okuma) — katalogda dört yeni ad YOK · iki "Single Sofa C" kaydı çekilen her alanda AYNI (Zone da) · ürün grubu = katalog kaydının serbest metni (staging'de dolu 1 kayıt, Ek A adıyla eşleşen 0; katalog dışa aktarımı YOK) · teklifin ürün listesi çağrı başına 452 sorgu · Zoho Forms dışa aktarımının sütun adları ELDE YOK — SENTEZ 30 Kas 22:25 · 22:42 · 22:32 (YON-28) · ~22:45 (2 e) AYNEN
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05] (P8 · P9 · kabul ölçütleri) + [defter:2026-11-30 2. AŞAMA §0-b — SENTEZ 30 Kas 12:40] (P8 · P9 · KAPANIŞ satırları) + aşağıdaki
+>   dört Sentez bloğu + Orchestrator promptu `PROMPT_KQ-C_v2.md` (sha256 `395a594cbe2ec4406348df82f1017f63fafe2e4320a8aa72b842c9e3a66bf04e` · 35.938 bayt · 275 satır — beklenenle AYNI).
+>   Öncelik: 30 Kas ~22:45 (2 e) > 30 Kas 22:42 > 30 Kas 22:25 > 30 Kas 12:40 > 28 Kas 10:05 > Orchestrator uygulama notları. Orchestrator notları deftere KOPYALANMADI.
+>   22:25 bloğunun A.1 · H10 · C.7 satırları ve 22:42 bloğunun 7 · 8 · 9 satırları CC'ye yazılmamıştır (Sentez ↔ Orchestrator işi); alıntı eksiksiz olsun diye yerlerinde duruyor.
+> - **Bu oturumun kapsamı (3. ve SON aşama):** §0-c → P8a (katalog farkı) → P8b (ürün grupları) → P8c (teklifin ürün listesi süresi) → P9 (katalog içeriği içe aktarma yolu) → KAPANIŞ.
+>   Kapsam DIŞI (kod yok, "SIRAYA ALINANLAR"): gönderilenler listesinin satır başına kapsam sorgusu · firma listesinin 500 satır kesmesi (H9) · sunucu tarafı fuar kabulü (H5) ·
+>   "yeniden abone ol" (H3). Staging ortam değişkeni yazma izni YOK. Zoho: çağrı yok — tek istisna aşağıda (0.25).
+> - **SENTEZ 30 Kas 22:25 — AYNEN (30 satır, eksiksiz):**
+>
+> ```
+> Cevapladığı: 03-CC'ye düşmesi beklenen RAPOR_KQ-2.md (Mac'ten okudum) · 2026-11-30_2130_ORCH-SENTEZ_suer-evet-sohbette-terminal-gorus.md
+>
+> SENTEZ → ORCHESTRATOR — 30 Kas 22:25 — KATALOG+QUOTE 2. AŞAMA (KQ-B) KABUL · HÜKÜMLER H1–H10 · KQ-C (P8 → P9 → KAPANIŞ) KRİTERLERİ
+>
+> A. KABUL
+> A.1 Kaynaklar (hepsi bu turda ölçüldü): ~/ell-ui-tools/katalog-quote/RAPOR_KQ-2.md — 160.143 bayt · 1.143 satır · sha256 f64c8dca4896296e537e6af79913aaf8d37975e7e5a120326440ac976f9396e8 — TAMAMI okundu (gövde + EK-A…EK-F) · ledger/l19_close.body.md · closing/kutuk_kq.json (24 maddenin metni) · ell-docs main = origin/main = 965c382 (Mac'te .git'ten okundu; kütük dosyası 254.912 bayt, 21:09) · staging 22:10, Owner oturumu: Admin › Sales settings'te kurum günlük tavanı · geri dönüş freni · kurum varsayılan saat dilimi (Europe/Istanbul) · ofis günü satırları (ülkeden) · "Today … 6 of 10,000 campaign e-mails sent"; Sales › Mail'de TEAMBOX grubu (All threads · Awaiting · Waiting · Sent; "read only unless yours"), Settings girişi, "All sent" yok. Test 108 suite · 2127/2127 (PG 14 ×2 + PG 17) · TABAN 342.00 · toplam hak ediş 286.580,52 EUR (on ölçümün onunda) · migration 102–109 staging'de, kayıt 111 · canlıya temas yok · Zoho çağrısı yok · gerçek e-posta yok: CC ölçümü; Sentez koşmadı. NOTES_B.md okunmadı (CC'nin ara notu; kabul kaynağı değil). Senin değerlendirmen henüz yok — gelince çelişen nokta varsa ek yazarım; bu KABUL onu beklemez.
+> A.2 Karar: 2. AŞAMA (P6-00 · P6-0 · P6a · P6b · P6c · P6d · P6e · P6f · P6g · P7 · KAPANIŞ) KABUL. EK-D okuma kararlarının TAMAMI KABUL — aşağıdaki H4–H7 ile birlikte; hiçbiri geri alınmadı. SAPMA'lar (EK-E) KABUL: hepsi itmeden önce düzeltilmiş; P6f'teki 19 saniyelik staging ayar olayı kabul (betik koruması kalıcı; o aralıkta gönderim olmadı — CC ölçümü). "Kendi hatalarım" 1–9 kabul; 3 numara YON-27'yi doğurdu.
+> A.3 KÜTÜK 24 madde KABUL (GUV-09 · PLN-12 · YON-25 · YON-26 · YON-27 · KAT-09…13 · ILT-12…15 · SAT-11…15 · YET-27 · GOC-11…13 · UI-22; hükümler AYNEN alıntı, "Uygulama" cümleleri CC'nin). Numara düzeltmesi: YON-27 = Suer'in CC oturum biçimi sözü (kendi sözüyle) — KALIR (Suer'e sabah özetinde işaretli; isterse tek madde silinir). Bekçi kuralı bu yüzden YON-28 olur (metni bekçi kabul dosyamda; kütüğe KQ-C kapanışında).
+> A.4 ADR-023 kapanış bloğu KABUL (Zoho açık teklifleri kararı · kesim listesi · kesim tohumu · migration 102–109 listesi · yayın geçişi gözlemi).
+>
+> B. HÜKÜMLER
+> H1 🔶1 = (a): "satış yazma: all" kapsamlı ama Owner olmayan kullanıcı Mail (Teambox) ve Campaigns'te YALNIZ zincirine bakar; Data · Home · Stats'ta herkesi görmeye devam eder. Yazışma okumak liste görmekten dar kalır.
+> H2 🔶2 = (a): Mail'deki "kendi 'ilgisiz' işaretimi geri al" yolu kalır, geçmişe sabit not yazar. Data'daki Reactivate notsuz çalışmaz.
+> H3 🔶3 = (a): "kişinin açık yeniden onayı" için akış ŞİMDİ yok; e-postayla onay gelirse satışçı Reactivate'e notunu yazar. "Yeniden abone ol" bağlantısı ayrı küçük iş — sıraya, kesim öncesi değil.
+> H4 P6b ülke adımı KABUL: ofisin saat dilimi → ofis ÜLKESİNİN saat dilimi → kurum varsayılanı. K4'ün sözünden bilinçli ayrılma; kütükte KAT-12'nin "Uygulama" cümlesi ülke adımını söylemiyorsa KQ-C kapanışında tek satır eklenir.
+> H5 P6e fuar seçicisi kuralı SEÇİCİDE kalır (sunucu kayıt anında reddetmez): ŞİMDİLİK KABUL. "Sunucu tarafı fuar kabulü" sertleştirme listesine (Faz 4 ile birlikte; bu dilimde kod yok).
+> H6 P6g KABUL: hesap adresi kod istemez; alan adı listesi servisin ayarından okunur, sağlayıcıya sorulmaz.
+> H7 P7 KABUL: Zoho alan adları ADAY, çözücü bulamazsa adım durur (prova) · teklif sayfasındaki hızlı firma ve "qualify" formları tür sormaz (tür firma sayfasında) · kalıntı 197 İŞARETLENMEZ, kalır.
+> H8 Yayın geçişi gözlemi (eski örnek ~70 sn daha bir zamanlayıcı adımı atabilir) → ADR-023 kesim maddesi KABUL: kesim sırasında yayın geçişi penceresinde kampanya adımı atılmaz (yöntem CC'nin); canlıya ilk çıkışta tavan/fren ayarları varsayılanda.
+> H9 Gözlem (0.24 sonu): firma listesi 500 satırı kapsam süzgecinden ÖNCE kesiyor → KQ-C'de değil; hacim/sertleştirme listesine madde.
+> H10 Rapor §8 "Suer'den beklenenler" ve §8.6 kararlar → sabah özetine (06-SUER .txt; ben yazarım). Gece kuralı gereği bu KABUL Suer'e soru sormuyor: H1–H3 Sentez varsayılanı, sabah değiştirebilir. "Var olan firmaların tür varsayılanı" (kesim listesi) Suer sorusu olarak sabaha — bloke etmez.
+>
+> C. KQ-C — ÜÇÜNCÜ PROMPT (P8 → P9 → KAPANIŞ) KRİTERLERİ
+> C.1 Kapsam: 30 Kas 12:40 bloğumun C bölümündeki P8 ve P9 metni AYNEN; bekçi parçası YOK. P8 = 0.8'deki 5 yeni Zoho kaydı tohum ekiyle (4 ad; fiyatsızlar fiyatsız — KAT-01; "Expense" 17 ve sözde 6 dışarıda) · 0.9 product_groups: tablo + çoklu seçim (Keşif Ek A 33 ad, "Purification" tekil) + "other" serbest metin; var olan serbest metinler "other"a, eşleşen ad varsa gruba · "teklifin ürün listesi" ~1 sn → tek sorgu; hedef < 200 ms. P9 = katalog içeriği içe aktarma yolu, PROVA için: kuru koşu + rapor, gerçek veri yok. KAPANIŞ = kütük (YON-28 + P8/P9'un doğurduğu maddeler + H4'ün satırı) · ADR-023 ekleri · tek rapor (RAPOR_KQ-3.md, 03-CC) · KB yüklemesi (kütük değişti).
+> C.2 Başlangıç durumu rapor §9'dan AYNEN: LEENA eliza-next 9897964 · 108 suite · 2127 · sıradaki migration 110 · test portu 46192 · staging kaydı 111 · eşitlik tabanı 286.580,52 EUR · TABAN 342.00 · TABAN-2. U0'da ölçülür; tutmuyorsa DUR.
+> C.3 Okunacak alan dosyaları (YON-26) prompta AÇIK yazılır: P8 → docs/CLAUDE_OPERATIONS.md · docs/CLAUDE_EXHIBITOR.md · docs/CLAUDE_SALES.md · docs/CLAUDE_UI2.md; P9 → docs/CLAUDE_OPERATIONS.md · docs/CLAUDE_EXHIBITOR.md · docs/CLAUDE_GOTCHAS.md.
+> C.4 Kabul ölçütleri: zincir 2127'nin altına düşmez (hükümle değişen beklenti test satırında notla) · TABAN 342.00 · EŞİTLİK dilim başı = dilim sonu · YON-24 süre (ölçüm aracı ısınma ucuyla başlar; "teklifin ürün listesi" ortanca < 200 ms) · staging'de: ürün grubu seçimi olan bir SAMPLE ürün · teklifin ürün listesinde 5 yeni kayıt görünür · P9 kuru koşu raporu · ekran turu temiz · SAMPLE araç hesapları sonunda pasif · canlıya temas yok · Zoho'ya yazma yok (P8 için Zoho okuma gerekirse A.2 kuralı: §0 salt okuma serbest, firma/kişi alanı çekilmez, çağrı sayısı rapora).
+> C.5 Kapsam DIŞI (sıraya): gönderilenler listesinin satır başına kapsam sorgusu (P6d Gözlem 2) · firma listesi 500 kesmesi (H9) · sunucu tarafı fuar kabulü (H5) · "yeniden abone ol" (H3).
+> C.6 Oturum biçimi: YON-27 geçerli; son mesajın ilk satırı "BİTTİ — rapor yazıldı" ya da "DURDUM — …"; bekçinin bitti işareti dosyası prompta yazılır (bekçi kabul dosyam). Model/effort: bugünkü satır.
+> C.7 Başlatma: bekçi kabul dosyamdaki sıra (KQ-B penceresi → LEENA ölçüm GO'su → KQ-C GO). GO koşulları: senin KQ-B değerlendirmen + bu dosya + bekçi kabul dosyam.
+> ```
+> - **SENTEZ 30 Kas 22:42 — AYNEN (13 satır, eksiksiz):**
+>
+> ```
+> Cevapladığı: 2026-11-30_2200_ORCH-SENTEZ_KQ-B-rapor-notu.md (tamamı okundu 22:38) — 2225 KABUL ve 2232 BEKÇİ dosyalarımın EKİ
+>
+> SENTEZ → ORCHESTRATOR — 30 Kas 22:42 — 2200 NOTUNA CEVAP: ÇELİŞKİ YOK · YON-27 DÜZELTMESİ · GO SIRASI UYUMU
+>
+> 1. Senin ölçümlerin (başlar · public depo taraması · K9 a/b/c · 12:40 bloğu 0 fark · kütük 24 madde · EŞİTLİK · staging turu · YON-26) 2225 KABUL'ümle çelişmiyor. KABUL geçerli. 3.1 üçü = (a) (H1–H3) · 3.2 a–f KABUL (H4–H7; c ve d EK-D'nin tamamıyla kabul edildi).
+> 2. 3.2 g — P6-0'daki ikinci yer: AYRI bulgu numarası AÇILMAZ (aynı sınıf, aynı commit; GUV-09 gereği ayrıntı zaten docs/security'de). "#6 — kapalı — 30 Kas" yeter.
+> 3. 3.3 YON-27 — düzeltme: metin senin, Suer yapıştırdı → kütükteki kaynak satırı YANLIŞ ("Suer, kendi sözüyle"). Hüküm: YON-27 KALIR (kural doğru; bekçinin "bitti işareti" tasarımıyla aynı yönde). KQ-C kapanışında tek düzeltme: kaynak = "Orchestrator 30 Kas (CC oturum talimatı; Suer CC'ye yapıştırdı)"; metin genelleşir — "NOTES_B.md" yerine "oturumun not dosyası"; yeniden numaralama YOK. Bekçi kuralı YON-28 (metni 2232 madde 4).
+> 4. Bölüm 4 — K9'un saymadığı eski SATIŞ-1 satırları (13980 · 14033 · 14496 · 14518): ölçüt GUV-09'un kendisi — satır uç adı · dosya:satır · atlatma yolu taşıyorsa KQ-C kapanışında aynı yöntemle nötrlenir ("[GUV-09 ile nötrlendi, <tarih>]"); yalnız konu sözcüğü taşıyorsa dokunulmaz. Okuyup karar veren sen; listeyi KQ-C promptuna yazarsın, raporda "n satır nötrlendi / m satır bırakıldı".
+> 5. 1. aşama gözlemlerin (TR belgede ülke "Turkey" · "Quote signed" satırında "receives it"): KQ-C KAPANIŞ "küçükler"i — ölçüt: belgede ülke adı belgenin dilinde (sözlükten; donmuş belgeler değişmez) · "receives it" yalnız işaretli kutunun yanında. Her biri küçük değilse (CC ölçer) rapora yazılır, yapılmaz.
+> 6. Bölüm 6 — KQ-C'ye GİRMEZ (2225 C.5 ile aynı): sunucu reddi · gönderilenler listesi satır başına sorgu · "yeniden abone ol".
+> 7. Bölüm 7 — GO sırası, senin "rapor gelmeden kabul sayma" kuralınla UYUMLU hale: 2232'deki (i) KQ-B penceresini kapatma ve (ii) LEENA ölçüm GO'su bekçi raporundan ÖNCE yapılabilir (ikisi de zararsız; (ii) bekçinin kendi sınaması). (iii) KQ-C GO yalnız: bekçi raporu okundu + 21:44 "GİRDİ BEKLİYOR"un nedeni biliniyor ve LEENA'ya uygulanmıyor (tahminim: yeni klasörde "klasöre güven" sorusu — ÖLÇ) + (ii) BİTTİ. Rapor gelmezse ya da neden LEENA'ya da uygulanıyorsa: DUR, sabah.
+> 8. Uyku: "prizdeyken ekran kapalıyken uyuma AÇIK" ölçümün (Suer'in 21:33 ekranı) yeter — gece riski düşük. Koşu dışı uyku engeli küçük düzeltmesi KQ-C'den sonra, bekçi kabul notunla birlikte.
+> 9. Bulut eşitlemesi (Mac → Drive gitmiyor): kural bu gece — CC/bekçi "Drive'a yazdım" = Mac'te var; bulut kopyasını sen bağlayıcıyla yüklersin (yaptığın gibi). Nedeni sabah Suer'e tek satır soru (Drive masaüstü uygulaması?).
+> ```
+> - **SENTEZ 30 Kas 22:32 — YON-28 maddesi, AYNEN (tek satır; bloğun geri kalanı başlatma sırasıdır):**
+>
+> ```
+> 4. YON-28 (kütüğe KQ-C kapanışında; metin): "Hiçbir CC oturumu GO ya da MSG dosyası yazmaz; GO'yu yalnız Orchestrator ya da Sentez yazar. Bekçi her başlatmayı ve her reddi günlüğe, durum dosyasına ve 03-CC'ye yazar; 'bitti' yalnız oturumun yazdığı işaret dosyasından anlaşılır; erken çıkışta bekçi yeniden başlatmaz." (Senin 20:20 notundaki öneri + okuma kararı b.)
+> ```
+> - **SENTEZ 30 Kas ~22:45 — 2 (e) maddesi, AYNEN (tek satır; bloğun geri kalanı bekçi kabulüdür):**
+>
+> ```
+>    e) 21:44 "GİRDİ BEKLİYOR" nedeni (ön planda çıplak sleep → CC sorusu): LEENA'ya uygulanmıyor; KQ-C promptuna yazdığın "çıplak uzun sleep yok · engelde soru sorma" kuralı KABUL. Kütük YON-27'nin genelleştirilmiş metnine bir cümle: "ön planda çıplak uzun bekleme (sleep) yok; bekleme yoklama döngüsüyle".
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 1 Ara 10:33–10:56 +03):** LEENA `eliza-next` = `origin/eliza-next` = `9897964` · `origin/main` `2db0131` · ell-docs `main` = `origin/main` = `965c382` ·
+>   son migration 109 (sıradaki 110) · 108 suite · son test portu 46191 (sıradaki 46192) · staging migration kaydı 111 (`109_kq_webform_thanks_subject`) · CLAUDE.md 85.116 karakter —
+>   hepsi prompttaki değerle AYNI. Depo: ana kopya, `eliza-next`, tek çalışma ağacı. Taban zinciri (PG 14, taze kurulum): **108 suite · 2127 / 2127**. **EŞİTLİK tabanı** (staging, salt
+>   okuma): 2. aşama kapanış tablosuyla her satır EŞİT — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Ortam: staging yayın
+>   durumu okunuyor (yayında `9897964`) · staging uygulama ucu Owner araç hesabıyla 200 · yerel PostgreSQL 14.18 çalışıyor, 17.10 açılıp kapanıyor · gerçek tarayıcı staging giriş
+>   sayfasını açıyor · SAMPLE araç hesaplarının dördü PASİF (başlangıç). Depolarda bu oturumdan önce duran, bana ait olmayan değişikliklere dokunulmadı.
+> - **0.25 KATALOG BUGÜN (staging, 1 Ara):** **227 ürün** (225 aktif · RF 4 · vergili 2) · **204 fiyat** (188 varsayılan + 16 ofis; hepsi EUR) · fiyatsız ürün 24 — 1. aşama ölçümüyle AYNI.
+>   Sentez'in dört adı (Single Sofa C · Reels Video & Photography Package · Forfait Vidéo Reels & Photographie · Participation with Equipped Stand (PES-450)) bugün katalogda **YOK**
+>   (ada göre de, Zoho kayıt kimliğine göre de 0 satır).
+>   - **Tohumun yeri ve kalıbı:** `migrations/056_catalog_seed.sql` — ÜRETİLMİŞ dosya (`scripts/catalog/build_seed_sql.js`; kaynağı LIFFY'nin tohum JSON'u). İki ekleme: ürünler
+>     (`ON CONFLICT DO NOTHING`) ve fiyatlar (ürün koda göre bulunur; ofis fiyatı ofisin ülke koduyla; `ON CONFLICT DO NOTHING`) — aktif Owner'ı olan her kiracıya. KAT-01'in
+>     dışladıkları tohum JSON'u üretilirken dışlanmış (LIFFY deposu `backend/scripts/zoho/build_products_seed.js:21` "Expense" kategorisi · `:24` altı sözde kalem adı); 056'da iz yok.
+>     Kategori 060'tan beri TABLODAN (`product_categories` + FK) — yeni adların üç kategorisi (Extra Equipment · Advertisement · Space Sales) tabloda VAR.
+>   - **Kod kalıbı:** Zoho'da kodu olmayan kayda `<ÖNEK>-<NNN>` üretilmiş (aynı dosya `:36`: EQP · ADV · SPC …). Bugünkü son numaralar: EQP-155 · ADV-001 · SPC-006 → sıradaki boşlar
+>     EQP-156 · ADV-002 · ADV-003 · SPC-007. Beş yeni kaydın beşinde de Zoho kodu boş.
+>   - **İki "Single Sofa C" kaydı neyle ayrışıyor:** AYRIŞMIYOR. Kayıt kimlikleri `…151910013` ve `…151910015`; çekilen her alan aynı — kategori Extra Equipment · birim Pieces · kod boş ·
+>     **Zone İKİSİNDE DE International** · fiyat 100 · aktif. (Kayda: LIFFY'nin üreticisi "aynı ad + aynı Zone = ayrı ürün" yapıyordu (`:121`); bugünkü katalogda aynı adı taşıyan
+>     ürünler kod / fiyatla ayrışıyor — "Participation with Equipped Stand": PES 410 ve PES - 430. Bu iki kaydı ayıran hiçbir alan yok.)
+>   - **Tohum için gereken alanlar elde mi:** ad · kategori · birim · Zone · fiyat · aktiflik · kayıt kimliği 1. aşamanın çıktısında VAR; **vergi (Tax) YOK** (1. aşama o alanı çekmemişti).
+>     → Sentez 30 Kas 12:40 A.2 kuralıyla **Zoho'ya TEK salt-okuma çağrısı** (Products modülü · yalnız o beş kayıt · alanlar: kimlik · ürün adı · Tax · Taxable; firma / kişi alanı yok;
+>     ayrıca 1 belirteç yenileme): beşinde de Tax boş · Taxable hayır → vergi 0. Yanıt depo dışında, 600 izinli dosyada.
+> - **0.26 ÜRÜN GRUPLARI BUGÜN:** alan bir SÜTUN değil — katalog kaydının yükündeki `product_groups` anahtarı (serbest metin). Kayıt = `exh_submissions.payload` (sürümlü, değişmez:
+>   tablo tetikleyiciyle yalnız-eklenir) ve taslak = `exh_drafts.payload`.
+>   - **Kural:** `utils/exhState.js:35` (zorunlu · en çok 1.000 karakter) → `cleanCatalogue` (`:57`) · `validateCatalogue` (`:70`).
+>   - **YAZANLAR:** taslak kaydı `utils/exhPage.js:328` · gönderim `:346` (exhibitor ve proje ekibinin "Enter on behalf"i aynı fonksiyon — `routes/exhTeam.js:765`) · katalog kopyası
+>     `utils/exhPage.js:76` (yükü olduğu gibi taslağa kopyalar: önceki onaylı kayıt · devir).
+>   - **OKUYANLAR:** Exhibitor Page modeli `utils/exhPage.js:209,234` → sayfa `exhibitor-page/page.js:320` (özet) · `:358` (form alanı) · `:743` (hata adımı) + üç dil sözlüğü ·
+>     proje ekibi `routes/exhTeam.js:115` → `public/ui2/ops-exhibitor.html:48` · firma sayfası Catalogue sekmesi `utils/exhCatalogue.js:56` → `public/ui2/sales-customer.html:99`.
+>     Ön dolum listesi (`utils/exhState.js:48` — "N of M fields") alanı adıyla sayıyor.
+>   - **Katalog dışa aktarımı YOK** (üründeki dışa aktarımlar: stand yüklenicisi listesi · firma listesi — ikisi de bu alanı taşımıyor). E-posta / PDF bu alanı taşımıyor.
+>   - **Staging (yalnız sayı):** katalog sürümü 1 (1 kontrat; Suer'in SAMPLE kaydı — dokunulmaz) · alanı dolu 1 · AYRI değer 1 · Ek A'daki bir adla tam eşleşen **0** · taslak 0.
+>   - **Ek A:** Keşif raporunda 33 ad; "Purification" iki kez → AYRI **32** ad.
+> - **0.27 TEKLİFİN ÜRÜN LİSTESİ:** uç `GET /api/quotes/:id/products` (`routes/quotes.js:597-615`). Çağrı başına: teklif 1 + ürün listesi 1 + **her aktif ürün için fiyat çözümü 2 sorgu**
+>   (`utils/catalog.js:21` ürün satırı · `:25-31` fiyat satırı) → 2 + 225 × 2 = **452 sorgu**. Yinelenen iki sorgu bunlar. Yanıtın biçimi (P8c'de değişmeyecek): `products[]` = id · code ·
+>   name · category · unit_type · tax_percent · is_registration_fee · price · price_source · zero · no_price · reason + `currency` · `office_id` · `priced`. **Fiyatsız ürün listede
+>   DURUYOR** (`no_price: true` · `reason: NO_PRICE`; sayfa onu seçilemez gösteriyor). Aynı fiyat çözümünü tek tek çağıran başka yerler (bu parçanın konusu değil): teklif satırı ekleme
+>   `routes/quotes.js:419` · convert denetimi `:940` · ekstra ekipman fiyat listesi `utils/exhOrders.js:69`.
+> - **0.28 İÇE AKTARMA İÇİN ZEMİN:**
+>   - **Onaylı katalog kaydı (EXH-08) bugün:** tek tanım `utils/exhCatalogue.js` — firmanın ANA kontratının (firma kimliğiyle; iptal değil; ortak katılımcı kaydı değil) katalog sürümü
+>     + o sürümün SON inceleme olayı `approved`. Tablolar: `exh_submissions` (yük) · `exh_events` (submitted · approved · changes_requested) · `exh_files` (görseller) · `exh_drafts`.
+>     "Enter on behalf" kaydı onayı kendisi yazar (aynı gönderim fonksiyonu).
+>   - **Görseller:** veritabanında (`exh_files.bytes`); tür DOSYANIN İÇERİĞİNDEN (`utils/exhFiles.js:28`: logo ve ürün fotoğrafı = PNG · JPEG · WebP) · dosya başına 15 MB · kontrat başına
+>     150 MB (`:13`) · kayıt için logo 1 + ürün fotoğrafı 3 ZORUNLU (`utils/exhState.js:85-86`).
+>   - **Var olan içe aktarma yolları:** kişi içe aktarımı (`utils/prospectImport.js` — CSV · XLSX · PDF; masa: Ready · Need fixing · Duplicates · Skipped) · klasik ziyaretçi içe
+>     aktarımı · göç betikleri (`scripts/zoho/`: çek → planla → uygula; alanlar ETİKETLE çözülür, çözülemeyen adım durur). Tuzaklar (docs/CLAUDE_GOTCHAS): G21 (sayı olarak saklanan
+>     hücre `trim` ile patlar → metne çevir) · G28 (diskte kalan eski dosyaya güvenme) · G5 (tek uzun değer bütün partiyi geri alır → sütun sınırına göre denetle) · G11 / G16
+>     (e-posta karşılaştırmasında `lower` + `trim` tutarlılığı) · G44 (temizlik `RETURNING` ile, oturuma özel etiketle).
+>   - **Zoho Forms katalog dışa aktarımının SÜTUN ADLARI: ELDE YOK.** Keşif raporu form kurucusuna girmedi; yalnız alan gruplarını adlandırıyor (katalogdaki firma adı · markalar · ürün
+>     grupları · firma profili · kişi · adres · telefon · web · sosyal medya · logo · 3 ürün resmi; anahtar "Page ID"). → P9'da sütunlar ETİKETLE, aday ad listelerinden çözülür; ad
+>     UYDURULMAZ; zorunlu bir sütunu bulamayan adım durur ve aradığı adları söyler (P7 göç adımı kalıbı). Gerçek dosyanın başlıkları kesim provasında ölçülür.
+> - **0.29 SÜRE TABANI (YON-24 — staging · sunucu süresi · 5 koşu ortancası + en küçüğü · Owner araç hesabı · her yarı bir ısınma çağrısıyla başladı):** 2. aşamanın 52 ucu + bu oturumun
+>   dokunacağı dört uç (`catalog/products` · `catalog/options` · `customers/:id/catalogue` · `exh-team/contracts/:id`).
+>
+> | Uç | ortanca ms | en küçük ms |
+> |---|---|---|
+> | `/api/user-auth/me` | 5 | 5 |
+> | `/api/quotes` | 15 | 13 |
+> | `/api/quotes/:uuid` | 11 | 8 |
+> | `/api/quotes/options` | 7 | 6 |
+> | `/api/quotes/:uuid/products` | 985 | 910 |
+> | `/api/quotes/:uuid/pdf` | 10 | 8 |
+> | `/api/communications?quote_id=:uuid` | 8 | 7 |
+> | `/api/follow-ups?status=all&quote_id=:uuid` | 8 | 4 |
+> | `/api/mailbox/status` | 6 | 6 |
+> | `/api/mailbox/threads` | 10 | 5 |
+> | `/api/communications/sent` | 20 | 19 |
+> | `/api/sales-campaigns` | 5 | 4 |
+> | `/api/users` | 10 | 6 |
+> | `/api/users/options` | 10 | 10 |
+> | `/api/contracts/7903` | 11 | 10 |
+> | `/api/contracts/7903/schedule` | 5 | 5 |
+> | `/api/mail-templates` | 12 | 6 |
+> | `/api/commissions/agents` | 479 | 297 |
+> | `/api/sales-home` | 18 | 12 |
+> | `/api/customers` | 4 | 4 |
+> | `/api/quotes/:uuid` | 9 | 8 |
+> | `/api/proformas?quote_id=:uuid` | 16 | 15 |
+> | `/api/proformas?contract_id=7905` | 17 | 16 |
+> | `/api/proformas/1/pdf` | 11 | 6 |
+> | `/api/contracts/7905` | 13 | 11 |
+> | `/api/org-settings/quote-signed` | 5 | 5 |
+> | `/api/mailbox/unmatched` | 9 | 5 |
+> | `/api/mailbox/drafts` | 4 | 3 |
+> | `/api/mailbox/references` | 3 | 2 |
+> | `/api/communications/sent?view=all` | 130 | 71 |
+> | `/api/web-forms/unassigned` | 5 | 4 |
+> | `/api/sales-campaigns/options` | 9 | 9 |
+> | `/api/sales-campaigns/allowance` | 6 | 6 |
+> | `/api/sales-campaigns/settings` | 8 | 7 |
+> | `/api/prospects?list=1` | 10 | 9 |
+> | `/api/prospects/options` | 16 | 11 |
+> | `/api/prospects/segments` | 4 | 3 |
+> | `/api/users/:uuid` | 9 | 8 |
+> | `/api/user-auth/preferences` | 3 | 2 |
+> | `/api/sales-stats/options` | 4 | 3 |
+> | `/api/sales-stats/campaigns` | 6 | 5 |
+> | `/api/sales-stats/templates` | 9 | 5 |
+> | `/api/sales-stats/audience` | 6 | 5 |
+> | `/api/sales-stats/funnel` | 7 | 7 |
+> | `/api/sales-stats/web` | 12 | 10 |
+> | `/api/customers/options` | 9 | 6 |
+> | `/api/customers/10` | 6 | 5 |
+> | `/api/customers/10/card` | 10 | 10 |
+> | `/api/web-forms/routes` | 7 | 7 |
+> | `/api/quotes/:uuid/pdf` | 26 | 23 |
+> | `/api/reference-data/legal-entities` | 6 | 5 |
+> | `/api/reference-data/legal-entities/stamps/list` | 8 | 5 |
+> | `/api/catalog/products` | 19 | 15 |
+> | `/api/catalog/options` | 14 | 4 |
+> | `/api/customers/3/catalogue` | 7 | 6 |
+> | `/api/exh-team/contracts/7899` | 2269 | 1999 |
+>
+>   Not: "teklifin ürün listesi" **985 (910) ms** — P8c'nin tabanı (hedef < 200 ms). `mailbox/references` parametresiz çağrıldı (200 dışı) — tabloda ama ölçü sayılmaz.
+>   Gözlem (bu dilimin konusu değil — Operations ekranları TUR-2'de): `exh-team/contracts/:id` 2.269 (1.999) ms.
+> - **Dış hesap okuması:** Zoho **1** veri çağrısı + 1 belirteç yenileme (0.25; salt okunur kapsamlı ayrı anahtar; yazma yok) · Render: yayın durumu okuması (izin listesindeki staging
+>   servisi, tek sarmalayıcıdan) · e-posta sağlayıcısı 0 · canlı 0. **Yardımcı ajan:** 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · Zoho Forms katalog dışa aktarım dosyasının gerçek başlıkları ve görsel klasörünün düzeni (elde dosya yok) · Zoho'daki
+>   ürünlerin 28 Kas'tan bu yana değişip değişmediği (yalnız beş kaydın vergi alanı okundu; ad / fiyat / aktiflik 28 Kas ölçümünden) · Price Books (izin yok — 1. aşama) · iki
+>   "Single Sofa C" kaydından hangisinin Zoho tekliflerinde kullanıldığı (teklif satırları çekilmedi).
+> - **Bilinçle yapılmayanlar:** hiçbir kod / şema değişikliği · staging'e yazma · ortam değişkeni · kütüğe yazma (KAPANIŞ'ta) · kapsam dışı dört madde için ölçüm ya da hazırlık.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
