@@ -17270,6 +17270,73 @@
 > - **Bilinçle yapılmayanlar:** öteki kontrat doğuran yollara kuralın taşınması (raporda SORU: servis convert'i 2 · ekstra ekipman siparişi 2 · devir 13 · göç 3.935 kontrat —
 >   staging sayıları) · var olan firmalara geriye dönük tür yazma · göç kuralı (i) · firma türü listesinde değişiklik · "türü customer'dan geri al" kuralı.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-1 · İŞ 3 – İŞ 6: BEKÇİ — yeni kod AYRI dosyada (erken çıkışta oturumu kapatma · kendini yenileme · kendi kendine sınama) + tek tıklık geçiş dosyası; çalışan bekçiye DOKUNULMADI · CC otomatik güncelleme: yalnız ölçüm (ayar değişmedi) · Drive eşitlemesi: ölçüm (düzeltme yok) · ürün grubu ayracı: koşul yok — yapılmadı
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-1 · §0-k] içindeki Sentez alıntıları — 30 Kas ~22:45 2 (a) · 2 (c) · 1 Ara 14:56 C.5.1 – C.5.5 · 1 Ara 15:30 C.1 – C.3 · 1 Ara ~11:00 madde 1 ·
+>   1 Ara 14:20 K4 — + Orchestrator promptu U3 "İŞ 3" … "İŞ 6". Bu işlerin LEENA'da commit'i YOK (ürün kodu değil); dosyalar Mac'teki bekçi klasöründe ve araç klasöründe.
+> - **OKUMA KARARLARI (⚠️ koddan ÖNCE dosyaya yazılmadı — bu satırlar iş bittikten sonra, 1 Ara 2026 18:02 +03'te (saat `date` ile okundu) yazıldı; kararlar kod yazılırken alındı.
+>   Bu bir SAPMA'dır, aşağıda):**
+>   1. **Çalışan dosya değişmez** (Orchestrator'ın dar okuması): `bekci.py` bayt bayt aynı kaldı. Yeni kod `bekci_yeni.py` — `bekci.py`'nin TAM kopyası + tam eşleşen yer
+>      değiştirmelerle üretildi (üreteç araç klasöründe; kaynak dosyanın sha256'sını doğrulamadan çalışmaz).
+>   2. **Erken çıkışta kapatma:** bitişte kullanılan AYNI çağrı, yalnız süreç canlıysa; süreç zaten çıkmışsa çağrı yok. Kapatma başarısızsa satır bunu söyler. Yeniden başlatma yine yok.
+>   3. **"Yeni dosyanın sağlam olduğunu doğrular — yöntem CC'nin":** yeni dosyanın KENDİ sınaması (`--sina`), çalışan bekçi tarafından AYRI süreçte koşturulur. Sınama geçici klasörde
+>      çalışır (yollar oraya çevrilir; CC çağrısı ve uyku engeli sahtesiyle değişir): GO denetimi (yol · sha256 · bayt · klasör listesi · isteyen · DUR) → döngünün boş klasörle TEK
+>      geçişi (başlangıç satırları yazılıyor, iç hata yok) → bir GO'nun başlatılması ve erken çıkış (oturum BİR kez kapatılıyor) → bozuk dosyada "çıkma + tek uyarı". Geçti sayılması için
+>      çıkış kodu 0 VE son satır "SINAMA TAMAM". Sınama sırasında dosya yeniden değişirse kabul edilmez. Aynı dosya ikinci kez sınanmaz (tek uyarı).
+>   4. **"Bekçi yeni kodla başladı <saat>" satırını YENİ süreç yazar** (başladığını bilen odur): son başlayan kodun sha256'sı durum klasöründe tek satırlık bir dosyada tutulur; farklıysa
+>      satır günlüğe + duruma + 03-CC'ye düşer.
+>   5. **Eski `bekci.py`'nin tarihli kopyası** geçiş ANINDA tek tıklık dosya tarafından alınır (bu oturum almadı — Orchestrator'ın dosya listesi dört dosya; 15:30 bloğu 14:56'dan önce gelir).
+>   6. **Tek tıklık dosya:** "boşta" = koşu kaydı yok VE bekleyen GO yok; dosya değiştirildikten sonra bir kez daha bakılır (o arada iş başladıysa eski dosya geri, yeniden başlatma yok).
+>      Başarıda `bekci_yeni.py` kaldırılır; başarısızlıkta eski dosya ve kod kaydı geri alınır, bekçi yeniden başlatılır. Klasör · yeniden başlatma komutu · bekleme süresi yalnız kuru
+>      sınama için değiştirilebilir.
+>   7. **Uçtan uca sınama bu oturumda YOK** (C.5.1): `launchctl` çağrılmadı, bekçi durdurulmadı / yeniden başlatılmadı, tek tıklık dosya ÇALIŞTIRILMADI.
+> - **Ne yapıldı — İŞ 3 (bekçi klasöründe yazılan dört dosya; başka hiçbir şeye dokunulmadı):**
+>   - **`bekci_yeni.py`** (41.150 bayt): (a) erken çıkışta açık oturum kapatılır; durum satırı "erken çıktı — oturum kapatıldı — <neden>, bitti işareti yok", günlükte ayrıca "erken
+>     çıktı — oturum kapatıldı" olayı; yeniden başlatma yok. (c) kendini yenileme — yalnız BOŞTAYKEN kendi dosyasının değiştiğini görürse sınar; geçerse çıkar (launchd yeni kodla
+>     başlatır; yeni süreç "bekçi yeni kodla başladı SS:DD" yazar), geçmezse ESKİ kodla sürer ve 03-CC'ye TEK uyarı satırı yazar. Ek: `--sina` (kendi kendine sınama).
+>   - **`BEKCIYI_YENILE.command`** (çift tıklanır): boşta mı → yeni dosyayı sına → eski dosyanın tarihli kopyası → yeni dosya yerine → yeniden başlat → 60 sn içinde "yeni kodla"
+>     satırı yoksa eski dosya geri + yeniden başlat → sonuç TEK cümle (beş olası cümle: "Bekçi yeni kodla çalışıyor." · "Şu an bir iş koşuyor; bitince yeniden deneyin." · "Yeni bekçi
+>     dosyası sınamadan geçmedi; hiçbir şey değiştirilmedi." · "Yeni kod 60 saniyede başlamadı; eski bekçi geri kondu ve yeniden başlatıldı." · "Yeni bekçi dosyası yok; bekçi zaten
+>     güncel, hiçbir şey yapılmadı.").
+>   - **`test_bekci_yeni.py`** (birim testi) · **`README.md`** ("Mac fişte ve kapak açık olmalı" · tek tıklık dosya satırı · yeni kodla değişen satırlar "yeni kodla" diye işaretli).
+> - **Ölçülenler — İŞ 3:**
+>   - **`bekci.py` işin başında ve sonunda:** sha256 `4d656e990cb927fac6916a0ec5dd8b122e5ac32caf34df746ad5063d6a156445` — AYNI (28.892 bayt). `bekci_yeni.py` sha256
+>     `240497bab8033724786b3c72d29693d3d2f1e2fabd7453860e991bd841c4bad8`.
+>   - **Fark (tamamı raporun ekinde):** 2 satır çıktı · 212 satır eklendi. DEĞİŞEN fonksiyon üç: oturumu izleyen fonksiyon (erken çıkış dalı) · döngü (başlangıç satırı + boştayken
+>     yenileme) · giriş (`--sina`). YENİ fonksiyon altı (kendi sha256'sı · kod kaydı oku / yaz · yeni kodun sınaması · kendini yenileme · kendi kendine sınama). **AYNI kalan: 30
+>     fonksiyon ve 28 sabit — GO denetimi, başlatma komutu, model / effort / izin kipi denetimi, izinli klasör listesi, ilk mesaj kalıbı** (birim testi kaynak metinlerini tek tek
+>     karşılaştırıyor). İzin kipini genişleten hiçbir sözcük eklenmedi; yeni dosyada `launchctl` geçmiyor.
+>   - **Birim testi (geçici klasörde; `/usr/bin/python3` 3.9.6): 19 / 19** — erken çıkış 7 (tur bitmiş oturum kapatılır · ilk iki yoklamada kapatılmaz · soru sorup bekleyen oturum da
+>     kapatılır · süreci çıkmış oturumda çağrı yok · kapatma başarısızsa öyle yazılır · çalışan tur erken çıkış sayılmaz · bitti işaretli koşu eskisi gibi biter) · kendini yenileme 7
+>     (**boşta-değilken çıkmaz, sınamayı bile koşturmaz** · boştayken doğrulanmış dosyada çıkar · **bozuk dosyada çıkmaz, tek uyarı** (gerçek sınama süreciyle) · kendi sınaması
+>     geçmeyen sağlam Python'da çıkmaz · doğrulanan gerçek dosyada çıkar · değişmemiş dosyada hiçbir şey yapmaz · "yeni kodla başladı" satırı bir kez) · değişmeyenler 4 · kendi
+>     sınaması gerçek klasörlere dosya bırakmıyor 1. `--sina`: "SINAMA TAMAM", çıkış 0 (0,1 sn).
+>   - **Tek tıklık dosyanın KURU sınaması (geçici "ev" klasöründeki kopyada; yeniden başlatma komutu sahte): 23 / 23** — koşu varken ve bekleyen GO varken hiçbir şey yapmıyor · bozuk
+>     dosyada ve sınaması geçmeyen dosyada hiçbir şey değiştirmiyor · **başarı senaryosunda geçici kopyadaki YENİ `bekci.py` geçici ev klasörüyle GERÇEKTEN başlatıldı**: "boşta — bekçi
+>     başladı" + "bekçi yeni kodla başladı" yazdı, iç hata yok; dosya değişti, tarihli kopya eski dosyayla aynı, `bekci_yeni.py` kalktı, yeniden başlatma bir kez · yeni kod başlamazsa
+>     (ve yeniden başlatma eski kodu çalıştırırsa) eski dosya geri, yeniden başlatma iki kez, kod kaydı yok · yeni dosya yokken hiçbir şey yapmıyor. Sınamadan sonra gerçek `bekci.py`
+>     AYNI, gerçek klasörde yalnız dört yeni / değişen dosya, geçici klasör ve süreç kalmadı.
+>   - **Dokunulmayanlar (ölçüldü):** `go/` · `status/` · `log/` · `sample/` · `msg/` · DUR altına bu oturum hiçbir dosya yazmadı (yalnız kendisine verilen "bitti" dosyası — rapordan
+>     sonra); bekçi süreci bu oturumun başlattığı koşuyu izlemeye devam ediyor.
+> - **İŞ 4 — CC OTOMATİK GÜNCELLEME (yalnız ölçüm; HİÇBİR ayar değişmedi):** ölçüm §0-k kaydında (0.33). Özet: kurulu sürüm 2.1.333 (yerel kurulum); programın tanısı "Auto-updates:
+>   enabled"; `~/.claude.json` satır 4 `"autoUpdates": false` yerel kurulumda güncellemeyi kapatmıyor. **Kapatmak için değişecek yer (YAPILMADI):** `~/.claude/settings.json` — bugün
+>   `env` bloğu yok; eklenecek blok `"env": { "DISABLE_AUTOUPDATER": "1" }` (resmî belgedeki yol; elle güncelleme çalışmaya devam eder). CC'nin kullanıcı ayar dosyasına, izin kipine,
+>   kancalara yazılmadı; sürüm yükseltme / düşürme yapılmadı. YON-29 kütüğe YAZILMADI (ayar değişmedi) — raporda "aday".
+> - **İŞ 5 — DRIVE EŞİTLEMESİ (ölçüm; düzeltme YOK):** ölçüm §0-k kaydında (0.34). Ek — oturum boyunca çalışan salt-okuma ölçer (16:04 → 17:59, dakikada bir, 107 örnek): bekçinin
+>   sekiz yazımının sekizi de ilk örnekte (yazımdan 9 – 20 sn sonra; ilk örnekte 261 sn) "yüklendi" durumundaydı; "yüklenmedi" görülen örnek 0 — klavye / fare 16 dakika boşta kalmışken
+>   de. Yani bu saatlerde (gündüz, oturum açık) Mac → bulut adımı yerelden ölçülebildiği kadarıyla çalışıyor; gece durmasının nedeni bu ölçerle YAKALANMADI. Ölçerin ikinci sürümü
+>   (dosya sağlayıcının değişikliği GÖRÜP görmediğini de yazıyor) 18:00'de başlatıldı; sonucu KAPANIŞ kaydında. Düzeltme yapılmadı: bekçinin / araçların dosyasında düzeltilecek bir
+>   şey ölçülmedi; Drive uygulamasının ve macOS'un ayarına dokunulmadı.
+> - **İŞ 6 — ÜRÜN GRUBU AYRACI:** **koşul yok — yapılmadı** (`RAPOR_PROVA-1.md` yok; ayracı prova raporu ölçecek).
+> - **commit:** yalnız bu defter kaydı (ell-docs). LEENA'da değişiklik yok.
+> - **SAPMA / kendi hatam:** İŞ 3'ün okuma kararlarını koddan ÖNCE dosyaya yazmadım (İŞ 1 ve İŞ 2'ninkiler önce yazılmıştı); yukarıdaki liste işten sonra yazıldı ve öyle işaretlendi.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** yeni kodun GERÇEK bekçi olarak çalışması (launchd altında başlama · gerçek bir oturumu kapatma · gerçek 03-CC'ye yazma) — uçtan uca sınama
+>   Orchestrator'da, yeni kod devreye girdikten sonra · tek tıklık dosyanın gerçek çift tıklamayla açılması (Terminal penceresi · gerçek yeniden başlatma komutu) · kendini yenilemede
+>   launchd'nin çıkan süreci yeniden başlatması (kayıt `KeepAlive` taşıyor; çağrılmadı) · bozuk dosya diskteyken Mac'in yeniden başlaması (README'de uyarı) · CC ayarı
+>   değiştirildikten sonraki tanı satırı (belgeden; denenmedi) · Drive'ın bulut tarafı ve gece davranışı.
+> - **Bilinçle yapılmayanlar:** `bekci.py`'yi değiştirmek (C.5.2 izin veriyordu; Orchestrator'ın dar okuması) · bekçiyi durdurmak / yeniden başlatmak · GO / MSG yazmak · CC ayarını
+>   değiştirmek · Drive / macOS ayarı · ürün grubu ayracı kodu.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
