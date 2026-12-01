@@ -17627,6 +17627,68 @@
 >   sınama) · GO / MSG yazmak · `bekci_yeni.py`'yi yerine koyduktan sonra silmek · KÜÇÜKLER-1'in üreteç betiğini güncellemek (yeni kod doğrudan `bekci_yeni.py`'de düzenlendi; "değişmeyen"
 >   fonksiyonlar birim testinde çalışan dosyayla satır satır karşılaştırılıyor).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-2 · İŞ 3: USERS SAYFASI — "satış yazma" yetkisinin satırında, kapsam "all" verildiğinde ne açıldığını söyleyen TEK cümle ("With scope all: reads everybody in Mail and Campaigns — read only."); cümle sunucudan, kuralın yanından geliyor (Sentez 1 Ara 18:50, S2) · zincir 116 · 2275 / 2275 · eşitlik EŞİT
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] içindeki Sentez alıntısı — 1 Ara 18:50 B · S2 ("(a) KALIR + Users sayfasında o yetkinin yanına tek cümle") · C.3 — +
+>   Orchestrator promptu U3 "İŞ 3" + devam promptu (KÜÇÜKLER-2b) D.1 – D.2.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 19:30 +0300, saat `date` ile okundu; İŞ 3 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Yer (0.40):** Admin › Users › kullanıcı sayfası › "Role & permissions" tablosu — `sales.write` satırı, yetkinin açıklamasının ALTINDA. Kişi başı "all" kapsamı o satırdan
+>      verilir; cümle orada durur. Başka sayfa bu yetkiyi göstermiyor (ölçüldü).
+>   2. **Metin İngilizce, tek cümle:** ui2 yalnız İngilizcedir (dil kuralı; FR / TR sözlüğü yalnız Exhibitor Page'de) → "EN · FR · TR sözlüğü varsa" koşulu yok. Hükmün cümlesi
+>      ("Mail ve Campaigns'te herkesi okur, yalnız okur") anlamıyla çevrildi: "With scope all: reads everybody in Mail and Campaigns — read only."
+>   3. **Cümle SUNUCUDAN gelir, kuralın yanında durur:** yetki açıklamaları veritabanındaki kayıt defterindedir (değiştirmek migration ister — bu oturumda yok). Cümle, kuralın TEK
+>      yerinde (takım okuması) adıyla bir kez yazılır; Users seçenek ucu onu yalnız o yetkinin satırına ekler; sayfa geleni çizer (sayfada cümlenin kopyası yok). Kural geri alınırsa
+>      cümle de oradan kalkar.
+>   4. **Yeni öğe YOK:** düğme · alan · yetki kodu · migration yok; öteki yetki satırlarının yanıtı aynı (alan yok). Dış kullanıcının sayfasında (kişi başı yetki verilemez) cümle çizilmez.
+>   5. **Test:** seçenek yanıtında cümle TAM bir satırda · sayfa (tarayıcısız çizimle) cümleyi o satırda gösteriyor · sayfa kaynağında cümlenin kopyası yok · TABAN.
+> - **Ne yapıldı:**
+>   - **Cümle (tek yazım yeri):** `utils/team.js` — takım kuralının (`seesAll`: Owner ya da `sales.write` kapsamı `all`) HEMEN yanında `MANAGER_NOTE { code, scope, text }`. Kural geri
+>     alınırsa cümle de oradan kalkar; hiçbir sayfada ve başka hiçbir dosyada kopyası yok (test tarıyor).
+>   - **Yanıt:** `GET /api/users/options` yetki listesinin YALNIZ `sales.write` satırına `scope_note { scope: "all", text }` ekliyor; öteki 36 satır eskisi gibi (alan yok). Yetkinin
+>     veritabanındaki açıklaması (`permissions.description`) DEĞİŞMEDİ — kayıt defteri metni yalnız migration'la değişir; bu işte migration yok.
+>   - **Sayfa:** Admin › Users › kullanıcı sayfası › "Role & permissions" tablosunun "Permission" hücresi — açıklamanın ALTINDA, satırda `scope_note` varsa onun metni. Tablo nerede
+>     çiziliyorsa cümle orada (yetki değiştirme hakkı olmayan oturumun salt okuma tablosu dahil); Owner'ın sayfasında, kişinin kendi sayfasında ve dış kullanıcının listesinde tablo
+>     çizilmediği için cümle de yok.
+>   - **Yeni öğe YOK:** düğme · alan · yetki kodu · migration · yeni uç yok; kişi başı yetki verme denetimi ve kim Users sayfalarını açar kuralı aynı.
+>   - **Belgeler:** `docs/CLAUDE_SALES.md` (sona yeni bölüm) · `CLAUDE.md` indeks satırı · test sayısı · sıradaki test portu (46200).
+> - **commit:** LEENA `eliza-next` `e7e4d2d` (itildi 1 Ara 20:23:34 +03; staging 20:24:07'de yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k2_i3.js` **12 / 12** (S sunucu 5 · P sayfa 6 · B TABAN; port 46199): cümle yanıtta TAM bir satırda (`sales.write`), adlandırdığı kapsam `all` · öteki
+>     satırların alanları aynı · veritabanındaki açıklama aynı · cümle kodda TEK yerde (kuralın yanında; Users ucu oradan alıyor, sayfa geleni basıyor — ikisinde de kopya yok) ·
+>     **cümle doğruyu söylüyor:** `sales.write` kapsamı `all` olan ve kimsenin bağlı olmadığı kullanıcıya Mail'in takım görünümü çiziliyor; aynı yetki başka kapsamla (ofis) ya da rolün
+>     kendi kapsamıyla çizilmiyor · Users sayfalarını okuyabilen ama yetki değiştiremeyen oturum aynı satırı alıyor; o hakkı olmayan oturum sayfanın hiçbir şeyini almıyor · sayfa
+>     çizilerek: cümle `sales.write` satırında BİR kez, açıklamadan sonra; yetkiyi TAŞIYAN kullanıcının sayfasında seçili ezmenin ("grant · all") yanında; salt okuma tablosunda da;
+>     tablonun çizilmediği yerlerde yok; satırda yeni denetim yok.
+>   - **Tam zincir (PG 14, taze kurulum):** **116 suite · 2275 / 2275**, kırmızı yok — iki koşu: 19:50:57 → 19:55:14 (önceki oturumun son koşusu) ve 20:15:09 → 20:19:19 (devam
+>     oturumu; aynı ağaç). Önceki iş 115 · 2263. Hükümle değişen eski test beklentisi: 0.
+>   - **Staging (yayında `e7e4d2d`; 20:26; salt okuma):** Owner araç hesabı yetki listesini aldı — 37 satır, cümleyi taşıyan satır **1** (`sales.write` · kapsam "all" · metin yukarıdaki);
+>     o satırın açıklaması veritabanındaki kayıtla AYNI; öteki 36 satırın alanları eskisi gibi; sunulan kapsamlar own · team · office · all. Users sayfalarını açamayan dört hesap
+>     (SAMPLE satış müdürü · SAMPLE satışçı · SAMPLE satış yetkisiz · Project araç hesabı) → 409 (yetki gerekli). Cümlenin sözünü ettiği kişi başı yetkiyi taşıyan kullanıcı: 1 (SAMPLE).
+>   - **EŞİTLİK (staging, 20:35 → 20:39):** oturum başı tablosuyla her satır EŞİT — toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci 0 / 27 · farklı
+>     kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Devam oturumunun başındaki tablo (20:19) da EŞİT.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ms; 5 koşu ortancası (en küçük); oturum başı → İŞ 3):** 59 okuma ucu · ortancası VE en küçüğü iki katına çıkan uç: **0**. Bu işin
+>     dokunduğu uç — Users seçenekleri 14 (12) → **12 (11)**; Users listesi 6 (5) → 5 (5); kullanıcı sayfasının ucu 7 (7) → 10 (9).
+>   - **Ekran turu (gerçek tarayıcı, staging; 1280 · 1440 × A · B2 + 390 px):** Owner — Users listesi · yetkiyi taşıyan SAMPLE kullanıcının sayfası (beklenen metin: bölüm başlığı +
+>     cümle + yetki kodu) · bir SAMPLE satışçının sayfası (cümle) · bir Owner'ın sayfası — 4 sayfa × 5 = **20 durum · temiz olmayan 0** (yatay taşma 0 · konsol hatası 0 · 36 px altı
+>     düğme 0 · beklenen metin eksiği 0).
+>   - **K9 kanıtı (staging, oturum başından — 19:14 — beri yazılanlar, tablo → sayı):** denetim kaydı 4 (SAMPLE hesapların etkinleştirilmesi; araç hesabıyla) · e-posta kuyruğu 4
+>     (aşağıdaki uyarı; dördü de "echo" — sistemden çıkmadı) · firma · kişi · teklif · kontrat · ödeme · yazışma · kampanya · iletişim kaydı · kişi başı yetki · kullanıcı **0**.
+>     Araç / SAMPLE hesabı olmayan birinin bu aralıkta yazdığı satır: 0 · SAMPLE olmayan kayda dokunan adım: 0. Bu iş staging'e hiçbir satır yazmadı (yalnız okuma).
+> - **SAPMA:**
+>   1. **Kesinti:** bu işin kodu, testi ve belgeleri ilk oturumda yazıldı (19:48 – 19:50) ve tam zinciri orada yeşil bitti (19:55:14); oturum 19:55'te hesabın model limitiyle durdu,
+>      commit atılmadan. Devam oturumu (20:13) ağacı ölçtü (dosyaların son değişimi zincirden önce), zinciri yeniden koşturdu, sonra commit'ledi ve itti. Yeniden yapılan iş: yalnız o
+>      zincir koşusu (ölçüm); kod yeniden yazılmadı.
+>   2. **§0-m ölçümünün yan etkisi (ilk oturum, 19:22 – 19:23):** "önce" ölçümü iki SAMPLE hesapla çok sayıda kapsam dışı ret üretti → staging'in güvenlik uyarısı iki kez tetiklendi
+>      (iki güvenlik olayı + dört kuyruk satırı; dördü de "echo", gerçek e-posta yok). Sonraki koşularda hesap başına ret sayısı 10'un altında tutuluyor.
+>   3. Bu işin U4 ölçümleri (tur · süre · eşitlik · K9) sürerken İŞ 4'ün kodu yazıldı; süre ölçümü İŞ 4 yayınından ÖNCE bitti (20:35), eşitlik ve K9 veritabanından okur (yayından
+>      bağımsız). Eşitlik tablosu çalışma ağacının koduyla koşar — o anda ağaçta İŞ 4'ün (motor ve rapor okuyucularına dokunmayan) değişiklikleri de vardı.
+> - **Güvenlik okuması (GUV-09):** bulgu yok. Yanıta eklenen alan sabit bir cümledir (kişi · kayıt · sır taşımaz) ve yalnız Users sayfalarını açabilen oturuma gider.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · cümlenin, yetkiyi GERÇEKTEN veren bir Owner tarafından okunması (tur yalnız çizimi ölçer) · Users sayfalarını okuyup
+>   yetki değiştiremeyen bir oturum staging'de (yerel testte; staging'de o yetki birleşimini taşıyan araç hesabı yok) · tıklama akışı (ezmeyi "grant · all" yapıp kaydetme — bu iş
+>   o akışa dokunmadı).
+> - **Bilinçle yapılmayanlar:** yetkinin veritabanındaki açıklamasını değiştirmek (migration ister; hüküm "yanına tek cümle" dedi) · FR / TR metni (ui2 yalnız İngilizce) · cümleyi
+>   Sales settings ya da başka bir sayfaya da koymak (yetki yalnız Users sayfasından verilir — ölçüldü) · ayrı bir "okuma" yetki kodu açmak (S2 = a).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
