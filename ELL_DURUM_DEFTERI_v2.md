@@ -18118,6 +18118,44 @@
 > - **Bilinçle yapılmayanlar:** takım kuralını değiştirmek · zincir yöneticisine kaydın günlüğünü / kaydı / belgeyi açmak · kendi satırını takım okumasıyla açmak · listeye satır başına
 >   kapsam sorgusu eklemek.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-3 · İŞ 2: İKİZ UÇ `PUT /api/contracts/:id/operations` stand tipini artık LİSTE KURALIYLA yazıyor (listede olmayan / pasif değer 400 `VALIDATION`, Ops › Exhibitor › Operations info'yla aynı cümle); kural TEK fonksiyonda, iki uç da onu çağırıyor (Sentez 1 Ara 22:48, H3) · zincir 119 · 2321 / 2321
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-3 · §0-m] içindeki (I-b) alıntısı — H3 "(a) — stand tipi / satış grubu liste kuralı bu uca da; kural TEK yerde kalır (ikinci kopya yok)" +
+>   Orchestrator promptu U3 "İŞ 2".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 22:59 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Kural TEK fonksiyonda:** "stand tipi / satış grubu = kurumun AKTİF liste değeri" kuralı bugün yalnız `routes/exhTeam.js` `PUT /contracts/:id/operations` gövdesinde iki satır.
+>      Bir fonksiyona taşınır (`utils/reference.js`, referans verinin yardımcı dosyası) ve İKİ uç da onu çağırır; ikinci kopya kalmaz (test kaynağı tarar).
+>   2. **İkiz uç (`routes/contracts.js` `PUT /:id/operations`) bugün satış grubunu YAZMAZ** (kodda "NOT editable here: sales_group"): hüküm yazılan alanı genişletmez — bu uçta kural stand
+>      tipine uygulanır; satış grubu bu uçta yine yazılmaz (gönderilirse bugünkü gibi yok sayılır).
+>   3. **Aynı hata:** geçersiz değer → 400 `VALIDATION` + exh-team ucunun bugünkü cümlesi (iki uç aynı metni fonksiyondan alır). Boş değer (temizleme) serbest kalır.
+>   4. **Yalnız yazmada:** var olan kayıtların değeri okunmaz / değiştirilmez; listede olmayan eski bir değer, alan yazılmadıkça durur.
+>   5. **Liste tablosu yoksa** (072 öncesi şema — canlı kesime kadar): kontrol yapılmaz (ikiz uç bugünkü gibi çalışır; exh-team ucu zaten 072 ister).
+>   6. **Hükümle değişen eski beklenti:** `test_ui_tam_access.js` O5 ikiz uca listede olmayan "Shell scheme" yazıyor → listede olan bir değerle (072'nin tohumu "Equipped"), satırında hüküm
+>      notuyla (H3). Listede olmayan değerin reddi yeni suite'te.
+>   7. **Bilinçle yapılmayan:** ikiz uca exh-team ucunun öteki davranışlarını (geç stand tipi → bölümün yeniden açılması · zincirin hemen koşması · olay kaydı) taşımak — hüküm yalnız liste kuralını söyledi.
+> - **Ne yapıldı:** kural `utils/reference.js` `pickListRefusal(db, organizerId, fields)`'a taşındı (yazılan stand tipi / satış grubu kurumun AKTİF liste değeri mi; değilse kuralın cümlesi;
+>   boş değer geçer; 072 öncesi şemada denetim yok). `routes/exhTeam.js`'teki iki satırlık kopya kalktı — o uç da fonksiyonu çağırıyor; ikiz uç (`routes/contracts.js`) doğrulamadan sonra
+>   aynı fonksiyonu çağırıyor (400 `VALIDATION` + aynı cümle). İkiz uç satış grubunu yine YAZMIYOR (alanı değil); exh-team ucunun öteki davranışları (geç stand tipi → bölümün açılması ·
+>   zincirin koşması · olay kaydı) ikize taşınmadı. Belgeler: `docs/CLAUDE_OPERATIONS.md` (sona bölüm) · `CLAUDE.md` (indeks satırı · test sayısı · port 46203).
+> - **commit:** LEENA `eliza-next` `707f2f8` (itildi 1 Ara 23:25:48 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k3_i2.js` **8 / 8** (R ikiz uç 5 · F fonksiyon 1 · U tek kural yeri 1 · B TABAN; port 46202): listede olmayan ve PASİF değer 400 + aynı cümle, hiçbir şey
+>     yazılmıyor · listedeki değer kırpılarak yazılıyor, ucun denetim satırı eskisi gibi · temizleme geçiyor · eski serbest metin başka alan yazılırken duruyor · satış grubu bu uçta yok
+>     sayılıyor · fonksiyon iki listeyi de tanıyor, başka kurumun listesi bizim değil · hiçbir rotada kendi "aktif liste değeri" ifadesi yok. **Suite eski kodda KIRMIZI:** 3 beklenti
+>     düşüyor + fonksiyon olmadığı için çöküyor (R1 · R2 · F1).
+>   - **Hükümle değişen eski test beklentisi: 1** — `test_ui_tam_access.js` O5 (ikiz uca listede olmayan "Shell scheme" yazan fikstür → 072'nin tohumundaki "Equipped"; satırında H3 notu).
+>   - **Tam zincir (PG 14, taze kurulum; 23:20:53 → 23:25:26):** **119 suite · 2321 / 2321**, kırmızı yok. (İlk koşu 23:16 → 23:20 yeni suite package.json'a EKLENMEDEN koşmuştu — 118 ·
+>     2313; SAPMA 1.)
+>   - **Staging (yayında `cd8a3bc` — İŞ 2 ile İŞ 3 aynı yayında; 23:32; SAMPLE K1 kontratı, yalnız REDDEDİLMESİ gereken ve hiçbir şey değiştirmeyen yazmalar):** aktif liste değerleri stand
+>     tipi 4 · satış grubu 8 · ikiz uç listede olmayan değer → **400 VALIDATION** · exh-team ucu aynı değer → 400 VALIDATION · **iki cümle aynı: true** · ikiz uç kontratın kendi değeriyle →
+>     200, `changed []` · kontratın stand tipi değişmedi.
+>   - **EŞİTLİK · SÜRE · TUR · K9:** İŞ 3 kaydında (ikisi aynı yayında ölçüldü — SAPMA 2).
+> - **SAPMA:** (1) yeni suite'i `package.json`'a eklemeden zinciri koşturdum; fark edip ekledim, zincir yeniden koşuldu (119 · 2321). (2) İŞ 2'nin yayını İŞ 3 itilmeden önce yalnız ~5 dakika
+>   yayında kaldı; staging kanıtı ve U4 iki iş için birlikte, `cd8a3bc` üzerinde ölçüldü.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · staging'de ikiz uçla LİSTEDEKİ bir değerin yazılması (kontratı değiştirmemek için yalnız aynı değer yazıldı; yerel testte ölçüldü) ·
+>   072 öncesi şema (yerel test veritabanında liste tabloları var).
+> - **Bilinçle yapılmayanlar:** ikiz uca satış grubu yazımı eklemek · exh-team ucunun geç stand tipi / zincir davranışlarını ikize taşımak · ikiz ucu kaldırmak.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
