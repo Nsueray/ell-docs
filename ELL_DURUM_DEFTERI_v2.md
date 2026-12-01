@@ -18156,6 +18156,53 @@
 >   072 öncesi şema (yerel test veritabanında liste tabloları var).
 > - **Bilinçle yapılmayanlar:** ikiz uca satış grubu yazımı eklemek · exh-team ucunun geç stand tipi / zincir davranışlarını ikize taşımak · ikiz ucu kaldırmak.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-3 · İŞ 3: DENETİM KAYDI — kontrat durum değişikliği · ödeme kaydı · storno artık birer denetim satırı yazıyor (var olan yardımcı, aynı işlemde; ödeme satırları ve motorlar değişmedi) (Sentez 1 Ara 22:48, E1) · zincir 120 · 2333 / 2333 · eşitlik EŞİT
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-3 · §0-m] içindeki (I-b) alıntısı — E1 "Denetim kaydı: kontrat durum değişikliği ve ödeme kaydı / storno işlemi denetim kaydı YAZMIYOR
+>   (§0 satır 58) → var olan audit düzeneğiyle yazılır (yalnız ekleme; ödeme olayları değişmez kalır — yalnız denetim satırı). Payout · temsilci açma · ofis: rapora aday." + Orchestrator
+>   promptu U3 "İŞ 3".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 22:59 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Yardımcı:** var olan `utils/audit.writeAudit` (yalnız ekler; 045 yoksa sessizce atlar). Eylem adları kalıba uygun (`<alan>.<olay>`, 045 CHECK): `contract.status_change` ·
+>      `payment.create` · `payment.reverse`.
+>   2. **Hedef:** üçünde de `target_type = 'contract'`, `target_id` = kontrat (kontratın denetim geçmişi tek yerde). Değerler `diff`'te: durum → `{ status: [eski, yeni] }`; ödeme →
+>      `{ payment_id, amount, currency, amount_eur, payment_date, payment_method }`; storno → `{ payment_id (yeni satır), reverses_payment_id, amount, currency, amount_eur }`.
+>      Not alanı (serbest metin) denetime YAZILMAZ (hesap numarası taşıyabilir). Kim = `actor_user_id` (oturum kullanıcısı; klasik token'da boş).
+>   3. **Aynı işlemde:** öteki denetim yazımları gibi (0.52 — `contract.operations_update` · `account.update`): olayla aynı transaction; denetim yazımı hata verirse iş akışı da geri alınır
+>      (500 — bugünkü hata yolu). Durum ucu bugün tek ifade; eski durumu okumak için aynı işlemde `FOR UPDATE` okuma + yazma + denetim.
+>   4. **Değişiklik yoksa satır yok:** aynı durum yeniden yazılırsa yanıt aynı, denetim satırı yazılmaz ("an edit that changes nothing writes no row" — ARALIK-1 kalıbı).
+>   5. **Ödeme satırına ve motorlara DOKUNULMAZ:** INSERT ifadeleri, defter (ledger) hareketi, yanıt gövdesi, hata kodları aynı; yalnız COMMIT'ten önce bir denetim satırı eklenir.
+>   6. **Kapsam:** yalnız üç uç (durum · ödeme kaydı · storno). Transfer (durum `Transferred` + ödeme taşıma), atama, plan, payout, temsilci açma, ofis → rapora aday (E1'in sözü).
+>   7. **Staging:** yalnız SAMPLE kontrat; SAMPLE ödeme stornoyla sıfırlanır (net 0); eşitlik tablosunda etkisi açıklanır. Suer'in kayıtlarına dokunulmaz (K9).
+> - **Ne yapıldı (`routes/contracts.js`; yardımcı `utils/audit.writeAudit`, işlemin kendi bağlantısında, COMMIT'ten ÖNCE):**
+>   - `PUT /:id/status` → `contract.status_change` `{ status: [eski, yeni] }` — uç artık bir işlem: eski durum `FOR UPDATE` okunur, yazılır, denetlenir. Aynı durum yeniden yazılırsa satır YOK.
+>     Yanıt, kodlar (400 · 404) ve yazım aynı.
+>   - `POST /:id/payments` → `payment.create` `{ payment_id, amount, currency, amount_eur, payment_date, payment_method }` · `POST /:id/payments/:paymentId/reverse` → `payment.reverse`
+>     `{ payment_id (yeni satır), reverses_payment_id, amount, currency, amount_eur }` (işaretli tutarlar). Hedef = kontrat; aktör = oturum kullanıcısı; ödemenin NOT alanı denetime
+>     KOPYALANMAZ. Ödeme satırları, defter hareketleri, yanıtlar ve kodlar aynı. Denetim yazımı hata verirse yazım geri alınır (500) — öteki denetimli yazımlar gibi.
+>   - Belgeler: `docs/CLAUDE_ARALIK.md` (`utils/audit.js`'in alan dosyası; ARALIK-1'in "payments … not audited here" cümlesine bu kayda gösteren not + sona bölüm) · `CLAUDE.md` (indeks satırı ·
+>     test sayısı · port 46204). Finans tarafının kaydı bu defterdir.
+> - **commit:** LEENA `eliza-next` `cd8a3bc` (itildi 1 Ara 23:31:07 +03; staging 23:31:33'te yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k3_i3.js` **12 / 12** (S durum 4 · P ödeme ve storno 5 · U kod 1 · X geri alınan işlem 1 · B TABAN; port 46203): Active → On Hold yanıtı eskisiyle aynı + TEK
+>     satır (eski / yeni · aktör) · satır ile yazım aynı işlem saatinde · aynı durum / Transferred / bilinmeyen durum / bilinmeyen kontrat satır yazmıyor · üç değişiklik sırayla üç satır ·
+>     ödeme 201 + TEK satır (kimlik · tutar · para birimi · EUR · tarih · yöntem; not alanı yok) · ödeme satırı eskisi gibi, denetimle aynı işlem saatinde · storno 201 + TEK satır (işaretli
+>     tutarlar, iki kimlik) · ikinci storno (409) · stornonun stornosu (400) · geçersiz tutar / ofissiz / ileri tarihli ödeme (400) satır yazmıyor · kontratın ödemeleri net 0.00 · geri alınan
+>     işlem denetim satırını da götürüyor · kaynak: üç uç yardımcıyı işlemin bağlantısıyla COMMIT'ten önce çağırıyor, eylem adları kalıba uygun. **Suite eski kodda KIRMIZI:** 5 beklenti
+>     düşüyor + çöküş (S1 – S4 · P1).
+>   - **Tam zincir (PG 14, taze kurulum; 23:26:02 → 23:30:39):** **120 suite · 2333 / 2333**, kırmızı yok. Hükümle değişen eski beklenti: 0.
+>   - **Staging (yayında `cd8a3bc`; 23:32; YALNIZ SAMPLE — KÜÇÜKLER-1'in SAMPLE K1 kontratı, Owner araç hesabı):** bu üç eylemle denetim satırı ÖNCE 0 · durum Active → On Hold → (aynı) →
+>     Active: 200 × 3 · SAMPLE ödeme 10,00 EUR → 201 · stornosu → 201 · denetim satırı SONRA **4** (durum × 2: [Active, On Hold] · [On Hold, Active] · `payment.create` · `payment.reverse`;
+>     "aynı durum" satır yazmadı) · kontratın durumu yine Active · ödemeleri 2 satır, **net 0,00 EUR**.
+>   - **EŞİTLİK (staging):** İŞ 2 + İŞ 3 sonrası (23:41 → 23:45) oturum başı tablosuyla: toplam hak ediş **286.580,52 = 286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** · 57 satırın 48'i EŞİT, **9 satır FARKLI ve HEPSİ tek kayıttan**: SAMPLE kontrat (id 7910, SAMPLE K1) × SR rolü — motor dilimi 1.974 → 1.976 (SAMPLE ödeme + stornosu) · motordaki kontrat 1.475 → 1.476 · temsilci 27 → 28 · kesim dönemleri 117 → 118 · dönem × temsilci satırı 605 → 607 · kesim dilimi 1.974 → 1.976 · R5 fuar 65 → 66 · "hak edişi farklı temsilci" 1 · "farklı kontrat × rol" 1 (ilk fark: `7910:sr`). Hak ediş toplamı değişmedi (ödeme + storno = net 0). Araç hesabı olmayan kimsenin kaydı yok → DUR kuralı tetiklenmedi.
+>   - **SÜRE:** 59 okuma ucu (23:34 → 23:41; staging · sunucu süresi · 5 örnek). Bu işin dokunduğu uçlar ölçü listesinde okuma ucu olarak yok (üçü de yazma ucu); kontrat detayı ve katılımcı detayı oturum başıyla aynı bandda. **İşaretlenen uç: 1** — `/api/customers/3/catalogue` 9 (8) → 24 (16): DOKUNULMAYAN uç; üç kez yeniden ölçüldü (23:46 → 23:47): 60 (9) · 9 (7) · 14 (11) — en küçük hiçbirinde iki katında KALMADI → o anki staging gecikmesi.
+>   - **Ekran turu (gerçek tarayıcı, staging; 1280 · 1440 × A · B2 + 390 px; İŞ 2 ile birlikte):** Owner — SAMPLE kontratın Finance kontrat sayfası + Ops › Exhibitor sayfası: 2 sayfa × 5 =
+>     **10 durum · temiz olmayan 0**.
+>   - **K9 kanıtı:** oturum başından beri: denetim kaydı 8 (`user.activate` × 4 + bu işin SAMPLE kontratındaki 4 satırı) · ödeme 2 (SAMPLE ödeme + stornosu, SAMPLE K1 kontratı) · e-posta kuyruğu 2 (echo — İŞ 1 kaydındaki güvenlik olayı bildirimi) · öteki her tablo 0. Araç / SAMPLE hesabı olmayan birinin yazdığı satır: 0 · SAMPLE olmayan kayda dokunan adım: 0.
+> - **Güvenlik okuması:** bulgu yok. Denetim satırına hesap numarası taşıyabilecek serbest metin (ödeme notu) yazılmıyor; tutarlar Owner'ın denetim ekranına düşer (`security.read` / Owner).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · denetim yazımının staging'de hata verip yazımı geri alması (yerelde geri alınan işlemle ölçüldü) · klasik organizatör jetonuyla durum yazımı
+>   (aktör boş kalır; bu uçlar kontrat kapsamı ister).
+> - **Bilinçle yapılmayanlar (rapora aday):** transfer (durum `Transferred` + taşınan ödemeler) · atama · ödeme planı · payout · temsilci açma · ofis — E1'in sözü dışında.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
