@@ -17193,6 +17193,83 @@
 > - **Bilinçle yapılmayanlar:** `utils/team.js` kuralının kendisi · yazma uçlarının hiçbiri · eski "All sent" adresinin açılması · Stats'ın "By salesperson" kırılımı · Sent listesinin
 >   satır başına kapsam sorgusu (Owner'ın yolu aynen; "SIRAYA ALINANLAR") · migration (yok).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-1 · İŞ 2: FİRMA TÜRÜ — KONTRAT KURALI — teklif kontrata dönerken (convert) firmanın türü boş ya da unknown ise customer yazılır, dolu türe dokunulmaz (agency agency kalır); kontratla aynı işlemde, denetim kaydıyla (Sentez 1 Ara 13:28 madde 4 ii) · zincir 115 · 2263 / 2263 · eşitlik EŞİT
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-1 · §0-k] içindeki Sentez alıntısı — 1 Ara 13:28 madde 4 (başı · (ii) · Kütük) · 1 Ara 14:56 C.5.5 — + Orchestrator promptu U3 "İŞ 2".
+>   Hükmün (i) parçası (göç: tür Zoho'daki alandan) bu işin konusu DEĞİL — kesim provası / kesim.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 16:07 +0300, saat `date` ile okundu; İŞ 2 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Kuralın yolu = hükmün yazdığı yol: teklif → kontrat (convert).** Teklifin imzasında denenen convert ve sonradan yinelenen convert AYNI fonksiyondan geçer; kural orada,
+>      kontratın doğduğu İŞLEMİN İÇİNDE çalışır (kontrat yazılamazsa tür de yazılmaz). Kural TEK yardımcıda durur (`utils/companyType.js`); convert çekirdeğinin öteki çağıranları
+>      (köprünün servis convert'i · ekstra ekipman siparişi) bu adımı ÇAĞIRMAZ.
+>   2. **Başka kontrat doğuran yollara kural TAŞINMADI** (prompt U3 İŞ 2): servis convert'i (o yol firma kartı taşımıyor) · ekstra ekipman siparişi (ana kontrata bağlı kontrat) ·
+>      devir · Zoho göçü · sonradan firma bağlama. Her biri raporda SORU olarak, staging sayısıyla.
+>   3. **"Boş ya da unknown":** tür alanı NULL ya da `unknown` → `customer`. Başka HER değer olduğu gibi kalır (agency agency; supplier · partner · sponsor … de).
+>   4. **Denetim kaydı = firma kartının bugünkü kalıbı** (`company.update`, hedef firma, kontratla aynı işlemde): kim = convert'i yapan kullanıcı · ne zaman = kaydın zamanı ·
+>      eski → yeni = `company_type_was` → `company_type` · hangi kontrat = kontrat kimliği + numarası (+ teklif numarası) · `rule: contract` (elle düzenlemeden ayırt edilsin).
+>      Tür değişmediyse denetim kaydı YAZILMAZ.
+>   5. **Geri dönüş YOK:** kontrat iptal edilirse / durumu değişirse tür geri dönmez (kural yalnız doğumda çalışır; geri alan bir kural yazılmadı) — testte sabitlenir.
+>   6. **Yetki:** kural SİSTEMİN kuralıdır — convert'i yapan kullanıcının firma kartını düzenleme kapsamı olmasa da çalışır (kayıt o kullanıcının adıyla düşer).
+>   7. **Migration 108'den önce** (alan yokken — canlı, kesime kadar): adım hiçbir şey yapmaz. Migration YOK, var olan firmalara geriye dönük yazma YOK (göç kuralı (i) kesimde).
+>   8. **Ekran:** yeni öğe yok; firma kartındaki "Type" alanı kontrat doğunca "Customer" gösterir (kart zaten o alanı çiziyor).
+> - **Ne yapıldı:**
+>   - **Kural (tek yer):** `utils/companyType.js` — kontrat tekliften doğarken firma kartının türü BOŞ (`NULL`) ya da `unknown` ise `customer` yazılır; başka her değer olduğu gibi
+>     kalır. Tek SQL ifadesi (önce satır kilidi alınmıyor): aynı firmanın iki kontratı aynı anda doğarsa ikisi de kartın anahtarını tutar — "önce kilitle, sonra yaz" kalıbı o iki
+>     işlemi kilitlerdi; tek ifade ötekini bekler ve değişecek bir şey kalmadığını görür.
+>   - **Çağrıldığı yer:** `routes/quotes.js` — teklif → kontrat yolunun, convert çekirdeğine verdiği "aynı işlem içinde" adımı (plan tohumlayıcının ikinci adımı). İmzada denenen
+>     convert ve sonradan yinelenen Convert AYNI fonksiyondan geçiyor. **Çekirdeğin kendisi (`utils/convertCore.js`) kuralı bilmiyor**: köprünün servis convert'i ve ekstra ekipman
+>     siparişi bu adımı vermiyor; devir ve göç kodu çekirdeği hiç çağırmıyor.
+>   - **Denetim kaydı:** firma kartının kendi olayı (`company.update`, hedef firma), kontratla aynı işlemde — kim (convert'i yapan kullanıcı) · eski → yeni (`company_type_was` →
+>     `company_type`) · hangi kontrat (kimlik + numara + teklif numarası) · `rule: contract`. Tür değişmediyse kayıt yok.
+>   - **Geri dönüş yok · yetki sorulmaz · migration yok:** iptal edilen / durumu değişen kontrat türü geri almaz; kural sistemindir (convert'i yapanın kartı düzenleme kapsamı
+>     sorulmaz); migration 108'den önceki şemada adım hiçbir şey yapmaz; var olan hiçbir karta geriye dönük yazılmadı.
+>   - **Ekran:** yeni öğe yok. Firma sayfasındaki "Type" alanı kontrat doğduktan sonra "Customer" gösteriyor. İmza / Convert yanıtı değişmedi.
+>   - **Belgeler:** `docs/CLAUDE_SALES.md` (P7'deki firma türü maddesine not + sona yeni bölüm) · `CLAUDE.md` indeks satırı · test sayısı · sıradaki test portu (46199).
+> - **commit:** LEENA `eliza-next` `7feca2b` (itildi 1 Ara 17:35 +03; staging 17:36:23'te yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k1_i2.js` **21 / 21** (T kural 7 · A denetim kaydı 4 · X kuralın YAPMADIKLARI 5 · M sütunsuz veritabanı 1 · U kod 3 · B TABAN; port 46198): boş →
+>     customer · unknown → customer · agency / supplier / customer olduğu gibi (kart bayt bayt aynı, denetim kaydı yok) · aynı firmanın ikinci kontratı bir şey yazmıyor · İmza
+>     yanıtının alanları aynı · denetim kaydı ile kontrat AYNI işlem zamanını taşıyor · elle düzenlemenin kaydı kural işareti taşımıyor · iptal edilen kontrat türü geri almıyor ·
+>     REDDEDİLEN convert (kontrat numarası alınmış) tür yazmıyor, sonradan yinelenen Convert yazıyor · çekirdek başka bir çağıranla (teklifsiz) çağrılınca firma kartı bağlı kontrat
+>     doğuyor ama tür DEĞİŞMİYOR · geri alınan işlemde kart ve denetim günlüğü eski halinde · başka kiracının kimliği karta ulaşmıyor · sütun yokken adım hata vermeden hiçbir şey
+>     yapmıyor · kuralın tek yazım yeri. Tam zincir (PG 14, taze kurulum): **115 suite · 2263 / 2263** (önceki iş 114 · 2242).
+>   - **Hükümle değişen eski test beklentisi: 0.** (`test_kq_p2.js` P11 "plan yalnız iç yolun kendi adımıyla tohumlanır" satırı kaynak biçimini sabitliyor; ilk yazdığım biçim o
+>     satırı kırdı — beklentiye DOKUNULMADI, kod sabitlenen biçimi koruyacak şekilde yeniden yazıldı.)
+>   - **Staging (yayında `7feca2b`; 17:39; SAMPLE kayıtlar, uygulama uçlarından; satan SAMPLE Seller One; fuar "[TEST] Reactivation Smoke Test Expo"; tek kalem; ÖDEME YOK → hak ediş
+>     doğmadı):**
+>
+>     | SAMPLE firma | İmzadan önce tür | Kontrat | İmzadan sonra tür | Kural denetim kaydı |
+>     |---|---|---|---|---|
+>     | SAMPLE K1 Empty Co | (boş) | ATR-200036 · Active | **customer** | 1 — boş → customer · imzalayan kullanıcı · kontratı ve teklifi adlandırıyor · kontratla aynı işlem zamanı |
+>     | SAMPLE K1 Unknown Co | unknown | ATR-200037 | **customer** | 1 — unknown → customer · aynı alanlar |
+>     | SAMPLE K1 Agency Co | agency | ATR-200038 · Active | **agency** (kart yeniden yazılmadı) | 0 |
+>
+>     **İptal:** ATR-200037 Owner araç hesabıyla "Cancelled" yapıldı (HTTP 200) → firmanın türü yine `customer`, yeni denetim kaydı yok. Koşu sırasında e-posta kuyruğuna eklenen 9
+>     satırın 9'u "echo" (üç teklif e-postası + altı "Quote signed" bildirimi; hiçbiri sistemden çıkmadı).
+>   - **EŞİTLİK (staging, İŞ 2 sonrası 17:43):** oturum başı tablosuyla her satır EŞİT — toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci 0 / 27 · farklı
+>     kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Üç yeni SAMPLE kontratın ödemesi yok.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ms):** 59 okuma ucu ölçüldü (5 koşu ortancası (en küçük); oturum başı → İŞ 2). Ortancası VE en küçüğü iki katına
+>     çıkan uç: **1** — tüzel kişi listesi 6 (5) → 70 (11); bu dilimin DOKUNMADIĞI bir uç (değişen dosyalar arasında yok). 9 koşuyla dört kez yeniden ölçüldü: 5 (4) · 4 (4) · 4 (4) ·
+>     4 (4) → gürültü, kural TETİKLENMEDİ. (İŞ 1'de işaretlenen Owner "Sent" listesi bu koşuda 87 (25) — en küçüğü taban düzeyinde; nedeni İŞ 1 kaydında.) **Bu işin dokunduğu tek uç
+>     bir YAZMA ucudur (İmza)** — erişim günlüğünden: önceki imzalar n 9 · ortanca 175 (en küçük 38) ms; bu işin üç SAMPLE imzası (kural açık) n 3 · ortanca **81** (en küçük 49) ms.
+>     Okuma uçları: teklif listesi 14 (12) → 15 (13) · teklif 9 (8) → 8 (8) · firma listesi 4 (4) → 4 (4) · firma 5 (5) → 4 (4) · firma kartı 11 (10) → 10 (9) · kontrat 11 (10) →
+>     10 (8). (Ekibin kontrat ucu 1.579 (980) → 2.090 (1.978): ortancası iki katına çıkmadı; bu uç 3. aşamadan beri 1–2 sn — TUR-2 kuyruğunda, bu dilim dokunmadı.)
+>   - **Ekran turu (gerçek tarayıcı, staging; 1280 · 1440 × A · B2 + 390 px):** SAMPLE Seller One (Companies listesi · üç SAMPLE firma sayfası — "Type" satırı Customer /
+>     Customer / Agency · imzalı teklif · kontrat) · Owner (iki firma sayfası · iptal edilen ve çalışan SAMPLE kontratın Finance sayfası) — 10 sayfa × 5 = **50 durum · temiz olmayan
+>     0** (yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0).
+>   - **K9 kanıtı (staging, oturum başından beri yazılanlar, tablo → sayı; hepsi araç / SAMPLE hesaplarıyla):** firma 3 · kişi 3 · teklif 3 · teklif belgesi 3 · kontrat 3 · convert
+>     kaydı 6 · iletişim kaydı 3 · e-posta kuyruğu 9 (echo) · denetim kaydı 24 (hesap etkinleştirme 4 + firma / kişi / teklif olayları 18 + kuralın 2 kaydı) · ödeme 0 · yazışma 0 ·
+>     kampanya 0 · kişi başı yetki 0 · kullanıcı 0. **Araç / SAMPLE hesabı olmayan birinin bu aralıkta yazdığı satır: 0. SAMPLE olmayan kayda dokunan adım: 0.** Yeni kayıtların adı
+>     "SAMPLE K1 …".
+> - **SAPMA:** (1) ilk kod biçimim eski bir testin sabitlediği kaynak satırını kırdı (yukarıda) — zincirde görüldü, itilmeden düzeltildi; bedeli bir zincir koşusu. (2) Promptun
+>   istediği iki SAMPLE firmaya (unknown · agency) bir üçüncü eklendi (BOŞ türlü) — staging'deki gerçek durum bu (12 firmanın 11'i boş).
+> - **Güvenlik okuması (GUV-09):** bulgu yok. Kural, convert'i yapan kullanıcının firma kartını DÜZENLEME kapsamını sormadan kartın tek alanını yazar (hükmün kuralı; kayıt o
+>   kullanıcının adıyla düşer) — raporda not.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · iki kontratın AYNI ANDA aynı firma için doğması (kilit davranışı kodun biçiminden; yarış testi yazılmadı) · köprünün
+>   servis convert'i ve ekstra ekipman siparişi staging'de ÇAĞRILMADI (kuralı çağırmadıkları yerel testte ve kaynak taramasında) · migration 108'siz gerçek bir veritabanı (yerel
+>   testte sütun geri alınan bir işlemde düşürülerek) · firma sayfası tarayıcıda yalnız ilk çizimde.
+> - **Bilinçle yapılmayanlar:** öteki kontrat doğuran yollara kuralın taşınması (raporda SORU: servis convert'i 2 · ekstra ekipman siparişi 2 · devir 13 · göç 3.935 kontrat —
+>   staging sayıları) · var olan firmalara geriye dönük tür yazma · göç kuralı (i) · firma türü listesinde değişiklik · "türü customer'dan geri al" kuralı.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
