@@ -332,7 +332,7 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   kurulu değilse sistem adresinden çıkar ve adres yalnız yanıt adresi olur. Hangi alan adlarının kurulu olduğu servisin ayarından okunur — canlının listesi kesimde gözden
 >   geçirilir (staging'de ofis alan adı kurulu DEĞİL; ayrıntı raporda).
 > - **P7 — keşif küçük kuralları (30 Kas):** migration 108 kesimde koşar (yalnız şema: firma kartına tür alanı; hiçbir karta değer yazmaz — var olan firmaların tür
->   varsayılanı kesim listesinin maddesidir, ayrı hükümle). **Migration 109 canlıda VERİ yazar:** web formu teşekkür e-postasının konusu hâlâ eski varsayılansa o metne yeni
+>   varsayılanı kesim listesinin maddesidir, ayrı hükümle → **KAPANDI**: Sentez 1 Ara 13:28 madde 4; bu belgenin sonundaki "KÜÇÜKLER-1" bloğu). **Migration 109 canlıda VERİ yazar:** web formu teşekkür e-postasının konusu hâlâ eski varsayılansa o metne yeni
 >   sürüm açar (konu "We have received your request"; elle değiştirilmiş konuya dokunmaz) — kesimden sonra şablon bir kez gözden geçirilir. **Unsubscribe:** canlıdaki Campaign
 >   metinleri için veri taşıması GEREKMEZ — yer tutucusuz bir metin gönderimde sistemin satırını alır; sonraki kayıtta satır metne yazılır. **Reactivate artık sebep notu ister**
 >   (kullanıcılara duyurulur). **Kesim provasında koşacak göç kodu (bu dilimde yalnız yazıldı, Zoho'ya çağrı yapılmadı):** (1) tam çekimden SONRA alıcı adımı — ÖNCE alan listesi
@@ -394,3 +394,19 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Kesim sırası için migration listesi (3. aşama):** 110 (katalog tohum eki — VERİ) · 111 (ürün grupları — şema + liste tohumu). İkisi de yalnız göç koşucusuyla.
 > - **SIRAYA ALINANLAR (bu dilimde kod yok; Sentez 30 Kas 22:25 C.5 · H3 · H5 · H9):** gönderilenler listesinin satır başına kapsam sorgusu · firma listesinin 500 satır kesmesi
 >   (hacim / sertleştirme) · sunucu tarafı fuar kabulü (sertleştirme; Faz 4 ile) · "yeniden abone ol" bağlantısı (kesim öncesi değil).
+>
+> **KÜÇÜKLER-1 (1 Ara; Sentez 1 Ara 13:28 · 14:20 · 14:56 · 15:30) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Var olan firmaların tür varsayılanı — KAPANDI (Sentez 1 Ara 13:28 madde 4, AYNEN):** "4. FİRMA TÜRÜ (karar e) — Suer'in kuralı, kendi sözleriyle: "Zoho'da ne
+>   yazıyorsa o. … Sözleşmesi varsa zaten ya customer'dır ya agent'ımızdır. Eğer sözleşmesi yoksa ve Zoho'da da bir tarif yoksa zaten unknown olur. Ama bir unknown'da
+>   sözleşme yapıldığı zaman artık customer'a döner. Veya agent'a döner." Hükme çevirisi (iki parça):" · "(i) GÖÇ (kesim provası + kesim): firmanın türü Zoho'daki tür
+>   alanından AYNEN (etiketle çözülür; CC Zoho'daki alanı ve değer listesini provada ölçer, eşlemeyi raporlar — uydurma yok); Zoho'da boşsa: kontratı olan firma → customer,
+>   kontratı olmayan → unknown. Temsilci (agent) firmaları: Zoho'da öyle yazıyorsa agency; göç bunu ezmez." · "(ii) ÜRÜN KURALI (KÜÇÜKLER-1): kontrat doğduğunda (convert)
+>   firmanın türü boş ya da unknown ise customer yazılır; dolu türe dokunulmaz (agency agency kalır). Denetim kaydıyla." **Kesim için:** (i) GÖÇ kuralı kesim provasında
+>   ölçülür ve göç kodunda uygulanır (bu dilimde kod YOK): Zoho'daki tür alanı etiketle çözülür, değer listesi ve eşleme raporlanır (uydurma yok); alan boşsa kontratı olan
+>   firma customer, olmayan unknown; agency ezilmez. (ii) ÜRÜN kuralı kodda (LEENA `7feca2b`): migration YOK, kesim adımı YOK; yalnız migration 108'in koştuğu şemada
+>   çalışır. **Göçle gelen kontratlar ürün kuralından GEÇMEZ** (kural yalnız teklif → kontrat yolunda) — o firmaların türünü (i) verir; kesimden sonra doğan kontratlar (ii)
+>   ile.
+> - **Teambox / Campaigns "herkes" (Sentez 1 Ara 13:28 madde 1):** migration yok, kesim adımı yok (LEENA `696f743`). Kesimden sonra kişi başı "satış yazma: all" verilen
+>   kullanıcı Mail'de ve Campaigns'te HERKESİN yazışmasını ve kampanyasını okur (salt okuma) — yetki Users sayfasından verilirken bilinmelidir.
+> - **Bekçi · CC otomatik güncellemesi · Drive eşitlemesi:** ürün değil; kesim maddesi yok.
+> - **Ürün grubu hücresinin ayracı (Sentez 1 Ara 14:20 K4):** bu dilimde kod YOK — koşul (kesim provası raporunun ayracı gerçek dosyada göstermesi) oluşmadı.

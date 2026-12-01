@@ -345,6 +345,12 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   kararı b.)" Uygulama: prompt'la yürüyen bir CC oturumu GO ya da MSG dosyası yazmaz ve bekçinin klasöründe kendisine yolu verilen "bitti" dosyasından başka hiçbir şeye
   dokunmaz; iş bitince (bitti · DUR · güvenli durma — üçünde de) önce raporunu yazar, sonra o dosyaya raporun yolunu yazar. [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3.
   AŞAMA §0-c]
+  - **YON-28 eki (Sentez 1 Ara 14:56 C.5.2, AYNEN):** "C.5.2 YON-28 "Uygulama" cümlesine açık istisna: KABUL — bekçiyi düzelten oturum yalnız bekci.py ve README.md'ye
+    dokunur; go/ · status/ · log/ · DUR'a dokunmaz; GO/MSG yazmaz. KÜÇÜKLER-1 kapanışında kütüğe YON-28 EKİ (tek satır, bu cümle AYNEN)." Uygulama: YON-28'in "bekçinin
+    klasöründe yalnız 'bitti' dosyası" cümlesinin, bekçiyi DÜZELTEN oturum için açık istisnasıdır. KÜÇÜKLER-1'de istisna Orchestrator'ın DAR okumasıyla kullanıldı: çalışan
+    bekci.py'ye dokunulmadı; bekçi klasöründe yazılanlar yeni kodun AYRI dosyası (bekci_yeni.py) · README.md · birim testi · tek tıklık geçiş dosyası; go/ · status/ · log/
+    · DUR'a dokunulmadı, GO / MSG yazılmadı, bekçi durdurulmadı / yeniden başlatılmadı (Sentez 1 Ara 15:30 C.1 – C.3). [defter:2026-12-01 KÜÇÜKLER-1 · §0-k]
+    [defter:2026-12-01 KÜÇÜKLER-1 · İŞ 3 – İŞ 6]
 
 ### AD — adlandırma / marka
 
@@ -453,10 +459,21 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   (özyineli); yönetici takımının yazışmalarını, gönderdiklerini ve kampanyalarını OKUR — yazma yalnız sahibinde (kampanyada durdurma sahibi + Owner); zincir dışı kayıt
   yok sayılır; Home'da Team funnel; kapsam tek fonksiyondan. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40]
   [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6a] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6d]
-  - **SAT-12 eki (Sentez 30 Kas 22:25 H1, AYNEN):** "H1 🔶1 = (a): "satış yazma: all" kapsamlı ama Owner olmayan kullanıcı Mail (Teambox) ve Campaigns'te YALNIZ zincirine
+  - **SAT-12 eki (Sentez 30 Kas 22:25 H1, AYNEN) — [Suer 1 Ara ile değişti]:** "H1 🔶1 = (a): "satış yazma: all" kapsamlı ama Owner olmayan kullanıcı Mail (Teambox) ve Campaigns'te YALNIZ zincirine
     bakar; Data · Home · Stats'ta herkesi görmeye devam eder. Yazışma okumak liste görmekten dar kalır." Uygulama: Mail (Teambox) ve Campaigns'te "herkes"i yalnız Owner
     okur; "satış yazma: all" kapsamlı Owner-olmayan kullanıcı orada zincirine bakar, Data · Home · Stats'ta herkesi görmeye devam eder — kod zaten böyle (değişiklik yok).
     [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c]
+  - **SAT-12 eki (Sentez 1 Ara 13:28 madde 1 + 14:20 K7, AYNEN):** "1. H1 (🔶1) DEĞİŞTİ → (b). Suer: "Satış müdürü ekibinin kampanyalarını, maillerini görmüyorsa bence
+    eksiklik olur. Satış müdürü ise ekibinin her şeyini görsün." Sentez okuması: "satış yazma: all" kapsamlı (Owner olmayan) kullanıcı için ekibi = herkes → Mail (Teambox ·
+    Teambox › Sent) ve Campaigns (Team campaigns) de HERKESİ okur, salt okuma (Owner'la aynı görünüm; yazma hakları değişmez). Zincirli yönetici (reports_to) zaten
+    altındakilerin her şeyini okuyor (KQ-B). Uygulama: KÜÇÜKLER-1 dilimi (bkz. 5); CC'nin P6d karar 11 notu "tek fonksiyon kapsam parametresiyle" → küçük iş; hükümle
+    değişen test beklentileri notla." · "K7 H1 DÜZELTMESİ (Suer 1 Ara — 1328 dosyam a): H1 = (b) — "all" kapsamlı Owner olmayan kullanıcı Mail (Teambox) ve Campaigns'te
+    HERKESİ görür, salt okuma ("read only unless yours"). Kütükteki SAT-12 eki bugün (a) metnini taşıyor → KÜÇÜKLER-1'de: Suer'in kararı SAT-12 ekine AYNEN eklenir, (a)
+    satırı "[Suer 1 Ara ile değişti]" notuyla kalır; kod KÜÇÜKLER-1'de." Uygulama: Mail'in Teambox'ında (bütün görünümleri · Teambox › Sent) ve Team campaigns'te "herkes"i
+    Owner VE "satış yazma: all" kapsamlı kullanıcı (satış müdürü) okur — SALT OKUMA, Owner'ın gördüğü görünüm; yazma hakları değişmedi (yazışmada yazma yalnız sahibinde;
+    kampanyada düzenleme / başlatma sahibinde, duraklat · sürdür · durdur sahibi + Owner). Kapsam yine tek fonksiyondan, aynı parametreyle; zincirdeki yönetici ve kapsamı
+    all olmayan satışçı değişmedi; yalnız OKUMA kapsamı all olan kullanıcı bu görünümü almaz. Teambox › Sent'te satır listelenir, e-postanın metni kaydın kendi kapsamında
+    kalır. 30 Kas 22:25 tarihli (a) eki bu hükümle DEĞİŞTİ (silinmedi). [defter:2026-12-01 KÜÇÜKLER-1 · §0-k] [defter:2026-12-01 KÜÇÜKLER-1 · İŞ 1]
 - **SAT-13** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-2 · 3 · 6 + 15:30 TEYİT · E6, AYNEN) — WEB FORMU: SEKTÖR · KOPYA · YÖNLENDİRME · KALINTI SATIRLAR:
   "2 Web formunda Sector isteğe bağlı seçim (sektör listesi); fuara özel formda fuarın sektörü ön dolu/gizli; Ownership sorulmaz (ülke → ofis tablosundan)." · "3 Kopya:
   web formu e-postayla eşler, var olan kişiye yeni talep eklenir (ikinci lead yok). Göçte aynı e-postalı lead'ler birleşir (en eski kalır; kaynak + fuar ilgileri
@@ -483,6 +500,17 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   · press · government · partner · sponsor · unknown — §0'da alan var mı ölçülür; yoksa eklenir; ayrı modül yok." Uygulama: firma kartında isteğe bağlı tek alan, on
   değer; boş = seçilmemiş, okuyan yer "unknown" sayar; migration hiçbir karta değer yazmaz — var olan firmaların varsayılanı kesim listesinde. [defter:2026-11-28 SENTEZ
   28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+  - **SAT-15 "Uygulama" eki (Sentez 1 Ara 13:28 madde 4, AYNEN):** "4. FİRMA TÜRÜ (karar e) — Suer'in kuralı, kendi sözleriyle: "Zoho'da ne yazıyorsa o. … Sözleşmesi
+    varsa zaten ya customer'dır ya agent'ımızdır. Eğer sözleşmesi yoksa ve Zoho'da da bir tarif yoksa zaten unknown olur. Ama bir unknown'da sözleşme yapıldığı zaman artık
+    customer'a döner. Veya agent'a döner." Hükme çevirisi (iki parça):" · "(i) GÖÇ (kesim provası + kesim): firmanın türü Zoho'daki tür alanından AYNEN (etiketle çözülür;
+    CC Zoho'daki alanı ve değer listesini provada ölçer, eşlemeyi raporlar — uydurma yok); Zoho'da boşsa: kontratı olan firma → customer, kontratı olmayan → unknown.
+    Temsilci (agent) firmaları: Zoho'da öyle yazıyorsa agency; göç bunu ezmez." · "(ii) ÜRÜN KURALI (KÜÇÜKLER-1): kontrat doğduğunda (convert) firmanın türü boş ya da
+    unknown ise customer yazılır; dolu türe dokunulmaz (agency agency kalır). Denetim kaydıyla." · "Kütük: SAT-15'e "Uygulama" eki (göç + kontrat kuralı); kesim listesi
+    (ADR-023) "var olan firmaların tür varsayılanı" maddesi bu kuralla KAPANDI." Uygulama: (ii) ÜRÜNDE: teklif kontrata dönerken (convert) firma kartının türü boş ya da
+    unknown ise customer yazılır, dolu türe dokunulmaz (agency agency kalır) — kontratla AYNI işlemde, firma kartının denetim kaydıyla (kim · eski → yeni · hangi kontrat).
+    Kural tek yerde ve yalnız teklif → kontrat yolunda: köprünün servis convert'i, ekstra ekipman siparişi, devir ve göç onu çağırmaz (taşımak hüküm ister). İptal edilen
+    kontrat türü geri almaz; var olan firmalara geriye dönük yazılmaz. (i) GÖÇ kuralı kesim provasında / kesimde uygulanır (bu dilimde kod yok). ADR-023'teki "var olan
+    firmaların tür varsayılanı" maddesi bu kuralla KAPANDI. [defter:2026-12-01 KÜÇÜKLER-1 · §0-k] [defter:2026-12-01 KÜÇÜKLER-1 · İŞ 2]
 
 ### YET — yetki, kullanıcı yönetimi, denetim (yeni grup, 2026-10-22, Paket 2)
 

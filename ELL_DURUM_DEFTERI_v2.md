@@ -17337,6 +17337,68 @@
 > - **Bilinçle yapılmayanlar:** `bekci.py`'yi değiştirmek (C.5.2 izin veriyordu; Orchestrator'ın dar okuması) · bekçiyi durdurmak / yeniden başlatmak · GO / MSG yazmak · CC ayarını
 >   değiştirmek · Drive / macOS ayarı · ürün grubu ayracı kodu.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-1 · KAPANIŞ: kapanış zincirleri (PG 14 × 2 + PG 17: 115 suite · 2263 / 2263) · kapanış turu temiz · oturum başı = oturum sonu (eşitlik EŞİT) · kütük: SAT-12 eki (H1 = b) + SAT-15 "Uygulama" eki + YON-28 eki · ADR-023 "firma türü varsayılanı" KAPANDI · Drive: BULUT tarafından ölçüldü — yerel yazım buluta yalnız "değişiklik işareti" anlarında çıkıyor (§0-k'deki sayaç çıkarımı DÜZELTİLDİ)
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-1 · §0-k] içindeki Sentez alıntıları (1 Ara 14:56 C.5.5 kabul ölçütleri · 14:20 K7 · K9 · 13:28 madde 1 · madde 4 · 14:56 C.5.2) + Orchestrator
+>   promptu "KAPANIŞ" · U4 · U5. İŞ 1 ve İŞ 2 bitti → kapanış yapıldı.
+> - **Ne yapıldı:**
+>   - **Kapanış zincirleri (son kod — LEENA `7feca2b`, ağaç temiz):** PG 14.18 birinci koşu 115 suite · 2263 / 2263 · PG 14.18 ikinci koşu 115 · 2263 / 2263 · PG 17.10 115 · 2263 / 2263
+>     (17:59 → 18:11; PG 17 koşu için açıldı, sonra kapatıldı). Kırmızı: yok. Taban 113 · 2207 → **115 · 2263** (+2 suite · +56 test; kabul ölçütü "2207'nin altına düşmez").
+>   - **Kütük (yazmadan önce son numaralar ölçüldü: SAT-15 · YON-28; bu dilimde YENİ numara yok):** **SAT-12 eki** — Sentez 1 Ara 13:28 madde 1 + 14:20 K7 AYNEN; 30 Kas 22:25 tarihli (a) eki
+>     SİLİNMEDİ, başlığına "[Suer 1 Ara ile değişti]" notu kondu · **SAT-15 "Uygulama" eki** — Sentez 1 Ara 13:28 madde 4 (başı · (i) · (ii) · Kütük) AYNEN + uygulama cümlesi (ürün kuralı
+>     kodda; göç kuralı kesimde) · **YON-28 eki** — Sentez 1 Ara 14:56 C.5.2 AYNEN + bu dilimde nasıl kullanıldığı (dar okuma). **YON-29 kütüğe YAZILMADI** (CC ayarı değişmedi; raporda
+>     "aday", ölçülen satırla).
+>   - **ADR-023:** 2. aşama bloğundaki "var olan firmaların tür varsayılanı kesim listesinin maddesidir" satırı yerinde **KAPANDI** diye işaretlendi (madde silinmedi) + belgenin sonuna
+>     "KÜÇÜKLER-1" bloğu: firma türü (hükmün iki parçası AYNEN; göç kuralı provada / kesimde, ürün kuralı kodda; göçle gelen kontratlar ürün kuralından geçmez) · Teambox / Campaigns
+>     "herkes" (kesim adımı yok; yetki verilirken bilinecek) · bekçi / CC / Drive (kesim maddesi yok) · ürün grubu ayracı (kod yok).
+>   - **SAMPLE araç hesapları:** turlar bittikten sonra dördü de uygulama ucundan yeniden PASİFLENDİ (18:28): `.example` adresli 5 hesap, aktif 0. SAMPLE Sales Manager'ın rol / kapsam
+>     ayarı bu oturumda DEĞİŞTİRİLMEDİ — kişi başı yetki satırları oturum başındaki üç satır (10 Kas ve 26 Kas tarihli); SAMPLE Seller One → SAMPLE Seller Two bağı da olduğu gibi.
+> - **Ölçülenler:**
+>   - **EŞİTLİK (staging; oturum başı 15:52 = oturum sonu 18:13):** her satır EŞİT — toplam hak ediş **286.580,52 = 286.580,52 EUR** (48 kayıt) · hak edişi farklı temsilci 0 / 27 · farklı
+>     kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07) · staging migration kaydı 113 (değişmedi; bu dilimde migration yok). K9 notu:
+>     oturum aralığında araç / SAMPLE hesabı olmayan birinin açtığı kontrat / ödeme YOK (aşağıda) — farkı açıklamak gerekmedi.
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; oturum başı → kapanış, 59 uç):** ortancası VE en küçüğü iki katına çıkan uç: **0**. İŞ 1'de işaretlenen
+>     Owner "Sent" listesi 24 (22) → **32 (18)** (tabana döndü — İŞ 1 kaydındaki "kod değil, o anki sorgu başı gecikme" ölçümüyle uyumlu) · İŞ 2'de işaretlenen tüzel kişi listesi
+>     taban düzeyinde. Dokunulan uçlar (Owner): Mail durumu 11 (11) → 5 (5) · Inbox 4 (4) → 4 (4) · Teambox 59 (6) → 5 (4) · Teambox › Sent 185 (149) → 202 (162) · All sent 180 (168) →
+>     206 (145) · kampanya listesi 4 (4) → 3 (3). Satış müdürü hesabıyla: Mail durumu 6 (6) · Teambox 6 (5) · Teambox › Sent 12 (12) · Team campaigns 6 (5).
+>   - **Kapanış turu (gerçek tarayıcı, staging; 1280 · 1440 × A · B2 + 390 px):** dokunulan ekranlar (Mail: Inbox · Teambox'ın üç görünümü · salt okunur
+>     yazışma · Teambox › Sent · eski "All sent" adresi; Campaigns: liste · salt okunur kampanyalar; firma listesi ve üç SAMPLE firma sayfası; imzalı teklif; kontrat sayfaları) + Mail ·
+>     Campaigns · Quote · Companies · Data · Home · Stats — satış müdürü · Owner · zincirdeki yönetici · kapsamı `all` olmayan satışçı; 41 sayfa × 5 = **205 durum · temiz olmayan 0**
+>     (yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0). İş turlarıyla birlikte bu oturumda 355 durum, temiz olmayan 0.
+>   - **K9 kanıtı (staging; oturum başı 15:48'den beri yazılanlar, tablo → sayı):** hepsi araç / SAMPLE hesaplarıyla — firma 3 · kişi 3 · teklif 3 ·
+>     teklif belgesi 3 · kontrat 3 · convert kaydı 6 · iletişim kaydı 3 · e-posta kuyruğu 9 (echo) · denetim kaydı 28 (hesap etkinleştirme 4 + pasifleme 4 + firma / kişi / teklif olayları 18
+>     + firma türü kuralının 2 kaydı) · ödeme 0 · yazışma 0 · ileti 0 · kampanya 0 · kişi başı yetki 0 · kullanıcı 0. **Araç / SAMPLE hesabı olmayan birinin yazdığı satır: 0 · SAMPLE olmayan
+>     kayda dokunan adım: 0** (yeni kayıtların adı "SAMPLE K1 …"; var olan kayıtlardan yalnız dört SAMPLE hesabın etkin / pasif durumu değişti ve geri alındı). Migration yok.
+> - **DÜZELTME — §0-k kaydındaki 0.34 "dolaylı iz" çıkarımı GEÇERSİZ; Drive eşitlemesi BULUT tarafından ölçüldü (İŞ 5'in sonucu):**
+>   - **Okuma kararı (18:17; saat `date` ile okundu — 18:16:39 ve 18:20:11 okumalarının arası):** promptun "ölçebildiğin kadar · yalnız oku" cümlesi, bu oturumda hazır bulunan Drive
+>     bağlayıcısıyla bulut tarafının SALT OKUNMASINI kapsar diye okundu (yazma / silme / paylaşma yok; içerik okunmadı). Dış hesap okuması olarak raporda sayıldı.
+>   - **Bulutta ölçülen (sürüm = yüklemenin buluta vardığı an):** bekçinin durum dosyası 30 Kas 21:38'den beri Mac'te 15 dakikada bir değişti; **bulutta yalnız DÖRT sürümü var — 1 Ara
+>     10:46:41 · 13:21:19 · 14:00:59 · 18:17:09.** 2. aşama raporu Mac'te 30 Kas 21:45:39'da yazıldı → buluta **1 Ara 10:46:42**'de çıktı (13 saat sonra). 3. aşama raporu Mac'te 13:52:18'de
+>     yazıldı → buluta **14:00:59**'da (8 dk 41 sn sonra). Yani "21:45 → 10:45 kopukluğu" gerçektir ve geceye özgü DEĞİLDİR: gündüz de yerel yazım kendiliğinden buluta çıkmıyor.
+>   - **Yerelde eşleşen iz:** bu dört anın dördü de Drive uygulamasının günlüğündeki "dosya sağlayıcıya değişiklik işareti verildi" satırıyla aynı saniyelere düşüyor (10:46:33 · 13:21:19 ·
+>     14:00:52 · 18:17:10). O işaretler 30 Kas 23:43 → 1 Ara 06:17 arasında hiç yok (gece 6,5 saat), 06:17 · 09:23 · 10:36'da var ama o anlarda yükleme olmamış → işaret gerekli, yeterli
+>     değil.
+>   - **§0-k'de yanlış okunan iki iz:** (1) uygulamanın değişiklik sayacı bekçinin KENDİ yüklemelerini saymıyor (bu oturumda ölçüldü: sayaç başkasının yaptığı değişikliklerle ilerliyor) —
+>     "sayaç gece ilerlemedi" yüklemenin durduğunu GÖSTERMEZ, yalnız gece kimsenin Drive'a dokunmadığını gösterir. (2) Dosyanın yerel "yüklendi" bayrağı her yazımdan saniyeler sonra "evet"
+>     diyor ama bulutta o yazımın sürümü yok — bayrak bulutun durumunu yansıtmıyor (oturum boyunca çalışan iki ölçer bu bayrağa bakıyordu: 107 + 83 örnek, hepsi "yüklendi").
+>     Ayrıca dosya sağlayıcı sürecinin günlük satırlarını gündüz / gece karşılaştırma denemem GEÇERSİZDİ: gündüz görülen satırlar ölçerin kendi çağrılarıydı.
+>   - **Deney (tetikleyici):** bekçinin 18:30:06 yazımından sonra buluta 7 dakika DOKUNULMADI → 18:37'de bulutta yeni sürüm YOK (son sürüm 18:17:09; 18:38'de yerel dosya 11.752 bayt, buluttaki
+>     11.603 bayt). Sürüm listesini okumak (18:37) ve dosyayı adıyla aramak (18:38) yüklemeyi BAŞLATMADI (sonraki 75 – 80 saniyede uygulamada yeni işaret yok; 18:41'de hâlâ yok) → 18:17'deki
+>     "arama ↔ yükleme" eşleşmesi tesadüftü; tetikleyici buluttan okuma DEĞİL. Dosya sağlayıcının durum dökümünde Drive alanı için bekleyen iş yok, uygulamanın eşitleme durumu da "kuyruk
+>     0": iki yerel katman "eşit" derken bulut geride. **Gecikme Drive uygulamasının içinde; nedeni buradan ölçülemedi.** Bağlayıcı çağrıları (hepsi salt okuma; içerik okunmadı): ad ile
+>     arama 2 · klasör listesi 1 · sürüm listesi 4.
+>   - **Düzeltme YAPILMADI:** neden Drive uygulamasının / macOS dosya sağlayıcısının davranışında; bekçinin ve araçların dosyalarında küçük bir düzeltme ÖLÇÜLMEDİ (yazma biçimini
+>     değiştirmenin işe yarayıp yaramadığı denenmedi — deneme bekçinin çalışan koduna dokunmayı gerektirir). Raporda "Suer için tek adım" ve SORU olarak.
+> - **commit:** ell-docs — bu kayıt + kütük + ADR-023 (tek commit). LEENA'da kapanış commit'i YOK (son kod `7feca2b`).
+> - **SAPMA:** (1) İŞ 3 – İŞ 6 kaydındaki "18:02" saati `date` okunmadan yazılmıştı; kaydın yazıldığı an iki okumanın arasıdır (18:00:13 – 18:01:26). (2) §0-k kaydının başlığındaki ve 0.34
+>   maddesindeki Drive çıkarımı bu kayıtla düzeltildi (kayıt değiştirilmedi; defter yalnız eklenir). (3) Drive bağlayıcısı kullanıldı (yukarıdaki okuma kararı; önceki oturumlarda bulut
+>   doğrulaması Orchestrator'daydı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · Drive'da yüklemeyi başlatan şeyin TAM olarak ne olduğu (işaret anlarıyla eşleşme ölçüldü; işaretin kaynağı ölçülmedi) ·
+>   bekçinin yazma biçimi değişirse (ör. dosyayı yeniden yazıp yerine koymak) yüklemenin kendiliğinden başlayıp başlamayacağı · Drive uygulamasının ayarları · yeni bekçi kodunun gerçek
+>   çalışması (İŞ 3 kaydı) · kapanış turunda tıklama akışları.
+> - **Bilinçle yapılmayanlar:** YON-29'un kütüğe yazılması · CC ayarı · bekçinin yeniden başlatılması · Drive / macOS ayarı · Drive klasöründe yazma (yalnız raporun kopyası, her
+>   oturumdaki gibi) · ölçerin gece için açık bırakılması · `main`'e itiş (UI-ÖNCE fazı: canlıya paket gitmez).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
