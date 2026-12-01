@@ -16956,6 +16956,142 @@
 >   Fransızca olan taslak) · proforma PF-TR-200034-1. Katalogdaki dört ürün ve 32 grup adı ürünün başlangıç verisidir (migration). Suer'in hesabına, tercihlerine ve SAMPLE
 >   kayıtlarına, kurum fontuna, SAMPLE fuar tarihlerine, ofis satırlarına, "Quote signed" alıcı ayarına ve 2. aşamanın bıraktıklarına DOKUNULMADI (yalnız okundu).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-1 · §0-k: ÖLÇÜM (salt okuma) — Teambox / Team campaigns'te "herkes"i bugün yalnız Owner okuyor (tek fonksiyon · 8 çağrı yeri) · firma türü: 12 firmanın 11'i boş, kontrat doğuran BEŞ yol var (kural yalnız teklif convert'ine) · bekçinin erken çıkış dalında oturumu kapatan çağrı yok, çalışan süreç yeni kodu kendiliğinden almıyor · CC otomatik güncellemesi AÇIK ("autoUpdates: false" yerel kurulumda etkisiz) · Drive: uygulama gece boyunca açıktı, değişiklik sayacı 23:57 → 10:37 neredeyse hiç ilerlemedi — SENTEZ 1 Ara 13:28 · 14:20 · 14:56 · 15:30 · ~11:00 + 30 Kas ~22:45 (AYNEN)
+>
+> - **Kriter kaynağı:** aşağıdaki altı Sentez alıntısı + Orchestrator promptu `PROMPT_KUCUKLER-1.md` (sha256 `b1b46bd33a83e634608efed76ff05f8e2021239693c308bd6657f57d570c7b4a` · 25.737 bayt ·
+>   212 satır — başlamadan önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): 1 Ara 15:30 > 1 Ara 14:56 > 1 Ara 14:20 > 1 Ara 13:28 > 30 Kas ~22:45 > 1 Ara ~11:00 > Orchestrator
+>   uygulama notları. Orchestrator notları deftere KOPYALANMADI. Alıntılar promptun (I-a) … (I-f) bölümleridir; her biri kendi bloğundan SEÇİLMİŞ satırlardır (bloğun geri kalanı bu
+>   dosyada yoktu). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı:** U0 → §0-k → İŞ 1 (Teambox / Campaigns "herkes") → İŞ 2 (firma türü: kontrat kuralı) → İŞ 3 (bekçi — yeni kod AYRI dosyada, çalışan bekçiye dokunulmaz) →
+>   İŞ 4 (CC otomatik güncelleme — yalnız ölçüm) → İŞ 5 (Drive eşitlemesi — ölçüm) → İŞ 6 (ürün grubu ayracı — KOŞULLU) → KAPANIŞ. Oturum KESİM PROVASI-1'den ÖNCE koşuyor: prova raporu
+>   (`RAPOR_PROVA-1.md`) klasörde YOK → **İŞ 6'nın koşulu yok, yapılmayacak** (Sentez 1 Ara 14:20 K4: "ayracı prova raporu ölçer; kodu prova SONRASI küçük iş").
+>   Suer'in staging'e girdiği kayıtlar SAMPLE değildir: hiçbir adım silmez, pasiflemez, üstüne yazmaz (K9). Staging ortam değişkeni yazma YOK. Zoho çağrısı YOK. Canlıya temas YOK.
+> - **SENTEZ 1 Ara 13:28 — madde 1 · madde 4, AYNEN (5 satır):**
+>
+> ```
+> 1. H1 (🔶1) DEĞİŞTİ → (b). Suer: "Satış müdürü ekibinin kampanyalarını, maillerini görmüyorsa bence eksiklik olur. Satış müdürü ise ekibinin her şeyini görsün." Sentez okuması: "satış yazma: all" kapsamlı (Owner olmayan) kullanıcı için ekibi = herkes → Mail (Teambox · Teambox › Sent) ve Campaigns (Team campaigns) de HERKESİ okur, salt okuma (Owner'la aynı görünüm; yazma hakları değişmez). Zincirli yönetici (reports_to) zaten altındakilerin her şeyini okuyor (KQ-B). Uygulama: KÜÇÜKLER-1 dilimi (bkz. 5); CC'nin P6d karar 11 notu "tek fonksiyon kapsam parametresiyle" → küçük iş; hükümle değişen test beklentileri notla.
+> 4. FİRMA TÜRÜ (karar e) — Suer'in kuralı, kendi sözleriyle: "Zoho'da ne yazıyorsa o. … Sözleşmesi varsa zaten ya customer'dır ya agent'ımızdır. Eğer sözleşmesi yoksa ve Zoho'da da bir tarif yoksa zaten unknown olur. Ama bir unknown'da sözleşme yapıldığı zaman artık customer'a döner. Veya agent'a döner." Hükme çevirisi (iki parça):
+>    (i) GÖÇ (kesim provası + kesim): firmanın türü Zoho'daki tür alanından AYNEN (etiketle çözülür; CC Zoho'daki alanı ve değer listesini provada ölçer, eşlemeyi raporlar — uydurma yok); Zoho'da boşsa: kontratı olan firma → customer, kontratı olmayan → unknown. Temsilci (agent) firmaları: Zoho'da öyle yazıyorsa agency; göç bunu ezmez.
+>    (ii) ÜRÜN KURALI (KÜÇÜKLER-1): kontrat doğduğunda (convert) firmanın türü boş ya da unknown ise customer yazılır; dolu türe dokunulmaz (agency agency kalır). Denetim kaydıyla.
+>    Kütük: SAT-15'e "Uygulama" eki (göç + kontrat kuralı); kesim listesi (ADR-023) "var olan firmaların tür varsayılanı" maddesi bu kuralla KAPANDI.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K4 · K7 · K9, AYNEN (3 satır):**
+>
+> ```
+> K4 🔶2 (çok gruplu hücre) = (b) KOŞULLU: yalnız içe aktarmada ve ayraç gerçek dosyada GÖRÜLDÜKTEN sonra — hücrenin HER parçası listedeki bir ada tam eşitse (harf büyüklüğü ve baş/son boşluk dışında) gruplara dağıtılır; bir parça bile eşleşmezse hücrenin tamamı "other" metni. Ayracı prova raporu ölçer; kodu prova SONRASI küçük iş. Ekran ve eski kayıt için kural değişmez (parçalama yok).
+> K7 H1 DÜZELTMESİ (Suer 1 Ara — 1328 dosyam a): H1 = (b) — "all" kapsamlı Owner olmayan kullanıcı Mail (Teambox) ve Campaigns'te HERKESİ görür, salt okuma ("read only unless yours"). Kütükteki SAT-12 eki bugün (a) metnini taşıyor → KÜÇÜKLER-1'de: Suer'in kararı SAT-12 ekine AYNEN eklenir, (a) satırı "[Suer 1 Ara ile değişti]" notuyla kalır; kod KÜÇÜKLER-1'de.
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **SENTEZ 1 Ara 14:56 — C.5.1 – C.5.5, AYNEN (5 satır):**
+>
+> ```
+> C.5.1 Bekçi düzeltmesinin sınanması: KABUL — CC kodu + birim testini yazar/koşar; "erken çıkış → oturum kapatıldı" uçtan uca sınaması oturum bittikten SONRA senin sample grubuna koyacağın GO ile; sonucu bana yazarsın. Kabul o sonuçla.
+> C.5.2 YON-28 "Uygulama" cümlesine açık istisna: KABUL — bekçiyi düzelten oturum yalnız bekci.py ve README.md'ye dokunur; go/ · status/ · log/ · DUR'a dokunmaz; GO/MSG yazmaz. KÜÇÜKLER-1 kapanışında kütüğe YON-28 EKİ (tek satır, bu cümle AYNEN).
+> C.5.3 SORU (yeni bekçi kodunun devreye girmesi) = (a) + iki koruma: (1) bekçi yalnız BOŞTAYKEN (aktif koşu yokken) çıkar; (2) çıkmadan önce yeni dosyanın sağlam olduğunu doğrular (kendi kendine sınama; yöntem CC'nin) — doğrulanamıyorsa ESKİ kodla devam eder ve 03-CC'ye tek satır uyarı yazar. Ek: oturum eski bekci.py'nin bir kopyasını (tarihli) klasörde bırakır; yeniden başlatma günlüğe ve 03-CC'ye düşer ("bekçi yeni kodla başladı <saat>"). Gerekçe: bozuk kodla launchd döngüye girerse bekçi ölür — gece kimse yok.
+> C.5.4 CC otomatik güncellemesi: KABUL — Mac'teki kalıcı ayar; Suer'in Orchestrator sohbetindeki "güncelleme evet"i gelmeden prompt "ÖLÇ ve raporla" (bugünkü ayar · hangi satır değişecek); "evet"ten sonra değişiklik. 1328 d) maddesi ("gereksiz duruş istemiyorum") yönü gösteriyor ama bu AYAR için açık "evet" doğru. YON-29 metni değişiklikten sonra, ölçülen satırla.
+> C.5.5 KÜÇÜKLER-1 kapsamı (1420 C.12 + bugün): K7 SAT-12 eki (1328 madde 1 AYNEN) + Teambox/Campaigns "herkes" kodu (H1=b; salt okuma "read only unless yours") · firma türü kuralı kodu (1328 madde 4 (ii): kontrat kurulurken boş/unknown → customer; dolu dokunulmaz) · bekçi erken çıkış durdurma + README "Mac fişte ve kapak açık" + C.5.3 · CC otomatik güncelleme (C.5.4) · Drive eşitleme kontrolü (21:45–10:45 kopukluğunun nedeni; ölçüm, düzeltme varsa küçükse) · K4 ayraç kodu YALNIZ prova raporu ayracı gösterdiyse · alan dosyaları tam liste. Kabul ölçütleri: zincir 2207'nin altına düşmez · TABAN · eşitlik · staging'de Suer'in kayıtları dokunulmamış (K9) · kütük: SAT-12 eki + YON-28 eki + YON-29.
+> ```
+> - **SENTEZ 30 Kas ~22:45 — 2 (a) · 2 (c), AYNEN (2 satır):**
+>
+> ```
+>    a) Karar 4 (erken çıkış) — Orchestrator'ın sorusu: EVET, erken çıkışta bekçi oturumu claude stop ile KAPATSIN (konuşma saklı; attach ile açılır); günlüğe "erken çıktı — oturum kapatıldı"; yeniden başlatma yine YOK. Gerekçe: açık oturum ~1 saat iş grubunu kilitliyor; gözetimsiz gecede bu bir sonraki GO'yu yutar. Tek satırlık değişiklik; KQ-C'den SONRA, ayrı küçük GO ile (sample grubunda sınanır).
+>    c) Koşu dışı uyku engeli: DEĞİŞİKLİK YOK — Mac'in kendi ayarı ("prizdeyken ekran kapalıyken uyuma" açık; senin 22:00 ölçümün) yeter. README'ye tek satır: "Mac fişte ve kapak açık olmalı". (2134'teki ölçütüm bununla karşılandı.)
+> ```
+> - **SENTEZ 1 Ara ~11:00 — madde 1, AYNEN (tek satır):**
+>
+> ```
+> 1. İzin kutusu (Suer, 10:34, ekran görüntüsüyle): sabah Mac'e oturduğunda kutu vardı → İzin Ver; "hazırım" yazınca İKİNCİ kutu çıktı → İzin Ver. Kutunun metni: "'2.1.333' would like to access files in your Desktop folder." Yani program adı sürüm numarası; dün 2.1.332'ydi (kurulum penceresinde "Update installed · /restart to apply" vardı) → gece CC kendini güncelledi. Okumam (ölçülmedi, en olası): macOS izni programın yoluna/sürümüne bağlıyor; her otomatik güncelleme yeni program sayılıp kutuyu yeniden çıkarabilir. HÜKÜM (KQ-C'den SONRA, bekçi küçük düzeltme işiyle birlikte; CC ölçer ve uygular): CC otomatik güncellemesi KAPALI; güncelleme yalnız Suer Mac başındayken, bilinçli; güncelleme sonrası izin kutusu beklenir. Kütük maddesi (YON-29 adayı, metni kapanışta): "Bekçinin kullandığı CC sürümü kendiliğinden güncellenmez; güncelleme ve izin yenileme Suer Mac başındayken."
+> ```
+> - **SENTEZ 1 Ara 15:30 — C.1 – C.3, AYNEN (3 satır):**
+>
+> ```
+> C.1 Bu oturum (KÜÇÜKLER-1) eski bekçiyi durdurmaz, yeniden başlatmaz (B.3). Yeni kod diskte durur; çalışan bekçi eski davranışla sürer (KQ-C'yi başarıyla koşturan kod — risk yok).
+> C.2 CC, Suer için TEK TIKLIK bir dosya hazırlar (adı ve yolu senin; README'ye tek satır): çift tıklayınca → bekçi boşta mı bakar (değilse durur, "koşu var" der) → yeni bekci.py'yi sınar (C.5.3'teki kendi kendine sınama) → geçerse bekçiyi yeniden başlatır → 60 sn içinde BEKCI_DURUM'a yeni kodla satır düşmezse eski dosyayı geri koyup yeniden başlatır → sonucu ekranda tek cümleyle gösterir. Suer yarın sabah Mac başındayken çift tıklar; sen BEKCI_DURUM'dan "yeni kodla başladı" satırını ölçer, bana yazarsın. O ana kadar bu gece/sabah koşuları eski bekçiyle.
+> C.3 (a) REDDEDİLDİ: CC oturumunun bıraktığı bir görev gece bekçiyi yeniden başlatırsa, başlatma yetkisi tek parçadan (bekçi + Suer) çıkar; geri dönüş düzeneği de sınanmamış olur. Sonraki güncellemeler zaten C.5.3'le kendiliğinden (boştayken, sınayıp).
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 1 Ara 15:48–16:24 +03):** LEENA `eliza-next` = `origin/eliza-next` = `acb7619` · `origin/main` `2db0131` · ell-docs `main` = `origin/main` = `925fe7a` ·
+>   sıradaki migration 112 · sıradaki test portu 46197 · staging migration kaydı 113 (`111_kq_product_groups`) · CLAUDE.md 86.634 karakter — hepsi prompttaki değerle AYNI. Depo: ana
+>   kopya, `eliza-next`, tek çalışma ağacı. **Taban zinciri** (PG 14.18, taze kurulum, 16:19–16:23): **113 suite · 2207 / 2207**. **EŞİTLİK tabanı** (staging, salt okuma, 15:52): 3. aşama
+>   kapanış tablosuyla her satır EŞİT — toplam hak ediş **286.580,52 EUR** (48 kayıt) · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). `.example` adresli 5 hesap,
+>   aktif 0. Ortam: staging yayın durumu okunuyor (yayında `acb7619`) · yerel PostgreSQL 14.18 çalışıyor · bekçinin çalışan dosyası `bekci.py` sha256 `4d656e99…a156445` (28.892 bayt —
+>   prompttaki ile AYNI). Depolarda bu oturumdan önce duran, bana ait olmayan değişikliklere dokunulmadı.
+>   - **K9 tabanı (staging satır sayıları, oturum başı):** firma 12 · kişi 221 · kontrat 3.961 · ödeme 2.364 · teklif 34 · yazışma 22 · ileti 34 · satış kampanyası 6 · denetim kaydı 500 ·
+>     kullanıcı 11 · kişi başı yetki 3. Araç / SAMPLE hesabı OLMAYAN aktif kullanıcı: 1.
+> - **0.30 KAPSAM BUGÜN (Teambox · Teambox › Sent · Team campaigns):**
+>   - **Karar veren tek yer:** `utils/team.js` — `seesAll` (`:86-89`) → `scopeOf` (`:90`) · `shows` (`:97`) · `reads` (`:99`). "Herkes"in iki okuması var ve çağıran kendi okumasını
+>     adlandırıyor: seçeneksiz çağrı = YALNIZ Owner; `{ managers: true }` = Owner + `sales.write` kapsamı `all` olan oturum.
+>   - **Çağrı yerleri — seçeneksiz (bugün yalnız Owner "herkes"i okur): 8** — Mail `routes/mailbox.js:90` (Teambox çizilir mi) · `:101` (Teambox listesi) · `:146` (başkasının
+>     yazışmasını açma) · Campaigns `routes/salesCampaigns.js:60` (başkasının kampanyasını açma) · `:75` (Team campaigns listesi) · `:86` (liste çizilir mi) · Sent
+>     `routes/communications.js:196` (Teambox › Sent) · `:214` (giriş çizilir mi). **Parametreyi geçenler: 5** — Home `routes/salesHome.js:43,51` · Data `routes/prospects.js:103,619` ·
+>     `utils/prospects.js:134`; Stats (`routes/salesStats.js:87`) fonksiyonu yalnız yönetici olmayan oturum için soruyor.
+>   - **"Satış yazma: all" kapsamlı Owner-OLMAYAN oturum bugün ne görüyor (kod + yerel test + staging 2. aşama ölçümü; staging'de yeniden ölçüm İŞ 1'in "önce" koşusunda):** Teambox
+>     girişi ÇİZİLMİYOR · Teambox listesi BOŞ · başkasının yazışması 404 · Teambox › Sent boş (eski "All sent" adresi 409) · Team campaigns boş · başkasının kampanyası 404. Aynı oturum
+>     Data · Home (Team funnel) · Stats'ta herkesi görüyor.
+>   - **Yazma uçları başkasının kaydında bugün:** Mail — gönder · şablonla başlat · taslak · "handled" · yıldız · takip · "not interested": hepsi yazışmanın sahibini soruyor
+>     (`myThread`), başkasına **404** (Owner dahil). Campaigns — düzenle · başlat · gözden geçir: yalnız sahibi (**404**); duraklat · sürdür · durdur: sahibi + kurumun Owner'ı
+>     (`routes/salesCampaigns.js:299` — oturumun Owner bayrağı; başkasına 404); frenle duran kampanyayı yalnız Owner açar (409).
+>   - **Bugünkü davranışı sabitleyen testler ("all" oturumu için):** `tests/test_kq_p6d.js` M1 (Teambox çizilmez) · M3 (boş liste) · M6 (başkasının yazışması 404) · C1 (Team campaigns boş) ·
+>     C2 (başkasının kampanyası 404) — beş beklenti; C3'ün "all" oturumu satırı (duraklatma 404) hükümle DEĞİŞMEZ. Başka suite'te bu oturumu sabitleyen satır kod değişikliğinden sonraki
+>     zincirle ölçülecek (İŞ 1 kaydı).
+> - **0.31 FİRMA TÜRÜ BUGÜN:**
+>   - **Alan:** `companies.company_type` (metin, NULL olabilir; migration 108) — on değer (`routes/customers.js:85`; veritabanında aynı liste CHECK olarak). **Boş = NULL** ("seçilmemiş";
+>     okuyan yer `unknown` sayar — firma sayfası "Unknown · not chosen" yazar) · **`unknown` ayrıca SEÇİLEBİLİR bir değerdir** (listede). Yani "boş ya da unknown" iki ayrı saklama.
+>   - **Staging (yalnız sayı):** 12 firma — 11 boş · 1 agency. Kontratı olan firma 6, hepsi boş.
+>   - **KONTRAT DOĞURAN YOLLAR (beş) — dosya:satır · staging'de o yoldan doğmuş kontrat:**
+>     1. **Teklif → kontrat (convert)** `routes/quotes.js:946` (`convertQuote` → çekirdek `utils/convertCore.js:121`; imzada denenen ve sonradan yinelenen convert aynı fonksiyon) — **9**
+>        (9'unda firma kartı bağlı).
+>     2. **Köprünün servis convert'i** `routes/contracts.js:266` (aynı çekirdek; firma KARTI taşımaz — köprünün yumuşak referansı) — **2** (firma kartı 0).
+>     3. **Ekstra ekipman siparişi** `utils/exhOrders.js:141` (aynı çekirdek; ana kontrata bağlı kontrat, ana kontratın firma kartıyla) — **2** (2'sinde firma kartı).
+>     4. **Devir** `routes/contracts.js:1254` (kontratın kopyası; firma kartı kopyalanmıyor) — **13** (firma kartı 0).
+>     5. **Zoho göçü** `scripts/zoho/lib/apply.js:145` (toplu ekleme) — öteki **3.935** kontrat (firma kartı 0; göç + teklif yolundan önceki kayıtlar birlikte).
+>     Kontrat ekleyen SQL yalnız iki dosyada: `utils/convertCore.js:198,206` ve `routes/contracts.js:1254`; göç betiği ayrı. "Elle kontrat" ucu ve kontrat içe aktarımı YOK.
+>     Ayrıca kontrat doğurmayan ama kontratı firmayla BULUŞTURAN bir yol var: sonradan firma bağlama (`utils/companyLink.js`).
+>   - **Denetim kaydının bugünkü kalıbı:** `utils/audit.js` `writeAudit` — işle AYNI işlemde; firma kartı için `company.create` · `company.update` (hedef türü `company`; `diff` = yazılan
+>     alanlar). Staging'de 12 + 3 kayıt.
+> - **0.32 BEKÇİ BUGÜN (`bekci.py` — 694 satır; yalnız okundu):**
+>   - **Erken çıkış dalı:** `:581-594` — işaret yokken tur bitmiş / süreç çıkmışsa, 45 sn mühlet + art arda 3 yoklamadan sonra `bitir(…, "ERKEN")`. Bu dalda oturumu kapatan çağrı YOK
+>     (yorum `:582`: "oturumu da durdurmaz") → oturum ~1 saat açık kalır ve iş grubunu kilitler.
+>   - **Bitişte oturumu kapatan çağrı:** `:577-578` — `claude(["stop", <oturum>], sure=60)` (yalnız süreç canlıysa). Aynı çağrı iki yerde daha var: izin kipi farklıysa (`:559`) ve
+>     DUR'da `durdur` yazıyorsa (`:567`).
+>   - **Çalışan süreç yeni kodu nasıl alır:** ALMAZ — dosya yalnız süreç başlarken okunuyor; bugün tek yol elle yeniden başlatma (README'deki `kickstart` satırı ya da yeniden kurulum).
+>   - **LaunchAgent (`local.ell.bekci`, yalnız okundu):** `RunAtLoad` + `KeepAlive` + `ThrottleInterval 30` · program `/usr/bin/python3 …/bekci.py` → süreç çıkarsa launchd AYNI yoldaki
+>     dosyayı yeniden başlatır (C.5.3'ün "çıkar, launchd yeni kodla başlatır" yolu bu kayıtla çalışır; bozuk dosyada 30 sn'de bir yeniden deneme döngüsü olur — C.5.3'ün gerekçesi).
+> - **0.33 CC OTOMATİK GÜNCELLEME BUGÜN (yalnız ölçüm — HİÇBİR ayar değişmedi):**
+>   - **Kurulu sürüm:** 2.1.333, yerel ("native") kurulum. `~/.local/bin/claude` bir bağ → `~/.local/share/claude/versions/2.1.333`; bağ **1 Ara 01:55'te** değişmiş (gece kendiliğinden
+>     güncelleme). `versions/` altında üç dosya: 2.1.331 (24 Kas) · 2.1.332 (25 Kas) · 2.1.333 (1 Ara 01:55). **Çalıştırılan dosyanın ADI sürüm numarasıdır** — macOS izin kutusunun
+>     program adı olarak "2.1.333" göstermesi bununla uyumlu: her güncelleme YENİ adlı, yeni yollu bir dosyadır.
+>   - **Programın kendi tanı çıktısı (`claude doctor`, salt okuma):** "Auto-updates: enabled" · "Auto-update channel: latest" · "Last update attempt: success → 2.1.333".
+>   - **Ayarın yeri ve bugünkü değeri:** `~/.claude.json` **satır 4** `"autoUpdates": false` (satır 3 `"installMethod": "native"`; aynı dosyada `autoUpdatesProtectedForNative: true`) —
+>     **bu satır yerel kurulumda güncellemeyi KAPATMIYOR** (tanı "enabled" diyor ve program 1 Ara 01:55'te güncellendi). `~/.claude/settings.json`'da (6 üst düzey anahtar) `env` bloğu
+>     YOK. Yönetilen ayar dosyası yok.
+>   - **Kapatmak için ne değişirdi (YAPILMADI — Suer'in "güncelleme evet"i yok):** `~/.claude/settings.json`'a bir `env` bloğu: `"env": { "DISABLE_AUTOUPDATER": "1" }` (resmî belge,
+>     kurulum sayfası "Disable auto-updates"; kurulu dosyanın içinde de bu ad geçiyor). Belgeye göre bu, arka plan güncellemesini kapatır, elle `claude update` çalışmaya devam eder
+>     (ikisini birden kapatan ayrı ad: `DISABLE_UPDATES`). Değişiklikten sonra tanı satırının "disabled" yazması beklenir (belge). `autoUpdates` anahtarı belgede geçmiyor.
+>   - **Bekleyen güncelleme:** diskte 2.1.333'ten yeni dosya YOK; koşan oturumlar 2.1.333. Yayıncıda daha yeni sürüm olup olmadığı ÖLÇÜLMEDİ (sormak güncellemeyi tetikleyebilir).
+>   - **İzin kutusu neye bağlı:** macOS izin veritabanı okunamadı (yetki reddi — tam disk erişimi ister). Ölçülebilen: dosya adı = sürüm; kurulu dosya sürüm başına ayrı yol.
+> - **0.34 DRIVE EŞİTLEMESİ (30 Kas 21:45 → 1 Ara 10:45; yalnız okundu):**
+>   - **Mac:** prizde · uyku kapalı (`sleep 0`, `displaysleep 0`) · o aralıkta uyku / uyanma olayı YOK. **Bekçi gece boyunca 15 dakikada bir yerel Drive klasörüne yazdı** (21:30 → 11:00
+>     arası 83 satır, 20 dakikadan uzun boşluk yok; yazma hatası kaydı yok) → Mac → yerel klasör adımı çalışıyordu.
+>   - **Drive uygulaması:** 26 Kas 09:05'ten beri çalışıyor (yeniden başlamamış) · kendi günlüğünde o aralıkta saat başına 39–87 satır, sunucuya bağlanıyor, kimlik yenilemesi başarılı ·
+>     eşitleme durumu her örnekte "yüklenen 0 · kuyruk 0 · güncel". **Uygulamanın günlüğü dosya başına yükleme satırı tutmuyor** → yükleme anı oradan okunamıyor.
+>   - **Dolaylı iz — değişiklik sayacı (20 dakikada bir örnek):** 30 Kas 19:37 → 23:57 her örnekte ilerliyor · **23:57 → 06:17 arası 18 örnekte HİÇ ilerlemedi** · 06:17'de +3 ·
+>     **06:17 → 10:37 arası 12 örnekte hiç** · 10:37'den sonra yine ilerliyor · 11:17 → 13:37 arası 6 örnekte hiç. Bekçi bu sürelerin hepsinde 15 dakikada bir dosyayı değiştiriyordu.
+>     Sistem günlüğünde dosya sağlayıcı sürecinin satır sayısı da aynı biçimde: 30 Kas 21. saat 26.879 · 22. saat 1.164 · 23. saat 237 · 00 – 09 arası saatte 7 – 99 · 10. saat 646.
+>   - **Şu an:** bekçinin 16:00:00 yazımı 16:01:50'de "yüklendi" durumunda (dosyanın yükleme durumu yerelden okunabiliyor).
+>   - **Okuma (neden KANITLANMADI):** uygulama kapalı değildi, ağ vardı, Mac uyumadı; yüklemenin durduğu saatler kullanıcının Mac başında olmadığı saatlere denk geliyor (sabah 10:26'da
+>     oturum hareketleniyor, 10:37'de sayaç ilerliyor). Yerelde bir düzeltme YAPILMADI (bekçinin / araçların dosyasında düzeltilecek bir şey ölçülmedi). Oturum boyunca çalışan salt-okuma
+>     bir ölçer başlatıldı (dakikada bir: dosyanın yükleme durumu + klavye / fare boşta süresi) — sonucu İŞ 5 kaydında.
+> - **0.35 SÜRE TABANI (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; her grup ısınma çağrısıyla):** 3. aşamanın 56 ucu + bu dilimin dokunacağı üç takım ucu
+>   ölçüldü. Dokunulacak uçlar (Owner araç hesabı): `mailbox/status` 11 (11) · `mailbox/threads` 4 (4) · `mailbox/threads?box=team` 59 (6) · `communications/sent` 24 (22) · `communications/sent?view=team` 185 (149) · `communications/sent?view=all` 180 (168) · `sales-campaigns` 4 (4) · `sales-campaigns?box=team` 5 (4).
+>   (Owner'ın "All sent" listesi satır sayısıyla büyüyor — 2. aşama Gözlem 2; "SIRAYA ALINANLAR"da, bu dilimde çözülmez.) Tam tablo araç klasöründe.
+> - **commit:** yalnız bu defter kaydı (ell-docs). LEENA'da değişiklik yok.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · "all" oturumunun bugünkü görünümü staging'de bu kayıttan ÖNCE yeniden ölçülmedi (İŞ 1'in "önce" koşusunda) · macOS izin
+>   veritabanı (okunamadı) · yayıncıda bekleyen CC sürümü · Drive'ın bulut tarafı (bulut doğrulaması Orchestrator'da) · Drive yüklemesinin gece durmasının NEDENİ (yalnız zamanlaması
+>   ölçüldü) · Drive uygulamasının oturum açılışında başlayıp başlamadığı (26 Kas'tan beri yeniden başlamamış; açılış öğeleri listesi okunmadı — okumak ekranda izin sorusu çıkarabilir) ·
+>   bekçinin LaunchAgent kaydının canlı durumu (`launchctl` çağrılmadı — prompt yasağı).
+> - **Bilinçle yapılmayanlar:** hiçbir kod, hiçbir ayar, hiçbir staging yazması · SAMPLE hesapların etkinleştirilmesi (İŞ 1'de) · CC ayar dosyalarına yazma · bekçi klasörüne yazma ·
+>   Drive uygulamasının / macOS'un ayarı.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
