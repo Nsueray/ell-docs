@@ -17798,6 +17798,70 @@
 >   belgesini ya da kaydın kendisini açmak · listeye satır başına kapsam sorgusu eklemek · ayrı bir uç ya da yetki kodu açmak · metni "gönderen satış ekibinden mi" diye süzmek
 >   (hüküm "listelenen satır" dedi; liste kurumun bütün gönderilenleridir — raporda SORU).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-2 · İŞ 5 – İŞ 7: CC otomatik güncellemesi KAPATILDI (tek ayar satırı; tanı "enabled" → "disabled"; sürüm aynı; tarihli yedek) · rapor kopyası bağlayıcıyla (kapanış adımı — uygulaması raporda) · mekanik kapanış kontrol listesi kalıcı yerinde (LEENA belgeleri)
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] içindeki alıntılar — Sentez 1 Ara 18:50 B · S5 (rapor kopyası bağlayıcıyla) · S6 ("güncelleme evet" GELDİ; ölçülen satır) ·
+>   C.5 – C.7 · Suer kararı (Sentez 1 Ara 17:41 madde 2) — + Orchestrator promptu U3 "İŞ 5" · "İŞ 6" · "İŞ 7".
+> - **OKUMA KARARLARI (değişiklikten ÖNCE yazıldı — 1 Ara 2026 19:30 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Önce tarihli yedek** (aynı klasör, `settings.json.<YYYYAAGG-HHMMSS>.bak`; izin ve tarih korunarak), sha256'sı özgün dosyayla aynı olmalı.
+>   2. **Yalnız ekleme, yeniden yazma değil:** dosya JSON olarak yeniden dökülmez (öteki anahtarların biçimi / sırası değişmesin); `env` bloğu dosyanın son ayracından önce METİN
+>      olarak eklenir (dosyanın kendi girintisiyle). Dosyada bugün `env` bloğu yok (0.43) → yeni üst düzey anahtar.
+>   3. **Doğrulama (yazmadan ÖNCE bellekte, yazdıktan SONRA diskte):** ayrıştırıcı kabul ediyor · `env` tam olarak `{"DISABLE_AUTOUPDATER": "1"}` · öteki HER anahtarın değeri önce =
+>      sonra (derin eşitlik) · izin anahtarları (`permissions` · `permissions.defaultMode` · `skipAutoPermissionPrompt`) önce = sonra. Biri tutmazsa yedek geri konur ve iş "yapılmadı".
+>   4. **Yazım TEK adımda:** aynı klasörde geçici dosya → yerine taşıma (yarım dosya kalmasın — bekçi ve açık oturumlar bu dosyayı okuyor). İzin bitleri korunur.
+>   5. **Sonra:** tanı çıktısının güncelleme satırı yeniden okunur (önce / sonra). Sürüm yükseltme / düşürme YOK; başka hiçbir ayar dosyasına dokunulmaz.
+> - **OKUMA KARARLARI — İŞ 5 ve İŞ 7 (EK; 1 Ara 2026 20:50 +0300, saat `date` ile okundu):**
+>   6. **İŞ 5 (yüklemeden ÖNCE yazıldı):** hedef klasörün kimliği buluttan ARANMAZ — Mac'teki eşlenen klasörün kendi dosya özniteliğinden okunur (hiçbir Drive klasörü listelenmez /
+>      aranmaz; "başka klasör okunmaz" cümlesinin dar okuması). Dosya, bağlayıcının "dosya başvurusu" yoluyla (yerel dosyanın baytları, dönüştürmesiz) yazılır; adı hükmün kalıbı.
+>      Yerel Drive klasörüne ayrıca YAZILMAZ (bağlayıcının yazdığı dosya oraya kendisi iner; iki kopya olmasın). Bağlayıcı bir dosyanın İÇERİĞİNİ sonradan değiştiremiyor (yalnız
+>      üst veri) → rapor önce yüklenir, yükleme sonucu ve saati yerel raporun SONUNA eklenen kısa "Teslim" bölümüne yazılır; o bölüm buluttaki kopyanın sha256'sını taşır
+>      (buluttaki kopya = yerel dosyanın o bölümden önceki hali). Reddedilirse: yerel Drive klasörüne eski yolla + raporda neden.
+>   7. **İŞ 7 (belge değişikliğinden SONRA yazıldı — bu madde önceden yazılmalıydı):** kalıcı yer = LEENA `docs/CLAUDE_GOTCHAS.md` sonunda tek blok ("Closing checks") + CLAUDE.md'de
+>      indeks satırı — CLAUDE.md'de kapanış bölümü yok (ölçüldü: o başlıkta bölüm 0). Blok İngilizce (deponun belge dili), hükmün altı maddesi sırasıyla, madde eklenmedi.
+>      Kontroller bu oturumun kapanışında uygulanır; "kişi adı" taraması = staging'deki gerçek kullanıcı ve temsilci adlarının (araç / SAMPLE hesapları dışında) defter farkında aranması
+>      (adlar basılmaz; yalnız sayı). Hash'ler (dosya sha256'ları) "sır kalıbı" sayılmaz.
+> - **Ne yapıldı:**
+>   - **İŞ 6 — CC otomatik güncellemesi KAPALI (Mac ayarı; ürün kodu değil):** CC'nin kullanıcı ayar dosyasına YALNIZ `"env": { "DISABLE_AUTOUPDATER": "1" }` eklendi. Adımlar:
+>     aynı klasöre tarihli yedek (`settings.json.20261201-204315.bak`; sha256'sı özgün dosyayla aynı; izin ve tarih korunarak) → blok dosyanın son ayracından önce METİN olarak eklendi
+>     (öteki anahtarların baytları aynı; dosya yeniden dökülmedi) → bellekte doğrulama → geçici dosya + yerine taşıma (tek adım) → diskte yeniden doğrulama. Sürüm yükseltme /
+>     düşürme yok; başka hiçbir ayar dosyasına dokunulmadı.
+>   - **İŞ 7 — mekanik kapanış kontrol listesi:** hükmün altı maddesi LEENA `docs/CLAUDE_GOTCHAS.md` dosyasının sonunda tek blok ("Closing checks — kapanış kontrolleri") + `CLAUDE.md`
+>     indeks tablosunda o dosyanın satırı ("her dilimin KAPANIŞI"; yeni boyut). `CLAUDE.md`'de kapanış bölümü yoktu (ölçüldü) — hükmün "yoksa" dalı. Liste bu oturumun kapanışında
+>     uygulanır; sonuçları KAPANIŞ kaydında ve raporda.
+>   - **İŞ 5 — rapor kopyası bağlayıcıyla:** kapanış adımı olarak tanımlandı (yukarıdaki listenin 4. maddesi) ve bu oturumun raporu için uygulanacak: rapor, oturumun Drive
+>     bağlayıcısıyla yalnız rapor klasörüne, hükmün ad kalıbıyla yazılır; yerel Drive klasörüne ayrıca yazılmaz. Sonuç (evet + saat ya da ret + neden) raporun "Teslim" bölümündedir —
+>     bu kayıt yüklemeden ÖNCE yazıldı.
+> - **commit:** LEENA `eliza-next` `6030e26` (yalnız belge: `docs/CLAUDE_GOTCHAS.md` · `CLAUDE.md`; itildi 1 Ara 20:44:34 +03; belge commit'i staging'de yayın tetiklemedi — yayında
+>   `a6d6d45`, ölçüldü) · ell-docs: bu kayıt. İŞ 6'nın depoda commit'i yok (Mac ayarı).
+> - **Ölçülenler:**
+>   - **İŞ 6 — ayar dosyası önce / sonra (değerler basılmadı; anahtar adları ve karşılaştırma sonuçları):**
+>
+>     | | Önce (20:43:03) | Sonra (20:43:15) |
+>     |---|---|---|
+>     | Boyut · izin | 3.084 bayt · 644 | 3.131 bayt (+47) · 644 |
+>     | Üst düzey anahtarlar | 6 (izin · arayüz · bildirim · izin sorusu · otomatik kip · model ayarları) | aynı 6 + `env` (sonda) |
+>     | `env` bloğu | YOK | tam olarak tek anahtar: `DISABLE_AUTOUPDATER` = "1" |
+>     | Öteki her anahtarın değeri | — | önce = sonra (derin eşitlik) |
+>     | İzin anahtarları (`permissions` · `permissions.defaultMode` · `skipAutoPermissionPrompt`) | var | önce = sonra |
+>     | Ayrıştırıcı | kabul | kabul (bellekte ve diskte) |
+>     | Var olan baytlar | — | korundu (yeni dosya eski dosyanın son ayracına kadar aynı) |
+>
+>   - **İŞ 6 — programın tanısı (`claude doctor`), güncelleme satırı:** önce (20:42:33) **"Auto-updates: enabled"** → sonra (20:43:15) **"Auto-updates: disabled (set by env:
+>     DISABLE_AUTOUPDATER)"**. Çalışan sürüm iki ölçümde de 2.1.333; kanal satırı ("latest") ve "son güncelleme denemesi" satırı (30 Kas) değişmedi.
+>   - **İŞ 6 — yedek:** aynı klasörde, 3.084 bayt, tarihi özgün dosyanın tarihi (21 Eki), sha256'sı değişiklikten önceki dosyayla aynı. Geri alma = o dosyayı yerine kopyalamak.
+>   - **İŞ 7:** `docs/CLAUDE_GOTCHAS.md` 30.904 → 32.478 bayt (taşınan blok bayt bayt duruyor; yeni blok onun ALTINDA) · `CLAUDE.md` 88.545 → 88.683 karakter. Belgeleri okuyan test
+>     yok (ölçüldü); kapanış zincirleri son commit üzerinde koşuyor (KAPANIŞ kaydında).
+>   - **Bekçi:** `bekci.py` sha256 bu üç işten önce ve sonra AYNI (`4d656e99…`); bekçi klasörüne bu işlerde hiçbir şey yazılmadı (README'deki "CC güncellemesi Suer Mac başındayken;
+>     sonra izin kutusu beklenir" satırı İŞ 2'de yazılmıştı — şimdi ayarla uyumlu).
+> - **SAPMA:** (1) İŞ 7'nin yer kararı belge değişikliğinden SONRA karar dosyasına yazıldı (önceden yazılmalıydı; karar metninde işaretli). (2) İŞ 6, İŞ 4'ün U4 ölçümleri sürerken
+>   yapıldı (İŞ 4'ün kodu itildikten sonra; ayrı dosya, ayrı kanıt).
+> - **Güvenlik okuması (GUV-09):** bulgu yok. Ayar dosyasının hiçbir değeri basılmadı / kaydedilmedi; izin kipini genişleten bir anahtar eklenmedi (izin anahtarları önce = sonra).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** ayarın, yayıncıda yeni bir sürüm çıktığında güncellemeyi GERÇEKTEN engellediği (yeni sürüm beklenmedi; yalnız tanı satırı ölçüldü) · çalışan
+>   bekçinin başlattığı bir sonraki oturumun bu ayarı okuduğu (ayar kullanıcı düzeyinde; yeni oturum açılmadı) · elle güncellemeden sonra macOS izin kutusunun davranışı · rapor
+>   kopyasının bulut sonucu (raporda) · kapanış kontrol listesinin başka bir oturumda uygulanması.
+> - **Bilinçle yapılmayanlar:** sürümü yükseltmek / düşürmek · öteki ayar dosyasındaki etkisiz "autoUpdates" satırına dokunmak · elle güncellemeyi de kapatan ayarı kullanmak (Suer
+>   "2 günde bir kendimiz güncelleriz" dedi) · izin anahtarlarına dokunmak · kontrol listesini CLAUDE.md'nin her oturumda yüklenen gövdesine yazmak (YON-26: alan dosyası + indeks).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
