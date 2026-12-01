@@ -17399,6 +17399,110 @@
 > - **Bilinçle yapılmayanlar:** YON-29'un kütüğe yazılması · CC ayarı · bekçinin yeniden başlatılması · Drive / macOS ayarı · Drive klasöründe yazma (yalnız raporun kopyası, her
 >   oturumdaki gibi) · ölçerin gece için açık bırakılması · `main`'e itiş (UI-ÖNCE fazı: canlıya paket gitmez).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-2 · §0-m: ÖLÇÜM (salt okuma) — "satış yazma: all" yetkisi Users sayfasında tek satırda veriliyor, yanında okuma hakkını söyleyen cümle yok · Teambox › Sent'te listelenen satırın e-posta METNİ müdüre 62 / 62 kez 409 (Owner 62 / 62 açıyor) · bekçinin yeni kodu kendi dosyasını izliyor, GO'da model / effort alanı yok · CC otomatik güncellemesi AÇIK, ayar dosyasında `env` bloğu yok · oturumun Drive bağlayıcısında dosya OLUŞTURAN araç var — SENTEZ 1 Ara 18:50 · 16:04 · 14:20 + SUER KARARLARI (AYNEN)
+>
+> - **Kriter kaynağı:** aşağıdaki dört alıntı + Orchestrator promptu `PROMPT_KUCUKLER-2.md` (sha256 `98a8473982d4b11ea87e80d4bbbc8e87d7ec7a4b0afc4bd52420713a7d73b3ae` · 22.261 bayt ·
+>   157 satır — başlamadan önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > (I-c) > (I-d) > uygulama notları. Uygulama notları deftere KOPYALANMADI.
+>   Alıntılar promptun (I-a) … (I-d) bölümleridir, AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (GO'ya isteğe bağlı `model` / `effort` alanları) → İŞ 2 (kendini yenileme kaynağı `bekci_yeni.py`) → İŞ 3 (Users sayfası cümlesi) →
+>   İŞ 4 (Teambox › Sent metni salt okuma) → İŞ 5 (rapor kopyası bağlayıcıyla — kapanış adımı) → İŞ 6 (CC otomatik güncelleme KAPAT) → İŞ 7 (mekanik kontrol listesi) → KAPANIŞ.
+>   Oturum bekçi geçişinden ÖNCE koşuyor (Suer 1 Ara 19:10 "hemen"): çalışan `bekci.py`'ye DOKUNULMAZ; bütün bekçi değişiklikleri `bekci_yeni.py`'de birikir. Suer'in staging'e girdiği
+>   kayıtlar SAMPLE değildir: hiçbir adım silmez, pasiflemez, üstüne yazmaz (K9). Staging ortam değişkeni yazma YOK. Zoho çağrısı YOK. Canlıya temas YOK (okuma dahil). Migration YOK.
+> - **SENTEZ 1 Ara 18:50 — B ve C, AYNEN (13 satır; biri boş):**
+>
+> ```
+> B. HÜKÜMLER (rapor §5 SORU 1–5)
+> S1 Firma türü kuralı öteki yollara = (a): yalnız teklif → kontrat. Göç kuralı (i) kesimde (rafa). Devir · servis convert'i · ekstra ekipman siparişi → kural taşınmaz; "sıraya": devirde yeni firmanın türü sorusu ihtiyaç görülürse küçük iş.
+> S2 "sales.write = all" = herkesi okur: (a) KALIR + Users sayfasında o yetkinin yanına tek cümle ("Mail ve Campaigns'te herkesi okur, yalnız okur") — KÜÇÜKLER-2.
+> S3 Teambox › Sent satırının e-posta METNİ müdüre 409: (b) — "all" oturumu listelenen satırın metnini de SALT OKUMA açar (Owner'la aynı; Suer: "ekibinin her şeyini görsün"). Kapsam kuralı değişikliği: yalnız sales.write=all oturumu için, yalnız takım görünümünde listelenen satırlar; yazma yine 404. KÜÇÜKLER-2; test + GUV okuması.
+> S4 Doğrulanamayan dosya diskte: ne (a) ne (b) — 1604 madde 3 uygulanır: CC bekçi değişikliğini YALNIZ bekci_yeni.py'ye yazar; çalışan bekçi BOŞTAYKEN bekci_yeni.py'yi görür → sınar (--sina) → geçerse bekci.py'yi tarihli yedekleyip yenisini yerine koyar → çıkar (launchd yeni kodla); geçmezse bekci.py'ye DOKUNMAZ, tek uyarı. bekci.py hiçbir zaman sınanmamış dosya olmaz → Mac yeniden başlasa da sorun yok. KÜÇÜKLER-2 (yarınki geçişten sonra; o zaman kendini yenilemeyle devreye girer). O zamana kadar (a) ve "CC bekci.py'ye doğrudan yazmaz" kuralı yeter.
+> S5 Drive buluta çıkmıyor: (b) — CC rapor kopyasını 03-CC'ye Drive bağlayıcısıyla DOĞRUDAN yazar (yalnız o klasöre, yalnız rapor dosyası; başka klasör okunmaz/yazılmaz); yerel Drive klasörüne yazma kalkabilir. Bekçinin durum satırlarının bulut kopyası gerekmiyor (ben Mac'ten okuyorum; sen de). (a) Suer'e DAYATILMAZ: Drive uygulamasını kapatıp açmak isteğe bağlı deneme — Suer'e sormuyorum (yükü yok, kazancı ölçülmemiş). Prompt kalıbına (U5 "Kopya") bu satır girer.
+> S6 (rapor §8-2) "güncelleme evet" GELDİ (Suer 17:40): C.2 küçük GO bu gece — senin kabul turundan sonra; ölçülen satır: ~/.claude/settings.json'a "env": {"DISABLE_AUTOUPDATER": "1"}; ~/.claude.json "autoUpdates": false etkisiz (CC ölçtü). YON-29 o kayıtla.
+>
+> C. KÜÇÜKLER-2 LİSTESİ (tek prompt; GO bekçi geçişinden sonra; model: KÜÇÜKLER-2'nin kendisi Fable — bekçi kodu ve kapsam kuralı içeriyor; Opus'a geçiş GO alanı gelince)
+> 1. GO dosyasına isteğe bağlı "model" ve "effort" alanları (bekci_yeni.py; yoksa sabitler) — Suer SORU 3 = a için.
+> 2. S4: kendini yenileme kaynağı bekci_yeni.py + sına → yedekle → yerine koy → çık.
+> 3. S2: Users sayfası tek cümle. 4. S3: Teambox › Sent metni salt okuma. 5. S5: rapor kopyası bağlayıcıyla (prompt kalıbı + CC'nin kapanış adımı). 6. Senin mekanik kontrol listen CC kapanış listesine (devir notundan). 7. YON-29 (S6 GO'sunda yazılmadıysa).
+> Kabul ölçütleri: zincir ≥ 2263 · TABAN · eşitlik · K9 · bekci.py sha (geçişten sonraki yeni sha) değişmez, yalnız bekci_yeni.py · kütük: YON-28 ekine S4 cümlesi ("Bekçi kodu yalnız bekci_yeni.py'ye yazılır; bekci.py'yi yalnız sınanmış dosya, boştayken, tarihli yedekle değiştirir.") · SAT-12 ekine S3.
+> ```
+> - **SENTEZ 1 Ara 16:04 — madde 3, AYNEN (tek satır):**
+>
+> ```
+> 3. TEK EK HÜKÜM — kendini yenileme (C.5.3) hangi dosyayı izler: bu dar okumayla C.5.3'ün "kendi dosyası" = bekci_yeni.py olur. Yani: ileride her bekçi değişikliği bekci_yeni.py'ye yazılır; ÇALIŞAN bekçi yalnız BOŞTAYKEN bekci_yeni.py'yi görür → sınar → geçerse bekci.py'yi tarihli yedekleyip yenisini yerine koyar ve çıkar (launchd yeni kodla açar) → geçmezse eski kodla sürer + 03-CC'ye uyarı. bekci.py'ye hiçbir zaman doğrudan yazılmaz (yalnız sınanmış dosya yerine geçer). Tek tıklık dosya bu döngünün elle tetiklenen ilk halidir; ikisi aynı sınama ve aynı yedekleme adımını kullanır. Bu oturum İŞ 3'e henüz gelmedi; yetişirse CC bu okumayla yazar, yetişmezse kabulde "bekci_yeni.py izleniyor mu" diye bakarım; değilse KÜÇÜKLER-2'nin tek satırı. Kütüğe YON-28 eki C.5.2 AYNEN + bu cümle: "Bekçi kodu yalnız bekci_yeni.py'ye yazılır; bekci.py'yi yalnız sınanmış dosya, boştayken, tarihli yedekle değiştirir."
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **SUER KARARLARI — Sentez 1 Ara 17:41 madde 2 · 17:50 A.1, AYNEN (2 satır):**
+>
+> ```
+> 2. SORU 2 = EVET (Suer: "güncellemesin; çok önemli değil, biz 2 günde bir kendimiz güncelleriz"). Uygulama: KÜÇÜKLER-1 İŞ 4 yalnız ölçtü (HAL A) — oturum bitince, kapanış kabulümden sonra, TEK SATIRLIK ayrı küçük GO: 0.33'te bulunan tek ayar satırı değiştirilir, önce/sonra raporda, başka hiçbir şey değişmez; YON-29 kütüğe o GO'nun defter kaydıyla (metin 1100 madde 1 adayı + ölçülen satır). Yarınki bekçi çift tıkıyla birleştirme — bekçi sınaması ayrı kalsın. Suer'in "2 günde bir elle güncelleme" sözü README'ye tek satır: "CC güncellemesi Suer Mac başındayken; sonra izin kutusu beklenir."
+> A.1 SORU 3 = a: "Senin önerine katılıyorum … bir hata yoksa senin önerini onaylıyorum." → ölçüm ve küçük işlerde Opus 5.5 (effort high), büyük tasarım işlerinde (kroki gibi) Fable. Benim ona söylediğim sınır: Opus'un Fable'dan AYRI limitten düşüp düşmediğini ölçemiyorum (kullanım sayfası onda).
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 1 Ara 19:14–19:20 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `7feca2b` · `origin/main` `2db0131` · ell-docs `main` =
+>   `origin/main` = `a240573` · `bekci.py` sha256 `4d656e990cb927fac6916a0ec5dd8b122e5ac32caf34df746ad5063d6a156445` (28.892 bayt) · `bekci_yeni.py` sha256 `240497ba…` (41.150 bayt) ·
+>   CLAUDE.md 87.600 karakter — hepsi KÜÇÜKLER-1 raporunun §9'u ile AYNI. Sıradaki migration 112 · sıradaki test portu 46199 · staging migration kaydı 113. İki depoda oturumdan ÖNCE
+>   duran, bu oturumun olmayan değişikliklere (izlenmeyen notlar, bir masaüstü dosyası, ell-docs'ta bir yapılacaklar dosyası) dokunulmadı.
+>   **Eşitlik tabanı (19:16–19:19):** oturum başı tablosu = KÜÇÜKLER-1 kapanış tablosu, her satır EŞİT — toplam hak ediş 286.580,52 EUR (48 kayıt) · hak edişi farklı temsilci 0 / 27 ·
+>   farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07).
+>   **Okunanlar (YON-26 — her biri TAMAMI, koddan önce):** LEENA `docs/CLAUDE_SALES.md` · `docs/CLAUDE_UI2.md` · `docs/CLAUDE_SECURITY.md` · `docs/CLAUDE_GOTCHAS.md` ·
+>   `docs/security/README.md` · kütük SAT-11 … SAT-15 (ekleriyle) · YON-26 · YON-27 · YON-28 (ekleriyle) · YET maddeleri · KÜÇÜKLER-1 raporunun 4 · 5 · 9 · EK-A · EK-B İŞ 1 ve
+>   İŞ 3 – İŞ 6 bölümleri · bekçi klasöründeki yeni kod (tamamı) · birim testi · tek tıklık dosya · README · bekçi raporu. `docs/CLAUDE_ARCHIVE.md` OKUNMADI.
+> - **0.40 USERS SAYFASI BUGÜN:**
+>   - Kişi başı "satış yazma: all" yetkisi **Admin › Users › kullanıcı sayfası › "Role & permissions"** tablosunda verilir (`public/ui2/admin-user.html` — tabloyu çizen fonksiyon
+>     :107–143): her yetki bir SATIR — kod + açıklama (:124) · "Per-user override" seçimi (:127–128; `grant · all` oradan) · "Effective" (:129). Satırlar ve açıklamalar sunucudan gelir
+>     (`GET /api/users/options` — `routes/users.js:219`, kayıt defteri tablosunun `description` alanı; metni 057 numaralı migration yazdı).
+>   - **`sales.write` satırının yanında bugün yazan:** "Create and edit customer companies, contacts and quotes; send, sign and convert quotes." — bu yetkinin "all" kapsamının Mail ve
+>     Campaigns'te herkesi OKUTTUĞUNU söyleyen bir cümle YOK (staging yanıtında ölçüldü: 37 yetki satırı; satırın alanları kod · alan · modül · eylem · açıklama).
+>   - **Bu yetkiyi gösteren başka sayfa YOK:** kullanıcı listesi (`admin-users.html`) yalnız rolü gösterir; yetki açıklaması başka hiçbir ui2 sayfasında çizilmiyor (kaynak taraması).
+>   - Staging'de kişi başı `sales.write = all` taşıyan kullanıcı: 1 (SAMPLE Sales Manager — araç hesabı). Rol şablonlarında `sales.write`: yalnız Sales (kapsam own).
+> - **0.41 TEAMBOX › SENT METNİ BUGÜN:**
+>   - Bir gönderilen satırın e-posta METNİNİ veren uç: `GET /api/communications/:id/email` (`routes/communications.js:227–245`). Kapsam sorusunu soran fonksiyon: `rowAllowed`
+>     (:111–114 — satırın HEDEFİNİN kapsamı, YET-03); reddederse 409 `OUT_OF_SCOPE` (:234). Liste (`GET /api/communications/sent?view=team`, :190–225) Owner olmayan takım görünümünde
+>     satırı göndereni takımda olduğu için listeler, aynı fonksiyonu SORMADAN (:204–205) — metin ucu ise her oturumda sorar.
+>   - **Staging (yayında `7feca2b`; 19:21–19:22; SAMPLE hesaplar etkinleştirildi):**
+>
+>     | Oturum | Teambox › Sent'te listelenen satır | Listelenen satırların METNİ |
+>     |---|---|---|
+>     | SAMPLE Sales Manager (`sales.write` = all; Owner değil) | 62 — Owner'ın satırlarıyla AYNI | **62 / 62 → 409 `OUT_OF_SCOPE`** |
+>     | Owner araç hesabı | 62 | 62 / 62 → 200 |
+>     | SAMPLE Seller Two (zincirdeki yönetici) | 39 | ölçülen 25 / 25 → 409 `OUT_OF_SCOPE` |
+>     | SAMPLE Seller One (kapsamı dar, altında kimse yok) | 0 (takım görünümü yok) | kendi gönderdikleri 10 / 10 → 200 |
+>
+>     62 satırın 35'i teklif, 27'si kişi hedefli; üç gönderen; müdürün kendi gönderdiği 0. Müdürde ayrıca: o satırın teklifinin iletişim günlüğü 409 · teklifin kendisi 200 (satış okuma
+>     kapsamı all) · o teklife günlük kaydı yazma 409 · başkasının yazışmasında dört yazma denemesi 4 × 404 · e-posta olmayan günlük satırının "metni" 404 · bilinmeyen kimlik 404.
+>   - ⚠️ **Ölçümün yan etkisi:** müdür ve zincir yöneticisi hesaplarıyla art arda alınan kapsam dışı retler staging'in kendi güvenlik uyarısını tetikledi ("bir hesapta çok sayıda kapsam
+>     dışı ret") → e-posta kuyruğuna 2 satır, ikisi de echo (gerçek e-posta YOK). Sonraki ölçümlerde hesap başına ret sayısı eşiğin altında tutulacak. Koşu sırasında eklenen günlük kaydı 0.
+> - **0.42 BEKÇİ BUGÜN (`bekci_yeni.py` — 904 satır; yalnız okundu):**
+>   - **Kendini yenileme kaynağı:** kendi dosyası — `KENDI` (:42, sürecin çalıştığı dosya); kendi sha256'sını okuyan fonksiyon :621–625; yenileme fonksiyonu :660–676 (sha karşılaştırması
+>     :663–665 · sınama :666 · sınama sırasında değişim :667 · tek uyarı :673–675); döngüdeki çağrı :742–744 (yalnız boştayken). `bekci_yeni.py` adını izleyen hiçbir satır yok.
+>   - **GO alanları:** altı zorunlu alan (:74) + iki isteyen (:75); eksik alan denetimi :302–304; denetim fonksiyonu :289–348. `model` / `effort` alanı YOK: sabitler (:54 · :55) başlatma
+>     komutunda (:415) ve BAŞLATILDI günlük satırında (:428–429) yazılıyor; "koşuyor — …" durum satırı (:430–431) model / effort yazmıyor.
+>   - **Tek tıklık dosyanın adımları:** dosyalar var mı → boşta mı (koşu kaydı yok VE bekleyen GO yok) → yeni dosyanın `--sina`sı (çıkış 0 + son satır "SINAMA TAMAM") → eski dosyanın
+>     tarihli kopyası (`bekci_eski_<tarih>.py`) → yeni dosya yerine → bir kez daha "boşta mı" → yeniden başlat → 60 sn "bekçi yeni kodla başladı" satırı → geldiyse `bekci_yeni.py` silinir;
+>     gelmediyse eski dosya geri + yeniden başlat. Adımlar kabuk dosyasının KENDİ satırlarında (Python dosyasında ortak bir fonksiyon yok).
+>   - **`--sina`nın kapsamı:** dört bölüm, 21 denetim — GO denetimi (yol · sha256 · bayt · klasör · isteyen · koşu varken · DUR) → döngünün boş klasörle tek geçişi → bir GO'nun başlaması
+>     ve erken çıkış → kendini yenileme (değişmemiş dosya · bozuk dosya + tek uyarı). "Geçerli dosyada yerine koyma" ve "koşu varken" durumları sınamada yok (birim testinde).
+> - **0.43 CC AYARI BUGÜN (yalnız okundu; değerler maskeli):**
+>   - `~/.claude/settings.json` (3.084 bayt; son değişiklik 21 Eki 2026): üst düzey anahtarlar `permissions` (içinde `defaultMode`) · `tui` · `agentPushNotifEnabled` ·
+>     `skipAutoPermissionPrompt` · `autoMode` · `modelSettings`. İzin anahtarları VAR (`permissions.defaultMode` = auto · `skipAutoPermissionPrompt` = true). **`env` bloğu YOK.**
+>     Dosyanın tarihli yedeği YOK.
+>   - Tanı çıktısı (`claude doctor`): kurulum yerel (native) · sürüm 2.1.333 · **"Auto-updates: enabled"** · kanal latest · son güncelleme denemesi başarılı (30 Kas).
+> - **0.44 OTURUMUN DRIVE BAĞLAYICISI (ÇAĞIRILMADAN — yalnız araç listesi ve aracın tanımı):** dosya OLUŞTURAN bir araç VAR (`create_file`). Parametre adları: `title` (zorunlu) ·
+>   `parentId` (hedef klasör) · `textContent` | `base64Content` (içerik; yerel dosya başvurusu da verilebiliyor) · `contentMimeType` · `disableConversionToGoogleType` ·
+>   `pregeneratedId` · `inheritedPermissionsDisabled`. Klasörü adıyla bulmak için arama aracı, yazılanı doğrulamak için dosya bilgisi / sürüm listesi araçları da listede. → İŞ 5 koşulu VAR.
+> - **0.45 SÜRE TABANI (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; her grup ısınma çağrısıyla; 19:25 → 19:32):** KÜÇÜKLER-1'in 59 ucu, 59'u da ölçüldü (başarısız grup
+>   0). Bu dilimin dokunacağı uçlar: kullanıcı seçenekleri 14 (12) · kullanıcı sayfası 7 (7) · kullanıcı listesi 6 (5) · Owner'ın kendi gönderilenleri 20 (19) · Teambox › Sent 197 (163) ·
+>   eski "All sent" 190 (185) · Teambox 8 (5) · Mail durumu 5 (5). E-posta metni ucu 59 uçluk listede yok — İŞ 4'te ayrıca ölçülecek.
+> - **commit:** yalnız bu defter kaydı (ell-docs). LEENA'da değişiklik yok.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · `sales.write = all` olup `communications.read` yetkisi HİÇ olmayan oturum (staging'de yok) · zincir yöneticisinin
+>   listelediği 39 satırın 14'ünün metni (uyarı eşiği yüzünden 25'te kesildi) · Drive bağlayıcısının 03-CC'ye gerçekten yazıp yazamadığı (araç ÇAĞIRILMADI — kapanışta) · çalışan
+>   bekçinin (eski kod) davranışı (dokunulmadı).
+> - **Bilinçle yapılmayanlar:** hiçbir kod, hiçbir ayar · staging'de SAMPLE hesapların etkinleştirilmesi DIŞINDA yazma (dört hesap uygulama ucundan etkinleştirildi; oturum sonunda
+>   pasiflenecek) · Drive aracının çağrılması · bekçiye, `go/` · `status/` · `log/` klasörlerine dokunma.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
