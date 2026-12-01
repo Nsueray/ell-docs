@@ -362,3 +362,35 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Kesim sırası için migration listesi (2. aşama):** 102 (kullanıcı alanları) · 103 (kurum saat dilimi) · 104 (firma adresi / telefonu · logo) · 105 (teklif
 >   e-postası konusu — VERİ) · 106 (tavan · fren) · 107 (gönderen adresleri) · 108 (firma türü) · 109 (teşekkür konusu — VERİ). Hepsi yalnız göç koşucusuyla; 105 ve 109
 >   dışında hiçbiri satır yazmaz.
+>
+> **DİLİM KATALOG+QUOTE · 3. AŞAMA (1 Ara →; Sentez 30 Kas 22:25 · 22:42) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **P8a — katalog tohum eki (1 Ara):** migration 110 kesimde koşar (yalnız VERİ: dört ürün + iki varsayılan liste fiyatı; yalnız eksik eklenir, var olan hiçbir ürün / fiyat
+>   değişmez; Zoho kimliği, kodu ya da adı zaten olan ürünü atlar ve bildirim satırında sayar). Canlıda katalog kesimde ilk kez kurulacağı için beklenen: 056'dan sonra
+>   "products +4 · prices +2 · already there 0". **Kesim listesindeki "Products delta" ölçümü** (Zoho'da 28 Kas'tan sonra eklenen / değişen ürün) ayrı iştir: fark çıkarsa AYNI
+>   kalıpta yeni bir ek dosya yazılır (056 ve 110 değiştirilmez).
+> - **P8b — ürün grupları (1 Ara):** migration 111 kesimde koşar (şema: `product_groups` tablosu + katalog sürümü ve taslağı için veritabanı kuralı; tohum: 32 ad × her kiracı).
+>   **Veri taşıması YOK:** katalog kayıtları yeniden yazılmaz (sürümler değişmez); listeden önce yazılmış kayıt okunurken kuralla okunur. Canlıda katalog kaydı tabloları kesimde
+>   BOŞ kurulacağı için taşınacak satır da yoktur. Liste düzenleme ekranı yok — listeye ad eklemek / pasiflemek gerekirse yeni bir migration (ya da Reference data'ya eklemek — karar).
+> - **P8c — teklifin ürün listesi (1 Ara):** migration yok, kesim adımı yok.
+> - **P9 — katalog içeriği içe aktarma PROVASININ sırası (1 Ara; kod hazır, KOŞULMADI — gerçek dosya bu dilimde okunmadı):**
+>   1. **Önkoşul — firmalar ve bağları:** firma göçü ve kontrat ↔ firma bağı (GOC-06 eki S2) bitmiş olmalı; içe aktarma kontratı firma KİMLİĞİYLE bulur — firma bağı olmayan kontrat
+>      eşleşmez. Kişi defteri (firmaya bağlı kişilerin e-postaları) e-posta eşlemesinin kaynağıdır.
+>   2. **Dosyalar:** fuar başına Zoho Forms katalog formunun dışa aktarımı = bir CSV + o formun görselleri bir klasörde (Suer / operatör indirir; depoya ve Drive'a konmaz).
+>   3. **Başlıkları ÖLÇ:** CSV'nin başlık satırı aday listeyle karşılaştırılır; çözülemeyen sütunlar için eşleme dosyası yazılır (ad uydurulmaz). Görsel hücrelerinin biçimi
+>      (dosya adı mı, bağlantı mı) ölçülür — bağlantıysa betik İNDİRMEZ; dosyalar klasöre adlarıyla konur.
+>   4. **Kuru koşu** (varsayılan; salt-okunur) → rapor: eşleşen / eşleşmeyen + neden · formun kuralından geçmeyen satırlar ALAN ALAN · kullanılmayan görseller · aynı kontrata
+>      birden çok satır. **Rapor Sentez'e:** (a) zorunlu küme içe aktarma için gevşetilecek mi (eski formda hiç olmayan alanlar) · (b) ürün grubu hücresinin ayracı görülünce çoklu
+>      grup eşlemesi · (c) aynı kontrata birden çok gönderimde hangisi geçerli.
+>   5. **Yazma koşusu** önce prova veritabanında, sonra canlıda kesim penceresinde: yazma bayrağı + işlemi yapan aktif Owner + hedef veritabanının adı. Var olan kaydın üstüne
+>      yazmaz; fuarı bitmiş kontrata yazar.
+>   6. **İkinci koşu** doğrulamadır: yazılan her satır "zaten var" döner, hiçbir şey yazılmaz. Firma sayfasında (Catalogue sekmesi) ve bir sonraki edisyonun Exhibitor Page'inde
+>      ("önceki onaylı kataloğunuzdan kopyalayın") örnekle bakılır.
+> - **P6f eki — yayın geçişi ve ilk çıkış (Sentez 30 Kas 22:25 H8, AYNEN):** "H8 Yayın geçişi gözlemi (eski örnek ~70 sn daha bir zamanlayıcı adımı atabilir) → ADR-023 kesim
+>   maddesi KABUL: kesim sırasında yayın geçişi penceresinde kampanya adımı atılmaz (yöntem CC'nin); canlıya ilk çıkışta tavan/fren ayarları varsayılanda." Yöntem: kesimde
+>   çalışan kampanya bırakılmaz — kampanyalar yeni kod iki süreçte de ayağa kalkıp eski örnekler kapandıktan SONRA başlatılır (P6f maddesindeki sıra); **canlıya ilk çıkışta kurum
+>   günlük tavanı ve geri dönüş freni ayarları VARSAYILANDA kalır** (kesim hiçbir ayar satırına değer yazmaz: tavan 10.000 · fren %5 · en az 20 gönderim); Owner sonra gözden geçirir.
+> - **Kapanışın küçükleri (1 Ara):** belgede ülke adı belgenin dilinde — migration yok, kesim adımı yok; Fransızca / Türkçe adlar çalışma ortamının (Node) yerleşik ülke adı
+>   sözlüğünden gelir → canlı ortamın sürümü staging'inkiyle aynı tutulur (yeni belgede yazım farkı olmasın; donmuş belgeler etkilenmez).
+> - **Kesim sırası için migration listesi (3. aşama):** 110 (katalog tohum eki — VERİ) · 111 (ürün grupları — şema + liste tohumu). İkisi de yalnız göç koşucusuyla.
+> - **SIRAYA ALINANLAR (bu dilimde kod yok; Sentez 30 Kas 22:25 C.5 · H3 · H5 · H9):** gönderilenler listesinin satır başına kapsam sorgusu · firma listesinin 500 satır kesmesi
+>   (hacim / sertleştirme) · sunucu tarafı fuar kabulü (sertleştirme; Faz 4 ile) · "yeniden abone ol" bağlantısı (kesim öncesi değil).

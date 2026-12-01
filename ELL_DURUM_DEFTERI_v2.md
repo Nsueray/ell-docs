@@ -16861,6 +16861,101 @@
 >   yazmak · ortak katılımcı (pavilyon) kayıtlarına içe aktarma · staging'e yazma · gerçek dosya istemek / okumak · Zoho'ya çağrı.
 > - **Staging'de BIRAKILAN:** yok (kuru koşu yazmaz). SAMPLE dosyalar depo dışında, araç klasöründe.
 >
+> ## ✅ 2026-12-01 — DİLİM KATALOG+QUOTE · 3. AŞAMA KAPANIŞI (P8 + P9) ve DİLİM KAPANIŞI: iki küçük düzeltme (belgede ülke adı belgenin dilinde · "receives it" yalnız işaretli kutuda) · kapanış zincirleri PG 14 ×2 + PG 17 · kapanış turu 126 durum temiz · KÜTÜK YON-28 + YON-27 düzeltmesi + KAT-14 · EXH-24 · EXH-25 + 7 ek · ADR-023 3. aşama bloğu · dilim başı = dilim sonu · SAMPLE araç hesapları yine pasif
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c — SENTEZ 30 Kas 22:25 (C · H1–H9) · 22:42 (madde 2 – 6) · 22:32 (YON-28) · ~22:45 (2 e)] +
+>   [defter:2026-11-30 2. AŞAMA §0-b — SENTEZ 30 Kas 12:40 — KAPANIŞ] + Orchestrator U3 "KAPANIŞ" · U4 · U5 (kapanış yalnız P8a · P8b · P8c · P9 bittiyse — dördü de bitti).
+> - **OKUMA KARARLARI (kapanışın iki küçüğü — koddan ÖNCE ölçüldü, 1 Ara 13:01 +03):** (1) **İkisi de KÜÇÜK → yapıldı.** Ölçüm: Application Form'da ülke adı TEK yerde yazılıyor
+>   (belgenin modeli; dil ve ülke kodu elde) · Proforma'da ödeyenin ülkesi form alanı — sayfa varsayılanı hep geri yolluyor, belgenin dili sunucuda düzenleme anında seçiliyor → kural
+>   sunucuda: yalnız VARSAYILAN ülke (hiç gönderilmedi ya da varsayılan aynen geri geldi; ödeyen katılımcının kendisi) belgenin dilinde yazılır ve öyle saklanır; elle yazılan ve
+>   üçüncü tarafın ülkesi yazıldığı gibi kalır. (2) **"Sözlükten":** ülke adları için ayrı bir sözlük dosyası YAZILMADI — Fransızca / Türkçe ad ülke KODUYLA çalışma ortamının yerleşik
+>   ülke adı sözlüğünden alınır; İngilizce belge veritabanının ülke listesindeki adı korur (ekranların tek kaynağı). Belge fontları bu sözlüğün verebileceği bütün Fransızca ve Türkçe
+>   adların her harfini taşıyor (ölçüldü: 558 ad × 6 yazı yüzü, eksik 0). (3) **"receives it":** yazı yalnız işaretli kutunun yanında; form açıkken kutu işaretlenince yazı gelir,
+>   kaldırılınca gider; hiçbir şey kaydedilmez ("Save recipients" basılana dek) — alıcı AYARINA ve ucuna dokunulmadı.
+> - **Ne yapıldı:**
+>   - **Küçük 1 — belgede ülke adı belgenin dilinde:** Application Form'da katılımcının ülkesi ve Proforma'da ödeyenin varsayılan ülkesi artık belgenin dilinde ("Türkiye" · "Turquie");
+>     İngilizce belgede değişiklik yok. Yalnız ŞİMDİ çizilen belge sorar; donmuş belge baytlarını korur.
+>   - **Küçük 2 — "receives it":** Admin › Sales settings "Quote signed → recipients" satırlarında yazı yalnız işaretli kutunun yanında.
+>   - **Kapanış zincirleri (son kodla):** tam zincir PostgreSQL 14'te iki kez, PostgreSQL 17'de bir kez.
+>   - **Kapanış turu (staging, gerçek tarayıcı):** bu oturumun dokunduğu ekranlar (Admin › Catalog · ürün sayfası · teklif sayfası · proje ekibinin exhibitor sayfası · firma sayfası
+>     Catalogue sekmesi · Sales settings · Exhibitor Page katalog bölümü) + 2. aşama kapanış kümesinden Quote · Data · Companies; dört hesap (Owner araç hesabı · iki SAMPLE satışçı ·
+>     dış kullanıcı araç hesabı).
+>   - **KÜTÜK (yazmadan önce son numaralar ölçüldü: PLN-12 · YON-27 · GUV-09 · KAT-13 · ILT-15 · SAT-15 · UI-22 · GOC-13 · REF-04 · YET-27 · EXH-23 — prompttaki listeyle AYNI):**
+>     **YON-28** (bekçi kuralı — numara ve metin Sentez'den, AYNEN) · **YON-27 DÜZELTMESİ** (kaynak "Orchestrator 30 Kas (CC oturum talimatı; Suer CC'ye yapıştırdı)" · metinde
+>     "NOTES_B.md" yerine "oturumun not dosyası" · eklenen cümle "Ön planda çıplak uzun bekleme (sleep) yok; bekleme yoklama döngüsüyle." · numara değişmedi; düzeltmenin iki Sentez
+>     satırı maddenin altında AYNEN) · **KAT-14** (katalog farkı tohum ekiyle · teklifin ürün listesi tek sorgu) · **EXH-24** (katalog kaydının ürün grupları) · **EXH-25** (katalog
+>     içeriği içe aktarma yolu) — üçünün numarasını CC tahsis etti · **7 ek:** KAT-12 eki (22:42 madde 5: belgede ülke adı · "receives it") · SAT-12 eki (H1) · ILT-14 eki (H2 · H3) ·
+>     SAT-14 eki (H5) · ILT-15 eki (H6) · GOC-11 eki (H7) · SAT-11 eki (H8). Hükümler prompt satırından AYNEN alıntıdır (bağlantı taşıyan satır yok); "Uygulama" cümleleri CC'nindir;
+>     okuma kararları kütüğe girmedi. **KAT-12 — H4:** "Uygulama" cümlesi ülke adımını ZATEN söylüyor ("ofis saat dilimi boşsa ülkesinden, o da yoksa kurum varsayılanı" — ölçüldü) →
+>     satır EKLENMEDİ. H9 (firma listesinin 500 satır kesmesi) kural değil kuyruk maddesi → kütüğe değil aşağıdaki listeye.
+>   - **K9 dışı eski satırlar (22:42 madde 4):** **0 satır nötrlendi / 4 satır bırakıldı** (Orchestrator kararı: dördü de yalnız konu sözcüğü taşıyor). **GUV (22:42 madde 2):** 2. aşama
+>     P6-0'daki ikinci yer için ayrı bulgu numarası AÇILMADI.
+>   - **ADR-023 — 3. aşama bloğu:** P8a (110 — VERİ; beklenen bildirim satırı; "Products delta" çıkarsa aynı kalıpta yeni ek) · P8b (111 — şema + liste tohumu; veri taşıması YOK) ·
+>     P8c (adım yok) · **P9 içe aktarma provasının sırası** (önkoşul firma bağı → dosyalar → başlıkları ölç → kuru koşu ve Sentez'e üç soru → yazma koşusu → ikinci koşu doğrulaması) ·
+>     **P6f eki** (H8 AYNEN + "canlıya ilk çıkışta tavan / fren ayarları VARSAYILANDA" cümlesi — P6f maddesinde bu cümle YOKTU, eklendi) · küçükler (Node sürümü notu) · migration
+>     listesi (110 · 111) · SIRAYA ALINANLAR.
+>   - **SAMPLE araç hesapları:** tur için 13:24 +03'te açıldı, 13:35'te uygulama ucundan yeniden PASİFLEŞTİRİLDİ (dördü de pasif — ölçüldü). Ayarlara dokunulmadı.
+> - **Commit:** LEENA `eliza-next` `acb7619` (iki küçük + `tests/test_kq_close3.js` + iki alan dosyası + CLAUDE.md). ell-docs: bu kayıt + kütük + ADR-023.
+> - **Ölçülenler:**
+>   - **Test:** `acb7619` öncesi tam zincir (PG 14) 113 suite · 2207 / 2207 — ilk koşuda yeşil; hükümle değişen eski beklenti 0 (hiçbir eski test bir belgede İngilizce ülke adını
+>     sabitlemiyordu). Yeni suite `test_kq_close3.js` 8 test (port 46196): K1 yardımcı · K2 font kapsamı · K3 Application Form üç dilde · K4 donmuş belge aynı baytlar · K5 Proforma
+>     (varsayılan · geri gelen varsayılan · elle yazılan · üçüncü taraf · İngilizce) · R1–R2 "receives it" · B1 TABAN.
+>   - **Kapanış zincirleri (son kod `acb7619`; PG 14.18 taze kurulum ×2 · PG 17.10):** üçü de **113 suite · 2207 / 2207** (kırmızı yok; tek tur).
+>   - **Staging — sıra (1 Ara, +03):** itiş 13:09:21 → yayın `acb7619` canlı 13:09:51 → 100 sn bekleme. Migration yok (kayıt 113).
+>   - **Staging — küçük 1 kanıtı (uygulama ucundan; SAMPLE firma; e-posta park — echo):** Application Form ön izlemesi — İngilizce "Country → Turkey" · Fransızca "Pays → Turquie" · Türkçe
+>     "Ülke → Türkiye". Türkçe teklif GÖNDERİLDİ (belge dondu): iki kez okundu, baytlar aynı. Proforma PF-TR-200034-1 (dil tr): saklanan ödeyen ülkesi "Türkiye", belgede "Ülke →
+>     Türkiye". **Bu değişiklikten ÖNCE donmuş bir Türkçe form (28 Kas) hâlâ "Turkey" yazıyor — değişmedi.** (Bu SAMPLE belgelerde geçen öbür "Turkey" sözcükleri SAMPLE tüzel kişinin
+>     adı ve elle yazılmış adres satırıdır — ülke alanı değil.)
+>   - **Staging — küçük 2 kanıtı (gerçek tarayıcı, kaydetmeden):** 4 alıcı kutusu · işaretli 2'sinin yanında "receives it" · işaretsiz kutuların yanında yazı 0 · işaretsiz bir kutu
+>     işaretlenince yazı geldi, kaldırılınca gitti · ayar önce = sonra (varsayılan; 2 alıcı).
+>   - **Kapanış turu:** ui2 **120 durum** (24 sayfa × 1280 · 1440 × A · B2 + 390 px; Owner 75 · SAMPLE satışçılar ve dış kullanıcı 45) + Exhibitor Page **6 durum** (1280 · 390 × EN · FR · TR)
+>     = **126 durum · temiz olmayan 0** (yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0 · beklenen metinler sayfada).
+>   - **EŞİTLİK — oturum başı = oturum sonu (staging):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 ·
+>     farklı ekstre 0 / 48 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Tek fark kayıt sayısı (111 → 113 — beklenen).
+>   - **EŞİTLİK — DİLİM BAŞI (1. aşama §0, 28 Kas) = DİLİM SONU:** toplam hak ediş **286.580,52 = 286.580,52 EUR** · TABAN 342.00 · TABAN-2 EŞİT. Para satırlarının hepsi EŞİT; sayı
+>     farkı tek satır: temsilci kaydı 47 → 48 — 1. aşamada uygulama ucundan açılan SAMPLE satıcı kaydı (hak edişi · ödenen · bakiye 0,00; o aşamanın kaydında).
+>   - **SÜRE (YON-24; §0-c tabanı → kapanış; her yarı bir ısınma çağrısıyla):** 56 uç · ortancası VE en küçüğü iki katına çıkan uç **0**. Teklifin ürün listesi **985 (910) → 9 (7) ms**
+>     (hedef < 200). Firma kataloğu tam tabloda 94 (8) çıktı (ortanca gürültüsü) → 9 koşuyla yeniden: 9 (8) (taban 7 (6); bir sorgu eklendi).
+>   - **Yönerge dosyaları (YON-26):** CLAUDE.md 86.634 karakter (oturum başı 85.116) · sekiz alan dosyası güncel (indeks boyutları araçla yenilendi).
+> - **DİLİM KATALOG+QUOTE — KAPANIŞ ÖZETİ (üç aşama):**
+>
+>   | Aşama | Gün | Kapsam | LEENA `eliza-next` sonu | Zincir (suite · test) | Migration | Staging kaydı |
+>   |---|---|---|---|---|---|---|
+>   | dilim başı | 28 Kas | — | `3f964df` | 94 · 1738 | son 097 | — |
+>   | 1. aşama | 28–29 Kas | §0 · P1 güvenlik · P2 teklif sayfası · P3 Application Form · P4 Proforma · P5 "Quote signed" | `c485909` | 99 · 1900 | 098 – 101 | 103 |
+>   | 2. aşama | 30 Kas | P6-00 · P6-0 · P6a–P6g · P7 · kapanış | `9897964` | 108 · 2127 | 102 – 109 | 111 |
+>   | 3. aşama | 1 Ara | §0-c · P8a · P8b · P8c · P9 · kapanış | `acb7619` | 113 · 2207 | 110 – 111 | 113 |
+>
+>   Kabul ölçütleri (Sentez 30 Kas 22:25 C.4): zincir 2127'nin altına düşmedi (2207) · TABAN 342.00 · eşitlik dilim başı = dilim sonu · teklifin ürün listesi ortanca < 200 ms (9 ms) ·
+>   staging'de ürün grubu seçimi olan bir SAMPLE katalog kaydı VAR · teklifin ürün listesinde yeni kayıtlar görünüyor (4 ürün = 5 Zoho kaydı — P8a kaydı) · P9 kuru koşu raporu VAR ·
+>   ekran turu temiz · SAMPLE araç hesapları pasif · canlıya temas yok · Zoho'ya yazma yok (tek salt-okuma çağrısı — §0-c kaydı).
+> - **SIRAYA ALINANLAR (bu dilimde kod yok — Sentez 30 Kas 22:25 C.5 · 22:42 madde 6):** gönderilenler listesinin satır başına kapsam sorgusu (2. aşama P6d Gözlem 2) · firma
+>   listesinin 500 satırı kapsam süzgecinden önce kesmesi (H9 — hacim / sertleştirme) · sunucu tarafı fuar kabulü (H5 — sertleştirme; Faz 4 ile) · "yeniden abone ol" bağlantısı
+>   (H3 — kesim öncesi değil).
+> - **AÇIK KALANLAR (sonraki dilim / Sentez için):** (1) içe aktarılan katalog kaydı için zorunlu küme gevşetilecek mi (P9 kaydı) · (2) ürün grubu hücresinin ayracı görülünce çoklu
+>   grup eşlemesi (P9) · (3) aynı adlı ürünlerin sırası kimlikle tanımlandı — eski sıra istenirse tek satır (P8c) · (4) ürün gruplarında bağ tablosu yerine kaydın kendi yükü ve
+>   "veri taşıması yok" okumaları (P8b) · (5) grup listesini düzenleme ekranı yok — ihtiyaç olursa EXH kuyruğu (P8b) · (6) ikinci "Single Sofa C" kaydı yüklenmedi (P8a) ·
+>   (7) zincir dışındaki eski bir tur betiği eski katalog sayılarını bekliyor (P8a SAPMA 3) · (8) ekstra ekipman fiyat listesi ürün başına fiyat çözümü yapıyor (P8c gözlemi) ·
+>   (9) ekibin exhibitor sayfası ucu 1–2 sn (§0-c gözlemi; TUR-2) · (10) 2. aşama raporunun "Suer'den beklenenler" listesi aynen duruyor · (11) kütük değişti — bilgi tabanı kopyası
+>   yenilenmeli (Orchestrator).
+> - **SAPMA:** (1) Kapanış suite'inin ilk koşusunda 1 kırmızı — testin kendi sayımı (kaynakta bir sözcüğü iki kez bekledim); kod değişmedi; zincirden önce. (2) Belge dosyalarına
+>   dokunmadan ÖNCE okumam gereken alan dosyasını (belgeler) iki küçük düzeltmeyi YAZDIKTAN sonra, commit'ten önce baştan sona okudum — prompt o dosyayı saymıyordu ama YON-26 dokunulan
+>   yola göre okumayı ister; okuma düzeltmeyi değiştirmedi (kurallarla çelişki yok). (3) Notlar dosyasına iki kez saati `date` ile okumadan yazdım; ikisi de aynı oturumda ölçülen
+>   saatle düzeltildi (deftere ve rapora giren saatlerin hepsi okunmuştur).
+> - **Dış hesap okuması (bütün oturum):** Zoho 1 veri çağrısı + 1 belirteç yenileme (§0-c; salt okuma; beş ürün kaydının vergi alanı) · Render: yayın durumu okumaları (izin listesindeki
+>   staging servisi; ortam değişkeni okunmadı / yazılmadı; günlük ucu çağrılmadı) · staging veritabanı: salt okuma + iki migration (110 · 111, göç koşucusuyla) · e-posta sağlayıcısı 0 ·
+>   canlı 0 · Drive: yalnız rapor kopyası.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · canlı ortamın Node sürümünde ülke adlarının yazımı (staging ve yerel ölçüldü) · Fransızca / Türkçe ülke adlarının
+>   her birinin dil doğruluğu (sözlüğün verdiği ad; yalnız birkaçı gözle okundu) · sözleşme yolundan (teklifsiz kontrat) düzenlenen proformada varsayılan ülke staging'de (yerel testte
+>   teklif yolu; kontrat yolu aynı kuraldan geçiyor ama ayrı örnekle ölçülmedi) · gerçek telefon (390 px tarayıcı penceresi) · "receives it" davranışının kaydetme ile birlikte (ayar
+>   yazılmadı — bilinçle) · kapanış turunun dışındaki ui2 sayfaları.
+> - **Bilinçle yapılmayanlar:** ülke adları için elle sözlük dosyası · donmuş belgeleri yeniden üretmek · üçüncü taraf ödeyenin ülkesini çevirmek · alıcı ayarını değiştirmek ·
+>   kapsam dışı dört madde için kod ya da hazırlık · bilgi tabanı klasörüne dosya yazmak · kütüğe okuma kararı yazmak.
+> - **Staging'de BIRAKILAN (bütün oturum; hepsi SAMPLE, uygulama uçlarından):** SAMPLE taslak teklif (iki satır — P8a) · SAMPLE kontratın "on behalf" onaylı katalog kaydı + dört SAMPLE
+>   görsel + sayfa bağlantısı kaydı (P8b) · SAMPLE firmada iki SAMPLE kişi (Türkçe / Fransızca) · iki SAMPLE teklif (Türkçe olan GÖNDERİLDİ — donmuş form + park edilmiş e-posta;
+>   Fransızca olan taslak) · proforma PF-TR-200034-1. Katalogdaki dört ürün ve 32 grup adı ürünün başlangıç verisidir (migration). Suer'in hesabına, tercihlerine ve SAMPLE
+>   kayıtlarına, kurum fontuna, SAMPLE fuar tarihlerine, ofis satırlarına, "Quote signed" alıcı ayarına ve 2. aşamanın bıraktıklarına DOKUNULMADI (yalnız okundu).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

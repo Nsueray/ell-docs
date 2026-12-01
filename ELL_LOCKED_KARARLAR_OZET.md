@@ -325,12 +325,26 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   yollara dokunmadan önce oku" notu yetmez). Exhibitor Page taşıması KABUL." Uygulama: alan kuralları `docs/CLAUDE_<alan>.md` dosyalarında (bayt bayt taşıma, başta
   sha256); CLAUDE.md'de indeks tablosu + her oturumda geçerli üç kural; her parça kendi kuralını alan dosyasına yazar. [defter:2026-11-30 SENTEZ 30 Kas 12:40]
   [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6-00]
-- **YON-27** (Suer 30 Kas — oturum içinde, kendi sözüyle AYNEN; ID'yi CC tahsis etti) — CC OTURUM BİÇİMİ: "Ara durum mesajı yazıp turu bitirme. Her tur bitişinde bana
-  bildirim geliyor ve bitti sanıyorum. - Uzun komutları mümkünse ön planda çalıştır. Arka plana attıysan, bitene kadar AYNI turda bekle (çıktısını ön plandaki bir bekleme
-  komutuyla izle); turu kapatıp komutun seni uyandırmasını bekleme. - Beklerken yapılacak başka iş varsa onu yap; yoksa bekle. - Turu yalnız üç durumda bitir: (1) bütün
-  iş bitti ve rapor yazıldı · (2) DUR kuralı işledi · (3) GÜVENLİ DURMA. - O son mesajın İLK satırı şunlardan biri olsun: "BİTTİ — rapor yazıldı" ya da "DURDUM — <tek
-  cümle neden>". Ara durumları mesaj olarak değil NOTES_B.md'ye yaz." Uygulama: prompt'la yürüyen her CC oturumunda geçerli; ara durum notlar dosyasına.
-  [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+- **YON-27** (Orchestrator 30 Kas (CC oturum talimatı; Suer CC'ye yapıştırdı); ID'yi CC tahsis etti; kaynak ve metin Sentez 30 Kas 22:42 madde 3 + ~22:45 madde 2 e ile
+  DÜZELTİLDİ) — CC OTURUM BİÇİMİ: "Ara durum mesajı yazıp turu bitirme. Her tur bitişinde bana bildirim geliyor ve bitti sanıyorum. - Uzun komutları mümkünse ön planda
+  çalıştır. Arka plana attıysan, bitene kadar AYNI turda bekle (çıktısını ön plandaki bir bekleme komutuyla izle); turu kapatıp komutun seni uyandırmasını bekleme. -
+  Beklerken yapılacak başka iş varsa onu yap; yoksa bekle. - Turu yalnız üç durumda bitir: (1) bütün iş bitti ve rapor yazıldı · (2) DUR kuralı işledi · (3) GÜVENLİ
+  DURMA. - O son mesajın İLK satırı şunlardan biri olsun: "BİTTİ — rapor yazıldı" ya da "DURDUM — <tek cümle neden>". Ara durumları mesaj olarak değil oturumun not
+  dosyasına yaz. Ön planda çıplak uzun bekleme (sleep) yok; bekleme yoklama döngüsüyle." Uygulama: prompt'la yürüyen her CC oturumunda geçerli; ara durum notlar
+  dosyasına. [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+  - **YON-27 eki — DÜZELTME (Sentez 30 Kas 22:42 madde 3 + ~22:45 madde 2 e, AYNEN):** "3. 3.3 YON-27 — düzeltme: metin senin, Suer yapıştırdı → kütükteki kaynak satırı
+    YANLIŞ ("Suer, kendi sözüyle"). Hüküm: YON-27 KALIR (kural doğru; bekçinin "bitti işareti" tasarımıyla aynı yönde). KQ-C kapanışında tek düzeltme: kaynak =
+    "Orchestrator 30 Kas (CC oturum talimatı; Suer CC'ye yapıştırdı)"; metin genelleşir — "NOTES_B.md" yerine "oturumun not dosyası"; yeniden numaralama YOK. Bekçi kuralı
+    YON-28 (metni 2232 madde 4)." · "e) 21:44 "GİRDİ BEKLİYOR" nedeni (ön planda çıplak sleep → CC sorusu): LEENA'ya uygulanmıyor; KQ-C promptuna yazdığın "çıplak uzun
+    sleep yok · engelde soru sorma" kuralı KABUL. Kütük YON-27'nin genelleştirilmiş metnine bir cümle: "ön planda çıplak uzun bekleme (sleep) yok; bekleme yoklama
+    döngüsüyle"." Uygulama: kaynak satırı düzeltildi; metin genelleşti ("oturumun not dosyası"); bekleme cümlesi eklendi; numara değişmedi. [defter:2026-12-01 DİLİM
+    KATALOG+QUOTE · 3. AŞAMA §0-c]
+- **YON-28** (Sentez 30 Kas 22:32 madde 4, AYNEN; ID Sentez'den) — BEKÇİ: GO / MSG DOSYASINI CC YAZMAZ · "BİTTİ" YALNIZ İŞARET DOSYASINDAN: "4. YON-28 (kütüğe KQ-C
+  kapanışında; metin): "Hiçbir CC oturumu GO ya da MSG dosyası yazmaz; GO'yu yalnız Orchestrator ya da Sentez yazar. Bekçi her başlatmayı ve her reddi günlüğe, durum
+  dosyasına ve 03-CC'ye yazar; 'bitti' yalnız oturumun yazdığı işaret dosyasından anlaşılır; erken çıkışta bekçi yeniden başlatmaz." (Senin 20:20 notundaki öneri + okuma
+  kararı b.)" Uygulama: prompt'la yürüyen bir CC oturumu GO ya da MSG dosyası yazmaz ve bekçinin klasöründe kendisine yolu verilen "bitti" dosyasından başka hiçbir şeye
+  dokunmaz; iş bitince (bitti · DUR · güvenli durma — üçünde de) önce raporunu yazar, sonra o dosyaya raporun yolunu yazar. [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3.
+  AŞAMA §0-c]
 
 ### AD — adlandırma / marka
 
@@ -423,6 +437,10 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   Europe/Istanbul (bugün Owner'da "UTC" görünüyor)." Uygulama: kişi başı günlük hak kullanıcı kaydında; kurum günlük tavanı ve geri dönüş freni AYARDIR (tavan dolunca
   kampanyalar ertesi güne bekler; fren kampanyayı durdurur, yalnız Owner açar); ofissiz kullanıcının günü kurum varsayılan saat dilimiyle. [defter:2026-11-28 SENTEZ 28
   Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6b] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6f]
+  - **SAT-11 eki (Sentez 30 Kas 22:25 H8, AYNEN):** "H8 Yayın geçişi gözlemi (eski örnek ~70 sn daha bir zamanlayıcı adımı atabilir) → ADR-023 kesim maddesi KABUL: kesim
+    sırasında yayın geçişi penceresinde kampanya adımı atılmaz (yöntem CC'nin); canlıya ilk çıkışta tavan/fren ayarları varsayılanda." Uygulama: kesim maddesi ADR-023'te:
+    kesim sırasında yayın geçişi penceresinde kampanya adımı atılmaz; canlıya ilk çıkışta kurum günlük tavanı ve fren ayarları varsayılanda. [defter:2026-12-01 DİLİM
+    KATALOG+QUOTE · 3. AŞAMA §0-c]
 - **SAT-12** (Suer 28 Kas — Sentez 28 Kas 10:05 A.4 ORCH-3 · C.3 a–c + 15:30 E2 + 30 Kas 12:40, AYNEN) — INBOX / TEAMBOX: "- ORCH-3 Owner görünürlüğü: Suer 28 Kas =
   Inbox/Teambox modeli → C.3." · "a) Kullanıcı kaydına "bağlı olduğu yönetici" (reports_to) — LEENA users'ta BUGÜN YOK (YET-03: team = own); eklenir; Owner Users
   sayfasından atar; kendine / kendi altına / pasif kullanıcıya bağlama yasak (B33). Owner'ın yöneticisi yoktur. b) Mail: "Inbox" = yalnız kendi yazışmaları (bugünkü).
@@ -435,6 +453,10 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   (özyineli); yönetici takımının yazışmalarını, gönderdiklerini ve kampanyalarını OKUR — yazma yalnız sahibinde (kampanyada durdurma sahibi + Owner); zincir dışı kayıt
   yok sayılır; Home'da Team funnel; kapsam tek fonksiyondan. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40]
   [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6a] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6d]
+  - **SAT-12 eki (Sentez 30 Kas 22:25 H1, AYNEN):** "H1 🔶1 = (a): "satış yazma: all" kapsamlı ama Owner olmayan kullanıcı Mail (Teambox) ve Campaigns'te YALNIZ zincirine
+    bakar; Data · Home · Stats'ta herkesi görmeye devam eder. Yazışma okumak liste görmekten dar kalır." Uygulama: Mail (Teambox) ve Campaigns'te "herkes"i yalnız Owner
+    okur; "satış yazma: all" kapsamlı Owner-olmayan kullanıcı orada zincirine bakar, Data · Home · Stats'ta herkesi görmeye devam eder — kod zaten böyle (değişiklik yok).
+    [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c]
 - **SAT-13** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-2 · 3 · 6 + 15:30 TEYİT · E6, AYNEN) — WEB FORMU: SEKTÖR · KOPYA · YÖNLENDİRME · KALINTI SATIRLAR:
   "2 Web formunda Sector isteğe bağlı seçim (sektör listesi); fuara özel formda fuarın sektörü ön dolu/gizli; Ownership sorulmaz (ülke → ofis tablosundan)." · "3 Kopya:
   web formu e-postayla eşler, var olan kişiye yeni talep eklenir (ikinci lead yok). Göçte aynı e-postalı lead'ler birleşir (en eski kalır; kaynak + fuar ilgileri
@@ -454,6 +476,9 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   yok; Home "Quotes to chase" + Mail "Write again" karşılar)." Uygulama: New campaign ve Imports "For expo" Home'un listesini okur (satışa açık ve bitmemiş); iç
   kullanıcıda Companies, Data'nın sekmesidir (sayfa ve bağlantılar durur); sayaçlar sözcüğüyle tek yardımcıdan; teklif sayfasında "Send reminder" yok. [defter:2026-11-28
   SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6e]
+  - **SAT-14 eki (Sentez 30 Kas 22:25 H5, AYNEN):** "H5 P6e fuar seçicisi kuralı SEÇİCİDE kalır (sunucu kayıt anında reddetmez): ŞİMDİLİK KABUL. "Sunucu tarafı fuar
+    kabulü" sertleştirme listesine (Faz 4 ile birlikte; bu dilimde kod yok)." Uygulama: fuar seçicisi kuralı seçicide kalır; "sunucu tarafı fuar kabulü" sertleştirme
+    listesinde (bu dilimde kod yok). [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c]
 - **SAT-15** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-10, AYNEN) — FİRMA TÜRÜ: "10 Firma türü alanı: customer · agency · supplier · employee · association
   · press · government · partner · sponsor · unknown — §0'da alan var mı ölçülür; yoksa eklenir; ayrı modül yok." Uygulama: firma kartında isteğe bağlı tek alan, on
   değer; boş = seçilmemiş, okuyan yer "unknown" sayar; migration hiçbir karta değer yazmaz — var olan firmaların varsayılanı kesim listesinde. [defter:2026-11-28 SENTEZ
@@ -595,6 +620,10 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   tohumu; Suer Templates'ten düzeltir." Uygulama: Campaign metni yer tutucusuz kaydedilirse sistem kapanış satırını ekler (kayıt · ön izleme · gönderim — tek yardımcı);
   "Reactivate" sebep notu ister, hiçbir şey işareti kendiliğinden kaldırmaz; teşekkür konusu veri migration'ıyla (yalnız konu hâlâ eski varsayılansa yeni sürüm).
   [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+  - **ILT-14 eki (Sentez 30 Kas 22:25 H2 · H3, AYNEN):** "H2 🔶2 = (a): Mail'deki "kendi 'ilgisiz' işaretimi geri al" yolu kalır, geçmişe sabit not yazar. Data'daki
+    Reactivate notsuz çalışmaz." · "H3 🔶3 = (a): "kişinin açık yeniden onayı" için akış ŞİMDİ yok; e-postayla onay gelirse satışçı Reactivate'e notunu yazar. "Yeniden abone
+    ol" bağlantısı ayrı küçük iş — sıraya, kesim öncesi değil." Uygulama: Mail'de kişinin KENDİ koyduğu işareti geri alması sabit notla kalır; Data'daki Reactivate notsuz
+    çalışmaz; "yeniden abone ol" akışı yok — sıraya alındı (kesim öncesi değil). [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c]
 - **ILT-15** (Suer 28 Kas — Sentez 28 Kas 10:05 C.3 d · e, AYNEN) — ADRESLERİM: "d) Adreslerim (Mail › Settings): kullanıcı kendi gönderen adreslerini ekler (fuar alan
   adlı adresler, ortak sales@ adresi gibi). Ekleme = o adrese kod e-postasıyla sahiplik doğrulaması (ECHO'da kod ekranda). Alan adı sağlayıcıda doğrulanmışsa (bugün
   leena.app · elanexpo.net) e-posta O ADRESTEN çıkar; doğrulanmamışsa (elan-expo.com ve fuar alan adları — DNS Suer/IT) sistem adresinden çıkar, görünen ad + reply-to o
@@ -603,6 +632,8 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   tamamını ELIZA'ya çekmek. Kural değişmedi (ILT-11): ELIZA'da yazılan + onun cevabı ELIZA'da." Uygulama: kullanıcı gönderen adresini ekler ve o adrese giden kodla
   sahipliğini kanıtlar (kod yalnız park kipinde yanıtta); alan adı gönderim için kuruluysa e-posta o adresten, değilse sistem adresinden çıkar ve adres yanıt adresi olur;
   ortak kutuda yazışmanın sahibi yazandır. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6g]
+  - **ILT-15 eki (Sentez 30 Kas 22:25 H6, AYNEN):** "H6 P6g KABUL: hesap adresi kod istemez; alan adı listesi servisin ayarından okunur, sağlayıcıya sorulmaz." Uygulama:
+    değişiklik yok (2. aşamanın okuma kararı kabul edildi). [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c]
 - **ILT — KAPSAM DIŞI (sonraki paketler):** gelen e-postaların sisteme düşmesi ("B4 inbound") · 8 e-postalık operasyonel zincir (REQ §2.7, Paket 5 sonrası ayrı paket) · WhatsApp · pazarlama kampanyası. [defter:2026-11-05 SENTEZ: PROMPT 1b KABUL + 7 KARAR + PROMPT 2 DİREKTİFİ]
 
 ### UI — arayüz (yeni grup, 2026-10-22, Sentez — UI-0)
@@ -761,12 +792,30 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   Uygulama: tüzel kişi logosu Reference data'da (kaşe görselinin ikizi); belge günü ofisin günü — ofis saat dilimi boşsa ülkesinden, o da yoksa kurum varsayılanı (AYAR,
   varsayılan Europe/Istanbul); firma kartında adres (iki satır) · şehir · posta kodu · telefon, belgede Faks kutusu yok; üçüncü taraf ödeyen firmanın adresini devralmaz.
   [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6b] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6c]
+  - **KAT-12 eki (Sentez 30 Kas 22:42 madde 5, AYNEN):** "5. 1. aşama gözlemlerin (TR belgede ülke "Turkey" · "Quote signed" satırında "receives it"): KQ-C KAPANIŞ
+    "küçükler"i — ölçüt: belgede ülke adı belgenin dilinde (sözlükten; donmuş belgeler değişmez) · "receives it" yalnız işaretli kutunun yanında. Her biri küçük değilse (CC
+    ölçer) rapora yazılır, yapılmaz." Uygulama: belgede (Application Form · Proforma) ülke adı BELGENİN dilinde — İngilizce belge veritabanının ülke adını korur; Fransızca
+    / Türkçe belge adı ülke KODUYLA platformun ülke adı sözlüğünden alır; proformada yalnız katılımcının varsayılan ülkesi çevrilir, elle yazılan ve üçüncü tarafın ülkesi
+    yazıldığı gibi kalır; donmuş belge değişmez. "Quote signed" alıcı satırında "receives it" yalnız işaretli kutunun yanında (ayar değişmedi). [defter:2026-12-01 DİLİM
+    KATALOG+QUOTE · 3. AŞAMA §0-c] [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA KAPANIŞI]
 - **KAT-13** (Sentez 30 Kas 12:40 K1 · K8, AYNEN) — BELGE VE E-POSTA METİNLERİ: "K1 = a. "4 kalem → 3 sayfa" ölçütü mockup'ın 56 maddelik metniyle okunur; sağlanıyor,
   iş yok. Gerçek metin gelince sayfa sayısı ona göre." · "K8 METİNLER: (i) "Proforma e-mail" EN + FR/TR taslak ve (ii) üç ek sözlük cümlesi (pay.one · pay.one_date ·
   pay.onsign) → Suer gözden geçirir (Templates'ten; iş değil) · (iii) teklif e-postasının konusu "Quotation …" → "Application Form {numara} — {fuar}" (3 dil; quote_email
   varsayılan konusu; staging'de hâlâ eski varsayılana eşit olan satırlar güncellenir, Owner'ın değiştirdiği satır dokunulmaz) — P6 · (iv) "Quote signed" bildirimi sabit
   İngilizce, şablon deposunda DEĞİL — KALIR (iç bildirim; şablon yok)." Uygulama: teklif e-postasının varsayılan konusu belgeyi adlandırır (veri migration'ı: yalnız konu
   hâlâ eski varsayılansa yeni sürüm); metinler Templates'ten düzeltilir. [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6e]
+- **KAT-14** (Sentez 28 Kas 10:05 P8 + 30 Kas 12:40 P8, AYNEN; ID'leri KAT-14 · EXH-24 · EXH-25 CC tahsis etti) — KATALOG FARKI TOHUM EKİYLE · TEKLİFİN ÜRÜN LİSTESİ TEK
+  SORGU: "P8 ÜRÜN KATALOĞU FARKI + ÜRÜN GRUPLARI: 0.8 farkı kapatılır (eksik ürünler tohum ekiyle; pasifler pasif; var olan fiyat ezilmez — KAT-01) · 0.9'a göre ürün
+  grubu listesi (Ek A 33 ad; "Purification" tekil) exhibitor katalog alanına tohum — alan yoksa EXH kuyruğuna not, kod yok." · "P8 (katalog): 0.8'deki 5 yeni Zoho kaydı
+  (4 ad: Single Sofa C · Reels Video & Photography Package · Forfait Vidéo Reels & Photographie · Participation with Equipped Stand PES-450) tohum ekiyle eklenir
+  (fiyatsız olanlar fiyatsız — KAT-01) · "Expense" 17 ve sözde 6 dışarıda kalır · 0.9 product_groups: tablo + çoklu seçim (Keşif Ek A 33 ad, "Purification" tekil) +
+  "other" serbest metin; var olan serbest metinler olduğu gibi "other"a taşınır, eşleşen ad varsa gruba · "teklifin ürün listesi" ~1 sn (ürün başına ayrı fiyat sorgusu) →
+  tek sorguya; süre tablosunda hedef < 200 ms." Uygulama: katalog farkı AYRI bir tohum ekiyle kapanır (üretilmiş ilk tohum dosyası değişmez; yalnız eksik eklenir; Zoho
+  kimliği, kodu ya da adı zaten olan ürün atlanır ve sayılır; fiyat yalnız ekin ürününe ve hiç fiyatı yoksa; fiyatsız ürün fiyatsız) — beş Zoho kaydı dört üründür: aynı
+  adı ve aynı Zone'u taşıyan, hiçbir alanla ayrışmayan ikinci kayıt yüklenmez. Zoho'da kodu olmayan kayda kataloğun kendi kod kalıbı verilir. Teklifin ürün listesi
+  ürünleri ve fiyatlarını TEK cümlede okur; fiyat kuralının seçim cümlesi tek yerde yazılıdır (tek ürün çözümü ve liste onu kullanır); aynı adlı ürünlerin kendi
+  arasındaki sırası ürün kimliğiyle tanımlıdır; önbellek yok. [defter:2026-11-28 SENTEZ 28 Kas 10:05] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-12-01 DİLİM
+  KATALOG+QUOTE · 3. AŞAMA P8a] [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA P8c]
 
 ### GOC — Zoho göçü (yeni grup, 2026-10-26, Paket 4)
 
@@ -846,6 +895,10 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   e-postası (to) + kişinin ikinci e-postası + firma e-postası (cc); boş olan atlanır." Uygulama: çekime ayrı adım (kimlikle, yalnız e-posta alanları); yazım yalnız göçün
   eklediği kontrata ve dokunulmamış alıcı listesine; alan adı çözülemezse adım durur. KOD yazıldı, KOŞU kesim provasında. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30
   (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P7]
+  - **GOC-11 eki (Sentez 30 Kas 22:25 H7, AYNEN):** "H7 P7 KABUL: Zoho alan adları ADAY, çözücü bulamazsa adım durur (prova) · teklif sayfasındaki hızlı firma ve
+    "qualify" formları tür sormaz (tür firma sayfasında) · kalıntı 197 İŞARETLENMEZ, kalır." Uygulama: göç adımının Zoho alan adları aday olarak durur — çözücü çekim
+    anındaki alan listesinde bulamazsa adım durur; hızlı firma ve "qualify" formları tür sormaz; üçüncü kalıntı satır işaretlenmez. [defter:2026-12-01 DİLİM KATALOG+QUOTE ·
+    3. AŞAMA §0-c]
 - **GOC-12** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-3 · 7 · 9, AYNEN) — KİŞİ GÖÇÜ: BİRLEŞTİRME · OPT-OUT SEBEBİ · KESİM TOHUMU: "3 Kopya: web formu
   e-postayla eşler, var olan kişiye yeni talep eklenir (ikinci lead yok). Göçte aynı e-postalı lead'ler birleşir (en eski kalır; kaynak + fuar ilgileri birleşir)." · "7
   Kesim tohumu: son 30 günde web formundan gelip cevap almamış talepler "Awaiting reply"ye (kesim listesi maddesi)." · "9 S13 opt-out sebebi (Sentez hükmü): bağlantıdan
@@ -1128,3 +1181,20 @@ Kesim provası direktifi (KES-01..05) aynen; GUV-04 dilimi provadan önce. Hotfi
 - **EXH-23** (Sentez 24 Kas 21:40 C-6, AYNEN) — ÖDEME: İKİ TARİH İKİ ETİKET: "Exhibitor Page › Payment: iki tarih iki etiketle — "Instalment due 18 Nov 2026 · Overdue" (plan satırı) ve
   "Final payment deadline 27 Nov 2026" (fuarın son günü). Hatırlatma vadesi plandan (ARALIK-1 madde 10 ile aynı)." Uygulama: plan satırı yalnız kodlu oturumda görünür (EXH-10
   aynen); proje ekibi ekranı aynı iki etiketi kullanır. [defter:2026-11-24 SENTEZ 24 Kas (21:40): "TUR-1a KABUL · KARARLAR (S1 · S2 · S3 · CC 🔶1–3 · H3) · TUR-1b EK HÜKÜMLER"] · [defter:2026-11-24 DİLİM TUR-1b P2]
+- **EXH-24** (Sentez 28 Kas 10:05 0.9 + 30 Kas 12:40 P8 — hüküm satırı KAT-14'te AYNEN) — KATALOG KAYDININ ÜRÜN GRUPLARI: LİSTE + ÇOKLU SEÇİM + "OTHER": "0.9 Ürün
+  grupları (exhibitor katalog sınıflandırması; Keşif Ek A 33 ad): ELIZA katalog bölümünde (Company › Catalogue / exhibitor katalog kaydı) ürün grubu ya da sektör alt
+  listesi alanı var mı; kaynağı." Uygulama: ürün grupları bir LİSTEdir (Keşif Ek A'nın adları; "Purification" tek — 32 ad); grup silinmez, pasiflenir; listeyi düzenleyen
+  ekran yok. Katalog kaydı gruplarını kimlikle KENDİ yükünde taşır, yanında serbest metin ("other" — eski alan, aynı sınır); zorunluluk = en az bir grup ya da metin.
+  Kural veritabanında (liste dışı kimlik taşıyan sürüm ve taslak reddedilir) ve sunucuda. Listeden önce yazılmış kayıt YENİDEN YAZILMAZ — tek okuyucu: metnin TAMAMI bir
+  grup adına eşitse (harf büyüklüğü ve baş / son boşluk dışında) o grup, değilse metin olduğu gibi "other"; parçalama yok. Üründe katalog dışa aktarımı yoktur.
+  [defter:2026-11-28 SENTEZ 28 Kas 10:05] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA P8b]
+- **EXH-25** (Sentez 28 Kas 10:05 P9 + 30 Kas 12:40 P9, AYNEN) — KATALOG İÇERİĞİ İÇE AKTARMA YOLU (PROVA İÇİN): "P9 KATALOG İÇERİĞİ İÇE AKTARMA YOLU (prova için): Zoho
+  Forms katalog gönderimi dışa aktarımı (CSV + görsel klasörü) → firmanın onaylı katalog kaydı (EXH-08 tanımı; firma eşleme: e-posta, sonra firma adı + ülke;
+  eşleşmeyenler rapor) — kuru koşu + rapor; staging'de SAMPLE CSV ile kanıt. Canlı/gerçek veri bu dilimde yok." · "P9 (katalog içeriği içe aktarma yolu — prova için):
+  aynen (kuru koşu + rapor; gerçek veri yok)." Uygulama: bir BETİK (ekran / uç yok); bir dışa aktarım = bir fuar. Varsayılan KURU KOŞU (salt-okunur işlem) + rapor; yazma
+  yalnız üç koşul birlikteyken (bayrak · işlemi yapan aktif Owner · hedef veritabanının adı). Satır → firma (e-posta: kişi defterinde firmaya bağlı kişinin adresi; yoksa
+  katlanmış firma adı + ülke, tam bir firma) → firmanın o fuardaki ana kontratı; belirsiz olan yazılmaz, benzetme yok; firma bağı olmayan kontrat bulunamaz. Kayıt formun
+  KENDİ kuralından geçer (zorunlu küme gevşetilmez), "on behalf" biçiminde ve "içe aktarıldı" işaretiyle yazılır; fuarı bitmiş kontrata yazılır; var olan sürümün ya da
+  taslağın üstüne yazılmaz (ikinci koşu hiçbir şey yazmaz). Sütunlar ETİKETLE çözülür (adaylar + operatörün eşleme dosyası; ad uydurulmaz). CSV hücresi düz metindir;
+  görsel klasör içinden, türü içerikten; bağlantı indirilmez. Raporda ve ekranda ad / adres yok. Gerçek dosya ve canlı koşu kesim provasında (ADR-023). [defter:2026-11-28
+  SENTEZ 28 Kas 10:05] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA P9]
