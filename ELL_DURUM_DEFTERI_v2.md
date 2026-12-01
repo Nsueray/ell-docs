@@ -18044,6 +18044,80 @@
 >   Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-3 · İŞ 1: TEAMBOX › SENT — ZİNCİR yöneticisi (altında satışçı olan satışçı) altındakilerin gönderdiği e-postanın METNİNİ salt okuma açıyor (önce 409); yanıt Owner'ınkiyle alan alan aynı + `team_read`; karar yeri ve takım sorusu TEK; başka hiçbir şey açılmadı (Suer 1 Ara 21:48 "b") · zincir 118 · 2313 / 2313 · eşitlik EŞİT
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-3 · §0-m] içindeki (I-a) alıntısı — Suer 1 Ara 21:48 "b" (KÜÇÜKLER-2 SORU 1; "HÜKÜM (S3'ün genişlemesi): Teambox › Sent'te zincir
+>   yöneticisi, KENDİ altındakilerin gönderdiği ve kendisine LİSTELENEN satırların e-posta METNİNİ salt okuma açar …") + Orchestrator promptu U3 "İŞ 1".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 22:59 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Karar yeri TEK kalır:** `routes/communications.js` `rowAllowed` — kaydın kendi kuralı önce (değişmez, ek sorgu yok); yalnız o reddederse ve yalnız metin ucunun `{ teamText: true }`
+>      seçeneğiyle takım sorusu, takım kuralının tek yerinden (`utils/team.js` `scopeOf`, öteki takım ekranlarının parametresi `{ managers: true }`) sorulur. Takım kuralına dokunulmaz;
+>      üç dosyadaki takım çağrısı sayısı DEĞİŞMEZ (aynı tek çağrının cevabı genişler).
+>   2. **Kim:** takım cevabı `ids` (altında en az bir kişi olan — zincir yöneticisi) ve satırın GÖNDERENİ (`communications.user_id`) o listede, KENDİSİ DEĞİL → metin açılır, `team_read: true`.
+>      "Kendi altındakilerin gönderdiği" = listedeki kendisi dışındaki kimlikler. Kendi gönderdiği satır kaydın kuralında kalır (bugünkü gibi). Cevap `all` (satış müdürü) → K2 İŞ 4'teki gibi.
+>      Cevap `none` (altında kimse yok — dar satışçı) ve yalnız OKUMA kapsamı all olan oturum → değişmez (takım sorusunun cevabı onlar için `none` / `ids` kuralıyla aynı; ölçülerek).
+>   3. **Hangi satır:** göndereni zincirde altında olan her e-posta satırı = o yöneticinin Teambox › Sent'te listelediği satır (liste de göndereni takımda olan satırları listeliyor —
+>      aynı tek fonksiyon). Gönderen kaydı boş (sistem / servis) satır açılmaz. Hedefi bulunamayan satır kimseye açılmaz (bugünkü gibi).
+>   4. **Açılmayanlar (müdürdeki gibi):** kaydın günlüğü · günlüğe yazma · kayıt ve belgeleri · Mail yazmaları — her biri kendi kuralında; `communications.read` kapısı önde.
+>   5. **Sayfa (`sales-mail.html`):** müdürde olduğu gibi — Teambox › Sent'te, Owner olmayan oturumda ve başkasının gönderdiği satırda günlük metinden SONRA istenir; işaret varsa tek cümle.
+>      Koşul "takım = herkes" yerine "takım görünümünde, Owner değil, satır benim değil" olur (zincir yöneticisini de kapsar); öteki oturumlarda istek sırası aynı.
+>   6. **Hükümle değişen eski beklenti:** `test_k2_i4.js`'in "zincir yöneticisi altındakinin satırını 409 alır" beklentisi (ve aynı şeyi söyleyen satırlar) → 200 + işaret, test satırında
+>      hüküm notuyla ("Suer 1 Ara 21:48 — KÜÇÜKLER-2 SORU 1 = b"). Sabitlenmiş kaynak satırları korunur.
+>   7. **Güvenlik okuması (docs/security/README.md):** görünürlük genişlemesidir, hükümle gelir; bulgu sınıfında bir şey çıkarsa ayrıntısı yalnız LEENA deposunda (GUV-09).
+> - **Ne yapıldı:**
+>   - **Karar yeri (tek):** `routes/communications.js` `rowAllowed(req, r, o)` — kaydın kendi kapsam kuralı önce (değişmedi). Yalnız o reddederse, yalnız metin ucunun `{ teamText: true }`
+>     seçeneğiyle ve Owner değilse, AYNI tek takım sorusu (`TEAM.scopeOf(pool, req, { managers: true })`) sorulur: cevap `all` → açılır (satış müdürü, K2 İŞ 4 — değişmedi) · cevap `ids`
+>     (altında en az bir kişi) → satırın GÖNDERENİ (`communications.user_id`) o listede ve oturumun kendisi DEĞİLSE açılır. Takım kuralına (`utils/team.js`) dokunulmadı; üç dosyadaki
+>     takım çağrısı yine DOKUZ. Hükmü geri almak = `ids` satırını kaldırmak.
+>   - **Yanıt:** Owner'ın aldığı alanların aynısı + `team_read: true`. Kendi satırı kaydın kuralında (işaretsiz); zincirde YUKARI okuma yok; zincirin göndermediği satır 409.
+>   - **Açılmayanlar:** kaydın günlüğü (409) · günlüğe yazma (409) · kayıt ve belgeleri · Mail yazmaları (404) · `communications.read` kapısı önde.
+>   - **Sayfa (`sales-mail.html`):** Teambox › Sent'te Owner OLMAYAN her oturumda, başkasının gönderdiği satırda günlük metinden SONRA istenir; işaretliyse günlük istenmez, yerine
+>     tek cümle ("You read this e-mail as your team's. The log of this … is outside your scope."). Önce yalnız satış müdürünün görünümü böyleydi.
+>   - **Belgeler:** `docs/CLAUDE_SALES.md` (sona "KÜÇÜKLER-3 · İŞ 1" bölümü + K2 İŞ 4 bölümünün "zincir yöneticisi değişmedi" satırına bu hükmü gösteren not) · `CLAUDE.md` (indeks satırı ·
+>     test sayısı · test portu 46202).
+> - **commit:** LEENA `eliza-next` `f6ff1c4` (itildi 1 Ara 23:11:25 +03; staging 23:11:55'te yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k3_i1.js` **17 / 17** (T zincir 6 · N başka hiçbir şey 3 · C hükmün adını anmadığı oturumlar 4 · U tek karar yeri + sayfanın istekleri 3 · B TABAN; port 46201).
+>     Kurulum: zincir baş ← orta ← uç · zincir dışı satışçı · satış müdürü · yalnız OKUMA kapsamı all · Owner; dokuz e-posta satırı dört hedef türünde. Ölçülen: baş, ortanın ve ucun
+>     satırını açıyor (200 + işaret; Owner'ın yanıtıyla alan alan aynı) · orta, ucun satırını açıyor, başın satırı 409 (yukarı okuma yok) · başın kendi satırı işaretsiz · zincirin
+>     göndermediği beş satır (dış satışçı · satış müdürü · firma · teklif · kontrat) 409 · e-posta olmayan / bilinmeyen / bozuk kimlik 404 · ortanın kişisinin günlüğü 409, günlüğe
+>     yazma 409 · Mail yazmaları 404 × 3 · okuma ve reddedilen yazmalardan sonra günlük · kuyruk · denetim · mesaj sayıları AYNI · uç (altında kimse yok) ve dış satışçı: başkasının
+>     satırı 409 (yukarı dahil) · yalnız okuma kapsamı all: 409 · satış müdürü: işaretli 200, kendi satırı işaretsiz · Owner: 9 satırın 9'u işaretsiz · kaynak: takım çağrısı 9 ·
+>     **sayfa çizilerek, attığı istekler sayılarak:** baş, ucun satırında metni BİR kez istiyor, günlüğü HİÇ istemiyor; kendi satırında ve Owner'da ikisini de.
+>     **Suite eski kodda KIRMIZI** (aynı test, sunucu ve sayfa dosyası eski haliyle): 5 beklenti düşüyor (T1 · T2 · T3 · U1 · U2), 12'si geçiyor — değişmeyenler.
+>   - **Hükümle değişen eski test beklentisi: 4** (hepsi `test_k2_i4.js`, satırında hüküm notuyla): C1 (zincir yöneticisi altındakinin satırı 409 → 200 + işaret) · U1 (`rowAllowed`'ın
+>     sabitlenmiş kaynak biçimi) · U3 (sayfanın koşulu) · U4 (zincir yöneticisinin sayfası günlüğü istemiyor).
+>   - **Tam zincir (PG 14, taze kurulum; 23:06:28 → 23:10:57):** **118 suite · 2313 / 2313**, kırmızı yok (önceki 117 · 2296).
+>   - **Staging (yayında `f6ff1c4`; SAMPLE hesaplar; yalnız okuma ve REDDEDİLMESİ gereken yazmalar) — önce / sonra:**
+>
+>     | Ölçüm | Önce (22:57, `a6d6d45`) | Sonra (23:13, `f6ff1c4`) |
+>     |---|---|---|
+>     | SAMPLE Seller Two (altında SAMPLE Seller One) — Teambox › Sent satırı | 39 (kendisinin 0 · altındakinin 39 · kişi 27 · teklif 12) | 39 (aynı) |
+>     | O satırların METNİ — Seller Two | 8 / 8 × 409 (kesim 8) | **39 / 39 × 200, işaretli** |
+>     | Aynı metinler — Owner | — | 39 × 200, işaretsiz |
+>     | İki yanıtın alan alan eşitliği (işaret hariç) | — | **39 / 39** |
+>     | Seller Two — listelemediği satır (ilk 3) | 3 × 409 | 3 × 409 |
+>     | Seller Two — o satırın kişisinin GÜNLÜĞÜ · Seller One'ın yazışmasına yıldız | — | 409 · 404 |
+>     | SAMPLE Seller One (altında kimse yok) — göndermediği 2 satır | — | 2 × 409 |
+>     | SAMPLE Sales Manager — listelenen 2 satır | — | 2 × 200, işaretli |
+>
+>     Koşular sırasında e-posta kuyruğuna · günlüğe · denetime eklenen satır: 0.
+>   - **EŞİTLİK (staging):** İŞ 1 sonrası (23:23 → 23:27) oturum başı tablosuyla (`eq-k3_0`) her satır EŞİT (57 satır) — toplam hak ediş **286.580,52 = 286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07).
+>   - **SÜRE (YON-24; staging · sunucu süresi · ms; 5 koşu ortancası (en küçük); oturum başı → İŞ 1):** 59 okuma ucu (23:16 → 23:23). Bu işin uçları: metin ucunun listesi Teambox › Sent 198 (191) → 378 (269) · eski "All sent" 290 (279) → 186 (178) · kendi Sent 84 (33) → 89 (23) · Teambox 6 (5) → 8 (5) · Team campaigns 5 (4) → 6 (4) — hiçbirinde ortanca VE en küçük birlikte iki katına çıkmadı (listenin kodu bu işte değişmedi). **İşaretlenen uç: 1** — `/api/web-forms/routes` 8 (7) → 91 (55): bu dilimin DOKUNMADIĞI uç; üç kez yeniden ölçüldü (23:31 → 23:32; 5'er örnek): 154 (7) · 10 (8) · 81 (8) — en küçük hiçbirinde iki katında KALMADI → o anki staging gecikmesi; kural TETİKLENMEDİ.
+>   - **Ekran turu (gerçek tarayıcı, staging; 1280 · 1440 × A · B2 + 390 px):** Seller Two — Teambox › Sent listesi · altındakinin bir KİŞİ ve bir TEKLİF e-postası (beklenen: "You read
+>     this e-mail as your team's" · "The log of this person / quote is outside your scope" · "Message" · "Subject") · Seller One — kendi Sent'i: 4 sayfa × 5 = **20 durum · temiz olmayan 0**
+>     (yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0 · beklenen metin eksiği 0).
+>   - **K9 kanıtı (staging, oturum başından beri yazılanlar, tablo → sayı):** oturum başından (22:50) beri: denetim kaydı 4 (SAMPLE hesapların etkinleştirilmesi — `user.activate` × 4) · e-posta kuyruğu 2 (ikisi de "echo" — 22:58:03'teki güvenlik olayının bildirimi: `scope_409.burst`, seller2, 11 ret; KENDİ ölçümüm — SAPMA 2) · güvenlik olayı 1 · öteki her tablo 0. Araç / SAMPLE hesabı olmayan birinin yazdığı satır: 0 · SAMPLE olmayan kayda dokunan adım: 0. Bu işin staging'e yazdığı satır: 0 (okumalar ve reddedilen yazmalar).
+> - **SAPMA:** (1) hükümle değişen eski beklenti 4 (yukarıda). (2) §0-m "önce" ölçümü seller2 hesabına 11 kapsam dışı ret yazdı (sınır < 10) — K9'da sayıldı. (3) Staging kanıtının ilk
+>   koşusunda "altında kimse olmayan satışçının listelemediği satır" denetimi yanlış satırları seçti (Owner listesinin ilk iki satırı Seller One'ın KENDİ satırlarıydı → 200, işaretsiz);
+>   doğru seçimle yeniden ölçüldü: göndermediği 2 satır 409.
+> - **Güvenlik okuması (GUV-09):** bulgu yok. Değişiklik bir GÖRÜNÜRLÜK GENİŞLEMESİDİR ve hükümle geldi: zincir yöneticisi, `reports_to` zincirinde altındakilerin ELIZA'dan gönderdiği
+>   e-postaların METNİNİ okur (listenin kendisi — kim, kime, hangi konu — P6d'den beri açıktı). Açılan yalnız tek okuma ucudur; yanıt Owner'ınkinden fazla alan taşımaz; yazma, günlük,
+>   kayıt ve belge kendi kurallarında; uç erişim günlüğüne eskisi gibi düşer; uygulama günlüğüne yeni satır yok. Zincir yalnız Owner'ın Users sayfasından yazılır (P6a — B33).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de FİRMA ve KONTRAT hedefli zincir satırı (staging'in 39 satırı kişi + teklif; öteki iki tür yerel testte) ·
+>   staging'de üç kademeli zincir (staging'de tek kademe: Seller Two ← Seller One; üç kademe yerel testte) · tıklama akışı (satır seçme tur adresiyle).
+> - **Bilinçle yapılmayanlar:** takım kuralını değiştirmek · zincir yöneticisine kaydın günlüğünü / kaydı / belgeyi açmak · kendi satırını takım okumasıyla açmak · listeye satır başına
+>   kapsam sorgusu eklemek.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
