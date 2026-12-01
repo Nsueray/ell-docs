@@ -17862,6 +17862,61 @@
 > - **Bilinçle yapılmayanlar:** sürümü yükseltmek / düşürmek · öteki ayar dosyasındaki etkisiz "autoUpdates" satırına dokunmak · elle güncellemeyi de kapatan ayarı kullanmak (Suer
 >   "2 günde bir kendimiz güncelleriz" dedi) · izin anahtarlarına dokunmak · kontrol listesini CLAUDE.md'nin her oturumda yüklenen gövdesine yazmak (YON-26: alan dosyası + indeks).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-2 · KAPANIŞ: kapanış zincirleri (PG 14 × 2 + PG 17: 117 suite · 2296 / 2296) · kapanış turu 70 durum temiz · oturum başı = oturum sonu (eşitlik EŞİT) · SAMPLE hesaplar pasif · bekçi testleri son kez geçti, `bekci.py` aynı · kütük: YON-28 eki (bekçi kodu yalnız `bekci_yeni.py`'ye + GO alanları) · SAT-12 eki (S3) · YON-29 (CC kendiliğinden güncellenmez) · kapanış kontrolleri sayıyla · ADR-023: değişiklik yok
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] içindeki Sentez alıntıları (1 Ara 18:50 kabul ölçütleri · S3 · S4 · S6 · C.6 · C.7 · 16:04 madde 3 · 14:20 K9) + Orchestrator
+>   promptu "KAPANIŞ" · U4 · U5 + devam promptu (KÜÇÜKLER-2b). İŞ 1 – İŞ 4 bitti → kapanış yapıldı.
+> - **Ne yapıldı:**
+>   - **Kapanış zincirleri (son kod — LEENA `6030e26`, ağaç temiz):** PG 14.18 birinci koşu 117 suite · 2296 / 2296 · PG 14.18 ikinci koşu 117 · 2296 / 2296 · PG 17.10 117 · 2296 / 2296
+>     (20:46:45 → 20:59:40; PG 17 koşu için açıldı, sonra kapatıldı). Kırmızı: yok. Taban 115 · 2263 → **117 · 2296** (+2 suite · +33 test; kabul ölçütü "2263'ün altına düşmez").
+>   - **Kütük (yazmadan önce son numaralar ölçüldü: SAT-15 · YON-28):** **YON-28 eki** — Sentez 1 Ara 16:04 madde 3'ün son cümlesi ("Bekçi kodu yalnız bekci_yeni.py'ye yazılır; bekci.py'yi
+>     yalnız sınanmış dosya, boştayken, tarihli yedekle değiştirir.") + 18:50 S4 AYNEN + uygulama cümleleri (kendini yenileme; İŞ 1 için GO'nun `model` · `effort` alanları) · **SAT-12
+>     eki** — Sentez 1 Ara 18:50 S3 AYNEN + uygulama cümlesi (S2'nin Users cümlesi de orada anılıyor); 1 Ara 13:28 tarihli SAT-12 eki SİLİNMEDİ, başlığına "Uygulama'nın son cümlesi S3
+>     ile değişti" notu kondu · **YON-29 (YENİ numara)** — "Bekçinin kullandığı CC sürümü kendiliğinden güncellenmez; güncelleme ve izin yenileme Suer Mac başındayken." + Sentez 1 Ara
+>     18:50 S6 ve 17:41 madde 2 AYNEN + uygulama (ölçülen satır). Sonra: son numaralar SAT-15 · **YON-29**; madde başlığı 268; çift başlık 0.
+>   - **ADR-023:** değişiklik yok (bu dilimde kesim maddesi doğmadı: migration yok; İŞ 3 ve İŞ 4 kod + test; bekçi ve CC ayarı ürün değil).
+>   - **SAMPLE araç hesapları:** kapanış turundan sonra uygulama ucundan pasiflendi (21:07; dört hesap; HTTP 200 × 4) ve yeniden listelendi (21:20): 4 / 4 pasif.
+> - **Ölçülenler:**
+>   - **EŞİTLİK (staging, oturum başı = oturum sonu; kapanış tablosu 21:14 → 21:17):** oturum başı tablosuyla her satır EŞİT — toplam hak ediş **286.580,52 = 286.580,52 EUR** (48 kayıt) ·
+>     hak edişi farklı temsilci 0 / 27 · farklı kontrat × rol satırı 0 / 1.475 · **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07) · staging migration kaydı 113. Aradaki
+>     dört ölçüm (devam başı · İŞ 3 · İŞ 4) de EŞİT. **K9 notu:** oturum aralığında araç / SAMPLE hesabı olmayan bir kullanıcının yazdığı satır 0 — toplamı değiştirecek veri girişi olmadı.
+>   - **SÜRE (YON-24; staging · sunucu süresi · ms; 5 koşu ortancası (en küçük); oturum başı → kapanış; 21:07 → 21:14):** 59 okuma ucu. Bu dilimin uçları: Users seçenekleri 14 (12) →
+>     24 (21) · Users listesi 6 (5) → 6 (5) · kullanıcı sayfası 7 (7) → 12 (11) · Teambox › Sent 197 (163) → 274 (246) · eski "All sent" 190 (185) → 271 (223) · Owner'ın kendi
+>     gönderilenleri 20 (19) → 82 (27) · hedefin günlüğü 6 (6) → 14 (8) · Teambox 8 (5) → 10 (8) — hiçbirinde ortanca VE en küçük birlikte iki katına çıkmadı. **İşaretlenen uç: 4** —
+>     Mail durumu 5 (5) → 20 (14) · kendi kampanya listesi 3 (3) → 82 (6) · bir kontratın proformaları 15 (14) → 91 (87) · teklif PDF'i 8 (8) → 21 (18); hiçbirinin kodu bu dilimde
+>     değişmedi. Üç kez yeniden ölçüldü (21:19 → 21:20): Mail durumu 7 (6) · 6 (6) · 6 (6) — kampanya listesi 4 (4) · 8 (3) · 4 (4) — proformalar 24 (18) · 18 (17) · 19 (16) — teklif PDF'i
+>     17 (10) · 14 (9) · 10 (9) → hiçbiri iki katında KALMADI. İŞ 4 ölçümünde işaretlenen BEŞ uç bu koşuda tabana yakın (teklif listesi 31 (19) · takipler 4 (4) · alıcı ayarı 9 (7) ·
+>     kampanya ayarları 9 (8) · web formu istatistiği 12 (11)). İşaretler koşudan koşuya yer değiştiriyor → bu akşamki staging gecikmesi; **ortancası VE en küçüğü iki katına çıkıp öyle
+>     KALAN uç: 0.**
+>   - **Kapanış turu (gerçek tarayıcı, staging — yayında `a6d6d45`; 1280 · 1440 × A · B2 + 390 px; 21:01 → 21:07):** Owner — Users listesi · yetkiyi taşıyan SAMPLE kullanıcının sayfası · bir
+>     SAMPLE satışçının sayfası · bir Owner'ın sayfası · Teambox › Sent listesi · bir teklif e-postası · bir kişi e-postası; satış müdürü — Teambox › Sent listesi · başkasının teklif
+>     e-postası · başkasının kişi e-postası (beklenen cümleler sayfada); zincir yöneticisi — Teambox › Sent + kendi Sent'i; satışçı — kendi Sent'i + Inbox: 14 sayfa × 5 = **70 durum ·
+>     temiz olmayan 0** (yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0 · hata kutusu 0 · beklenen metin eksiği 0).
+>   - **Bekçi (son kez, 21:20):** birim testi 41 / 41 · kendi sınaması "SINAMA TAMAM" · `bekci.py` sha256 oturum başında, devam oturumunun başında ve sonda AYNI (`4d656e99…`) · bekçi
+>     klasöründe yazılan dosyalar yalnız dört ad (ilk oturumda; devam oturumu hiçbirine dokunmadı — sha256'lar 19:43 değerleriyle aynı) · klasörde yedek dosyası 0.
+>   - **K9 kanıtı (staging, oturum başından — 19:14 — beri yazılanlar, tablo → sayı; son ölçüm 21:17):** denetim kaydı 8 (SAMPLE hesapların etkinleştirilmesi 4 + pasiflenmesi 4; araç
+>     hesabıyla) · e-posta kuyruğu 4 (19:22 – 19:23 güvenlik uyarıları; dördü de "echo") · firma · kişi · teklif · teklif belgesi · kontrat · convert kaydı · ödeme · yazışma · kampanya ·
+>     iletişim kaydı · kişi başı yetki · kullanıcı · proforma · katılımcı gönderimi **0**. **Araç / SAMPLE hesabı olmayan birinin bu aralıkta yazdığı satır: 0. SAMPLE olmayan kayda dokunan
+>     adım: 0.** Bu dilim staging'e yeni SAMPLE kayıt bırakmadı.
+>   - **Kapanış kontrolleri (LEENA `docs/CLAUDE_GOTCHAS.md` "Closing checks"; bu kayıt yazılmadan hemen önce, çalışma ağacı dahil ölçüldü):**
+>     1. Public depo farkı (ell-docs `a240573` → bu commit; iki dosya: defter + kütük; eklenen satır 495 + bu kayıt): URL **0** · e-posta adresi **0** (commit mesajlarında yalnız her
+>        commit'in sabit ortak yazar satırı) · Drive bağlantısı / klasör kimliği **0** · sır kalıbı **0** · servis kimliği **0** · tam Zoho kayıt kimliği **0** · kişi adı **0** (staging'deki
+>        gerçek kullanıcı ve temsilci adlarının 420 biçimi arandı) · güvenlik bulgusu ayrıntısı **0** · TABAN-2 tutarı **0**.
+>     2. (I) bölümlerinin defterdeki kopyası ham metinle satır satır: (I-a) 13 / 13 · (I-b) 1 / 1 · (I-c) 1 / 1 · (I-d) 2 / 2 satır — farklı satır **0** (dördü de EQUAL).
+>     3. Kütük: madde başlığı 268 · çift başlık **0** · son numaralar YON-29 · SAT-15.
+>     4. Rapor sha256 + bulut kopyası: raporda (bu kayıttan SONRA yazılıyor).
+>     5. `bekci.py` sha256 başta = sonda: **evet**.
+>     6. SAMPLE hesaplar: **4 / 4 pasif** (ölçüldü).
+> - **commit:** ell-docs — bu kayıt + kütük (tek commit). LEENA'da kapanış commit'i yok (son commit `6030e26`; `origin/main` `2db0131` — dokunulmadı).
+> - **SAPMA:** (1) dilim iki oturumda yürüdü — ilk oturum 19:55'te hesabın model limitiyle durdu, 20:12'de kapatıldı; devam oturumu 20:13'te başladı (ayrıntı İŞ 3 kaydında). (2) Süre
+>   ölçümlerinde iki koşuda toplam dokuz uç işaretlendi; hepsi dokunulmayan uçlar, yeniden ölçümde kalmadı (yukarıda). (3) Rapor kopyasının bulut sonucu bu kayıtta yok (rapor bu kayıttan
+>   sonra yazılıp yükleniyor) — raporun "Teslim" bölümünde.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · bekçinin yeni kodunun gerçek çalışması ve yarınki çift tık (Suer + Orchestrator) · CC ayarının gerçek bir güncellemeyi
+>   engellediği · rapor kopyasının bulut sonucu (raporda) · süre ölçümlerindeki gecikmenin NEDENİ (staging'in o anki yükü; yalnız "kalmadığı" ölçüldü) · tıklama akışları (turlar ilk
+>   çizimi ölçer).
+> - **Bilinçle yapılmayanlar:** ADR-023'e blok eklemek (hüküm: değişiklik yok) · bekçiyi yeniden başlatmak / çift tıklamak · staging'de SAMPLE veri bırakmak · `leena/todo.md` ve
+>   depolarda bu oturumdan önce duran öteki değişikliklere dokunmak · canlıya temas.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

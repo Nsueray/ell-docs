@@ -351,6 +351,28 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
     bekci.py'ye dokunulmadı; bekçi klasöründe yazılanlar yeni kodun AYRI dosyası (bekci_yeni.py) · README.md · birim testi · tek tıklık geçiş dosyası; go/ · status/ · log/
     · DUR'a dokunulmadı, GO / MSG yazılmadı, bekçi durdurulmadı / yeniden başlatılmadı (Sentez 1 Ara 15:30 C.1 – C.3). [defter:2026-12-01 KÜÇÜKLER-1 · §0-k]
     [defter:2026-12-01 KÜÇÜKLER-1 · İŞ 3 – İŞ 6]
+  - **YON-28 eki (Sentez 1 Ara 16:04 madde 3 — son cümlesi; 1 Ara 18:50 S4 · C ile, AYNEN):** "Bekçi kodu yalnız bekci_yeni.py'ye yazılır; bekci.py'yi yalnız sınanmış
+    dosya, boştayken, tarihli yedekle değiştirir." · "S4 Doğrulanamayan dosya diskte: ne (a) ne (b) — 1604 madde 3 uygulanır: CC bekçi değişikliğini YALNIZ bekci_yeni.py'ye
+    yazar; çalışan bekçi BOŞTAYKEN bekci_yeni.py'yi görür → sınar (--sina) → geçerse bekci.py'yi tarihli yedekleyip yenisini yerine koyar → çıkar (launchd yeni kodla);
+    geçmezse bekci.py'ye DOKUNMAZ, tek uyarı. bekci.py hiçbir zaman sınanmamış dosya olmaz → Mac yeniden başlasa da sorun yok. KÜÇÜKLER-2 (yarınki geçişten sonra; o zaman
+    kendini yenilemeyle devreye girer). O zamana kadar (a) ve "CC bekci.py'ye doğrudan yazmaz" kuralı yeter." Uygulama: bekçinin yeni kodu boştayken YALNIZ bekci_yeni.py'ye
+    bakar: dosya varsa ve sha256'sı çalışan koddan ve son reddedilen dosyadan farklıysa onu ayrı süreçte sınar (kendi kendine sınama); geçerse bekci.py'yi tarihli yedekler,
+    sınanan dosyayı yerine koyar ve çıkar (launchd yeni kodla başlatır); geçmezse bekci.py'ye dokunmaz, o dosya için TEK uyarı yazar, eski kodla sürer. Kendi dosyasına
+    (bekci.py) artık bakmaz. Tek tıklık geçiş dosyası aynı fonksiyonu çağırır. KÜÇÜKLER-2'de çalışan bekci.py'ye dokunulmadı (sha256 başta = sonda); kural, Suer'in çift
+    tıklamasıyla devreye girecek yeni kodun içindedir. GO dosyası (İŞ 1 — Sentez 1 Ara 18:50 C.1 · Suer kararı A.1): isteğe bağlı "model" ("claude-" ile başlayan ad) ve
+    "effort" (low · medium · high · xhigh) alanı taşıyabilir; alan yoksa bekçinin sabitleri, geçersiz değer GO reddidir; başlatma komutu, günlük ve durum satırı etkin
+    değerleri yazar. [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] [defter:2026-12-01 KÜÇÜKLER-2 · İŞ 1] [defter:2026-12-01 KÜÇÜKLER-2 · İŞ 2]
+- **YON-29** (Sentez 1 Ara 17:41 madde 2 + 18:50 S6 — Suer 1 Ara 17:40 "güncelleme evet", AYNEN; ID Sentez'den) — BEKÇİNİN CC SÜRÜMÜ KENDİLİĞİNDEN GÜNCELLENMEZ:
+  "Bekçinin kullandığı CC sürümü kendiliğinden güncellenmez; güncelleme ve izin yenileme Suer Mac başındayken." · "S6 (rapor §8-2) "güncelleme evet" GELDİ (Suer 17:40):
+  C.2 küçük GO bu gece — senin kabul turundan sonra; ölçülen satır: ~/.claude/settings.json'a "env": {"DISABLE_AUTOUPDATER": "1"}; ~/.claude.json "autoUpdates": false
+  etkisiz (CC ölçtü). YON-29 o kayıtla." · "2. SORU 2 = EVET (Suer: "güncellemesin; çok önemli değil, biz 2 günde bir kendimiz güncelleriz"). Uygulama: KÜÇÜKLER-1 İŞ 4
+  yalnız ölçtü (HAL A) — oturum bitince, kapanış kabulümden sonra, TEK SATIRLIK ayrı küçük GO: 0.33'te bulunan tek ayar satırı değiştirilir, önce/sonra raporda, başka
+  hiçbir şey değişmez; YON-29 kütüğe o GO'nun defter kaydıyla (metin 1100 madde 1 adayı + ölçülen satır). Yarınki bekçi çift tıkıyla birleştirme — bekçi sınaması ayrı
+  kalsın. Suer'in "2 günde bir elle güncelleme" sözü README'ye tek satır: "CC güncellemesi Suer Mac başındayken; sonra izin kutusu beklenir."" Uygulama (ölçülen satır):
+  Mac'teki CC kullanıcı ayar dosyasına YALNIZ "env": { "DISABLE_AUTOUPDATER": "1" } eklendi (tarihli yedek alındı; öteki anahtarlar ve izin anahtarları önce = sonra,
+  ayrıştırıcıyla doğrulandı); programın tanısındaki satır "Auto-updates: enabled" → "Auto-updates: disabled (set by env: DISABLE_AUTOUPDATER)"; sürüm yükseltilmedi /
+  düşürülmedi. Öteki ayar dosyasındaki "autoUpdates": false satırı yerel kurulumda etkisizdir (KÜÇÜKLER-1 ölçümü). Elle güncelleme Suer Mac başındayken yapılır; sonra
+  macOS izin kutusu beklenir. [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] [defter:2026-12-01 KÜÇÜKLER-2 · İŞ 5 – İŞ 7]
 
 ### AD — adlandırma / marka
 
@@ -463,7 +485,7 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
     bakar; Data · Home · Stats'ta herkesi görmeye devam eder. Yazışma okumak liste görmekten dar kalır." Uygulama: Mail (Teambox) ve Campaigns'te "herkes"i yalnız Owner
     okur; "satış yazma: all" kapsamlı Owner-olmayan kullanıcı orada zincirine bakar, Data · Home · Stats'ta herkesi görmeye devam eder — kod zaten böyle (değişiklik yok).
     [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c]
-  - **SAT-12 eki (Sentez 1 Ara 13:28 madde 1 + 14:20 K7, AYNEN):** "1. H1 (🔶1) DEĞİŞTİ → (b). Suer: "Satış müdürü ekibinin kampanyalarını, maillerini görmüyorsa bence
+  - **SAT-12 eki (Sentez 1 Ara 13:28 madde 1 + 14:20 K7, AYNEN) — [Uygulama'nın son cümlesi ("metin kaydın kendi kapsamında kalır") Sentez 1 Ara 18:50 S3 ile değişti]:** "1. H1 (🔶1) DEĞİŞTİ → (b). Suer: "Satış müdürü ekibinin kampanyalarını, maillerini görmüyorsa bence
     eksiklik olur. Satış müdürü ise ekibinin her şeyini görsün." Sentez okuması: "satış yazma: all" kapsamlı (Owner olmayan) kullanıcı için ekibi = herkes → Mail (Teambox ·
     Teambox › Sent) ve Campaigns (Team campaigns) de HERKESİ okur, salt okuma (Owner'la aynı görünüm; yazma hakları değişmez). Zincirli yönetici (reports_to) zaten
     altındakilerin her şeyini okuyor (KQ-B). Uygulama: KÜÇÜKLER-1 dilimi (bkz. 5); CC'nin P6d karar 11 notu "tek fonksiyon kapsam parametresiyle" → küçük iş; hükümle
@@ -474,6 +496,15 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
     kampanyada düzenleme / başlatma sahibinde, duraklat · sürdür · durdur sahibi + Owner). Kapsam yine tek fonksiyondan, aynı parametreyle; zincirdeki yönetici ve kapsamı
     all olmayan satışçı değişmedi; yalnız OKUMA kapsamı all olan kullanıcı bu görünümü almaz. Teambox › Sent'te satır listelenir, e-postanın metni kaydın kendi kapsamında
     kalır. 30 Kas 22:25 tarihli (a) eki bu hükümle DEĞİŞTİ (silinmedi). [defter:2026-12-01 KÜÇÜKLER-1 · §0-k] [defter:2026-12-01 KÜÇÜKLER-1 · İŞ 1]
+  - **SAT-12 eki (Sentez 1 Ara 18:50 S3, AYNEN):** "S3 Teambox › Sent satırının e-posta METNİ müdüre 409: (b) — "all" oturumu listelenen satırın metnini de SALT OKUMA
+    açar (Owner'la aynı; Suer: "ekibinin her şeyini görsün"). Kapsam kuralı değişikliği: yalnız sales.write=all oturumu için, yalnız takım görünümünde listelenen satırlar;
+    yazma yine 404. KÜÇÜKLER-2; test + GUV okuması." Uygulama: "satış yazma: all" kapsamlı, Owner olmayan oturum (satış müdürü) Teambox › Sent'te listelenen e-postanın
+    METNİNİ de okur — salt okuma, Owner'ın aldığı yanıtın aynısı + metnin takım okumasıyla açıldığını söyleyen tek işaret. Karar yeri tek: kaydın kendi kapsam kuralı önce
+    sorulur; yalnız o reddederse ve yalnız metin ucunda takım sorusu, takım kuralının tek yerinden ve aynı parametreyle sorulur. Başka hiçbir şey açılmadı: kaydın günlüğü,
+    günlüğe yazma, teklif / firma / kişi / kontrat kaydı ve belgeleri, Mail yazmaları kendi kurallarında; günlük okuma yetkisi kapısı önde durur. Zincirdeki yönetici,
+    kapsamı all olmayan satışçı, yalnız OKUMA kapsamı all olan oturum ve Owner değişmedi. 1 Ara 13:28 ekinin "e-postanın metni kaydın kendi kapsamında kalır" cümlesi satış
+    müdürü için bu hükümle DEĞİŞTİ (silinmedi). Aynı blokun S2 hükmü (Users sayfasında "satış yazma" yetkisinin yanına tek cümle) İŞ 3 ile uygulandı — cümle sunucudan,
+    takım kuralının yanından gelir. [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] [defter:2026-12-01 KÜÇÜKLER-2 · İŞ 3] [defter:2026-12-01 KÜÇÜKLER-2 · İŞ 4]
 - **SAT-13** (Sentez 27 Kas Zoho Keşif hükümleri — 28 Kas 10:05 C.1-2 · 3 · 6 + 15:30 TEYİT · E6, AYNEN) — WEB FORMU: SEKTÖR · KOPYA · YÖNLENDİRME · KALINTI SATIRLAR:
   "2 Web formunda Sector isteğe bağlı seçim (sektör listesi); fuara özel formda fuarın sektörü ön dolu/gizli; Ownership sorulmaz (ülke → ofis tablosundan)." · "3 Kopya:
   web formu e-postayla eşler, var olan kişiye yeni talep eklenir (ikinci lead yok). Göçte aynı e-postalı lead'ler birleşir (en eski kalır; kaynak + fuar ilgileri
