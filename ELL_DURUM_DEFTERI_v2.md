@@ -17545,6 +17545,88 @@
 > - **Bilinçle yapılmayanlar:** çalışan `bekci.py`'ye dokunmak · GO / MSG yazmak · bekçiyi durdurmak / yeniden başlatmak · model adını bir listeyle sınırlamak (liste kodda sabit olurdu) ·
 >   "max" gibi başka effort değerlerini kabul etmek (hükmün listesi dört değer).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-2 · İŞ 2: BEKÇİ — kendini yenileme kaynağı `bekci_yeni.py`: bekçi boştayken yalnız o dosyaya bakar → sınar → `bekci.py`'yi tarihli yedekler → sınanan dosyayı yerine koyar → çıkar; sınama geçmezse `bekci.py`'ye dokunmaz, tek uyarı · tek tıklık dosya AYNI fonksiyonu çağırıyor · çalışan bekçiye DOKUNULMADI
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-2 · §0-m] içindeki alıntılar — Sentez 1 Ara 18:50 S4 · C.2 · kabul ölçütleri · Sentez 1 Ara 16:04 madde 3 — + Orchestrator promptu U3
+>   "İŞ 2". Bu işin LEENA'da commit'i YOK; dosyalar Mac'teki bekçi klasöründe. Kütük eki (YON-28) KAPANIŞ kaydında.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 19:30 +0300, saat `date` ile okundu; İŞ 2 kodu bu satırdan SONRA; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **İzlenen TEK dosya `bekci_yeni.py`** (bekçi klasöründe). Bekçi kendi dosyasına (`bekci.py`) artık BAKMAZ; `bekci.py`'ye hiçbir yol yerinde yazmaz — yalnız sınanmış dosya,
+>      geçici kopya üzerinden TEK adımda (yeniden adlandırma) yerine geçer.
+>   2. **"FARKLI"** = `bekci_yeni.py`'nin sha256'sı ≠ çalışan kodun sha256'sı (süreç başlarken ölçülen) VE ≠ son reddedilen sha256. **Son reddedilen sha256 DİSKTE tutulur** (bekçinin
+>      kendi durum klasöründe tek satırlık dosya; bekçi çalışırken yazar — bu oturum yazmaz): "o sha için TEK uyarı" bekçi yeniden başlasa da (Mac yeniden başlasa da) geçerli kalsın ve
+>      tek tıklık dosyanın GERİ ALDIĞI bir dosyayı bekçi kendiliğinden yeniden almasın diye.
+>   3. **Adımlar TEK fonksiyonda** (sına → yedekle → yerine koy): (a) yeni dosyanın KENDİ sınaması ayrı süreçte (`--sina`; çıkış 0 VE son satır "SINAMA TAMAM"); (b) sınamadan sonra
+>      dosyanın sha256'sı yeniden okunur — değiştiyse O TUR yenileme yok (ret değil, uyarı yok; sonraki boş turda yeni dosya olarak yeniden bakılır); (c) sınanan baytlar `bekci.py`'nin
+>      yanına geçici dosyaya kopyalanır ve sha256'sı yeniden doğrulanır; (d) `bekci.py` → `bekci.py.<YYYYAAGG-HHMMSS>.bak` (aynı klasör; kopyanın sha256'sı eskisiyle aynı olmalı);
+>      (e) geçici dosya `bekci.py`'nin ÜSTÜNE taşınır (çalıştırma izni = eski `bekci.py`'nin izni). Herhangi bir adım olmazsa `bekci.py` olduğu gibi kalır.
+>   4. **Çalışan bekçi** fonksiyonu yalnız BOŞTAYKEN çağırır (koşu yok; bekleyen GO'lar aynı geçişte işlenmiş); başarıda günlüğe "yeni-kod-doğrulandı · yerine kondu · çıkıyor" yazar
+>      ve çıkar (launchd yeni kodla başlatır; "bekçi yeni kodla başladı" satırını YENİ süreç yazar — düzenek değişmedi).
+>   5. **Sınama geçmezse:** `bekci.py`'ye dokunulmaz; o sha için TEK uyarı (günlük + durum satırı; durum satırının 03-CC kopyası var olan durum yazıcısından); eski kodla sürer.
+>   6. **`bekci_yeni.py` yerine konduktan sonra SİLİNMEZ** (sha eşit = yapılacak iş yok) — iki yolda da (bekçinin kendisi · tek tıklık dosya) aynı. [KÜÇÜKLER-1'deki tek tıklık dosya
+>      başarıda siliyordu — değişti; hüküm "kopyalar" diyor, "taşır" demiyor.]
+>   7. **Tek tıklık dosya AYNI fonksiyonu çağırır** (`bekci_yeni.py --yerine-koy`: boşta mı → sına → yedekle → yerine koy), sonra yeniden başlatır ve 60 sn "yeni kodla başladı" satırını
+>      bekler; satır gelmezse `--geri-al <yedek>` (yedek aynı tek adımla geri konur; geri alınan dosyanın sha256'sı "reddedilen" olarak yazılır; kod kaydı geri konan kodun sha256'sı olur)
+>      + yeniden başlatma. Yerine koyduktan sonra bir kez daha "boşta mı" bakılır (o arada iş başladıysa geri al, yeniden başlatma yok). Fonksiyon YENİ dosyadan çağrılır (yarın çalışan
+>      `bekci.py` eski koddur, bu fonksiyonu taşımaz; sonraki turlarda da tek yol). `launchctl` yalnız tek tıklık dosyada geçer — Python dosyası onu hiç adlandırmaz.
+>   8. **`--sina` aynı durumları kapsar** (geçici klasörde, sahte `bekci.py` ile): değişmemiş dosyada yenileme yok · bozuk dosyada yenileme yok + tek uyarı · geçerli dosyada yedek +
+>      yerine koyma + çıkış · koşu varken yenileme yok.
+>   9. **Bu oturumda YOK:** gerçek çift tık · `launchctl` · bekçiyi durdurma / yeniden başlatma (yarın Suer + Orchestrator).
+> - **Ne yapıldı (bekçi klasöründe yazılan dört dosya: `bekci_yeni.py` · `test_bekci_yeni.py` · `BEKCIYI_YENILE.command` · `README.md`; başka hiçbir şeye dokunulmadı):**
+>   - **İzlenen dosya:** çalışan bekçi yalnız BOŞTAYKEN `bekci_yeni.py`'ye bakar. Dosya varsa ve sha256'sı çalışan koddan ve son reddedilen dosyadan FARKLIYSA adımların TEK fonksiyonunu
+>     çağırır. Kendi dosyasını (`bekci.py`) izleyen kod kaldırıldı.
+>   - **Adımların tek fonksiyonu (sına → yedekle → yerine koy):** yeni dosyanın KENDİ sınaması ayrı süreçte → sınamadan sonra dosya yeniden okunur (değiştiyse o tur yenileme yok; ret ve
+>     uyarı da yok) → sınanan baytlar `bekci.py`'nin yanındaki geçici dosyaya kopyalanır, sha256'sı doğrulanır, çalıştırma izni eski dosyanınkine getirilir → `bekci.py`
+>     `bekci.py.<YYYYAAGG-HHMMSS>.bak` adıyla aynı klasöre yedeklenir (yedeğin sha256'sı eskisiyle aynı olmalı) → geçici dosya TEK adımda `bekci.py`'nin yerine geçer. Yedek ya da kopya
+>     olmazsa `bekci.py` olduğu gibi kalır ("yerine konamadı" uyarısı). `bekci.py`'ye hiçbir yol yerinde yazmıyor.
+>   - **Başarıda:** günlüğe "yeni-kod-doğrulandı | … · yedek=… · yerine kondu · çıkıyor" + "bekçi-durdu | yeni kod için çıkıyor"; süreç çıkar (launchd yeni kodla başlatır; "bekçi yeni
+>     kodla başladı" satırını yeni süreç yazar). `bekci_yeni.py` silinmez.
+>   - **Sınama geçmezse:** `bekci.py`'ye dokunulmaz; "UYARI — bekci_yeni.py doğrulanamadı (…); bekci.py'ye dokunulmadı, bekçi ESKİ kodla sürüyor" — o dosya için BİR kez (günlük + durum
+>     satırı + 03-CC kopyası). Reddedilen dosyanın sha256'sı bekçinin durum klasöründe tutulur: bekçi yeniden başlasa da aynı dosya için ikinci uyarı yazılmaz, dosya yeniden sınanmaz.
+>   - **`bekci.py` zaten o dosyaysa ama çalışan kod başkaysa** (tek tık yerine koymuş, yeniden başlatma olmamış): dosya yine sınanır; geçerse yedek / kopya gerekmeden bekçi çıkar.
+>   - **Tek tıklık dosya:** adımları artık kendi satırlarında taşımıyor — `bekci_yeni.py --yerine-koy` ile AYNI fonksiyonu çağırıyor (boşta mı → sına → yedekle → yerine koy), sonra
+>     yeniden başlatıyor ve 60 sn "yeni kodla başladı" satırını bekliyor. Gelmezse `--geri-al <yedek>` (yedek aynı tek adımla geri; geri alınan dosyanın sha256'sı "reddedilen" olur — bekçi
+>     onu kendiliğinden yeniden almaz; çift tıklayan kişi yeniden deneyebilir) + yeniden başlatma. Yerine koyduktan sonra bir iş başladığı görülürse geri alır (ret kaydı YAZMADAN),
+>     yeniden başlatmaz. Elle kipler yalnız bekçi klasöründeki dosyadan çalışır (başka yerdeki bir kopya gerçek `bekci.py`'ye dokunamaz). Ekrana yazdığı tek cümleler: "Bekçi yeni kodla
+>     çalışıyor." · "Şu an bir iş koşuyor; bitince yeniden deneyin." · "Yeni bekçi dosyası sınamadan geçmedi; hiçbir şey değiştirilmedi." · "Yeni kod 60 saniyede başlamadı; eski bekçi geri
+>     kondu ve yeniden başlatıldı." · "Yeni bekçi dosyası yok; bekçi zaten güncel, hiçbir şey yapılmadı." · "Bekçi zaten bu kodla çalışıyor; hiçbir şey yapılmadı." · "Yeni dosya yerine
+>     konamadı; hiçbir şey değiştirilmedi." `launchctl` yalnız bu dosyada geçiyor — Python dosyası onu hiç adlandırmıyor (testle).
+>   - **README:** kural tek paragraf ("Kendini yenileme (kaynak = `bekci_yeni.py`)") + başta iki satır: "Bekçi kodu yalnız `bekci_yeni.py`'ye yazılır; `bekci.py`'yi yalnız sınanmış dosya,
+>     boştayken, tarihli yedekle değiştirir" · "CC güncellemesi Suer Mac başındayken; sonra izin kutusu beklenir." + GO'nun iki isteğe bağlı alanı · yeni dosya adları · yeni uyarı satırları.
+> - **commit:** yalnız bu defter kaydı (ell-docs). LEENA'da değişiklik yok.
+> - **Ölçülenler:**
+>   - **`bekci.py` işin başında ve sonunda:** sha256 `4d656e990cb927fac6916a0ec5dd8b122e5ac32caf34df746ad5063d6a156445` — AYNI (28.892 bayt). Bekçi klasöründe yazılan dosyalar YALNIZ dört
+>     ad; `go/` · `status/` · `log/` · `sample/` · `msg/` · DUR altına bu oturum hiçbir şey yazmadı; klasörde yedek / geçici dosya yok (ad listesi önce = sonra).
+>   - **Yeni dosyalar (sha256 ilk 16):** `bekci_yeni.py` `c239c7e8f0ce823a` (61.589 bayt · 1.216 satır; önceki `240497bab8033724` · 41.150 bayt) · `test_bekci_yeni.py`
+>     `9b34d2bcb8a67947` · `BEKCIYI_YENILE.command` `8110b85355918fae` · `README.md` `b4344b8bb7337658`. Önceki `bekci_yeni.py`'ye göre fark: 31 satır çıktı · 343 satır eklendi (tamamı
+>     raporun ekinde).
+>   - **Birim testi (geçici klasörde; `bekci.py` yerine SAHTE dosya): 41 / 41** — erken çıkış 7 (değişmedi) · GO alanları 6 (İŞ 1) · **kendini yenileme 12**: yeni dosya yokken hiçbir şey ·
+>     **değişmemiş dosyada yenileme yok** (sınama bile koşmuyor) · kendi dosyasına bakmıyor · **koşu varken yenileme yok** (sınama bile koşmuyor) · **geçerli dosyada yedek + yerine koyma +
+>     çıkış** (yedek adı kalıba uyuyor ve eski dosyayla aynı · çalıştırma izni korunuyor · yerinde yazılmadığı dosya düğümünden ölçülüyor · `bekci_yeni.py` duruyor) · **bozuk dosyada
+>     yenileme yok + tek uyarı** (gerçek sınama süreciyle; yeniden başlamış gibi denenince de uyarı yok; BAŞKA bir bozuk dosyada yeni uyarı) · kendi sınaması geçmeyen sağlam Python'da yok ·
+>     doğrulanan gerçek dosya yerine konuyor (gerçek sınama süreciyle) · sınama sırasında değişen dosyada o tur yok (sonraki turda konuyor) · yedek alınamazsa `bekci.py` olduğu gibi ·
+>     `bekci.py` zaten o dosyaysa yedeksiz çıkış · "yeni kodla başladı" satırı bir kez — **tek tık kipleri 7** (aynı fonksiyon · başarı + geri alma + ret kaydı · boşta değilken hiçbir şey ·
+>     yok / aynı / bozuk · geri alma yalnız tarihli yedeği tanır · iş başlamışsa ret kaydı bırakmaz · başka klasördeki kopya çalıştıramaz) — değişmeyenler 6 · kendi sınaması gerçek
+>     klasörlere dosya bırakmıyor 1 · gerçek dosyalar 2 (`bekci.py` aynı baytlar, yedek yok; Python dosyası yeniden başlatma komutu adlandırmıyor).
+>   - **`--sina`: "SINAMA TAMAM", 66 denetim** — aynı durumları kapsıyor (geçici klasörde, sahte `bekci.py` ile): koşu varken yenileme yok · yeni dosya yok / değişmemiş dosya · bozuk
+>     dosyada yenileme yok + tek uyarı (yeniden başlasa da) · sınama sırasında değişen dosya · geçerli dosyada yedek + yerine koyma + çıkış (izin · tek adım) · geri alma.
+>   - **Bozma denemesi (dosyanın geçici kopyasında 12 ayrı bozma; her biri birim testinde VE `--sina`da arandı): 12 / 12 yakalandı** — koşu varken yenileme · sınamadan sonra yeniden
+>     okumama · yedek almama · bozuk dosyayı yine de koyma · ret kaydını diske yazmama · kendi dosyasını yeniden izleme · her effort / her model kabul · komutta sabitler · çalıştırma izninin
+>     kaybı · `bekci.py`'ye yerinde yazma · bekleyen GO varken "boşta".
+>   - **Tek tıklık dosyanın KURU sınaması (geçici "ev" klasöründeki kopyada; yeniden başlatma komutu sahte): 38 / 38** — koşu varken ve bekleyen GO varken hiçbir şey yapmıyor · bozuk ve
+>     sınaması geçmeyen dosyada hiçbir şey değiştirmiyor · **başarıda geçici kopyadaki YENİ `bekci.py` geçici ev klasörüyle GERÇEKTEN başlatıldı**: "bekçi yeni kodla başladı" yazdı, iç
+>     hata yok; tarihli yedek eski dosyayla aynı, `bekci_yeni.py` duruyor, yeniden başlatma bir kez · ikinci çift tık: "Bekçi zaten bu kodla çalışıyor" · **o çalışan geçici bekçi boştayken
+>     `bekci_yeni.py`'ye yeni bir sürüm yazıldı → KENDİSİ sınadı, yedekledi, yerine koydu ve çıktı** (ikinci yedek = bir önceki kod) · yeniden başlatılan geçici bekçi boştayken
+>     `bekci_yeni.py` BOZUK yazıldı → `bekci.py`'ye dokunmadı, TEK uyarı, çalışmaya devam etti · yeni kod başlamazsa (ve yeniden başlatma eski kodu çalıştırırsa) eski dosya geri, ret
+>     kaydı = geri alınan kod · yerine koyma ile yeniden başlatma arasında iş başlarsa eski dosya geri, yeniden başlatma yok, ret kaydı yok · klasörü tutmayan kopyadan hiçbir şeye
+>     dokunmuyor · sınamadan sonra gerçek `bekci.py` AYNI, gerçek klasörün ad listesi aynı, geçici klasör ve süreç kalmadı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** yeni kodun GERÇEK bekçi olarak çalışması (launchd altında başlama; çıkan süreci launchd'nin yeniden başlatması — kayıt `KeepAlive` taşıyor, çağrılmadı) ·
+>   tek tıklık dosyanın gerçek çift tıklaması (Terminal penceresi · gerçek yeniden başlatma komutu) · gerçek 03-CC'ye uyarı satırının düşmesi · yarınki ilk geçiş (çalışan dosya ESKİ kod:
+>   kendini yenileme ancak o geçişten SONRA devreye girer) · sınamadan geçen ama launchd altında başlayamayan bir dosyada kendiliğinden yenilemenin sonucu (tek tık 60 sn bekleyip geri
+>   alıyor; bekçinin kendi yenilemesinde geri alan yok — sınama o yüzden döngünün gerçek bir geçişini de koşturuyor).
+> - **Bilinçle yapılmayanlar:** çalışan `bekci.py`'ye dokunmak · bekçiyi durdurmak / yeniden başlatmak · `launchctl` çağırmak · tek tıklık dosyayı çalıştırmak (yalnız geçici kopyada kuru
+>   sınama) · GO / MSG yazmak · `bekci_yeni.py`'yi yerine koyduktan sonra silmek · KÜÇÜKLER-1'in üreteç betiğini güncellemek (yeni kod doğrudan `bekci_yeni.py`'de düzenlendi; "değişmeyen"
+>   fonksiyonlar birim testinde çalışan dosyayla satır satır karşılaştırılıyor).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
