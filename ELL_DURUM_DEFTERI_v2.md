@@ -16557,6 +16557,72 @@
 >   "Single Sofa C" kaydından hangisinin Zoho tekliflerinde kullanıldığı (teklif satırları çekilmedi).
 > - **Bilinçle yapılmayanlar:** hiçbir kod / şema değişikliği · staging'e yazma · ortam değişkeni · kütüğe yazma (KAPANIŞ'ta) · kapsam dışı dört madde için ölçüm ya da hazırlık.
 >
+> ## ✅ 2026-12-01 — DİLİM KATALOG+QUOTE · 3. AŞAMA P8a: KATALOG FARKI — beş Zoho kaydı = dört ürün, tohum EKİYLE eklendi (migration 110): Single Sofa C (100) · Participation with Equipped Stand (PES-450) (m² · 450) · iki Reels paketi FİYATSIZ · var olan hiçbir ürün / fiyat değişmedi · teklifin ürün listesinde görünen yeni kayıt 4
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — 0.8 · P8] + [defter:2026-11-30 2. AŞAMA §0-b — SENTEZ 30 Kas 12:40 — P8] + [defter:2026-12-01 3. AŞAMA §0-c — SENTEZ 30 Kas 22:25
+>   C.1 · C.4] + kütük KAT-01 + Orchestrator U3 "P8a".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 10:59 +03, saat `date` ile okundu; P8a kodu bu satırdan SONRA; dar ve geri alınabilir):**
+>   1. **Tohum EKİ ayrı migration** (`110`; `056` DEĞİŞMEZ — o üretilmiş dosya). 056'nın kalıbı aynen: aktif Owner'ı olan her kiracıya · yalnız koşucuyla · yalnız eksik eklenir.
+>   2. **İki "Single Sofa C" kaydı = TEK ürün.** Ölçüm (0.25): iki kayıt çekilen her alanda aynı, Zone da aynı (International) → ayıran hiçbir şey yok. Ürün ilk kaydın kimliğini
+>      taşır; ikinci kaydın kimliği migration'ın açıklamasında ve raporda durur, yüklenmez. Geri alınabilirlik: ürün SİLİNEMEZ (yalnız pasiflenir) → az yazan okuma seçildi; iki ayrı
+>      ürün istenirse ikincisi tek satırla eklenir. (Kayda: LIFFY'nin eski üreticisi aynı ad + aynı Zone'u ayrı ürün sayıyordu; orada o ürünleri kod / fiyat ayırıyordu.)
+>   3. **Kodlar kataloğun kendi kalıbıyla üretilir** (Zoho'da beşinin de kodu boş): kategori öneki + sıradaki numara, önek içinde Zoho kayıt kimliği sırasıyla — Single Sofa C `EQP-156` ·
+>      Reels Video & Photography Package `ADV-002` · Forfait Vidéo Reels & Photographie `ADV-003` · Participation with Equipped Stand (PES-450) `SPC-007`.
+>   4. **Alanlar:** kategori Zoho'daki (Extra Equipment · Advertisement · Space Sales — üçü de kategori tablosunda var; bir kiracıda yoksa migration o kategori satırını da ekler, çünkü
+>      ürün kategoriye yabancı anahtarla bağlı) · birim Pieces → unit, M2 → m2 · vergi 0 (Zoho'da beşinin Tax alanı boş — bugün ölçüldü) · RF değil · aktif (beşi de Zoho'da aktif;
+>      bu ekte pasif ürün yok).
+>   5. **Fiyat:** Single Sofa C varsayılan liste fiyatı EUR 100 · PES-450 varsayılan liste fiyatı EUR 450 (ikisi de Zone International → ofis fiyatı değil). Öbür iki ürün **FİYATSIZ**
+>      girer (KAT-01: yüklenir, teklife giremez — 400 `NO_PRICE`). Fiyat yalnız bu ekin eklediği ürüne ve o ürünün HİÇ fiyatı yoksa yazılır; var olan hiçbir fiyat satırına dokunulmaz.
+>      Kiracıda EUR para birimi yoksa fiyat atlanır (056'daki gibi).
+>   6. **Çakışma = atla ve SÖYLE:** aynı Zoho kimliği, aynı kod ya da aynı ad kiracıda zaten varsa o ürün EKLENMEZ ve migration bunu bildirim satırında sayar (sessiz atlama yok).
+>      İkinci koşu hiçbir şey eklemez (Zoho kimliği zaten var).
+>   7. **Dışarıda kalanlar:** "Expense" kategorisi (17) ve eksi / sözde kalemler (6) bu ekte YOK (hiç yazılmadılar) · pazar kopyası 1 kayıt LEENA'da zaten ofis fiyatı — dokunulmaz.
+>   8. **"Teklifin ürün listesinde 5 yeni kayıt" ölçütü:** listede GÖRÜNEN sayı ölçülecek. Beklenen: 4 ürün — ikisi fiyatlı ve seçilebilir, ikisi "fiyat yok" işaretli (bugünkü kural:
+>      fiyatsız ürün listede durur, satıra eklenemez); beşinci Zoho kaydı ikinci "Single Sofa C"dir (2. madde). Kural gevşetilmez.
+>   9. **Eski test beklentisi:** kataloğun tohum sayılarını sabitleyen bir satır (227 ürün · 204 fiyat · 24 fiyatsız · 225 aktif) bu hükümle değişir → 231 · 206 · 26 · 229;
+>      test satırında hüküm notuyla (Sentez 30 Kas 12:40 P8).
+> - **Ne yapıldı:**
+>   - **Tohum eki (migration `110_kq_catalog_seed_supplement.sql`, yalnız VERİ):** dört ürün — `EQP-156` Single Sofa C (Extra Equipment · adet · varsayılan liste fiyatı EUR 100) ·
+>     `ADV-002` Reels Video & Photography Package ve `ADV-003` Forfait Vidéo Reels & Photographie (Advertisement · adet · **fiyatsız**) · `SPC-007` Participation with Equipped Stand
+>     (PES-450) (Space Sales · m² · varsayılan EUR 450). Her ürün Zoho kayıt kimliğini taşır. "Single Sofa C"nin ikinci Zoho kaydı aynı üründür; kimliği dosyanın açıklamasında durur,
+>     yüklenmez. 056'ya DOKUNULMADI (dosyanın özeti testte sabit).
+>   - **Kural dosyanın içinde:** yalnız eksik eklenir · Zoho kimliği, kodu ya da adı kiracıda zaten olan ürün atlanır ve bildirim satırında SAYILIR · fiyat yalnız bu dosyanın ürününe ve
+>     o ürünün hiç fiyat satırı yoksa yazılır · fiyat uydurulmaz · para birimi kiracıda yoksa fiyat atlanır ve sayılır · yalnız koşucuyla.
+>   - **Ekran kodu değişmedi:** yeni ürünler Admin › Catalog'da ve teklifin ürün listesinde var olan kuralla görünür (fiyatsız ürün "no price" işaretiyle listede, satıra eklenemez).
+> - **Commit:** LEENA `eliza-next` `5801a77` (migration 110 · `tests/test_kq_p8a.js` · eski bir beklenti satırı · `docs/CLAUDE_SALES.md` bölümü · CLAUDE.md indeks + test satırı).
+> - **Ölçülenler:**
+>   - **Test (PG 14, taze kurulum):** zincir **109 suite · 2140 / 2140**. Yeni suite `test_kq_p8a.js` 13 test (port 46192): M1–M4 kurulu veritabanında dört ürün · fiyatlar · tek
+>     "Single Sofa C" · dışarıda kalanlar · 056 bayt bayt aynı — M5–M8 dosya geri alınan TEK işlemde dört durumda yeniden koşuldu: ikinci koşu (+0 · +0 · "zaten var 4") · elle
+>     değiştirilmiş fiyat (123 kaldı) · dört ürünü olmayan katalog (+4 ürün · +2 fiyat) · kodu / adı başkasının olan ürün (atlandı ve sayıldı; öteki ürüne fiyat yazılmadı) — M9 yalnız
+>     koşucu · yalnız satır yazar — Q1–Q3 teklifin ürün listesi · fiyatsız ürün 400 `NO_PRICE` · fiyatlılar katalog fiyatıyla satıra girer · Admin › Catalog — B1 TABAN.
+>   - **Staging — sıra (1 Ara, +03):** itiş 11:07:38 → yayın `5801a77` canlı 11:08:08 → 100 sn bekleme → migration kuru koşu 11:10:05 ("products +4 (had 227) · prices +2 (had 204) ·
+>     already there 0", geri alındı) → uygulama 11:10:17–11:10:21 → ikinci uygulama "Nothing to apply". Kayıt 111 → **112** (`110_kq_catalog_seed_supplement`).
+>   - **Staging — sayılar:** ürün **227 → 231** (aktif 225 → 229) · fiyat **204 → 206** · fiyatsız 24 → 26.
+>   - **Staging — uygulama ucundan kanıt (Owner araç hesabı; yeni bir SAMPLE taslak teklif, SAMPLE firma):** teklifin ürün listesi 229 aktif ürün · fiyatlı 192. Dört yeni ürün listede:
+>     Single Sofa C 100.00 EUR (default) · PES-450 450.00 EUR (default) — seçilebilir; iki Reels paketi `no_price` / `NO_PRICE` — listede, seçilemez. Fiyatsız iki ürünü satıra ekleme
+>     denemesi **400 `NO_PRICE`** (iki kez; hiçbir şey yazılmadı). Fiyatlı ikisi satıra girdi: 2 × 100 ve 12 m² × 450. "Single Sofa C" listede BİR satır.
+>   - **"Teklifin ürün listesinde 5 yeni kayıt görünür" ölçütü (Sentez 30 Kas 22:25 C.4):** listede GÖRÜNEN yeni kayıt **4**. Kayıt kayıt: `…151910013` Single Sofa C → görünür, seçilebilir ·
+>     `…151910015` Single Sofa C (ikinci kayıt) → ayrı satır YOK: ilkinden hiçbir alanla ayrışmıyor, aynı ürün (karar 2) · `…152161001` Reels Video & Photography Package → görünür,
+>     "fiyat yok" işaretli · `…152161003` Forfait Vidéo Reels & Photographie → görünür, "fiyat yok" işaretli · `…153615011` PES-450 → görünür, seçilebilir. Kural gevşetilmedi.
+>   - **Ekran turu (staging, gerçek tarayıcı, Owner araç hesabı; 1280 · 1440 × A · B2 + 390 px):** Admin › Catalog (arama "Single Sofa C" · Advertisement · Space Sales süzgeçleri) ·
+>     ürün sayfası (PES-450) · SAMPLE teklif sayfası — **25 durum · temiz olmayan 0** (yatay taşma 0 · konsol hatası 0 · 36 px altı düğme 0; beklenen metinler sayfada).
+>   - **EŞİTLİK (staging, P8a sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · farklı ekstre 0 / 48 ·
+>     **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Tek fark kayıt sayısı (111 → 112 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-c tabanı → P8a; her yarı bir ısınma çağrısıyla başladı):** 56 uç · ortancası VE en küçüğü iki katına
+>     çıkan uç **0**. Verisi değişen uçlar: teklifin ürün listesi 985 (910) → 877 (871) (P8c'nin işi; ürün sayısı 225 → 229) · katalog listesi 19 (15) → 22 (14) · katalog seçenekleri
+>     14 (4) → 4 (4).
+> - **SAPMA:** (1) Hükümle değişen eski test beklentisi **1 satır** — `test_b1_catalog_customers` C1 (kataloğun tohum sayıları 227 · 225 · 204 · 24 → 231 · 229 · 206 · 26), test satırında
+>   hüküm notuyla (Sentez 30 Kas 12:40 P8). (2) Yeni suite ilk koşusunda 1 kırmızı — testin kendi hatası (teklif yanıtındaki satır listesini yanlış adla okudum); düzeltildi, zincirden ve
+>   itmeden ÖNCE. (3) Zincir dışındaki eski bir tur betiği (`tests/b1_tour.js`) Admin › Catalog sayaçlarını eski sayılarla (227 · 24) bekliyor — zincirde değil, dokunulmadı; kayda.
+> - **Dış hesap okuması:** Zoho 0 (vergi alanı okuması §0-c kaydında) · Render: yayın durumu okuması · e-posta sağlayıcısı 0 · canlı 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · birden çok kiracılı ya da EUR'su olmayan bir veritabanında 110 (staging ve test veritabanı tek kiracılı; "para birimi yok"
+>   dalı yalnız sayaç olarak duruyor, koşmadı) · dört ürünün Zoho'da 28 Kas'tan sonra değişip değişmediği (yalnız vergi alanı bugün okundu) · yeni ürünlerle Send / Sign / kontrat
+>   (bu parçada teklif taslakta bırakıldı).
+> - **Bilinçle yapılmayanlar:** 056'yı ya da üreticisini değiştirmek · ikinci "Single Sofa C" kaydını ayrı ürün olarak yüklemek · fiyatsız iki ürüne fiyat yazmak · var olan ürünlerin
+>   adını / fiyatını / aktifliğini Zoho'yla yeniden eşitlemek (1. aşama ölçümü: fark 0) · "Expense" ve sözde kalemleri yüklemek · Price Books · katalog ekranına yeni alan.
+> - **Staging'de BIRAKILAN (SAMPLE; uygulama ucundan):** bir SAMPLE taslak teklif (SAMPLE firma 11; iki satır: Single Sofa C × 2 · PES-450 × 12 m²; konu "SAMPLE KQ stage 3 — catalogue
+>   supplement"). Katalogdaki dört ürün ürünün başlangıç verisidir (migration), SAMPLE değil.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
