@@ -16623,6 +16623,98 @@
 > - **Staging'de BIRAKILAN (SAMPLE; uygulama ucundan):** bir SAMPLE taslak teklif (SAMPLE firma 11; iki satır: Single Sofa C × 2 · PES-450 × 12 m²; konu "SAMPLE KQ stage 3 — catalogue
 >   supplement"). Katalogdaki dört ürün ürünün başlangıç verisidir (migration), SAMPLE değil.
 >
+> ## ✅ 2026-12-01 — DİLİM KATALOG+QUOTE · 3. AŞAMA P8b: ÜRÜN GRUPLARI — katalog kaydında tek serbest metin yerine LİSTE (32 ad) + çoklu seçim + "other" serbest metin · kural veritabanında ve sunucuda · listeden önce yazılmış kayıt yeniden yazılmadan tek kuralla okunur (migration 111)
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — 0.9 · P8] + [defter:2026-11-30 2. AŞAMA §0-b — SENTEZ 30 Kas 12:40 — P8] + [defter:2026-12-01 3. AŞAMA §0-c — SENTEZ 30 Kas 22:25
+>   C.1 · C.4; ölçüm 0.26] + Orchestrator U3 "P8b".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 11:28 +03, saat `date` ile okundu; P8b kodu bu satırdan SONRA; dar ve geri alınabilir):**
+>   1. **Liste = tablo `product_groups`** (kiracı × ad; migration 111). Tohum: Keşif Ek A'daki adlar AYNEN — listede 33 satır, "Purification" iki kez → **32 ad**. 056 / 110 kalıbı: aktif
+>      Owner'ı olan her kiracıya, yalnız eksik. Grup SİLİNMEZ (kayıtlar kimliğiyle anar), pasiflenir. Grup listesini DÜZENLEME ekranı yapılmaz (istenmedi; liste tohumla gelir).
+>   2. **Katalog kaydı ↔ grup bağı kaydın KENDİ yükünde durur:** yeni anahtar `product_group_ids` (grup kimliklerinin listesi). Ayrı bağ tablosu AÇILMAZ — ölçüm (0.26): katalog
+>      kaydı sürümlüdür ve DEĞİŞMEZ, bir sürüm tek parça bir fotoğraftır (taslak · kopya · "on behalf" hepsi yükü taşır); ikinci bir tablo aynı bilginin ikinci yeri olurdu.
+>      Geri alınabilirlik: bağ tablosu istenirse yüklerden tek sorguyla üretilir.
+>   3. **"other" serbest metin = bugünkü `product_groups` anahtarı, yerinde kalır** (sınır aynı: 1.000 karakter). Anahtarın adı değişmez → var olan kayıtların metni OLDUĞU GİBİ
+>      "other"dır; hiçbir satır yeniden yazılmaz.
+>   4. **Zorunluluk (bugünkü "zorunlu"nun karşılığı):** en az bir grup YA DA "other" dolu. İkisi de boşsa hata bugünkü alanın adıyla döner (`product_groups: required`).
+>   5. **Kural VERİTABANINDA ve SUNUCUDA:** veritabanı — katalog sürümü eklenirken ve katalog taslağı yazılırken tetikleyici: `product_group_ids` bir liste olmalı, her öğesi o
+>      kiracının bir grup kimliği olmalı; değilse satır reddedilir. Sunucu — taslak kaydında da gönderimde de listede olmayan kimlik 400 (`product_group_ids: invalid`); kimlikler tam
+>      sayıya indirgenir, yinelenen atılır, sıralanır. Pasif bir grup yeni seçime sunulmaz; kayıtta zaten duran pasif grup adıyla gösterilir.
+>   6. **Var olan veri — YENİDEN YAZMADAN, tek okuyucuyla:** `product_group_ids` anahtarı OLMAYAN (eski) bir yük okunurken metnin TAMAMI bir grup adına eşitse (büyük / küçük harf ve
+>      baştaki / sondaki boşluk dışında) o grup sayılır ve "other" boş okunur; değilse metin olduğu gibi "other"dır. Parçalama / benzetme YOK. Neden migration'da veri taşıması yok:
+>      sürüm tablosu tetikleyiciyle yalnız-eklenir (değişmezlik kuralını bir migration için delmedim); kural okuyucuda durduğu için "ikinci koşu" diye bir şey de yok. Staging'de
+>      etkilenen: 1 sürüm (eşleşen 0) · taslak 0; canlıda bu tablolar kesimde boş kurulacak. Kopya (önceki onaylı kayıt · devir) taslağa YENİ biçimle yazılır (aynı kural).
+>   7. **Dokunan yerler (0.26 listesi):** Exhibitor Page formu — grup kutuları (çoklu seçim) + "Other" metin alanı; özet satırı grup adları + other · proje ekibi sayfası — gösterim
+>      ve "Enter on behalf" formu (kutular + other) · firma sayfası Catalogue sekmesi — tek "Product groups" satırı: grup adları + other. Grup listesi yeni bir UÇ açmadan gelir
+>      (anahtarlı sayfanın zaten istediği modelde · ekibin kontrat yanıtında). Ön dolum sayacında alan TEK alan olarak kalır ("N of M" değişmez).
+>   8. **Katalog dışa aktarımı:** üründe YOK (0.26) → eklenecek sütun yok; dışa aktarım YAPILMAZ (istenmedi). Kanıt üç ekrandan ve kaydın okunmasından verilir.
+>   9. **Kod önce, migration sonra:** 111'den önce grup listesi boş okunur, form bugünkü gibi yalnız metin alanını çizer; hiçbir uç hata vermez.
+>   10. **Staging kanıtı:** Suer'in SAMPLE kaydına (7899) DOKUNULMAZ. Kanıt, başka bir SAMPLE kontratta proje ekibinin "Enter on behalf" yoluyla (uygulama ucu): iki grup + other;
+>       kayıt okununca aynısı döner; firma sayfasında görünür.
+>   11. Dışa açık yüzey (anahtarlı sayfa): yeni yol yok; kimlikler sunucuda sayıya indirgenip listeye karşı denetlenir; adlar sayfada kaçışlanarak yazılır; günlükte değer yok.
+> - **Ne yapıldı:**
+>   - **Liste (migration `111_kq_product_groups.sql`):** tablo `product_groups` (kiracı × ad; ad harf büyüklüğü ve baş / son boşluk ayrımı olmadan tekil); tohum Keşif Ek A'nın 32 adı
+>     (her kiracıya); grup silinemez (tetikleyici), pasiflenir. Düzenleme ekranı yok.
+>   - **Kayıt:** katalog kaydının yükünde yeni anahtar `product_group_ids` (grup kimlikleri: tam sayı · tekil · artan). Serbest metin eski anahtarında (`product_groups`) kaldı — artık
+>     "other"; sınırı aynı (1.000). Zorunluluk: en az bir grup YA DA metin (hata alanın eski adıyla döner). Bugün yazılan her sürüm kimlik listesini (boş da olsa) taşır.
+>   - **Kural iki yerde:** veritabanı — katalog SÜRÜMÜ eklenirken ve katalog TASLAĞI yazılırken tetikleyici: kimlik listesi bir liste olmalı ve her öğesi satırın KENDİ kiracısının
+>     grup kimliği olmalı (bilinmeyen sayı · sözcük · kesir · eksi sayı · metin olarak yazılmış sayı · başka kiracının grubu reddedilir). Sunucu — taslak kaydında ve gönderimde aynı
+>     denetim: 400, alan adıyla.
+>   - **Listeden önce yazılmış kayıt — TEK okuyucu, yeniden yazma yok:** kimlik anahtarı olmayan kayıt okunurken metnin TAMAMI bir grup adına eşitse (harf büyüklüğü ve baş / son
+>     boşluk dışında) o grup okunur ve "other" boş; değilse metin olduğu gibi "other". Parçalama yok. Migration hiçbir katalog satırını değiştirmez. Kopya (önceki onaylı kayıt ·
+>     devir) taslağa bugünkü biçimle yazılır.
+>   - **Ekranlar:** Exhibitor Page katalog formu — grup kutuları (çoklu; her kutunun kendi etiketi; 390 px'te iki sütun, geniş formda dört) + "Other product groups" metin alanı +
+>     açıklama satırı (EN · FR · TR); özet satırı grup adları + metin. Proje ekibi sayfası — sürümün ürün grupları sunucunun okuyucusundan; "Enter on behalf" formunda kutular +
+>     "Other product groups". Firma sayfası Catalogue sekmesi — tek "Product groups" satırı: grup adları + metin (sayfa dosyası değişmedi; sunucu satırı hazır veriyor).
+>     Yeni ortak bileşen: tek etiket altında çok kutu (`C.checks`). Liste yeni bir uç açmadan gelir (anahtarlı sayfanın modeli · ekibin kontrat yanıtı).
+> - **Commit:** LEENA `eliza-next` `e0c06fc` (migration 111 · `utils/exhState.js` · `utils/exhPage.js` · `utils/exhCatalogue.js` · `routes/customers.js` · `routes/exhTeam.js` ·
+>   `exhibitor-page/page.js` + üç sözlük · `public/ui2/components.js` · `styles/signal.css` · `ops-exhibitor.html` · `tests/test_kq_p8b.js` · üç alan dosyası + CLAUDE.md).
+> - **Ölçülenler:**
+>   - **Test (PG 14, taze kurulum):** zincir **110 suite · 2162 / 2162** — ilk koşuda yeşil; hükümle değişen eski beklenti **0** (eski testlerin serbest metinli kayıtları yeni kuralda
+>     "other" olarak geçerli). Yeni suite `test_kq_p8b.js` 22 test (port 46193): D1–D6 liste (32 ad, "Purification" tek) · silinmezlik · sürüm ve taslakta veritabanı kuralı · başka
+>     kiracının grubu · migration hiçbir kaydı yeniden yazmıyor — S1–S7 anahtarlı sayfa: liste modelde · taslak (liste dışı kimlik 400, hiçbir şey yazılmadı) · gönderim (ikisi de
+>     yok → `required` · liste dışı → `invalid` · 1.001 karakter → `too_long` · grup + metin / yalnız grup / yalnız metin 201) · eski kayıt ("  pUMP " → Pump grubu, metin boş; "Pump,
+>     Valve and hand tools" → hiçbir kutu, metin aynen; saklanan satırlar bayt bayt aynı) · kopya bugünkü biçimle — T1–T4 ekip yanıtı · "on behalf" · firma sayfasında tek satır ·
+>     pasif grup (yeni kayda sunulmaz; taşıyan kayıtta adıyla görünür ve yeniden gönderilebilir) — U1–U4 bileşen ve sayfalar — B1 TABAN.
+>   - **Yerelde gerçek tarayıcı (itmeden önce; yerel test veritabanı):** katalog formu 1280 ve 390 px (EN · FR): yatay taşma 0 · konsol hatası 0 · 32 kutu, her biri kendi etiketinde ·
+>     sözcüğe tıklayınca kendi kutusu işaretleniyor / kalkıyor · taslak veritabanına grup adlarıyla ve metinle yazılıyor. İlk ölçüm 390 px'te TEK sütun gösterdi (32 satır) → sütun
+>     alt sınırı 180 → 150 px: 390 px'te iki sütun.
+>   - **Staging — sıra (1 Ara, +03):** itiş 11:42:16 → yayın `e0c06fc` canlı 11:42:55 → 100 sn bekleme → **migration'dan ÖNCE** yoklama: ekip yanıtı 200 · grup listesi boş · eski
+>     kaydın metni aynen; firma sayfası 200 (kod önce, migration sonra — hata yok) → kuru koşu 11:44:52 ("product_groups 64 rows (32 names × 2 organizer(s)) · existing catalogue
+>     versions 1 (with a free text 1) and drafts 0 are NOT rewritten", geri alındı) → uygulama 11:44:57–11:45:02 → ikinci uygulama "Nothing to apply". Kayıt 112 → **113**.
+>   - **Staging — uygulama ucundan kanıt (Owner araç hesabı; SAMPLE kontrat, SAMPLE firma 11 — Suer'in SAMPLE kayıtlarına yalnız OKUMA):** ekip yanıtında 32 grup · liste dışı kimlikle
+>     "on behalf" **400** `product_group_ids: invalid` · grup da metin de yokken **400** `product_groups: required` · iki grup (Air-Conditioning · Ventilation) + metin ile **201**,
+>     sürüm 1, onaylı. Geri okuma — ekip yanıtı: gruplar ["Air-Conditioning", "Ventilation"] · other "SAMPLE heat recovery units (not on the list)"; saklanan yük: iki grubun kimliği
+>     + metin · firma sayfası: TEK satır "Air-Conditioning · Ventilation · SAMPLE heat recovery units (not on the list)" · anahtarlı sayfanın modeli (ekip ön izlemesi — açılış
+>     sayılmaz): 32 grup, ikisi işaretli, metin aynı. **Listeden önceki kayıt (staging'deki tek sürüm; yalnız okundu):** saklanan yükte kimlik anahtarı yok · grup olarak okunan 0 ·
+>     metin 28 karakter, aynen "other".
+>   - **Dışa aktarım:** üründe katalog dışa aktarımı YOK (0.26) → "dışa aktarımda görünüyor" ölçütü UYGULANAMADI; kanıt üç yüzeyden (ekip · firma sayfası · anahtarlı sayfa).
+>   - **Ekran turu (staging, gerçek tarayıcı):** Exhibitor Page (SAMPLE kontratın ekip ön izlemesi; 1280 · 390 px × EN · FR · TR): **6 durum · temiz olmayan 0** — 32 kutu (4 / 2
+>     sütun) · iki grup işaretli · metin alanında "other" · taşma 0 · konsol hatası 0 · 36 px altı düğme 0. ui2 (Owner araç hesabı; 1280 · 1440 × A · B2 + 390 px): proje ekibi sayfası
+>     (SAMPLE kontrat + eski kayıtlı SAMPLE) · firma sayfası Catalogue sekmesi (iki firma) — **20 durum · temiz olmayan 0**.
+>   - **EŞİTLİK (staging, P8b sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · farklı ekstre 0 / 48 ·
+>     **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07). Tek fark kayıt sayısı (111 → 113 — beklenen).
+>   - **SÜRE (YON-24; staging · sunucu süresi · 5 koşu ortancası (en küçük) ms; §0-c tabanı → P8b; her yarı bir ısınma çağrısıyla):** 56 uç · ortancası VE en küçüğü iki katına çıkan uç
+>     **0**. Dokunulan uçlar: firma kataloğu 7 (6) → 8 (7) (bir sorgu eklendi: grup listesi) · ekibin kontrat yanıtı 2.269 (1.999) → 1.680 (967) (bir sorgu eklendi; fark ölçüm
+>     gürültüsü — uç zaten 1–2 sn, TUR-2'nin konusu). Anahtarlı sayfanın modeli süre tablosunda yok (kullanıcı oturumu değil): parçadan sonra SAMPLE kontratta 5 koşu **150 (47) ms**;
+>     aynı yolun bugünden önceki 40 kaydı (başka kontratlar) 176 (42) ms — yavaşlama görülmedi.
+> - **SAPMA:** (1) Yeni suite ilk koşuda 1 kırmızı — testin kendi hatası (onay sırasını yanlış kurmuştum); kod değişmedi. (2) Ekip sayfasındaki ilk yazımım eski bir testin harfiyen
+>   sabitlediği bir ifadeyi kaldırmıştı (ülke adı satırı) → testi değil kendi yazımımı değiştirdim, ifade yerinde. İkisi de zincirden ve itmeden ÖNCE. (3) Staging Exhibitor Page turunun
+>   ilk koşusunda 6 durum "eksik metin" verdi — tur beklentimin hatası (metin alanının DEĞERİNİ sayfa metni saydım; 2. aşamada da düştüğüm tuzak); ölçümlerin kendisi temizdi, doğru
+>   beklentiyle yeniden koşuldu.
+> - **MOCKUP ↔ SENTEZ / rapora:** (a) Bağ tablosu açılmadı — bağ kaydın kendi yükünde, kural tetikleyicide (karar 2). (b) Migration'da veri taşıması yok — eski kayıt okuyucuda
+>   hükmün kuralıyla okunuyor (karar 6); "ikinci koşu değiştirmez" ölçütü bu yüzden konu dışı kaldı. (c) Katalog dışa aktarımı olmadığı için o yüzey yok (karar 8). Üçü de Sentez'in
+>   genişletebileceği dar okumalardır.
+> - **Dış hesap okuması:** Zoho 0 · Render: yayın durumu okuması · e-posta sağlayıcısı 0 · canlı 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de bir exhibitor'ın kendi oturumuyla (ön izleme değil) kutu işaretleyip GÖNDERMESİ (staging turu salt okuma;
+>   işaretleme ve taslak kaydı yerelde gerçek tarayıcıyla, gönderim yerel testte) · staging'de eski biçimli kaydın bir grup adına TAM eşleştiği hal (staging'deki tek eski kaydın metni
+>   eşleşmiyor; eşleşme yerel testte) · staging'de pasif grup (liste düzenleme ekranı yok; yerel testte) · ikinci kiracıda form (staging'in ikinci kiracısına da 32 ad yazıldı; oturumu
+>   yok) · TR / FR açıklama metinlerinin dil doğruluğu bir konuşur tarafından okunmadı (sözlükler zaten "taslak" işaretli) · gerçek telefon (390 px tarayıcı penceresi).
+> - **Bilinçle yapılmayanlar:** grup listesini düzenleme ekranı (Reference data'ya da eklenmedi — istenmedi; ihtiyaç olursa EXH kuyruğuna) · katalog dışa aktarımı · bağ tablosu ·
+>   var olan kayıtları yeniden yazmak · metni parçalayıp gruplara dağıtmak · grupları sektöre bağlamak (Keşif önerisi; hükümde yok) · Suer'in SAMPLE kayıtlarına dokunmak.
+> - **Staging'de BIRAKILAN (SAMPLE; uygulama ucundan):** SAMPLE kontrat (SAMPLE firma 11) için proje ekibinin girdiği onaylı katalog kaydı (iki grup + other; SAMPLE logo ve üç SAMPLE ürün
+>   görseli — burada çizilmiş düz renkli resimler) + o kontratın sayfa bağlantısı kaydı (ön izleme için üretildi; kimseye gönderilmedi). Grup listesi (32 ad × 2 kiracı) ürünün
+>   başlangıç verisidir (migration), SAMPLE değil.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
