@@ -16770,6 +16770,97 @@
 > - **Bilinçle yapılmayanlar:** önbellek · fiyat kuralında herhangi bir değişiklik · yanıta alan eklemek / çıkarmak · satır ekleme, convert denetimi ve ekstra ekipman listesindeki
 >   tek tek çözümü değiştirmek · sayfa kodu.
 >
+> ## ✅ 2026-12-01 — DİLİM KATALOG+QUOTE · 3. AŞAMA P9: KATALOG İÇERİĞİ İÇE AKTARMA YOLU (prova için) — bir fuarın dışa aktarımı (CSV + görsel klasörü) → firmanın ONAYLI katalog kaydı · varsayılan KURU KOŞU + rapor · yazma ayrı ve açık bayrakla · var olan kaydın üstüne yazmaz · staging'de SAMPLE dosyalarla kuru koşu, yerel testte yazma koşusu · gerçek dosya okunmadı
+>
+> - **Kriter kaynağı:** [defter:2026-11-28 SENTEZ 28 Kas 10:05 — P9] + [defter:2026-11-30 2. AŞAMA §0-b — SENTEZ 30 Kas 12:40 — P9: "aynen (kuru koşu + rapor; gerçek veri yok)"] +
+>   [defter:2026-12-01 3. AŞAMA §0-c — SENTEZ 30 Kas 22:25 C.1 · C.4; ölçüm 0.28] + kütük EXH-08 + Orchestrator U3 "P9".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 12:28 +03, saat `date` ile okundu; P9 kodu bu satırdan SONRA; dar ve geri alınabilir):**
+>   1. **Yol bir BETİKTİR** (göç betiklerinin kalıbı: operatör koşar; ekran / uç YOK). Bağlantı yalnız ortamdan verilen adresten; adres hiçbir çıktıya yazılmaz.
+>   2. **VARSAYILAN = KURU KOŞU:** bütün okumalar salt-okunur işlemde yapılır (yazılabilir bağlantıyla bile hiçbir şey yazılamaz); çıktı bir RAPORdur. **Yazma ayrı ve açık bayrakla** —
+>      üç şey birlikte istenir: yazma bayrağı · işlemi yapan aktif Owner kullanıcının adresi (kayıtta "kim girdi" olarak durur) · hedef veritabanının ADI (bağlanılan veritabanı o değilse
+>      DUR). **Staging veritabanına bu betikle yazılmaz** (Orchestrator okuması): staging'de yalnız kuru koşu; yazma koşusu yerel test veritabanında, testte.
+>   3. **Bir dışa aktarım dosyası = BİR fuar** (Zoho'da katalog formu fuar başınadır): fuar parametreyle verilir. Satır → FİRMA → o firmanın O FUARDAKİ ana kontratı.
+>      **Firma eşleme sırası (hüküm):** (a) e-posta — satırdaki e-posta, kişi defterinde bir firmaya bağlı kişinin adresiyle birebir (harf büyüklüğü ve baş / son boşluk dışında);
+>      tam BİR firma çıkarsa o. (b) e-posta eşleşmediyse firma adı + ülke — katlanmış ad (ürünün kendi kat kuralı) + ülke kodu; tam BİR firma çıkarsa o. Birden çok firma çıkan her
+>      durumda SATIR YAZILMAZ ("belirsiz"); benzetme / kısmi eşleme YOK. Ülke hücresi kod ya da ülke listesindeki ad olabilir; tanınmazsa ad + ülke eşlemesi yapılmaz.
+>   4. **Kontrat:** firmanın o fuardaki ana kontratı (sipariş kontratı değil; iptal ya da devredilmiş değil). Hiç yoksa "bu fuarda kontratı yok"; birden çoksa "birden çok kontrat —
+>      belirsiz" (seçilmez). Firma bağı olmayan (göçle gelmiş) kontratlar bu yolla bulunamaz — raporda ayrı sayılır (EXH-08: eşleme firma KİMLİĞİYLE, adla kontrat aranmaz).
+>   5. **Kayıt = EXH-08'in "onaylı katalog kaydı":** kontratın katalog sürümü + "submitted" ve "approved" olayları ("on behalf" kaydıyla aynı biçim; olay "içe aktarıldı" işareti ve
+>      kaynağı taşır). **Zorunlu küme GEVŞETİLMEZ:** satır, formun bugünkü kurallarından (zorunlu alanlar · sınırlar · logo + 3 ürün görseli · ürün grubu ya da metin) geçmezse
+>      YAZILMAZ ve rapora eksik alan ADLARIYLA düşer. (Gerçek dosyada hangi alanların hiç gelmediği provada ölçülür; kuralı gevşetmek ayrı hüküm ister.)
+>   6. **Fuarı bitmiş kontrata yazılır:** geçmiş edisyonun kataloğu bu yolun asıl girdisidir; proje ekibinin "on behalf" ucu fuarı bitmiş kontratı reddeder (salt okunur) — içe aktarma
+>      o kapıyı KULLANMAZ, kendi yazma fonksiyonu vardır (ürünün katalog modülünde, gönderim fonksiyonunun yanında; aynı doğrulayıcı · aynı dosya kuralları). Bekletilen (On Hold)
+>      kontrata da yazılır; iptal ve devredilmiş kontrata yazılmaz.
+>   7. **Üstüne yazma YOK · çift kayıt YOK:** kontratın HERHANGİ bir katalog sürümü ya da taslağı varsa satır yazılmaz — onaylı sürüm varsa "zaten var", onaysız sürüm / taslak varsa
+>      "katılımcının kendi kaydı sürüyor". İkinci koşu bu yüzden hiçbir şey yazmaz. Aynı kontrata düşen birden çok satır: varsayılan HİÇBİRİ yazılmaz ("aynı kontrata birden çok
+>      satır"); operatör açık bir seçimle "dosyadaki son satır geçerli" diyebilir.
+>   8. **Sütunlar ETİKETLE çözülür, ad uydurulmaz:** her hedef alan için ADAY başlık listesi — adaylar Keşif raporunun ÖLÇTÜĞÜ CRM alan etiketleri (formun yazdığı modül) + bizim alan
+>      adlarımız; karşılaştırma harf büyüklüğü / boşluk / noktalama ayrımı olmadan. Operatör gerçek başlıkları bir eşleme dosyasıyla verebilir (provada ölçülünce). Eşleme için
+>      zorunlu sütunlar (firma adı + e-posta ya da ülke) çözülemezse adım DURUR ve aradığı adları söyler; isteğe bağlı sütunlar çözülemezse rapora yazılır, alan boş okunur.
+>   9. **Ürün grupları (P8b kuralı aynen):** hücrenin TAMAMI bir grup adına eşitse o grup; değilse metin olduğu gibi "other". Parçalama yok (gerçek dosyada hücre biçimi ölçülünce
+>      Sentez genişletebilir).
+>   10. **Dosya okuma güvenliği:** CSV — düz metin okunur (RFC 4180; tırnak, hücre içi satır sonu, BOM); hiçbir hücre değerlendirilmez, "=" / "+" / "-" / "@" ile başlayan hücre
+>       olduğu gibi METİNDİR; dosya ve hücre boyut sınırları. Görsel — hücre klasör İÇİNDE bir dosyayı adlandırır; klasör dışına çıkan yol (üst dizin · mutlak yol · dışarı giden
+>       kısayol) reddedilir; tür DOSYANIN İÇERİĞİNDEN (bugünkü yükleme kuralı: PNG · JPEG · WebP) · boyut bugünkü sınırla (dosya 15 MB · kontrat 150 MB); bağlantı (http…) olan hücre
+>       İNDİRİLMEZ. Ağ çağrısı yok. **Günlükte / raporda ad ve adres YOK:** satır NUMARASI + neden; firma yalnız kimlik numarasıyla.
+>   11. **SAMPLE:** staging kanıtı için SAMPLE CSV (SAMPLE firmalar · `.example` adresler) ve burada çizilmiş düz renkli görseller; depo dışında, araç klasöründe.
+>   12. **Canlı koşu ve gerçek dışa aktarım dosyası bu dilimde YOK** — kesim provası (ADR-023'e adımlarıyla).
+> - **Ne yapıldı:**
+>   - **Betik** `scripts/exh-catalogue/import.js` + dört yardımcı: CSV okuyucu (her hücre METİN; hiçbir şey değerlendirilmez) · sütun çözücü (etiketle; aday listeleri + operatörün
+>     eşleme dosyası) · görsel okuyucu (klasör içi · tür içerikten · boyut sınırı · bağlantı indirilmez) · plan (satır → firma → kontrat → sonuç → rapor).
+>   - **Ürün tarafında tek yazma fonksiyonu** (`utils/exhPage.js` — `importCheck` salt okur, kuru koşu onu sorar; `importCatalogue` tek işlemde yazar): formun kendi doğrulayıcısı ve
+>     dosya kuralları; kayıt "on behalf" biçiminde (sürüm + submitted + approved; olaylarda "içe aktarıldı" işareti ve kaynağı); kontratta herhangi bir katalog sürümü ya da taslağı
+>     varsa yazmaz; fuarı bitmiş kontrata yazar (ekibin "on behalf" kapısı orada kapalı).
+>   - **Ekran / uç YOK.** Canlıda ve gerçek dosyayla koşu bu dilimde yok; adımları kesim provası için ADR-023'e (kapanışta) yazılacak.
+> - **Commit:** LEENA `eliza-next` `dda8658` (`scripts/exh-catalogue/` beş dosya · `utils/exhPage.js` · `tests/test_kq_p9.js` · iki alan dosyası + CLAUDE.md).
+> - **Ölçülenler:**
+>   - **Test (PG 14, taze kurulum):** zincir **112 suite · 2199 / 2199** — ilk koşuda yeşil; hükümle değişen eski beklenti 0. Yeni suite `test_kq_p9.js` 26 test (port 46195):
+>     C1–C3 CSV (tırnak · hücre içi satır sonu · BOM · "=" / "+" / "-" / "@" ile başlayan hücre aynen metin; bozuk dosya satırını söyleyerek durur; ayraç operatörün seçimi) ·
+>     L1–L3 sütunlar (Keşif'in okuduğu etiketler harf / boşluk / noktalama ayrımı olmadan bulunur; bulunamayan adıyla raporlanır; eşleme için gereken sütun yoksa DURUR ve aradığını
+>     söyler; eşleme dosyası · belirsiz her durum durdurur) · F1–F3 görseller (klasör içi dosya · üst dizin / mutlak yol / dışarı giden kısayol reddi · bağlantı indirilmez · ".png"
+>     adlı web sayfası ve vektör çizim reddi · 15 MB sınırı) · D1–D4 kuru koşu: 18 satırlık SAMPLE dosyada her satıra TEK sonuç (e-postayla eşleşen 2 · ad + ülkeyle 12 · yazılmayan
+>     her satır nedeniyle) · eksik alanlar ve kullanılmayan görseller adıyla · HİÇBİR şey yazılmadı ve okuduğu oturum salt-okunur (içinde denenen yazmayı veritabanı reddetti) ·
+>     yazdırılanlarda adres / firma adı / hücre metni yok — W1–W10 yazma (yerel): üç koşul birlikte (bayrak · aktif Owner · veritabanı adı) · yalnız "hazır" 4 satır yazıldı ·
+>     kayıt EXH-08 biçiminde (sürüm · iki olay · 4 dosya) · içerik (unvan · ülke kodu · ürün grubu kuralı · formül metni aynen) · ürün onu firmanın son onaylı kaydı olarak okuyor,
+>     firma sayfasında görünüyor, firmanın SONRAKİ kontratının sayfası "önceki kataloğunuzdan kopyalayın" diye sunuyor ve kopya içerikle geliyor · fuarı bitmiş kontratta ekibin kapısı
+>     409, içe aktarma yazdı · ikinci koşu hiçbir şey yazmadı · var olan onaylı kayıt ve katılımcının taslağı aynen · "son satır geçerli" seçimi · yanlış fuar / yanlış eşleme dosyası
+>     durdurur — S1–S2 betik dosyalarında ağ çağrısı / değerlendirme yok; rapor hücre metni okumuyor; betik kendisi satır yazmıyor — B1 TABAN.
+>   - **Komut satırı (yerel, gerçek giriş noktasıyla):** kuru koşu çalıştı · yanlış veritabanı adıyla "nothing done" · Owner'sız yazma isteği durdu.
+>   - **Staging — KURU KOŞU (1 Ara 12:45 +03; itilmiş kodla; salt-okunur staging kullanıcısı + salt-okunur işlem; SAMPLE CSV + burada çizilmiş SAMPLE görseller):**
+>     - *Fuar 11 dosyası — 7 satır:* firmayla eşleşen 4 (e-postayla 1 · ad + ülkeyle 3) → **yazmaya hazır 1** · zaten var (onaylı kayıt) 1 · bu fuarda birden çok ana kontrat 1 · bu fuarda
+>       kontratı yok 1 · firma eşleşmedi 2 (biri tanınmayan ülke) · firma adı boş 1.
+>     - *Fuar 15 dosyası — 3 satır:* eşleşen 3 (ad + ülke) → **yazmaya hazır 1** · birden çok ana kontrat 1 · formun kuralından geçmeyen 1 — eksik / geçersiz alanlar adıyla (katalogdaki
+>       ad · unvan · logo · ürün görselleri) ve kullanılmayan dört görsel nedeniyle (içerikten okunan tür kabul edilmedi · bağlantı, indirilmedi · klasörde yok · yol klasör dışına çıkıyor).
+>     - *Yazılmadı:* staging'de katalog sürümü 2 · dosya 8 · olay 4 · taslak 0 — koşulardan önce ve sonra AYNI. Rapor dosyasında adres ve firma adı yok (satır numarası · neden ·
+>       kimlik). Aracın yazma bayrağı staging'e karşı reddediliyor.
+>   - **Ekran turu (staging; bu parçada ekran değişmedi — katalog okuyan ekranlar yeniden gezildi):** ui2 20 durum · Exhibitor Page 6 durum — **temiz olmayan 0**.
+>   - **EŞİTLİK (staging, P9 sonrası):** toplam hak ediş **286.580,52 = 286.580,52 EUR** · hak edişi farklı temsilci **0 / 27** · farklı kontrat × rol satırı 0 / 1.475 · farklı ekstre 0 / 48 ·
+>     **TABAN 342.00** · **TABAN-2 EŞİT** (değer LEENA CLAUDE.md — GOC-07).
+>   - **SÜRE (YON-24; §0-c tabanı → P9):** 56 uç · ortancası VE en küçüğü iki katına çıkan uç **1** — bu parçanın dokunmadığı web formu yönlendirme listesi 7 (7) → 30 (14). 9 koşuyla iki
+>     kez yeniden ölçüldü: **6 (5) · 9 (5)** — taban düzeyi; kural TETİKLENMEDİ (gürültü). Teklifin ürün listesi 7 (6).
+> - **MOCKUP ↔ SENTEZ / rapora:**
+>   - **Zorunlu küme gevşetilmedi (karar 5).** Bizim formun zorunlu alanlarından bazıları (hitap: Mr / Ms … · cep telefonu · adres · üç ürün görseli) eski formda hiç yoksa gerçek
+>     dosyanın satırları bu kuraldan GEÇMEZ; kaç satırın, hangi alan yüzünden geçmediğini prova raporu sayacak. Kuralı içe aktarma için gevşetmek ayrı hüküm ister (🔶 adayı — raporda).
+>   - **"Aynı dosyalarla yerel yazma koşusu" harfiyen yapılamadı:** staging'in SAMPLE firmaları yerel test veritabanında yok → yerel yazma koşusu, aynı kalıpla suite'in kendi kurduğu
+>     SAMPLE dosyalarıyla yapıldı (18 satır; staging dosyalarının kapsadığı her sonuç + fazlası).
+>   - **Firma bağı olmayan kontrat bu yolla bulunamaz (karar 4):** göçle gelen kontratlar firmaya bağlanmadan içe aktarma onları eşleyemez → kesim sırası: önce firma göçü / bağı, sonra
+>     katalog içe aktarımı (ADR-023).
+>   - **Ürün grubu hücresi (karar 9):** eski sistemde alan çoklu seçim; dışa aktarımda hücrenin nasıl yazıldığı (ayraç) ölçülmedi → bugün "hücrenin tamamı bir grup adıysa grup,
+>     değilse metin". Çok gruplu hücreler "other"a metin olarak düşer; ayracı görünce genişletmek Sentez'in kararı.
+> - **SAPMA:** (1) Yeni suite beşinci koşusunda yeşil oldu — ilk dördünde TESTİN kendi kurulumu yanlıştı, zincirden ve itmeden ÖNCE: başlığı boşluklu verdim · test veritabanında olmayan
+>   bir ülke kodu kullandım · aynı ad + ülkeyle iki firma açmaya çalıştım (ürün bunu zaten engelliyor — "belirsiz firma" yalnız aksan farkıyla doğabiliyor; test buna göre kuruldu) ·
+>   e-postasız satırları geçerli sandım (form e-postayı zorunlu tutuyor) · dosya sırasını ve bir yükün anahtar sırasını sabit sandım. Ürün kodunda bu koşulardan doğan TEK değişiklik:
+>   rapordaki sütun başlığı baş / son boşluksuz yazılıyor. (2) Staging kuru koşusu ilk kez itmeden önce, çalışma kopyasındaki kodla koşuldu; itişten sonra aynı kodla yinelendi
+>   (kayıttaki sayılar ikinci koşunun).
+> - **Dış hesap okuması:** Zoho 0 · Render: yayın durumu okuması · staging veritabanı: salt okuma (SAMPLE firma adları ve bir SAMPLE kişi adresi SAMPLE dosyayı kurmak için okundu; hiçbir
+>   yere yazdırılmadı) · e-posta sağlayıcısı 0 · canlı 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · GERÇEK dışa aktarım dosyası: başlık adları · görsel klasörünün düzeni (hücre dosya adı mı, bağlantı mı) · ürün grubu
+>   hücresinin biçimi · aynı kontrata birden çok gönderim olup olmadığı · kaç satırın zorunlu kümeden geçeceği — hepsi provada · staging'de YAZMA koşusu (bilinçle yok) · büyük dosyada
+>   süre (SAMPLE dosyalar 3–18 satır; kişi defterinde e-posta araması var olan dizini kullanıyor) · Windows'ta kısayol / yol davranışı (betik macOS'ta denendi) · ikinci kiracı.
+> - **Bilinçle yapılmayanlar:** içe aktarma ekranı / ucu · zorunlu kümeyi gevşetmek · benzer adla / kısmi eşleme · bağlantıdaki görseli indirmek · var olan kaydın üstüne yeni sürüm
+>   yazmak · ortak katılımcı (pavilyon) kayıtlarına içe aktarma · staging'e yazma · gerçek dosya istemek / okumak · Zoho'ya çağrı.
+> - **Staging'de BIRAKILAN:** yok (kuru koşu yazmaz). SAMPLE dosyalar depo dışında, araç klasöründe.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
