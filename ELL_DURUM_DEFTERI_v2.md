@@ -17971,6 +17971,79 @@
 > - **Bilinçle yapılmayanlar:** ürün kodu / bayat işaret düzeltmesi (bu dilim yalnız ölçer) · büyük eksikleri sıralamak (Sentez / Suer) · Zoho çağrısı · staging'e yazma · SAMPLE
 >   hesap etkinleştirme · kütük değişikliği · `leena/todo.md` ve depolardaki öteki değişikliklere dokunmak · GO / MSG dosyası.
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-3 · §0-m: ÖLÇÜM (salt okuma) — zincir yöneticisi (SAMPLE Seller Two) Teambox › Sent'te 39 satır listeliyor, altındakinin gönderdiği satırın METNİ 409 · ikiz uç `PUT /api/contracts/:id/operations` stand tipini liste denetimsiz yazıyor (çağıran yalnız bir test) · kontrat durumu / ödeme / storno denetim kaydı yazmıyor · bayat "not built" işaretlerinin verisi `exhList` sayaçlarında VAR · "Commission payable" kutusu yer tutucuya gidiyor · SLA ve ilk gönderim günü varsayılanı için kurum ayarında kolon YOK (migration gerekir) — SUER 1 Ara 21:48 + SENTEZ 1 Ara 22:48 · 14:20 (AYNEN)
+>
+> - **Kriter kaynağı:** aşağıdaki üç alıntı + Orchestrator promptu `PROMPT_KUCUKLER-3.md` (sha256 `a86a2ef535b8fc980a8c317e5e4302581c21176f42524f767c2d67fc327aca81` · 15.186 bayt ·
+>   127 satır — başlamadan önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > (I-c) > uygulama notları. Uygulama notları deftere KOPYALANMADI.
+>   Alıntılar promptun (I-a) … (I-c) bölümleridir, AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (zincir yöneticisi metni) → İŞ 2 (H3 ikiz uç) → İŞ 3 (E1 denetim kaydı) → İŞ 4 (H2 kutu bağlantısı) → İŞ 5 (H1 bayat işaretler) →
+>   İŞ 6 (E2 bağlantılar) → İŞ 7 (H4 ayarlar) → KAPANIŞ. Migration YOK (bir iş migration isterse yapılmaz → rapora aday). Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam
+>   değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SUER KARARI — KÜÇÜKLER-2 SORU 1 — Sentez 1 Ara 21:48, AYNEN (5 satır; biri boş):**
+>
+> ```
+> Soru (Sentez 21:46, sade dille): "Altında satışçı olan bir satışçı (zincir yöneticisi), kendi altındakilerin gönderdiği e-postaların metnini okuyabilsin mi? a) Hayır, böyle kalsın · b) Evet, yalnız okusun." Öneri b.
+> Suer 21:48: **"b"**
+>
+> HÜKÜM (S3'ün genişlemesi): Teambox › Sent'te zincir yöneticisi, KENDİ altındakilerin gönderdiği ve kendisine LİSTELENEN satırların e-posta METNİNİ salt okuma açar (Owner/müdür yanıtıyla aynı alanlar + team_read işareti). Karar yeri tek kalır (rowAllowed; yalnız metin ucu; kaydın kuralı önce). Günlük · günlüğe yazma · kayıt · belge · Mail yazmaları AÇILMAZ (müdürdeki gibi). Kapsamı dar satışçı (altında kimse yok) ve yalnız okuma kapsamı all olan oturum değişmez.
+> Uygulama: sonraki küçük işler dilimine (KÜÇÜKLER-3) girer; test (eski kodda kırmızı) + staging önce/sonra (Seller Two 39 satır) + GUV okuması + kütük SAT-12 eki. Model: Opus 5.5 high.
+> ```
+> - **SENTEZ 1 Ara 22:48 — ENVANTER-2 KABUL — B ve C, AYNEN (9 satır; biri boş):**
+>
+> ```
+> ## B. HÜKÜMLER (rapor §5 SORU 1–4)
+> H1 Bayat "not built / not connected" işaretleri (Ops Dashboard · Expo reports · On-site/Mobile home · Pipeline): (a) — verisi bugün VAR olan yerde işaret gerçek veriye bağlanır (onboarding sayaçları exhList'te); verisi olmayan yerde yalnız metin doğrulanır. Yeni uç / şema yok. KÜÇÜKLER-3.
+> H2 Finance Summary "Commission payable" kutusu: (a) — finance-commissions.html'e bağlanır (tek satır). KÜÇÜKLER-3.
+> H3 PUT /api/contracts/:id/operations ikiz uç: (a) — stand tipi / satış grubu liste kuralı bu uca da; kural TEK yerde kalır (ikinci kopya yok). KÜÇÜKLER-3.
+> H4 YON-22 sabitleri: web isteği SLA (7 gün) ve zincirin varsayılan ilk gönderim günleri AYARA taşınır — var olan ayar düzeneğiyle, migration GEREKMİYORSA KÜÇÜKLER-3'te; migration gerekiyorsa yapılmaz, rapora aday. Erişim günlüğü 90 gün KALIR (güvenlik kuralı; YON-22 istisnası olarak kütükte not).
+>
+> ## C. SENTEZ EKLERİ (envanterden, Suer kararı gerektirmeyen; KÜÇÜKLER-3)
+> E1 Denetim kaydı: kontrat durum değişikliği ve ödeme kaydı / storno işlemi denetim kaydı YAZMIYOR (§0 satır 58) → var olan audit düzeneğiyle yazılır (yalnız ekleme; ödeme olayları değişmez kalır — yalnız denetim satırı). Payout · temsilci açma · ofis: rapora aday.
+> E2 Kayıtlar arası bağlantı: fuar · temsilci · kişi adları görünen ui2 yerlerde kendi sayfalarına bağlanır (sayfası VAR olanlar; yeni sayfa yok).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 1 Ara 22:50–22:58 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `6030e26` · `origin/main` `2db0131` · ell-docs `main` =
+>   `origin/main` = `0c1e23f` · CLAUDE.md 88.683 karakter · sıradaki migration 112 · sıradaki test portu 46201 · staging migration kaydı 113 (son `111_kq_product_groups`) · staging
+>   yayında `a6d6d45` — hepsi ENVANTER-2 / KÜÇÜKLER-2 raporlarının §7 / §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 23
+>   izlenmeyen dosya · ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana kopya + PG 14 (5432) + PG 17 (5433) + Playwright Chromium.
+> - **EŞİTLİK tabanı (staging, 22:51 → 22:55):** `eq-k3_0` = KÜÇÜKLER-2 kapanış tablosu, her satır EŞİT — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **0.50 ZİNCİR YÖNETİCİSİ METNİ:** metin ucu `routes/communications.js:241` → karar yeri `rowAllowed` (`:120`): kaydın kuralı (`perms.checkScope`) önce; reddederse yalnız
+>   `{ teamText: true }` ile ve Owner değilse TEK takım sorusu `TEAM.scopeOf(pool, req, { managers: true })` — bugün yalnız cevap `all` ise `'team'` (satış müdürü, K2 İŞ 4). Zincir
+>   yöneticisinin listesi: `GET /api/communications/sent?view=team` (`:203`) aynı `scopeOf` cevabının `ids`'i (`utils/team.js:92` — kendisi + `reports_to` zincirinde altındakiler;
+>   `:212` `users = team.ids`) ve `byTeam` (Owner değil) ile satırı kaydın kuralına sormadan listeler. **Staging ÖNCE (22:57, `a6d6d45`):** SAMPLE Seller Two'nun altında 1 kişi
+>   (SAMPLE Seller One) · Teambox › Sent 39 satır (kendisinin 0 · altındakinin 39 · kişi 27 · teklif 12) · altındakinin satır metni 8 / 8 × 409 `OUT_OF_SCOPE` (kesim 8) · listelemediği
+>   satır 3 / 3 × 409 · koşu sırasında kuyruk / günlük / denetim satırı 0. ⚠️ Bu ölçüm seller2 hesabına 11 kapsam dışı ret yazdı (kural < 10 idi) — K9 kanıtında ölçülür.
+> - **0.51 İKİZ UÇ:** `routes/contracts.js:756` `PUT /:id/operations` (doğrulama `operationsFields` `:726`) — `stand_type` serbest metin (≤ 100) olarak yazılıyor, liste denetimi YOK;
+>   `sales_group` bu uçta yazılmıyor ("NOT editable here"). Liste kuralının bugünkü TEK yeri: `routes/exhTeam.js:712–714` (`PUT /contracts/:id/operations` — Ops › Exhibitor ›
+>   Operations info'nun ucu; `stand_types` / `sales_groups` aktif değer, yoksa 400 `VALIDATION`). İkiz ucu çağıran: ui2 0 · klasik 0 · betik 0 · test 1 (`tests/test_ui_tam_access.js`
+>   O5–O7; O5 listede olmayan "Shell scheme" yazıyor). `ops-exhibitor.html` exh-team ucunu çağırıyor.
+> - **0.52 DENETİM:** kontrat durum ucu `routes/contracts.js:673` (tek `UPDATE`, işlem yok) · ödeme kaydı `:835` (işlem: `INSERT payments` + defter hareketi `:971–1003`) · storno `:1077`
+>   (işlem: `INSERT … SELECT` + ters hareket `:1134–1163`) — üçü de denetim YAZMIYOR. Transfer `:1206` (durum `Transferred` + ödeme taşıma `:1299` · `:1320`) da yazmıyor (E1'in sözü
+>   dışında → aday). Var olan düzenek: `utils/audit.writeAudit` (yalnız ekler; 045 yoksa atlar; çağıranın işlemiyle birlikte commit / rollback) · tablo `audit_log` (`action ~
+>   '^[a-z_]+\.[a-z_]+$'`) · aynı dosyadaki örnek `contract.operations_update` (aynı işlemde; hata → 500 + rollback). Staging (salt okuma): bu üç eylem adıyla denetim satırı 0.
+> - **0.53 BAYAT İŞARETLER:** `ops-dashboard.html:45` ("no onboarding status yet") · `:81` ("the 8-step operational e-mail chain is not built") · `:103` ("no onboarding data: … not built")
+>   · `ops-reports.html:46` · `:53–54` ("no onboarding status" × 4) · `mobile-home.html:48` · `sales-pipeline.html:69` ("lead stages are not kept in ELIZA"). Veri: katılımcı sayaçları
+>   `GET /api/exh-team/exhibitors?expo=<id>` → `single.counters` (`utils/exhList.counters`: aktif · katalog / stand sırası katılımcıda · 0 rozetli · ödeme) + `views` (stuck · waiting) ·
+>   zincir `GET /api/exh-team/expos/:id/chain` (Chain status sayfası) · ön aşamalar `GET /api/sales-stats/funnel` (Stats › Funnel; SATIŞ-1). Verisi OLMAYAN: katılımcı başına kurulum
+>   (build-up) durumu · stand ↔ kontrat bağı · ziyaretçi hedefi alanı · oturum kapasitesi · cluster toplamı.
+> - **0.54 KUTU + BAĞLANTILAR:** `finance-summary.html:36` `href: 'placeholder.html?id=commissions'`. Kayıt sayfaları (adres kalıbı): fuar `ops-dashboard.html?expo=<id>` (`ops-ui.js:34`
+>   `O.href`) · temsilci `finance-agent.html?agent=<id>` (`ledger-ui.js:191`) · kişi `sales-data.html?open=<id>` · kontrat `finance-contract.html?contract=<id>`. Yerler İŞ 6'da sayılır.
+> - **0.55 AYARLAR:** SLA `utils/mailbox.js:263` `SLA_DAYS: 7` (okuyan: `utils/salesStats.js` dört yer) · ilk gönderim günü varsayılanı `utils/expoSettings.js:59` (`stand 45 · catalogue
+>   45`; `:101` fuarın kendi `first_send` jsonb'ı boşken) · erişim günlüğü `utils/security.js:16` `RETENTION_DAYS = 90`. Var olan ayar düzenekleri: kurum ayarı `org_settings` — ayar
+>   başına KOLON (077 · 094 · 095 · 096 · 101 · 103 · 106; serbest jsonb kolonu YOK) · fuar ayarı `expo_exh_settings.first_send` (fuarın kendi değeri — zaten ayar). Kurum düzeyinde
+>   yeni bir değer = yeni kolon = **migration gerekir** (iki madde de).
+> - **0.56 SÜRE TABANI (22:58:42 → 23:06; staging · sunucu süresi · 5 örnek · grup başına ısınma çağrısı):** KÜÇÜKLER-2'nin 59 ucu; bir grup bir kez düştü (bağlantı), yeniden koşuldu.
+>   Takım uçları: Teambox › Sent 198 (191) · Teambox 6 (5) · Team campaigns 5 (4) · kendi Sent 84 (33) ms.
+> - **SAPMA:** (1) 0.50'nin "önce" ölçümü seller2 hesabına 11 kapsam dışı ret yazdı — promptun "< 10" sınırı aşıldı (3b'deki 3 satırı 8'lik kesime saymadım); staging güvenlik uyarısı
+>   tetiklenmiş olabilir — K9 kanıtında sayılır. (2) Okuma kararları dosyaya 22:59'da (date) yazıldı — §0-m kaydından ÖNCE, kodlardan ÖNCE.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de KONTRAT ve FİRMA hedefli, zincirden gönderilmiş e-posta satırı (staging'in 39 satırı kişi + teklif) ·
+>   Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
