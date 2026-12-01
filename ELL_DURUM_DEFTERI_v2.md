@@ -18247,6 +18247,27 @@
 >   `contracts.read`'i olmayan oturumda yeni cümlenin çizimi (staging'de böyle bir araç hesabı yok).
 > - **Bilinçle yapılmayanlar:** yeni uç · "onboarding" diye yeni bir ürün tanımı · Ops Dashboard'a çok fuarlı görünüm · Pipeline'a aşama sütunları (kartlar teklifle başlıyor).
 >
+> ## ✅ 2026-12-01 — KÜÇÜKLER-3 · İŞ 6: KAYITLAR ARASI BAĞLANTI — fuar · temsilci · kişi adı detay sayfalarında kendi ui2 sayfasına bağlanıyor; TEK harita (`C.recordLink`), izin yoksa bağ yok, bağ yetki vermiyor (Sentez 1 Ara 22:48, E2) · zincir 122 · 2348 / 2348
+>
+> - **Kriter kaynağı:** [defter:2026-12-01 KÜÇÜKLER-3 · §0-m] içindeki (I-b) alıntısı — E2 "Kayıtlar arası bağlantı: fuar · temsilci · kişi adları görünen ui2 yerlerde kendi sayfalarına
+>   bağlanır (sayfası VAR olanlar; yeni sayfa yok)." + Orchestrator promptu U3 "İŞ 6".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 1 Ara 2026 22:59 +0300):** kayıt sayfaları = `ops-dashboard.html?expo=<id>` (fuar) · `finance-agent.html?agent=<id>` (temsilci) ·
+>   `sales-data.html?open=<id>` (kişi). Bağlanan yerler: kayıt DETAY sayfaları (kontrat · teklif · katılımcı detayı) — listeler rapora aday. Bağ yalnız oturum o sayfanın iznine sahipse
+>   çizilir (nav.json izni); bağ yetki vermez — sayfa kendi kuralına düşer. Yeni sayfa yok.
+> - **Ne yapıldı:** `public/ui2/components.js` `C.recordLink(kind, id, html)` — TEK harita: fuar → `ops-dashboard.html?expo=` · temsilci → `finance-agent.html?agent=` · kişi →
+>   `sales-data.html?open=`. Bağ yalnız oturum o sayfayı açabiliyorsa (nav.json'daki izni) ve iç sayfa dış oturuma hiç önerilmeden çizilir; değilse ad olduğu gibi. Kullanılan yerler:
+>   Finance kontrat sayfası (başlıktaki fuar · Commission ve Parties'teki her rolün temsilcisi) · Sales kontrat sayfası (fuar) · Teklif sayfası (ilgili kişi · fuar) · Ops › Exhibitor
+>   (fuar). Belgeler: `docs/CLAUDE_UI2.md` · `CLAUDE.md`.
+> - **commit:** LEENA `eliza-next` `1ce91f2` (itildi 2 Ara 00:02:43 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k3_i6.js` **7 / 7** (R yardımcı 4 — components.js kum havuzunda koşturularak: harita · izinsiz / kimliksiz / bilinmeyen tür / kabuksuz sayfa → bağ yok ·
+>     dış oturum iç sayfaya bağ almıyor · haritadaki sayfalar nav.json'da canlı ve izinleri aynı · P sayfalar 2 · B TABAN). **Suite eski kodda KIRMIZI** (fonksiyon yok — çöküş).
+>   - **Tam zincir:** (PG 14, taze kurulum; 1 Ara 23:51:39 → 23:56:28): **122 suite · 2348 / 2348**, kırmızı yok. Hükümle değişen eski beklenti: 0.
+>   - **Staging turu · eşitlik · süre · K9:** KAPANIŞ kaydında (kapanış turu değişen her sayfayı gezer).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · bağa tıklama akışı (tur bağın varlığını değil sayfanın temizliğini ölçer).
+> - **Bilinçle yapılmayanlar (rapora aday):** listelerdeki adlar (kontrat · ödeme · katılımcı listeleri) · Ops › Exhibitor'daki satışçı adı (yanıtında temsilci kimliği yok — yanıt değiştirilmedi) ·
+>   yeni kayıt sayfası.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
