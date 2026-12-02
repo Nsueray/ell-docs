@@ -20074,6 +20074,105 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · ekran okuyucu · gerçek telefon (390 yalnız suite'te, balon için) · 1280 ve 390'da staging turu (U4: yalnız 1440) · süre ölçümünün düşen 2 grubu.
 > - **Bilinçle yapılmayanlar:** düzeltme listesinin ikinci itişi · öteki ui2 sayfalarının sayfa işi (OKUNABILIRLIK-2).
 >
+> ## ✅ 2026-12-02 — UX-1 · §0-m: ÖLÇÜM (salt okuma) — UX testinin her ŞİMDİ bulgusunun BUGÜNKÜ hâli (staging `b890c0b`, 1440 × 900, cc-owner): Y1 karşılandı (panel 146 px'te görünür) · Y2 kayıyor ama son bölüm başlığı 618 px'te · Y4 liste yalnız seçili fuarı soruyor (staging'de eşleşmeyen cevap 0) · Y3 sıra karşılandı, simge aynı, "yeni" yok · O1 sayılar bağsız · O2 alanlar boş · O3 "By" = cc-project · D1 ZIP adı numaralı, kart 3 ↔ missing.csv 4 · D4 oran 20 ondalık · G5 15 gönderimin 2'sinde sürüm
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_UX-1.md` (sha256 `79395e11220efac85494032ebd9eb39ed4d5014483dda8437e361c812dc7d232` · 16.978 bayt — başlamadan önce ölçüldü, beklenenle
+>   AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 0 (Sentez 2 Ara 18:21 eki: MAIL-MENU-1 UX test farkları F1–F5 — "önce bunlar") → İŞ 1 (Y4) → İŞ 2 (Y3 · O3 · O4 · G5) → İŞ 3 (Y2; Y1 YAPILMAZ —
+>   13:45 eki) → İŞ 4 (O1 · D3) → İŞ 5 (O2) → İŞ 6 (D1 · D2 · D4 · O5 alt metni) → KAPANIŞ → RAPOR. "ADAY / tasarım fazı" denenlere dokunulmaz. Suer'in staging kayıtları SAMPLE değildir (K9).
+>   Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 11:41 — UX TESTİ HÜKMÜ + UX-1 KRİTERLERİ (2026-12-02_1141_SENTEZ_UX-TESTI_HUKUM_UX-1_KRITER.md), başlık satırı dışında AYNEN (22 satır):**
+>
+> ```
+> Kaynak: UX → SENTEZ "2 Ara — 10 MADDE TESTİ" (Suer'in Owner hesabıyla staging, 11:25–11:45; Suer 11:40'ta getirdi; TAMAMI okundu). Plana uygunluk 10/10. Bulgular Y1–Y4 · O1–O5 · D1–D4.
+>
+> İLKE: UI/UX iskelet bilinçle geçici, cila tasarım fazında. AMA bir özelliği pratikte GÖRÜNMEZ ya da KAYIP yapan bulgu cila değildir — işlev hatasıdır, şimdi düzeltilir. Yanlış bilgi gösteren (yanlış kişi, etiketsiz saat) da işlevdir.
+>
+> HÜKÜM (bulgu → karar):
+> - Y1 = ŞİMDİ — Teambox › Sent'te seçilen e-posta görünür olmalı: açılınca o bölüme kaydır (en küçük değişiklik); yan panel tasarım fazına.
+> - Y2 = ŞİMDİ — #web-catalogue (ve sayfa içi her # bağ) sayfa çizildikten sonra bölüme kaydırır.
+> - Y4 = ŞİMDİ (öncelik 1; cevap kaybı) — "Exhibitor replies not on a contract" TÜM fuarları gösterir (fuar süzgeci isteğe bağlı) + Operations › Communications başlığında ve Ops panosunda bekleyen sayısı; alt başlık kullanıcı diliyle.
+> - Y3 = ŞİMDİ, en küçük işlevsel hali — Correspondence yeniden eskiye; gelen cevap ayrı simge/etiket; metin normal yazı tipi; Ops › Exhibitor başlığında "N yeni cevap" (okunmamış = proje ekibi açmamış; okundu işareti — okuma kararı) + Exhibitors listesinde "Cevap bekleyen" görünümü (var olan liste kalıbıyla). Renk/düzen cilası tasarım fazına.
+> - O1 = ŞİMDİ (işlev kısmı) — pano sayıları var olan süzülmüş liste adreslerine bağlanır; geçmiş son günler "gecikti" olarak işaretlenir; "onboarding" adı ürünün kendi adıyla; teknik alt satır kullanıcı diliyle. Görsel düzen tasarım fazına.
+> - O2 = ŞİMDİ — Sales settings'te boş alanlar varsayılanı kutuda gösterir (öbür bölümlerin kalıbı), kaydet düğmesi aynı biçim; Expo settings'teki ilk gönderim alanı kaynağını yazar ("now 45 · organization default" kalıbı). Zincir günlerinin YERİ (Sales settings'ten Operations'a taşıma) → aday (sayfa düzeni kararı; tasarım fazı).
+> - O3 = ŞİMDİ — kontrat sayfalarında gelen cevap "By" = katılımcının adresi (veritabanındaki zorunlu kullanıcı alanı değişmez, yalnız gösterim); aynı cevap iki listede görünmesin: gelenler yalnız Correspondence'ta (Communication tablosundan süzülür — okuma kararı, testli).
+> - O4 = ŞİMDİ — Correspondence · History · "Published since" saatleri ya kullanıcının saat diliminde ya "(UTC)" etiketli — sayfanın öbür tablolarıyla AYNI kural.
+> - O5 = ADAY (tasarım fazı) — telefonda arama formu, yayın öncesi önizleme, onay bandında Vazgeç + "N firma". İSTİSNA ŞİMDİ: listede logo alt metni (erişilebilirlik — firma adı).
+> - D1 = ŞİMDİ — ZIP adı fuarın kısa adıyla; "missing" sayısı kart ile ZIP'te aynı tanım (ya da farkı yazan tek cümle); missing.csv'de boş "no" sütunu kalkar ya da dolar.
+> - D2 = ADAY (tasarım fazı) — Users cümlesinin görünümü; zincir yöneticisi kuralının "Manager" alanı yanında tek cümlesi ŞİMDİ (bilgi eksikliği).
+> - D3 = ADAY (tasarım fazı) — Pipeline yatay düzen; sayı tıklanırlığı ve yazım birliği ("of the stage before" / "of Lead") ŞİMDİ.
+> - D4 = ŞİMDİ — Finance kontrat "RATIO 0.00000000000000000000" biçimi (para/oran biçimlendirme kuralıyla) · Users geçmişinde ham JSON okunur satıra.
+> - G5 eksiği (UX A.3) = ŞİMDİ — giden satırda şablon SÜRÜMÜ (GELEN-1 G5 kriteri; kaçmış).
+>
+> SIRA: KÜÇÜKLER-5 (koşuyor) → UX-1 → GELEN-2 → KÜÇÜKLER-6. Kapsam dışı (tasarım fazına not): yan panel e-posta okuma · renk/düzen · telefon arama formu · önizleme · Sales→Operations ayar yeri.
+> Kabul: her bulgu için önce/sonra ölçüm (tarayıcıda, piksel / görünürlük / sayı) · zincir ≥ önceki · TABAN · eşitlik · K9 · yeni görünürlük YOK (Y4'ün tüm-fuar listesi yalnız Project/Owner — bugünkü kural) · migration gerekirse yalnız ekleme (okundu işareti için olabilir).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 19:26–19:34 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `b890c0b` · ell-docs `main` = `origin/main` = `2ac7e15` · 142 suite (2688 —
+>   OKUNABILIRLIK-1 kapanışı) · sıradaki migration 117 · sıradaki test portu 46222 · staging yayında `b890c0b` (15:55:41Z) — hepsi OKUNABILIRLIK-1 raporunun §9'u ile AYNI. TEST-ORTAMI-1 koşmamış (raporu yok) —
+>   bu dilim OKUNABILIRLIK-1'in üstüne kuruldu. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 24 izlenmeyen dosya · ell-docs `leena/todo.md` + 3 izlenmeyen.
+>   Ortam: ana kopya + PG 14 (5432) + PG 17 (5433) + Playwright Chromium (depo DIŞI yerel kopya) + staging izin listesi sarmalayıcısı. Okunan alan dosyaları (TAMAMI): CLAUDE_UI2 · CLAUDE_EXHIBITOR · CLAUDE_OPERATIONS ·
+>   CLAUDE_SALES · CLAUDE_SECURITY · CLAUDE_GOTCHAS · docs/security/README; kütük UI-01…UI-23 · YON-22 · YON-26…28 · ILT-16 · EXH-26 · ADR-023 (yapı + son kesim bölümleri).
+> - **Eşitlik tabanı:** `ux1_0` (19:28–19:33, staging salt-okunur, `aralik-2/eq.js`) = `ok1_close` her satır EŞİT — toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. K9 başlangıcı 16:26Z; o andan
+>   19:33'e staging'de yeni satır 0.
+> - **2.00 Bugünkü hâl — her ŞİMDİ maddesi (gerçek tarayıcı; aracım `m0.js`, yalnız okur; D1 için TEK dışa aktarım `m0_zip.js` — cc-owner, SAMPLE fuar 15, bir denetim satırı `catalogue.export`):**
+>   - **Y1 (Team › Sent):** satıra tıklayınca adres `&id=…`, e-posta listenin YANINDA panelde, panel üstü 146 px, görünür, sayfa kaymadan (UX: ~6.000 px aşağıda). → **karşılandı** (MAIL-MENU-1 İŞ 4 · M6, `1c1d080`).
+>   - **Y2 (#bölüm):** Expo settings `#web-catalogue` → sayfa 5.656 px kayıyor, başlık 618 px'te (UX: sayfanın en üstünde kalıyordu — OKUNABILIRLIK-1 İŞ 3 `97d27fd` kaydırmayı getirdi; son bölüm olduğu için sayfa
+>     daha fazla kaymıyor → üst 200 px ölçütü KALDI). Kontrat `#correspondence` başlık 67 px (çubuğun altı 41 px — bu ölçümde çubuğun altında DEĞİL; OKUNABILIRLIK-1 düzeltme listesi 2 bu koşuda tekrarlanmadı) · `#history` 14 px
+>     (çubuğun ALTINDA — çubuk 41 px).
+>   - **Y3 (kontrat E-mails):** sıra yeniden eskiye + cevap metni metin yazı tipinde → **karşılandı** (OKUNABILIRLIK-1 İŞ 4 `89140ca`; `.ui-pre` metin yüzü). Kalan: gönderilen ve cevap AYNI simge (`mail`, yalnız ton farkı) ·
+>     başlıkta "yeni cevap" yok · Exhibitors listesinde cevap görünümü yok (görünümler: Stuck 6 · Waiting for us 1 · Payment warning 4 · Fair days) · okundu bilgisi ürün genelinde YOK.
+>   - **Y4 (eşleşmeyen cevaplar):** sayfa `GET /api/exh-team/inbound?expo=15` soruyor (seçili fuar); fuarsız uç 200 · `ready` · 0 satır; başlıkta sayı yok; alt başlık "the reply key had expired or reached its daily limit ·
+>     file one on a contract by hand". Staging'de `exh_inbound_mail` yalnız `matched` 7 — eşleşmeyen 0 (UX da 0 gördü).
+>   - **O1 (Ops panosu):** "Exhibitor onboarding pipeline" kutusunda bağ yalnız "Open Exhibitors →" — sayılar bağsız (Catalogue 3 · Stand 0 + "1 without a stand type" · Badges 6); son günler "deadline 28 Nov 2026" /
+>     "deadline 30 Nov 2026" — gecikti işareti YOK; alt satır "counted as the Exhibitors list counts them". Exhibitors listesinin kendi kutuları da `catalogue=todo` / `stand=todo`'ya bağlı — sayaç "exhibitor's turn"
+>     (todo + overdue + changes requested + draft) sayıyor, süzgeç yalnız `todo` → sayı ile liste EŞİT DEĞİL olabilir.
+>   - **D3 (Pipeline):** "Lead 241 · Contacted 56 23.2% of the stage before · …" — bağ 0; Stats "of Lead" yazıyor.
+>   - **O2:** Sales settings yeni bölüm (`web_request_sla_days` · `chain_first_send_stand` · `_catalogue`) ve kota bölümü (`daily_ceiling` · `bounce_*`) kutuları BOŞ, varsayılan etikette ("(empty = 7)"); öbür
+>     bölümler değeri kutuda (5 · 24 · 2 · 500). Expo settings ilk gönderim alanı birleştirilmiş değeri (45) gösteriyor, kaynağı yok (uç fuar değeri ile kurum varsayılanını birleştiriyor — `utils/expoSettings.js:99–106`).
+>   - **O3:** Finance kontrat 7900 "Communication" tablosunda katılımcı cevabı 2 satır (`email · in`), "By" = cc-project; aynı cevaplar "E-mails with the exhibitor"da da (3 cevap). Ops › Exhibitor'da gizli
+>     (OKUNABILIRLIK-1 K3 süzgeci).
+>   - **O4:** Ops › Exhibitor ve Finance kontrat sayfasında "Times in your time zone — Europe/Istanbul." bir kez, "(UTC)" 0 → **karşılandı** (OKUNABILIRLIK-1 İŞ 2 · İŞ 4). Expo settings "Published since" bu fuar
+>     yayında olmadığı için çizilmiyor (kod: okuyanın saat dilimi — OKUNABILIRLIK-1 İŞ 3).
+>   - **G5:** kontrat 7900'ün 15 gönderiminden 2'sinde " · vN" — veri: `exh_mail_log.template_version_id` 26 Kas'tan (085) beri chain 2/2 · reminder 5/5 dolu; sistem e-postaları (kodda sabit metin, şablon değil) 0/6;
+>     085'ten önceki gönderimler kayıtsız. Çizim sürümü varsa yazıyor; yoksa hiçbir şey yazmıyor.
+>   - **D1:** ZIP adı `catalogue-expo-15-2026-12-02.zip`; Exhibitors kartı "Catalogue 3 missing" ↔ `missing.csv` 4 satır (README "without an approved entry: 4"; kart = aktif + katılımcının sırası, ZIP = onaylı kaydı
+>     olmayan herkes + görsel eksikleri); `no` sütunu 4 / 4 boş (onaylı kaydı olmayan satırın tabloda numarası yok).
+>   - **D4:** Finance kontrat "ratio 0.00000000000000000000"; Users geçmişinde ham JSON 2 hücre (`{"invite_id":4}` …). **D2:** "Manager" alanının yanında cümle YOK.
+>   - **O5 (istisna):** liste kartının logosunda `alt` boş (kod — staging'de fuar 15 yayında değil; Suer'in fuarında yayın açılmaz).
+>   - **F1–F5 (Mail, 18:21 eki):** F1 panel açıkken liste satırı 64 px'e kadar, Sent tablosu kendi içinde 1.145 px yana kayıyor · F2 390'da satır 384 px'lik etiketli kart (7 hücre) · F3 klasör sayıları: Inbox TOPLAM
+>     (gri), anahtar okunmamış · F4 ekip görünümü başlığı "Teambox · Inbox" · F5 menü ad balonu gecikmesiz (0 s) · "Unmatched" 0 iken menüde · seçili menü satırında `aria-current` YOK.
+> - **2.01 Süre tabanı:** önceki dilimin ölçüm listesi (`time_run.sh`, taban `ok1_close`) — kapanışta.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 19:39 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Sıra:** Sentez 18:21 eki "önce bunlar" → F1–F5 "İŞ 0" olarak İŞ 1'den önce; 13:45 ekinin "Mail menüsüne DOKUNMA" cümlesi 18:21 ekiyle daralır (yalnız F1–F5).
+>   2. **Karşılananlar tekrarlanmaz:** Y1 (MAIL-MENU-1 `1c1d080`) · Y3 sıra + metin yazı tipi (OKUNABILIRLIK-1 `89140ca`) · O4 Ops › Exhibitor / Finance kontrat / Expo settings (OKUNABILIRLIK-1) · Ops sayfasında
+>      cevapların Communication'da gizlenmesi (K3) — raporda madde madde "karşılandı".
+>   3. **"Yeni cevap" (Y3) — KONTRAT başı, en küçük:** yeni = kontrata düşmüş (otomatik ya da elle bağlanmış), otomatik OLMAYAN katılımcı cevabı, kontratın son "görüldü" işaretinden SONRA gelmiş. İşareti, Ops › Exhibitor
+>      sayfası kontratın E-mails bölümünü çizdiğinde YAZMA yetkili oturum (`operations.write` — proje ekibi · Owner) koyar; salt okuma oturumu koymaz; kişi başı ya da co-exhibitor başı değil. Yer: yeni tablo
+>      (migration 117, yalnız ekleme; içerik tablosu `exh_inbound_mail` değişmez — tetikleyicisi korunur). 117 yokken "yeni" sayısı çizilmez, işaret 503.
+>   4. **Y4:** liste varsayılan TÜM fuarlar; "Bu fuar" isteğe bağlı süzgeç (adreste); sayı sunucunun (200 kesiminden bağımsız `count`); sayaç Communications başlığında ve Ops panosunda yalnız uç 200 dönerse
+>      (Project / Owner — bugünkü kural); öbür oturumda hiç çizilmez. Yeni görünürlük yok.
+>   5. **O1:** pano ve Exhibitors kutularının bağları listenin TEK kuralına — sayacın kendi süzgeci (`exhList` aynı yüklem hem sayaca hem süzgece); geçmiş son gün (fuarın kendi günüyle `days_left < 0`) "overdue"
+>      işareti; kutu adı "onboarding" taşımaz; alt satır kullanıcı dilinde.
+>   6. **O2:** boş alan varsayılanı KUTUDA gösterir = yer tutucu (placeholder) olarak — boş kutu "varsayılan" anlamını korur (kaydedince değer yazılmaz); Expo settings ilk gönderim alanı: yanıta kaynak
+>      (`expo` | `organization`) eklenir, kutu yalnız FUARIN kendi değerini taşır, yoksa etikette "now 45 · organization default".
+>   7. **O3:** gelen katılımcı cevabının "By"ı = gönderen adresi (sunucu günlük satırına `from` ekler; `communications.user_id` değişmez); Finance kontrat sayfası da cevapları Communication'da göstermez (Ops sayfasının
+>      görüntü süzgeci + "… under E-mails" bağı). Sales kontrat sayfasında E-mails bölümü yok → cevaplar orada kalır, "By" = adres.
+>   8. **G5:** sürüm verisi doğru (085'ten beri zincir ve hatırlatma kayıtlı; sistem e-postaları kodda sabit metin); giden satır sürüm yoksa NEDENİNİ yazar ("fixed text" / "version not recorded").
+>   9. **D1:** ZIP adı fuarın `slug`'ı (yoksa kısa ASCII adı) ile; `missing.csv` `no` = dosyanın kendi satır numarası (sözlükteki tanım), tablo satırına gönderme yeni sütun `table_no` SONA eklenir (sütun eklenir, adı
+>      değişmez); kart ile ZIP'in farkı tek cümleyle (Catalogue output bölümünde).
+>   10. **D2:** zincir yöneticisi cümlesi sunucunun (`utils/team.js`, kuralın yanında), `/api/users/options` ile gelir; sayfa kopyalamaz (KÜÇÜKLER-2 İŞ 3 kalıbı). **D3:** aşama sayıları Stats › Funnel'a bağ
+>      (var olan adres) · "N% of <önceki aşama>" (Stats'ın yazımı). **D4:** oran tek biçimlendiriciden yüzde; geçmişin değişikliği okunur "alan: değer" satırı (tek bileşen). **O5:** logo `alt` = katalog adı.
+>   11. **F1–F5:** F1 / F2 panel açıkken ya da ekran ≤ 640 px iken liste KISA sütunlarla (kim · konu · saat), tek satır / telefonda 3 satır, etiketsiz (`C.list` yeni seçenek); F3 klasör sayısı = okunmamış
+>      (Inbox = `counts.unread`, anahtardaki sayı), iş sayıları kırmızı kalır (Needs reply · Web requests · Unmatched), gri toplamlar (Waiting for them · Starred · Drafts) çizilmez; F4 başlık "Inbox" + "Team" etiketi;
+>      F5 balon fareyle ~300 ms sonra (klavye odağında hemen), "Unmatched" 0 iken menüde yok (açıksa kalır), seçili satıra `aria-current="page"`.
+>   12. **Doğrulama sınıfı:** İŞ 2 migration içerir → o işten sonra tam zincir + itiş + staging (U4 istisnası); öbür işler hafif U4, tam doğrulama dilim sonunda bir kez.
+> - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
