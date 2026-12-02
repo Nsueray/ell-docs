@@ -20482,6 +20482,22 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda — kapanışta önce/sonra) · Suer'in hesabının düzeni (b2 — suite'te b2 ölçüldü) · ekran okuyucu.
 > - **Bilinçle yapılmayanlar:** taslağın "Automatic e-mails" adı (zincir adı ve adresi aynen) · yeşil cevap simgesi · Operations info alanlarının 3 sütunlu ızgarası (taslak; bugünkü form aynı).
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-2 · İŞ 2: P2 GÖRÜNTÜ DÜĞMELERİ — Ops › Exhibitor E-mails "All · 18 / Replies · 3 / Sent · 15" süzgeci (`aria-pressed`) + en yeni 8 satır ve "Show N older" · Expo settings › Web forms her formun satırında "Copy embed code" (panoya, "Copied (EN).") · uç / veri / istek YOK · LEENA `fb1f165`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-2 · §0-m] (I-a) P2 (OK1 SORU 3 = a; UX rev2 taslağında çizili) · P4.
+> - **Okuma kararları:** §0-m kaydındaki 11 (koddan ÖNCE). **İş içinde (koddan SONRA — SAPMA):** "Replies" sayısı gelen BÜTÜN satırlar (otomatik cevap dahil — süzgeç onları da gösteriyor); "Copy embed code" formun İLK dilinin
+>   (`embed[0]`, EN) kodunu kopyalar, öteki diller açılır parçada aynen; taslağın "Open" düğmesi EKLENMEDİ (P2 yalnız üç düğmeyi sayıyor).
+> - **Ne yapıldı:** `components.js` `C.seg` öğe `act` (düğme; verilmezse bayt bayt aynı) · `signal.css` (düğme biçimi bağ kardeşleriyle aynı) · `ops-exhibitor.html` (`mailList` — aynı `V.timeline`, aynı `S.mailTimeline`;
+>   görüntü durumu sayfada) · `ops-expo-settings.html` ("Copy embed code" + sonuç cümlesi) · belgeler.
+> - **Eski kodda kırmızı kanıtı:** `test_ok2_i2` eski kodda **1 / 4** (M1'de düğme yok, koşucu durur) → **14 / 14** (süzgeç sayıları · 8 + "Show 10 older" · Replies yalnız 3 cevap · Sent 8 + "Show 7 older" · hepsi · istek 0 ·
+>   kopyalanan kod = sabit yanıttaki kod · "Copied (EN)." · ölçütler).
+> - **Hükümle değişen beklenti:** `test_g1_i4` P2 — sayfa kaynağının biçimi (aynı `V.timeline`'ın dilimi aynı `S.mailTimeline`'a; satırında "OKUNABILIRLIK-2 (I-a) P2" notu).
+> - **Komşu suite'ler:** `test_ok2_i1` 31/0 · `test_ok1_audit` 72/0 · `test_ux1_i2` 17/0 · `test_ux1_i3` 7/0 · `test_ui2_ui0` 23/0 · `test_kabuk2_shell` 21/0 · `test_mm1_i4` 14/0 (`C.seg` bayt bayt) · `test_mm1_i1` 13/0 ·
+>   `test_ux1_i0` 13/0 · `test_satis1_p5` 16/0 · `test_g1_i4` 11/0 · `test_ui_tam2_page` 50/0 · `test_tur1a_list` 33/0 · `test_kc1_i3` 9/0.
+> - **EŞİTLİK / K9:** İŞ 1 kaydındaki `ok2_i1` ölçümü bu işi de kapsar (iki iş de staging'e itilmedi; ölçülen staging aynı `0f04f86` — SAPMA: tek koşu).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** panoya kopyalama gerçek kullanıcı tarayıcısında (suite'te Chromium izinli bağlamda) · staging'de yeni çizim (kapanışta).
+> - **Bilinçle yapılmayanlar:** "Open" düğmesi · süzgecin adrese yazılması (görüntü durumu; yenileyince "All").
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
