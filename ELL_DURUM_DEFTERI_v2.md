@@ -21051,6 +21051,33 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · `index.html`'in Owner dışı rol yönlendirmesi (kabuğun `roleLanding`'i — değişmedi).
 > - **Bilinçle yapılmayanlar:** Chain status satırındaki düğme metinleri ("Open") ve chip'ler aynen.
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · İŞ 5: ADMIN — Fonts'ta her setin örneği tablonun altında TEK açılır bölümde · Sales settings'e sol bölüm listesi · tek satırlı satırdaki düzenleme kutusu satır boyunda (32 px) · Reference data + Fonts + Sales settings SAMPLE'a indirilmiş sabit yanıtla `test_ok1_audit`'te · Admin sayfalarının hepsi bütün ölçütleri sağlıyor (yerel ölçüm) · LEENA `26677dc`
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) Q2 · Q3 · Q5 · Q6 + (I-c) U2-1 · U2-2 · U2-4 · U2-6.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 02:27 +0300, saat `date` ile; dar ve geri alınabilir):**
+>   1. **İŞ 1–4'ten sonra Admin'de kalan (yerel ölçüm, staging verisi, 1440):** Reference data (satır 49 — satırın içinde düzenleme kutuları) · Fonts (biçim 21 · büyük harf + daktilo 8 · satır 76) · Sales settings (bölüm menüsü
+>      3.573 px · 7 bölüm). Öteki Admin sayfaları İŞ 1'den beri tamam (Catalog dahil).
+>   2. **Satır içi düzenleme kutusu (ortak, Q2 "form hücresi ayrı kalır" ile çelişmez):** tek satırlı tablonun denetimli hücresindeki kutu / seçim / düğme satır boyunda (32 px; hücre dolgusu 6 px) — kesilmez, satır sarılmaz;
+>      yalnız boy (Reminders tablosunun kalıbı).
+>   3. **Fonts (U2-1 · U2-2 — bir yazı tipi ÖRNEKLEYİCİSİ):** her setin örneği tablodan çıkar, tablonun altında TEK açılır bölüme ("Show a sample of every set" — `C.fold`; kapalıyken ölçülmez, açınca bugünkü örnekler):
+>      yazı tipi örneği sayfanın kendi okuma düzeyini bozmaz. Bilgi aynı (KABUK-2 §3: "the Fonts admin page shows samples of all").
+>   4. **Sales settings — sol bölüm listesi** (tek sütunlu ayar sayfası, Expo settings'in kalıbı): Web requests · Limits · Response time · Daily allowance · Office day · Quote signed · Shared mailboxes — yalnız çizilen bölümler
+>      (Owner'a özel "Shared mailboxes" vb.); bölümlere `id`.
+> - **İşin içinde (koddan SONRA — SAPMA):** (a) Sales settings'in sol listesindeki "Shared mailboxes" maddesi `test_okt1_i4` P1'i kırdı (test bölümü başlığının İLK geçtiği yerden okur; artık önce listede geçiyordu) → madde "Mailboxes"
+>   (test değişmedi). (b) Sabit yanıt betiği bir kutunun kişi listesinde gerçek bir kişi adı bıraktı (taramada bulundu, dosyaya YAZILMADAN önce) → tutulan kaydın içindeki KİŞİ nesnesinin SAMPLE olmayan adı "SAMPLE Person"
+>   (`people` dahil); yapılandırma listeleri (sektörler · referans türleri · yazı tipi setleri · ülkeler) süzülmez. Bütün eklenmiş anahtarlar yeniden tarandı: SAMPLE dışı kişi / firma adı **0**.
+> - **Ne yapıldı:** `admin-fonts.html` (örnek sütunu → `C.fold`) · `admin-sales-settings.html` (bölümlere `id`, sol liste yalnız çizilen bölümlerle, `C.secInit`) · `signal.css` (`td.ui-ctl` kutusu 32 px + 6 px dolgu) · `test_ok1_audit`
+>   PAGES'e 3 sayfa + sabit yanıta 8 YENİ anahtar · belgeler.
+> - **Test:** `tests/test_ok3_i5.js` (5 — F Fonts · M menü · S stil · P sayfalar / gerçek ad yok). **Eski kodda KIRMIZI:** `d1e8796` **0 / 5** → **yeni kodda 5 / 5**; `test_ok1_audit` → **226 / 226**.
+> - **Komşu suite'ler (yerel, taze kurulum, 02:30–02:31):** 18 suite; kırmızılar: `test_okt1_i4` P1 (yukarıda (a) — düzeltildi → 10 / 10) · `test_tur1a_fixes` G1 (yerel saat 02:3x — gün sınırı; UTC ile 19 / 19) · bilinen ortam satırları
+>   (`test_ui2_ui0` N3 · `test_ui2_ui0_render` R13); öteki 14 yeşil.
+> - **Ölçülenler (dev proxy — yerel ağaç + staging verisi, 1440, cc-owner):** Reference data satır 49 → 44 · Fonts biçim 21 → ≤ 6, büyük harf + daktilo 8 → ≤ 5, satır 76 → ≤ 48 · Sales settings bölüm menüsü YOK → sol liste (3.573 px · 7 bölüm) ·
+>   Expo settings (aynı ortak CSS) bozulmadı.
+> - **EŞİTLİK (U4):** `ok3_i5` (02:31–02:37) `ok3_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `2875f84` — bu iş itilmedi). **K9:** 22:49Z'den beri bu oturumun /
+>   SAMPLE araç hesaplarının staging yazımı 0 (bu işin staging erişimi yalnız GET — sabit yanıt alımı · ölçüm).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · açılır bölüm AÇIKKEN Fonts'un ölçütleri (örnekler kendi yazı tiplerinde — bilerek).
+> - **Bilinçle yapılmayanlar:** Fonts'ta set başına ayrı örnek açılırı (tek açılır yeterli; bilgi aynı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
