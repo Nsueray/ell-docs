@@ -20173,6 +20173,23 @@
 >   12. **Doğrulama sınıfı:** İŞ 2 migration içerir → o işten sonra tam zincir + itiş + staging (U4 istisnası); öbür işler hafif U4, tam doğrulama dilim sonunda bir kez.
 > - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
 >
+> ## ✅ 2026-12-02 — UX-1 · İŞ 0: MAIL SAYFASI — MAIL-MENU-1 UX test farkları F1–F5 (Sentez 2 Ara 18:21) — açık e-postanın yanında ve telefonda KISA liste (kim · konu · saat; tablo yana kaymaz, telefonda etiketsiz 3 satır) · klasör sayısı = okunmamış (Inbox = anahtarın sayısı; toplamlar yok) · ekip başlığı "Inbox" + "Team" etiketi · "Unmatched" yalnız bekleyen varken · seçili menü satırında `aria-current` · menü balonu ~300 ms · LEENA `dae1cbe`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] içindeki 18:21 eki (F1–F5; UX `UX_2026-12-02_1818_TEST-SONUC_MAIL-MENU-1.md` — A taslağına göre, yalnız görünüm).
+> - **OKUMA KARARLARI:** §0-m kaydının 11. kararı (F1–F5, koddan önce 19:39'da yazıldı); bu işte ek karar yok. Yalnız uygulama notu: `C.list` yeni sınıfı `ui-shortlist` (var olan `ui-short` kısaltılmış tutarın sınıfı — çakışmasın).
+> - **Ne yapıldı:** `components.js` (`C.list` `short` → `ui-1line ui-shortlist` · `C.sideNav` `o` verilince seçili satıra `aria-current="page"`; seçeneksiz ikisi de bayt bayt aynı) · `signal.css` (kısa liste: sabit tablo düzeni,
+>   telefonda hücre etiketi yok; ad balonu `@keyframes ui-tip-in` 300 ms gecikme, klavye odağında hemen) · `sales-mail.html` (kısa sütunlar: konuşmalar Person · Subject · Last — okunmamış kişi kalın; Sent To / Sent by ·
+>   Subject · Sent; klasör sayıları; ekip başlıkları; "Unmatched" koşulu) · belgeler `CLAUDE_UI2` + `CLAUDE_SALES`.
+> - **Yeni suite `test_ux1_i0.js` (13; port 46222):** C bileşenler · S stil · P sayfa (F1 konuşma + Sent · F3 · F4 · F5) · B TABAN. **Eski kodda kırmızı:** 3 / 13 (10 kırmızı: C1 · C2 · S1 · S2 · P1 · P3 · P4 · P5 · P6 · P7).
+> - **Hükümle değişen beklentiler (satırında "UX-1 İŞ 0 … F3 / F4 / F5" notu):** `test_mm1_i1` F2 (yöneticinin menüsünde bekleyen yokken "Unmatched" yok) · T3 · `test_mm1_i2` U2 (menü rozetsiz okunur) · `test_k1_i1` U4 ·
+>   `test_k2_i4` U4 (bu suite'in sayfalarında html yok — metin okunur) · `test_aralik2_d4` A4.
+> - **Komşu suite'ler (yerel):** `test_mm1_i1` 13/0 · `test_mm1_i2` 23/0 · `test_mm1_i3` 16/0 · `test_mm1_i4` 14/0 · `test_mm1_i5` 9/0 · `test_k1_i1` 35/0 · `test_k2_i4` 21/0 · `test_k3_i1` 17/0 · `test_aralik2_d4` 11/0 ·
+>   `test_kq_p6d` 28/0 · `test_ok1_audit` 72/0 · `test_ui2_ui0` 23/0 · `test_ui_tam` 25/0 · `test_tur1b_small` 14/0 · `test_kabuk2_shell` 21/0 · `test_satis1_p4` 21/1 — H1 kırmızısı ESKİ KODDA DA aynı (değişiklikler
+>   saklanarak ölçüldü; tek başına koşuda kalan veriye takılır — CLAUDE.md test notu); zincirde ölçülür.
+> - **EŞİTLİK (U4):** `ux1_i0` (19:50–19:55) `ux1_0` ile her satır EŞİT (FARKLI 0) · TABAN 342.00 · TABAN-2 EŞİT. **K9:** 16:26Z'den beri staging'de SAMPLE olmayan kayda yazım 0 (bu oturumun staging'e tek yazısı §0-m'deki `catalogue.export` denetim satırı — cc-owner, SAMPLE fuar 15).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda; kapanış dumanı + önce/sonra ölçümü) · gerçek telefonda kısa satır (yalnız stil kuralı + suite).
+> - **Bilinçle yapılmayanlar:** ortak kutu · Team klasörlerinde okunmamış dışında sayı (sunucu vermiyor) · ekran genişliği değişince yeniden çizim (kısa / tam karar sayfa çizilirken verilir).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
