@@ -20676,6 +20676,24 @@
 >   asıl alıcı `email_logs`'ta ve iletinin konusunda) · tam zincir (U4 — kapanışta bir kez).
 > - **Bilinçle yapılmayanlar:** kuyruk yazıcılarının echo kararı (dokunulmadı) · ekrana "test kipi" işareti (istenmedi) · itiş / staging yayını (kapanışta TEK).
 >
+> ## ✅ 2026-12-02 — TEST-ORTAMI-1 · İŞ 2 + İŞ 3: T2 GELEN YOLU ve T3 HESAPLAR — ölçüm + rehber, KOD YOK · gelen yol hazır (GELEN-1 kancası), eksik olan gerçek bir alt alan adı (DNS + sağlayıcının gelen yönlendirmesi) · iki kutu: sanal satış temsilcisinin kendi kutusu (cevaplar Reply-To anahtarıyla, yönlendirme kuralı gerekmez) + info@ (yönlendirme kuralı; yalnız bilinen gönderen "Unmatched"e düşer, ortak kutu kavramı yok) · Elif'e yönlendirme bugün yalnız GÖRME (Teambox; devretme yok) · hesap açma = Admin › Users › "Invite a user" — hesap AÇILMADI
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 TEST-ORTAMI-1 · §0-m] (I-a) T2 · T3 · (I-c) madde 2–5 + okuma kararı 8.
+> - **T2 — ölçülen (eliza-next `9fee56b`, staging salt-okunur):** gelen ileti sağlayıcının imzalı kancasıyla gelir (`/hooks/mailbox/inbound`); eşleşme `utils/mailbox.receive`: alıcı adresindeki anahtar → satış konuşması ·
+>   katılımcı anahtarı → kontrat · anahtarsız → gönderen TEK kurumda kayıtlı kişiyse "Unmatched", değilse SAKLANMAZ. Staging'in gelen alan adı SAMPLE (`replies.satis1.example`, DNS yok) — kancaya bugüne kadar gelen her
+>   istek CC'nin imzalı benzetimi. Kod gerekmiyor: (1) **sanal satış temsilcisinin kutusu** — ELIZA'dan giden her satış / kampanya e-postası `Reply-To: <anahtar>@<gelen alan adı>` taşır; cevap kendiliğinden konuşmaya
+>   düşer (test kipinde: test adresinden verilen cevap da — gönderen "bilinmeyen" görünür). Kutuya DOĞRUDAN yazılan yeni e-posta için kutuda bir yönlendirme kuralı gerekir. (2) **info@** — yalnız yönlendirme kuralı;
+>   ELIZA onu anahtarsız yoldan işler (bilinen gönderen → "Unmatched", bilinmeyen → saklanmaz). "Ortak kutu" kavramı yok (MAIL-MENU-1 SORU I1) → rapor adayı.
+> - **Elif'e yönlendirme bugün (ölçüldü):** konuşmanın SAHİBİNİ değiştiren uç yok; yazma hep sahibinde. Bugünkü tek yol: Elif'in KULLANICISI sanal temsilcinin yöneticisi (`reports_to`, Owner atar) ya da satış müdürü
+>   (`sales.write` = all) olur → Teambox'ta OKUR, cevaplayamaz. Staging'de "Elif" adlı satış temsilcisi KAYDI 1, kullanıcı 0. Cevabı Elif'in yazması → rapor adayı (konuşmayı devretme).
+> - **T3 — ölçülen:** Admin › Users (`admin-users.html`) › "Invite a user" (Email · Name (optional) · Role · User type · Office · Sales agent link → "Send invitation"; `users.write`, rol seçimi `permissions.write`) ·
+>   davet e-postası KUYRUKTAN (İŞ 1 kapısından geçer; staging'de `INVITE_ECHO=1` → bağlantı ekranda) · yönetici (Manager) ve satış ekibi kullanıcının sayfasında "Work details" (yalnız Owner) · rol şablonları staging'de:
+>   Finance · Office Manager · Owner · Project · Sales · Sales Operations · ofisler: China · Kenya · Morocco · Nigeria · TEST OFFICE · Turkey. Organizatör 1'in etkin kullanıcısı 6.
+> - **Staging'in kendiliğinden e-posta üreten kaynakları (yönlendirme açılınca test kutusuna düşecekler — ölçüldü):** çalışan satış kampanyası 1 · zinciri açık fuar 1 · etkin rapor takvimi 0 · son 7 günde echo satırı 106.
+> - **EŞİTLİK / K9:** kod ve veri değişmedi — İŞ 1 ölçümü geçerli (`to1_i1`); staging'e yazım 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** sağlayıcı hesabının Inbound Parse ve gönderen kimliği ekranları (dış hesap, erişim yok — rehberde ekran adları "doğrulanmadı" işaretli) · DNS · Suer'in kutularının yönlendirme seçenekleri (Gmail / Workspace ayarı).
+> - **Bilinçle yapılmayanlar:** hesap açma (Suer isimleri verir; (I-a) T3) · gelen alan adı / anahtar değişkeni (CC ortam değişkeni yazmaz) · ortak kutu ve konuşma devretme kodu (Sentez kararı gerektirir — rapor).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
