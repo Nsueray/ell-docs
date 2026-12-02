@@ -18548,6 +18548,73 @@
 > - **commit:** LEENA'da kapanış commit'i YOK (son kod `eeac617`, yayında) · ell-docs: bu kayıt + kütük + ADR-023.
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · InDesign Data Merge'in ZIP'i gerçekten okuması · arama motorunun davranışı · büyük bir fuarın ZIP / liste süresi.
 >
+> ## ✅ 2026-12-02 — GELEN-1 · §0-m: ÖLÇÜM (salt okuma) — katılımcı e-postalarının TEK teslim yolu `exhMail.deliver` (reply-to = departman kutusu) · imzalı gelen kanca yalnız SATIŞ postasını eşliyor (anahtar → kişi yazışması; `cc` okunmuyor) · iletişim günlüğünde kontrat hedefi VAR, gelen satırı yazan kod YOK (`user_id` zorunlu) · staging'de gelen alan adı SAMPLE değerle TANIMLI
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Orchestrator / Sentez promptu `PROMPT_GELEN-1.md` (sha256 `16c21d5d220218fe52b541bad4791b70f2cf9c03655634f49c5fade3be660739` · 13.589 bayt · 107 satır —
+>   başlamadan önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar promptun (I-a) ve (I-b) bölümleridir, AYNEN
+>   (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (G1 giden reply-to + G7) → İŞ 2 (G2 + G4 gelen kanca ve eşleşmeyenler) → İŞ 3 (G3 departman kopyası) → İŞ 4 (G5 zaman çizgisi +
+>   belgeler) → KAPANIŞ → RAPOR. Migration gerekirse YALNIZ EKLEME. Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas YOK
+>   (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 1 Ara 23:18 — GELEN-1 kriterleri (dosya 2026-12-01_2318_SENTEZ_GELEN-1_KRITER.md, başlık satırı dışında), AYNEN (14 satır; üçü boş):**
+>
+> ```
+> Dayanak: Suer 1 Ara 22:58 sıra kararı "a" (KATALOG-ÇIKTI-1 → GELEN-1) + "sormadan devam" kuralı · REQ §2.7 "Inbound replies — routed by sender mailbox, contract-visible" ve "Email history and audit on the contract" · REQ §5 "Inbound email … the mechanism … is an architecture decision" · ENVANTER-2 §8 madde 5 + §9 "Katılımcının cevaplarını dosyalamak: YOK".
+>
+> REQ'ten AYNEN (iki cümle): "Replies from exhibitors should appear on the contract record's communication history regardless of which mailbox received them." · "Whether this is achieved by integrating with the various Gmail inboxes or by routing replies through system mailboxes is an implementation choice."
+>
+> HÜKÜM — yöntem: SİSTEM POSTA KUTUSU ÜZERİNDEN YÖNLENDİRME (Gmail entegrasyonu değil). Gerekçe: satış postasında imzalı sağlayıcı kancası zaten var (ENVANTER-2 §8-5); Gmail hesaplarına erişim/izin gerektirmez; departman bölünmesi kopya iletimiyle korunur.
+>
+> G1 GİDEN: zincir e-postaları (ve Project/Finance kutusundan katılımcıya giden Mail'ler) reply-to olarak kontrata bağlı, TAHMİN EDİLEMEZ belirteçli sistem adresi taşır — YALNIZ gelen alan adı yapılandırılmışsa (ortam ayarı). Yapılandırılmamışsa bugünkü davranış AYNEN (departman reply-to). Canlıda alan adı + sağlayıcı yönlendirmesi Suer işi (DNS — ILT-13); bu dilimde yok.
+> G2 GELEN: var olan imzalı gelen kanca belirteci tanır → cevabı kontratın iletişim geçmişine yazar (communications, hedef = kontrat): gönderen · alıcılar · cc · konu · gövde (temizlenmiş) · ek ÜST VERİSİ · zaman · hangi giden e-postaya cevap (In-Reply-To / belirteç). Kayıt değişmez (yalnız ekleme).
+> G3 DEPARTMAN KOPYASI: cevap, orijinali gönderen departman kutusuna (Project / Finance) iletilir — Gmail iş akışı sürer. Staging'de echo.
+> G4 YANLIŞ BAĞLAMA YOK: geçersiz / süresi geçmiş / bilinmeyen belirteç → kontrata YAZILMAZ; bugünkü kişi-günlüğü yolu (gönderen e-postası) ya da "eşleşmeyen gelen" listesi (Project/Owner görür, elle kontrata bağlar — denetimli).
+> G5 GÖRÜNÜM: Ops › Exhibitor detayı (ve Finance kontrat sayfası) tek zaman çizgisi: gönderilen e-posta (şablon + sürüm + kutu + teslim durumu) ve gelen cevap (cc dahil) sırayla.
+> G6 GÖRÜNÜRLÜK: kontratın var olan iletişim okuma kuralı; yeni genişleme YOK. Satışçı yalnız kendi kontrat kapsamında (bugünkü kural ne ise).
+> G7 GÜVENLİK: imza doğrulaması · boyut sınırı · HTML temizleme · ek içeriği bu dilimde SAKLANMAZ (yalnız ad · tür · boyut; içerik saklama = ayrı karar) · belirteç sızması (ekranda / günlükte tam belirteç yok) · hız sınırı.
+> Kabul: zincir ≥ önceki · TABAN · eşitlik · K9 · yapılandırma YOKKEN davranış birebir aynı (test) · imzasız / geçersiz belirteç kontrata 0 satır · staging'de SAMPLE kontratla uçtan uca (imzalı kanca benzetimi) · GUV okuması · migration gerekirse yalnız ekleme (ADR-023).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 04:31–04:48 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `eeac617` · `origin/main` `2db0131` · ell-docs `main` =
+>   `origin/main` = `a392882` · CLAUDE.md 92.001 karakter · sıradaki migration 113 · sıradaki test portu 46207 · staging migration kaydı 114 (son `112_kc1_catalogue_public`) · staging yayında
+>   `eeac617` (2 Ara 00:42 UTC) — hepsi KATALOG-ÇIKTI-1 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 22 izlenmeyen
+>   dosya · ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana kopya + PG 14.18 (5432) + PG 17 (5433) + Playwright Chromium + staging izin listesi sarmalayıcısı. Alan dosyaları okundu
+>   (her biri TAMAMI): CLAUDE_SALES · CLAUDE_EXHIBITOR · CLAUDE_OPERATIONS · CLAUDE_UI2 · CLAUDE_SECURITY · CLAUDE_GOTCHAS · CLAUDE_ARALIK (e-posta işi — promptun listesine ek, kendi okumam)
+>   · `docs/security/README.md`; kütük ILT-01…15 · EXH-01…26 · SAT-12 · GUV-01…09 · YON-22…29 · ADR-023; REQ §2.7 tamamı + §5 cümlesi; ENVANTER-2 §8 madde 1 · 5 + §9.
+> - **EŞİTLİK tabanı (staging, 04:39 → 04:44):** `eq-g1_0` — KATALOG-ÇIKTI-1 kapanış tablosuyla (`kc1_close`) her satır EŞİT: toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **0.70 GİDEN:** katılımcıya giden HER e-posta TEK fonksiyondan geçer — `utils/exhMail.js:159` `deliver` (çağıranlar: zincir `utils/exhChain.js:472` · sistem e-postaları `exhMail.js:207`
+>   (Changes requested · Approved · Payment code · Order confirmation · New link) · hatırlatma `:321`). Yanıt adresi `exhMail.js:168`: `box === 'finance'` → Finance kutusu, değilse Project kutusu,
+>   kutu yoksa NULL (worker'ın varsayılanı `utils/salesMail.js:106–108`). Kuyruk satırı `:174–176` (alıcı başına bir satır; `reply_to` · `from_name` = tüzel kişinin adı). Kutular
+>   `exh_sender_boxes` (072; `project` | `finance` + adres; referans veri). Gönderim kaydı `exh_mail_log` (072:457; to / cc listeleri · konu · İLK kuyruk satırının kimliği · şablon sürümü (085);
+>   KUTU ve YANIT ADRESİ kolonu YOK). Ekibin "View" yanıtı yanıt adresini HAM verir (`routes/exhTeam.js:985–990`). Katılımcıya giden başka gönderim yolu YOK (satış Mail'i kişiye gider, kontrata değil).
+> - **0.71 GELEN:** imzalı sağlayıcı kancası `POST /hooks/mailbox/inbound` (`routes/mailHooks.js:44`; kapı `:28` — anahtar ya da gelen alan adı yoksa 503; imza ECDSA `utils/providerHook.js:21`, gövde
+>   akışla doğrulanır, alan 1 MB / istek 30 MB, ekler okunur ve atılır — ad · boyut · tür). Kancanın kurduğu ileti: to (zarf + başlık) · from · subject · text · html · headers · ekler —
+>   **`cc` alanı OKUNMUYOR** (`:62`). Eşleme `utils/mailbox.js:187` `receive`: (1) alıcı adreslerinden birinde `<anahtar>@<gelen alan adı>` → `mail_messages.key_hash` (sha256) → yazışma → `mail_messages`
+>   ('in') + `communications` ('in', KİŞİ hedefli, `user_id` = yazışmanın sahibi); yinelenen teslim Message-ID'nin özetiyle tek satır; otomatik cevap ayrı işaretli; (2) In-Reply-To KULLANILMIYOR
+>   (`:213`); (3) anahtar yoksa göndereni tanıyan TEK organizatörün "Unmatched" kuyruğu, kimse tanımıyorsa hiçbir şey saklanmaz. Anahtar üreticisi `utils/salesUnsub.js:25` (160 bit, a–z2–7).
+>   Klasik `/api/email/inbound` (`routes/emailInbound.js`) imzalı, yalnız organizatörün yönlendirme adreslerine iletir, kayda yazmaz. **İletişim günlüğü:** hedef firma | teklif | kontrat | kişi
+>   (094 `communications_one_target_check`) — kontrat hedefi VAR ama 'in' + kontrat yazan kod YOK; `communications.user_id` NOT NULL + kullanıcı FK'si (061:116) — gelen satır bir kullanıcı
+>   ister; `email_queue_id` yalnız 'out' satırında (061 `communications_email_check`); günlük yalnız eklenir (tetikleyici).
+> - **0.72 KONTRAT GEÇMİŞİ:** Ops › Exhibitor (`ops-exhibitor.html:353` "Correspondence") = `GET /api/exh-team/contracts/:id` yanıtının `mails` (son 100 `exh_mail_log` satırı: e-posta · tür · bölüm ·
+>   dil · to / cc sayısı · konu · sonuç; `routes/exhTeam.js:135`) + olay kaydından istekler / ekip notları + "View" (`…/mails/:logId`); aynı sayfada `:381` Communication kartı
+>   (`GET /api/communications?contract_id=` — `communications.read` + kontrat kapsamı; Project şablonunda `all` — 071:31). Finance kontrat sayfası (`finance-contract.html:128`) = yalnız Communication
+>   kartı (aynı uç); zincir e-postaları (`exh_mail_log`) Finance sayfasında BUGÜN YOK. Gelen cevap iki sayfada da YOK.
+> - **0.73 YAPILANDIRMA (değerler basılmadı):** gelen alan adı = `SALES_INBOUND_DOMAIN` (`utils/mailbox.js:48` `config`) · kanca anahtarları `SALES_INBOUND_PUBLIC_KEY` · `SALES_EVENTS_PUBLIC_KEY` · gönderen
+>   alan adları `SALES_VERIFIED_DOMAINS` · klasik kanca `CLASSIC_INBOUND_PUBLIC_KEY`. Staging (izin listesi sarmalayıcısı, yalnız ad + uzunluk): `SALES_INBOUND_DOMAIN` VAR · `SALES_INBOUND_PUBLIC_KEY` VAR ·
+>   `SALES_EVENTS_PUBLIC_KEY` VAR · `SALES_VERIFIED_DOMAINS` VAR · `CLASSIC_INBOUND_PUBLIC_KEY` YOK. → **staging'de gelen alan adı SAMPLE bir değerle TANIMLI** (KQ §0.0, 29 Kas; imzanın özel yarısı
+>   CC araç klasöründe — "var olan test sırrı"). `docs/CLAUDE_SALES.md`'deki "answer 503 while a key is unset (staging today)" cümlesi BAYAT (İŞ 4'te düzeltilecek).
+> - **0.74 STAGING:** `exh_mail_log` 64 satır (zincir 32 · hatırlatma 21 · sistem 11; hepsi queued) — hepsi SAMPLE fuarı 15'in dört SAMPLE kontratında (7899 · 7900 · 7902 · 7903); bu gönderimlerin kuyruk
+>   satırlarında yanıt adresi 64 / 64 dolu, 2 farklı değer (Project + Finance kutusu, SAMPLE alan adı) · kutu satırı 2. Gelen: `mail_messages` 'in' 6 · kanca günlüğü (inbound) matched 2 · duplicate 1 ·
+>   automatic 1 · closed 2 · rejected_unsigned 2 · rejected_signature 1 · `communications` 'in' 7 · kontrat hedefli `communications` 1.
+> - **0.75 SÜRE TABANI (04:44 → 04:48; staging · sunucu süresi · 5 örnek · grup başına ısınma çağrısı):** önceki dilimin 59 ucu + ısınma çağrıları (64 ölçüm), düşen grup 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · sağlayıcının gerçek bir gelen e-postayı nasıl ayrıştırdığı (cc alanının adı ve biçimi sağlayıcının belgesinden; gerçek teslim yok) ·
+>   Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
