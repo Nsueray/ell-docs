@@ -19407,6 +19407,32 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · Suer'in kendi ekranı / genişliği (onun oturumu kullanılmaz) · Teambox'ın 1440 dışındaki genişliklerde yeri · Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-02 — ÖRNEK-VERİ-1 · İŞ 1 (V1): SAMPLE satış postası staging'de — Suer'in (Owner) Mail › Inbox'ında 12 konuşma × 1 gelen ileti (5 konu: teklif sorusu 3 · fiyat pazarlığı 3 · stand yeri 2 · ödeme 2 · ilgisiz 2; EN · FR · TR; 3'ü ekli) + "Unmatched"ta Suer'in deneyeceği 1 ileti · SAMPLE Seller Two'nun 4 konuşması Teambox'ta (6 gönderim = Sent karşılığı · 7 gelen: 1 otomatik cevap · 1 cc'deki iş arkadaşından "Unknown sender" · 2 ekli) · yalnız uygulama uçları + imzalı kanca benzetimi · gerçek e-posta 0 (echo) · kod YOK · migration YOK
+>
+> - **OKUMA KARARI (İŞ 1 — 02 Dec 14:08 +03, veriden ÖNCE):** §0-m K1–K4 · K7 · K10 aynen; ek: SAMPLE firmalar `company_type: unknown` (seçilmemiş); kişiler fuar 15'e bağlanır ("For expo"); Seller Two'nun yanıtları "Re:" konulu, aynı konuşmada; ek dosya baytları SAMPLE dolgu (ürün yalnız ad · boyut · tür saklar).
+> - **Ne yapıldı (staging, 14:08 → 14:09 +03; sıra = `tools/ov1_v1.js` adımları):** (1) SAMPLE Seller Two AÇILDI (`POST /api/users/:id/activate`, Owner araç hesabı, sebepli) · (2) 11 SAMPLE firma (`POST /api/customers`,
+>   Owner araç hesabı; NG · SN ×2 · TR ×2 · MA ×2 · KE · CI · EG · GH) · (3) 17 SAMPLE kişi (`POST /api/prospects`, yönetici yolu `owner_user_id`): 13'ünün sahibi Suer, 4'ünün SAMPLE Seller Two;
+>   hepsi bir SAMPLE firmaya ve fuar 15'e bağlı, adresler `*.ov1.example` · (4) Suer'e 13 ileti — imzalı kanca benzetimi, anahtarsız adrese → 13 × `UNMATCHED` → 12'si için Owner araç hesabı "Add as lead"
+>   (`POST /api/mailbox/messages/:id/add-as-lead`, fuar 15) → 12 × 201, konuşmanın sahibi = kişinin sahibi = Suer (`mine: false`); 13. ileti "Unmatched"ta kaldı · (5) Seller Two'nun 4 konuşması:
+>   6 × `POST /api/mailbox/send` (201 · sender row 1 · echo true) + her gönderimin yanıt anahtarına 7 imzalı cevap (5 × `MATCHED` · 1 × `AUTOMATIC` · cc'deki iş arkadaşının cevabı `MATCHED`,
+>   `sender_known: false`) · (6) Seller Two PASİF (`deactivate`, sebepli). Ret 0 (hiçbir hesapta).
+> - **Ölçülenler:** Suer'in konuşmaları 0 → **12**, Inbox görünümü (`MB.VIEW.INBOX`) **12**, Awaiting reply 12 · "Unmatched" 0 → 1 · Owner araç hesabının Teambox'ı (Suer ile aynı koşul): All threads 22 → **38**
+>   (Suer'in 12'si + Seller Two'nun 5'i [1 eski]) · Inbox görünümü 20 · Teambox › Sent 62 → **68** · Suer'in bir konuşması Teambox'tan salt okuma açılıyor (`mine: false` · `can.reply: false` · ek "84 KB").
+>   İleti dökümü (Seller Two'nun 4 konuşması): giden 6 · gelen 7 (otomatik 1 · bilinmeyen gönderen 1). Kanca izi `mail_hook_log` 20 (13 `unmatched` + 6 `matched` + 1 `automatic`).
+>   **Kısa duman kontrolü (staging, 1440 px, Owner araç hesabı):** Teambox · üç konuşma (ek · otomatik cevap · Unknown sender) · Suer'in ekli konuşması · Teambox › Sent · Unmatched = 7 sayfa — konsol hatası 0 ·
+>   yatay taşma 0 · beklenen metinler tam.
+> - **İZ (V4 aracı `tools/trail.js` — veri satırları, işten sonra):** firma 11 · kişi 17 · kişi olayı 76 · kişi × fuar 17 · Mail konuşması 16 · Mail iletisi 26 · kuyruk satırı 6 (Seller Two'nun gönderimleri, echo) ·
+>   iletişim günlüğü 24 = **193**; ayrıca günlük: denetim 48 · kanca izi 20 · hız kovası 20. Tablo taramasıyla (`tools/scan_since.js` — zaman sütunu olan her tablo) satır satır AYNI.
+> - **K9 (işten sonra, sayı):** oturum başından beri SAMPLE OLMAYAN yeni kişi 0 · firma 0 · konuşma 0 · değişen eski kişi / firma 0 · yeni teklif / kontrat / ödeme 0 · Suer'in bu oturumdan ÖNCE sahibi olduğu satır 0
+>   (dokunulacak kayıt yoktu). Aynı aralıkta **Suer'in kendi hesabıyla** (UX hattı, 14:00–14:02) yapılanlar: fuar 15 web katalog yayını aç / kapa (denetim 2) · katalog dışa aktarımı (denetim 1) · fuar 15
+>   ayar satırı — bu oturumun DEĞİL; para tablosuna dokunmuyor.
+> - **EŞİTLİK (işten sonra):** `eq-ov1_i1` (staging, 14:11 → 14:18) — `ov1_0` ile her satır EŞİT: toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**; FARKLI satır 0 (para / ödeme verisi yazılmadı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in KENDİ oturumunda Inbox ekranı (onun hesabı kullanılmaz — Inbox, ekranın sorduğu aynı görünüm ifadesiyle veritabanında + Owner araç hesabının Teambox'ında
+>   sahibine göre ölçüldü) · cc satış tarafında görünmez (sütun yok — §0-m 0.3) · iletilerin tarihleri: hepsi bugün 14:08–14:09 (staging saati geri alınamaz).
+> - **Bilinçle yapılmayanlar:** SAMPLE Seller One açılmadı (§0-m K2) · Suer adına gönderim yok (Sent karşılığı yalnız Seller Two'da) · web formu yolu kullanılmadı (IP başına saatte 5) · önceki SAMPLE
+>   kişilere / firmalara bağlanmadı.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (veri işi; araçlar depo dışında `~/ell-ui-tools/ornek-veri-1/tools/`).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
