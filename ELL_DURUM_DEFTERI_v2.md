@@ -19680,6 +19680,40 @@
 >   ürünün ret kuralıyla (G45) okundu.
 > - **Bilinçle yapılmayanlar:** Teambox › Sent'e kişi süzgeci eklenmedi (M5 konuşma görünümü; Sent listesinde "Sent by" sütunu var) · sunucunun `why_not` metni değişmedi.
 >
+> ## ✅ 2026-12-02 — MAIL-MENU-1 · İŞ 4: E-POSTA LİSTENİN YANINDA AÇILIR (sağ panel; 1180 px'ten darda listenin yerine; telefonda tam ekran + Back; Escape kapatır, odak satıra döner) + telefonda klasörler "Show" açılır listesi, anahtar üstte (Sentez 2 Ara 13:45 — M6 · M8) · LEENA `1c1d080`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 MAIL-MENU-1 · §0-m] içindeki (I-a) alıntısı — M6 (yan panel; UX-1 Y1'in kalıcı hâli) · M8 (telefonda "Show"; anahtar üstte) + §0-m okuma kararı 7 + Sentez promptu U3
+>   ("var olan okuma bileşeni taşınır; yeni okuma bileşeni yok").
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 16:03 +0300, saat `date` ile okundu; §0-m kararı 7'nin uygulaması; dar ve geri alınabilir):**
+>   1. **Yan panel bir BİLEŞEN** (`components.js` `C.readPane(list, pane, o)` + `styles/signal.css` `.ui-rp*`; sayfa kendi sınıfını yazmaz): açık panelde liste solda, okuma alanı sağda; **1180 px'ten darda**
+>      panel listenin yerine geçer; **telefonda (≤ 640 px — ui2'nin var olan telefon kırılımı)** panel tam ekran. Panelin başında "Back" (bağlantı: listenin adresi; betikle yerinde kapanır).
+>   2. **Taşınan okuma bileşenleri** (yeni okuma bileşeni yok): konuşma — `threadView`'in bölümleri (başlık + işlemler · iletiler · cevap formu / salt-okuma cümlesi) + "From our records" ve "Reference
+>      suggestions" bölümleri panelde ALT ALTA (iki sütun değil — panel dar); gönderilen e-posta — Sent / Team › Sent'in "Message" + "Log" bölümleri panelde. Kimlikler (`mail-read` · `comm-body` ·
+>      `rec-card` · `rec-refs`) aynı.
+>   3. **Açma / kapama:** satıra tıklama bugünkü gibi adresi değiştirir (geri / yenile çalışır); panel açılınca odak panelin başlığında. **Escape** ve "Back": adresten `t` / `id` silinir (geçmişe yeni
+>      kayıt eklenmez), panel kapanır, odak açılan satıra döner. Listenin satırları klavyeyle odaklanır (Enter açar) — yalnız bu sayfada.
+>   4. **M8 telefon:** klasör listesi ≤ 640 px'te "Show" açılır listesine döner (`C.sideNav(items, { select: 'Show' })` — seçeneksiz çağrı bayt bayt aynı); anahtar ("Mine · Team") üstte kalır.
+>   5. **Doğrulama sınıfı:** yalnız görünüm (para / yetki / şema yok) → hafif U4; 1440 dumanı dilim sonunda tek yayından sonra. Telefon / 1180 görünümü yerel tarayıcıda (geçici sayfa sunucusu, test
+>      veritabanı) — çok genişlikli ekran turu YOK; UX hattının işi.
+> - **Ne yapıldı:** `components.js` `C.readPane` + `C.sideNav(items, { select })` + simge `back` (seçeneksiz `C.sideNav` / `C.seg` bayt bayt aynı) · `styles/signal.css` `.ui-rp*` (1180 / 640 kırılımları) +
+>   `.ui-snav-sel` · `sales-mail.html`: konuşma (`&t=`) ve gönderilen e-posta (`&id=`) panelde (var olan bölümler taşındı; bağlama noktaları aynı) · `listUrl` / `focusPane` / `closePane` (Escape ·
+>   Back · `history.replaceState` · odak satıra) · satırlar `tabindex="0"` + Enter · iki klasör listesinde `select: 'Show'`.
+> - **Test:** yeni suite `tests/test_mm1_i4.js` (14 — C bileşenler · S stil kuralları · P sayfa · B TABAN; port 46220). **Eski kodda kırmızı:** C1 + çöküş (`c.readPane is not a function`). Kendi
+>   suite'lerimin (`test_mm1_i1` · `test_mm1_i2`) menü düzenli ifadesi listenin yeni sınıf özniteliğine uyduruldu (beklenti aynı). **Gerçek tarayıcı (yerel test veritabanı; araç depo dışında
+>   `mm1_local_pane.js`, fikstür "MM1PV …" sonunda silindi):** 1440 liste | panel yan yana, odak panelde · Escape → panel kapanır, adreste `t=` yok, odak açılan satırda · Enter satırı yeniden açar · taşma 0,
+>   konsol hatası 0 · 1100 → liste gizli, panel yerinde · 390 → panel tam ekran (sabit, 390 geniş, en üstte) · "Back" (≥ 36 px) kapatır, odak satırda · klasörler "Show" listesi (liste gizli), anahtar onun
+>   üstünde · "Show"dan "Needs reply" seçmek o klasörü açar — **9 / 9**. Komşu suite'ler (taze kurulum): `test_ui2_ui0` 23 · `test_kabuk2_shell` 21 · `test_tur1a_list` 33 · `test_k3_i6` 7 ·
+>   `test_satis1_p4` 22 · `test_k2_i4` 21 · `test_k3_i1` 17 · `test_kq_p6d` 28 · `test_k1_i1` 35 · `test_aralik2_d4` 11 · `test_mm1_i1..i4` 13 · 23 · 15 · 14 — yeşil. `test_ui2_ui0_render` R13 (Admin
+>   kullanıcı listesi) tek başına koşunca kırmızı — oturum başı `83bbe72`'de de (ayrı geçici çalışma kopyasında, taze kurulumla) AYNI kırmızı; CLAUDE.md'nin "tek başına koşunca kalan veriye takılan
+>   suite" notundaki suite; ölçü tam zincir (İŞ 2'de yeşildi; kapanışta yeniden).
+> - **U4 (hafif — yalnız görünüm):** eşitlik `mm1_i4` = `mm1_i3` her satır EŞİT (**286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**) · K9: bu oturumun staging veri yazımı 0 (artış yok).
+> - **Kendi hatalarım (zarar yok, ölçüldü):** (1) eski-kod kanıtında zsh değişkeni bölmedi → ilk deneme hiçbir dosyayı değiştirmedi ama geçici klasörde yanlış bir dizin bıraktı; ikinci denemede
+>   `components.js` o dizin yüzünden geri yüklenemedi → İŞ 4 bileşen yaması aynı betikten yeniden uygulandı, fark satır sayısı önceki ölçümle aynı (6 dosya, +85 / −19). (2) Var olmayan eski bir çalışma
+>   kopyasına `cd … &&` ile girip `;` sonrası `git checkout` ana depoda denendi → git yerel değişiklikler yüzünden REDDETTİ, depo değişmedi (dal, HEAD, fark ölçüldü).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de panel (itiş dilim sonunda) · gerçek telefon cihazı (tarayıcı 390 görünümü ölçüldü) · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** satıra tıklama sayfayı yeniden yükler (adres değişir — geri / yenile tutar); panelin içi betikle yeniden çizilmez · "Unmatched" / "Drafts" / "Web requests" görünümleri
+>   panele alınmadı (okuma değil, iş listesi — M6 e-posta okumasını adlandırır).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
