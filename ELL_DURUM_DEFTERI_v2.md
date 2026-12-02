@@ -19609,6 +19609,50 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de görünüm (itiş yok — duman kontrolü İŞ 2 yayınından sonra) · 390 / 1280 px (U4: yalnız 1440 duman).
 > - **Bilinçle yapılmayanlar:** klasör sayıları değişmedi (okunmamış sayısı İŞ 2) · Web isteği görünümünün kendi başlığı "Web requests · unassigned" kaldı · ekip grubu bu işte kaldı (İŞ 2 anahtarla değiştirir).
 >
+> ## ✅ 2026-12-02 — MAIL-MENU-1 · İŞ 2: MAIL ANAHTARI "Mine · Team" + OKUNMAMIŞ — migration 116 (yalnız ekleme: `mail_threads.read_at`) · tek kural `utils/mailbox.js` `unreadSql` · işareti YALNIZ sahibi koyar (`POST /api/mailbox/threads/:id/read`; ekip konuşması 404; açmak yazmaz) · anahtar yalnız ekip görünümü olan oturumda, her bölümde Inbox okunmamış sayısı (Sentez 2 Ara 13:45 — M1 · M5) · LEENA `d056d58` · `df50ed5` · `5128dda` · zincir 138 · 2577 / 2577 · staging yayını + migration
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 MAIL-MENU-1 · §0-m] içindeki (I-a) alıntısı — M1 (anahtar; tek kutusu olanda HİÇ görünmez; her bölümde Inbox okunmamış sayısı) · M5 ("açmak 'okundu' YAPMAZ") ·
+>   SINIR (info@ yok → yalnız "Mine · Team") + §0-m okuma kararları 2 · 3 · 4 + Sentez promptu U3 "İŞ 2".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 15:12 +0300, saat `date` ile okundu; §0-m kararları 2 · 3 · 4'ün uygulaması; dar ve geri alınabilir):**
+>   1. **Migration `116_mm1_mail_read.sql` (YALNIZ EKLEME, runner-only):** `mail_threads.read_at timestamptz` (boş) + açıklama. Değer yazılmaz, kısıt / dizin yok (adı var olan bir nesneyle çakışmaz).
+>   2. **Okunmamış kuralı TEK yerde — `utils/mailbox.js` `unreadSql(ready)`:** 116 varken `t.last_in_at IS NOT NULL AND t.last_in_at > COALESCE(t.read_at, -∞) AND > COALESCE(t.last_out_at, -∞)
+>      AND > COALESCE(t.handled_at, -∞)`; 116'dan önce `VIEW.AWAITING` (sütunsuz ifade — sayfa hata vermez). "116 var mı?" `MB.readReady(db)` (yalnız OLUMLU yanıt saklanır).
+>   3. **İşaret ucu `POST /api/mailbox/threads/:id/read`:** `sales.read` (kendi postasını okumak bir okuma eylemi) + YALNIZ konuşmanın sahibi (`myThread`); başkasının / ekibin konuşması 404; 116'dan önce
+>      503 `NOT_MIGRATED`; `read_at = now()`; denetim satırı YOK (okuma işareti bir iş kaydı değil); yanıt `{ ok, unread: false }`. `GET /threads/:id` salt okuma KALIR (açmak sunucuda hiçbir şey yazmaz);
+>      sayfa sahibin okunmamış konuşmasını açınca bu ucu çağırır; ekip görünümünde çağırmaz.
+>   4. **Sayılar:** `/status` `counts.unread` = Inbox'taki okunmamış konuşmam (VAR OLAN sayım deyimine FILTER) · `counts.team_unread` = ekibimin BENİM OLMAYAN okunmamış konuşmaları (yalnız ekip görünümü
+>      olan oturumda, tek sayım; yoksa `null`). Ekip sorusu `/status`'ta `TEAM.shows` yerine `TEAM.scopeOf` (aynı tek çağrı — üç dosyada dokuz çağrı aynı; `kind !== 'none'` ⟺ `shows`).
+>   5. **Liste:** her satırda `unread` (iki kutuda da); `GET /threads?box=team&others=1` = ekip kutusu benim konuşmalarım HARİÇ (parametresiz istek bugünkü yanıt). Sayfa Team kutusunda `others=1` sorar.
+>   6. **Sayfa (M1):** ekip görünümü olan oturumda klasör sütununun EN ÜSTÜNDE "Mine · Team" anahtarı (her bölümde o kutunun Inbox okunmamış sayısı; sayı 0 ise yazılmaz); tek kutusu olanda HİÇ
+>      çizilmez. Anahtar = iki bağlantı (Mine → `?view=inbox`, Team → `?view=team`); Team seçiliyken klasörler ekip klasörleri (Inbox · Needs reply · Waiting for them · Sent) + Settings; Mine'da İŞ 1'in
+>      listesi. "Teambox" grubu menüden kalkar (başlık metinleri "Teambox · …" kalır). Okunmamış satır listede "Unread" çipi taşır.
+>   7. **Hükümle değişen beklentiler (satırda not, "Hüküm Sentez 2 Ara 2026 13:45, MAIL-MENU-1 M1"):** sayfanın ekip grubunu sabitleyen kaynak satırı (`test_kq_p6d` U1 · `test_k1_i1` U3).
+>   8. **Doğrulama:** şema → bu işten sonra tam zincir (taze kurulum) + TEK itiş + staging yayını + staging migration (dry-run → apply → ikinci apply "nothing") + 1440 duman.
+> - **Ne yapıldı:** `migrations/116_mm1_mail_read.sql` (runner-only; tek `ADD COLUMN`, değer yok, kısıt / dizin yok) · `utils/mailbox.js` `readReady` (yalnız olumlu yanıt saklanır) + `unreadSql` ·
+>   `routes/mailbox.js`: `/status` `counts.unread` (var olan sayım deyimine FILTER) + `counts.team_unread` (yalnız ekipli oturumda tek sayım; `TEAM.shows` yerine `TEAM.scopeOf` — üç dosyada dokuz ekip
+>   çağrısı aynı) · liste satırında `unread` · `?box=team&others=1` (yalnız daraltır) · `GET /threads/:id` `thread.unread` (yazmaz) · `POST /threads/:id/read` (sahip; 404 / 503) · sayfa
+>   `sales-mail.html`: `switcher()` (klasör sütununun en üstünde; ekip yoksa çizilmez) · Team tarafı ekip klasörleri + Settings · satırda "Unread" çipi · sahibin okunmamış konuşmasını açınca işaret
+>   isteği · `components.js` `C.seg(items, active, { wide, label })` (seçeneksiz çağrı bayt bayt aynı) · `styles/signal.css` `.ui-seg-wide`.
+> - **İlk zincirde kendi hatam:** anahtar önce sayfada kendi sınıfıyla (`class="mail-switch"`) yazıldı → bileşen-kopya testi `test_ui2_ui0` K1 kırmızı (138 · 2576 / 2577) → işaretleme `C.seg`'in seçeneğine
+>   taşındı (`df50ed5`) → ikinci tam zincir yeşil.
+> - **Test:** yeni suite `tests/test_mm1_i2.js` (23 — P 116 öncesi (sütun geçici adlandırılıp geri alınır) · M migration · R kural ve sahibin işareti · S sayılar · V görünürlük (KORUMA testleri — eski
+>   kodda da doğru olan kısımları: satışçıda anahtar yok · başkasının işareti 404 · zincir dışı 404 · `others` yalnız daraltır) · U sayfa · B TABAN; port 46218). **Eski kodda kırmızı:** 8 kırmızı + çöküş
+>   (`MB.unreadSql is not a function`) — 3 / 11 yeşil. Hükümle değişen beklentiler (satırda not): `test_kq_p6d` U1 · `test_k1_i1` U3 · `test_aralik2_d4` A4 · `test_mm1_i1` T1 (İŞ 1'in kendi testi).
+> - **Tam doğrulama (şema işi — U4 istisnası):** tam zincir PG 14 taze kurulum `df50ed5` → **138 suite · 2577 / 2577** (15:29–15:34) · TEK itiş `eliza-next` `3b225b5..5128dda` (15:34:58) · staging yayını
+>   `5128dda` live 12:35:43 UTC · **staging migration (YON-19):** dry-run 15:35 OK (1 dosya, ROLLBACK) → apply 15:35:24 (`116_mm1_mail_read`, kayıt 117 → 118) → ikinci apply 15:35:29 "Nothing to apply".
+>   Staging'de 39 konuşmanın işaretli olanı 0 (migration değer yazmadı; bu oturum işaret koymadı).
+> - **Duman (1440, staging, araç hesapları):** Owner araç hesabı — Inbox (anahtar "Mine · Team", "Needs reply", "Waiting for them", "My follow-ups"; "Awaiting reply" / "Elsewhere" YOK) · `?view=team`
+>   ("Teambox · Inbox", 39 satır, "My follow-ups" yok) · `?view=team-awaiting` · `?view=team-sent` ("Sent by") · `?view=awaiting`; satış araç hesabı — Inbox (anahtar YOK, "Teambox" YOK) → 6 / 6 temiz
+>   (konsol hatası 0 · yatay taşma 0).
+> - **Süre (staging, 59 uç + 3 ekip ucu, 5 örnek; taban `mm1_0`):** işaret 3 (`/api/user-auth/me` · `/api/sales-home` · `/api/prospects?list=1` — bu işin dokunmadığı uçlar) → 3 kez yeniden ölçüldü:
+>   kalıcı işaret 0 (yalnız ilk tekrarda `/prospects?list=1`). `/api/mailbox/status` ortanca 18 → 8–10 ms (tekrarlarda), `/api/mailbox/threads?box=team` 7 → 7.
+> - **Eşitlik:** `mm1_i2` ↔ `mm1_0` — para satırlarının HEPSİ EŞİT (**286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**); FARKLI tek satır `migrations` (117 · 115 → 118 · 116 — beklenen).
+>   **K9:** bu oturumun staging'de yazdığı VERİ satırı 0 (migration şeması dışında); araç hesabı olmayan kullanıcının aynı aralıktaki yazımları (Mail 1 gönderim · 1 "Add as lead") İŞ 1'de görülenlerle aynı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in kendi ekranı · gerçek bir okunmamış → okundu geçişi staging'de (araç hesaplarının kendi gelen iletisi yok; işaret koymamak için ekip konuşması açılmadı —
+>   kural yerel testte R1–R5 · U4) · 390 / 1280 px (U4: yalnız 1440).
+> - **Bilinçle yapılmayanlar:** ortak kutu (info@) — kavram yok, SORU I1 · klasör sayıları (Inbox sayısı bugünkü gibi toplam; okunmamış yalnız anahtarda ve satır çipinde) · Teambox › Sent listesine
+>   "benimkiler hariç" UYGULANMADI (sunucunun listesi; kendi satırım "you" işaretli) · denetim satırı yok (okuma işareti iş kaydı değil).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
