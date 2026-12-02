@@ -19494,6 +19494,25 @@
 >   aynı kodla kurulu, yerel kopyada denendi).
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK; araçlar ve dosyalar depo dışında.
 >
+> ## ✅ 2026-12-02 — ÖRNEK-VERİ-1 · KAPANIŞ: tam zincir PG 14 (taze kurulum) **136 suite · 2541 / 2541** · eşitlik oturum başı = sonu (EŞİT) · süre 59 uç, işaret 0 · kapanış duman turu 11 sayfa (1440) temiz · K9: SAMPLE olmayan yazım 0 · iz = tablo taraması (fark 0) · kütük DEĞİŞMEDİ (V2'de kod yok) · SAMPLE hesaplar 5 / 5 pasif · LEENA commit / itiş / staging yayını YOK · temizlik koşulmadı
+>
+> - **Tam doğrulama (U4, bir kez):** PG 14, taze kurulum, `83bbe72` → 136 suite · 2541 / 2541 (14:27 → 14:32; önceki dilimin sayısı ile aynı). İlk deneme kurulumda durdu (günlük dosyası göreli yol — benim
+>   hatam; hiçbir test koşmadı, depoya dosya yazılmadı — ölçüldü). Kod değişmedi → itiş YOK · staging yayını YOK (yayında `83bbe72`).
+> - **EŞİTLİK (kapanış, bitiş 14:36):** `eq-ov1_close` — `ov1_0` (oturum başı) ile ve `k5_close` ile her satır EŞİT: toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **SÜRE (14:36 → 14:45; 59 uç + ekip uçları, 5 örnek, sunucu süresi; taban `k5_close`):** işaret 0 (ortanca VE en küçük iki katı, ≥ 10 ms); düşen grup 0. Teambox › Sent 239 → 285 ms (6 satır eklendi;
+>   işaret eşiğinin altında).
+> - **Kapanış duman turu (1440 px; "Inbox · Sent · Teambox · 3 kontrat Correspondence · eşleşmeyen liste"):** Owner araç hesabı — Mail Inbox · Sent · Teambox › All threads (38) · Teambox › Awaiting
+>   reply (19) · Teambox › Sent (68) · Unmatched · Finance kontrat 7902; cc-project — Ops › Exhibitor 7899 · 7902 · 7903 · Operations › Communications = **11 sayfa**, konsol hatası 0, yatay taşma 0,
+>   beklenen metinler tam. Suer'in Inbox'ı sahibine göre: Teambox'ta Suer'in 12 satırı (All · Inbox · Awaiting görünümlerinin üçünde de 12).
+> - **K9 (14:48, salt okuma):** oturum başından (13:55:46) beri SAMPLE olmayan yeni / değişen kişi 0 · firma 0 · konuşma 0 · yeni teklif / kontrat / ödeme 0 · değişen kontrat 0. Bu aralıkta Suer'in KENDİ
+>   hesabıyla (UX hattı): denetim 3 (katalog yayın aç / kapa · dışa aktarım) + fuar 15 ayar satırı 1 — bu oturumun değil, dokunulmadı.
+> - **İZ (kapanışta yeniden üretildi):** veri 215 + günlük 103 = 318 — İŞ 4 ile AYNI (`trail.json` sha256 aynı); temizlik dosyaları yeniden üretildi, sha256'ları aynı. Temizlik KOŞULMADI.
+> - **Kütük:** değişmedi — KAPANIŞ hükmü "yalnız V2 kod değiştiyse SAT-12 eki"; V2'de kod yok.
+> - **SAMPLE araç hesapları:** 14:48'de ölçüldü — 5 / 5 PASİF (Seller Two İŞ 1'de 14:08 → 14:09 açık kaldı, sebepli kapatıldı).
+> - **Bekçi:** `bekci.py` sha256 başta = sonda `c239c7e8…`; bekçi klasörüne bu oturumun yazdığı dosya 0 ("bitti" dosyası raporun son adımıdır).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in kendi ekranı / oturumu · 1440 dışındaki genişlikler (UX hattı) · temizlik dosyalarının staging'deki etkisi (koşulmadı) · canlıda hiçbir şey.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
