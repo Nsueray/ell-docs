@@ -20553,6 +20553,104 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · Suer'in düzeni (b2) staging'de · 390 staging turu (U4: yalnız 1440; 390 suite'te) · ekran okuyucu · Finance Summary / Pipeline / Data'nın sabit yanıtla denetimi (SAMPLE-yalnız yanıt yok).
 > - **Bilinçle yapılmayanlar:** düzeltme listesinin ikinci itişi · P3'ün kalan sayfaları (rapor §1 · §9).
 >
+> ## ✅ 2026-12-02 — TEST-ORTAMI-1 · §0-m: ÖLÇÜM (salt okuma) + OKUMA KARARLARI (koddan ÖNCE) — sağlayıcıyı çağıran kod noktası 2 (tek dosya `utils/email.js`) + sunucu dışı 3 el betiği · kuyruğa yazan nokta 29 (16 dosya) · staging'de e-posta işçisi YOK, sağlayıcı anahtarı YOK, gelen alan adı SAMPLE (gerçek DNS yok) · kullanıcı açma = Admin › Users "Invite a user" (davet e-postası kuyruktan) · yanıtları başka kullanıcıya devretme yolu YOK
+>
+> - **Kriter kaynağı:** aşağıdaki üç alıntı + Sentez promptu `PROMPT_TEST-ORTAMI-1.md` (sha256 `2355cf381f6b19337b2938d6f8470b51112366fa4ed2d4f3c521de6e9006d8e8` · 14.856 bayt — başlamadan önce ölçüldü, beklenenle
+>   AYNI). Öncelik (prompttaki sıra): (I-c) > (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (T1 giden kilidi) → İŞ 2 (T2 gelen yolu) → İŞ 3 (T3 ölçüm) → KAPANIŞ (T5 rehberi raporda) → RAPOR. Kod yalnız T1'de (T2'de zorunluysa en dar hâli).
+>   Hesap AÇILMAZ · T4 YAPILMAZ ((I-c)). Suer'in ve proje ekibinin staging kayıtları SAMPLE değildir (K9 genişlemiş). Staging ortam değişkeni yazma YOK · Zoho YOK · canlıya / leena.app'e temas YOK (okuma dahil) · sağlayıcıya gerçek çağrı YOK.
+> - **SENTEZ 2 Ara 12:02 — TEST ORTAMI KARARLARI + UX HÜKMÜ + TEST-ORTAMI-1 KRİTERLERİ (SENTEZ_2026-12-02_1202_TEST-ORTAMI_KARAR_UX-HUKUM.md), başlık satırı dışında AYNEN (24 satır):**
+>
+> ```
+> ## 1. SUER KARARLARI (2 Ara 12:01, özet; kendi sözleri sohbette)
+> D1 leena.app (canlı) ve Zoho'ya HİÇ dokunulmaz — Zoho ELIZA'ya devredilene kadar ikisi de olduğu gibi sürer. (Sentez 11:57 SORU 1 = a.)
+> D2 Test, staging'de ("deneme sunucusu") yapılır. Sonunda canlıya leena.app'e TAŞINMAZ: yeni alan adına (büyük ihtimalle "Eliza App" adlı, Suer alacak) kopyalanır / aktarılır.
+> D3 Test başlangıcı hedef Çar 9 Ara; hazır değilse 10–11 Ara. Tarihi Sentez + Suer belirler; sabit değil.
+> D4 Gelen e-posta: herkesin kutusu bağlanmaz; DENEME olarak TEK kutu (Suer'inki ya da başka birininki).
+> D5 Giden e-posta: müşteriye GİTMEZ. Geçici ayar: ne yazılırsa yazılsın HER giden e-posta tek bir test adresine gider (Suer'in adreslerinden birinin türevi); Suer de Sentez de oradan bakar. (Sentez 11:57 SORU 2 = a, yönlendirmeyle.)
+> Sentez notu: 11:57'deki SORU 1'de leena.app'i seçenek olarak sundum — Suer bunu daha önce söylemişti; hata benim. Kural kütüğe girer (YON eki): "canlı = leena.app dokunulmaz; hedef = yeni alan adı".
+>
+> ## 2. SENTEZ OKUMASI (Suer kararı gerektirmeyen)
+> - K9 GENİŞLER: proje ekibinin test girişleri de SAMPLE DEĞİLDİR — hiçbir koşu silmez / pasiflemez / üstüne yazmaz. Silmek gerekirse Suer söyler.
+> - Kilitli sınır "sağlayıcıya gerçek çağrı = DUR" staging'de YALNIZ D5'in tek test adresi için kalkar; o da Suer anahtarı ve adresi Render'a kendisi girdikten sonra. CC ortam değişkeni YAZMAZ.
+>
+> ## 3. UX TALEBİ (UX → Sentez 2 Ara 12:00) — HÜKÜM
+> - U1 MAIL MENÜSÜ = İŞLEV (Suer Teambox'ı bulamadı) → teste ÖNCE yapılır. Akış: UX A + B taslağı (tek HTML, 04-UX) → Suer seçer → Sentez direktif → CC. UX-1'deki Y1 (açılan e-postaya kaydırma) ara çözüm olarak kalır.
+> - UX SORU 2 (45 HTML'lik tasarım seti de güncellensin mi): HAYIR, şimdi yalnız canlı ui2. Tasarım seti tasarım fazında kurallara göre güncellenir; CC bu dilimlerde kural listesini (U2/U3) referans alır, seti değil.
+> - UX SORU 1 (U2 + U3 okunabilirlik turunun yeri): kilitli sınıra ("UI iskelet, cila tasarım fazında") dokunduğu için SUER'E soruldu (SORU T1).
+>
+> ## 4. TEST-ORTAMI-1 — KRİTERLER (sıra: KÜÇÜKLER-5 → ÖRNEK-VERİ-1 → TEST-ORTAMI-1 → UX-1 → GELEN-2 → KÜÇÜKLER-6)
+> T1 GİDEN KİLİDİ: staging'de "test yönlendirme adresi" ayarı. Doluyken her giden e-posta (to/cc/bcc kim olursa olsun) YALNIZ o adrese gider; konuya asıl alıcılar eklenir ("[TEST → asıl: …]"). Boşken bugünkü gibi echo. Hiçbir yolda gerçek alıcıya gitmez — her gönderim noktası tek kapıdan geçer (ölç: kaç gönderim noktası var). Testler sahte sağlayıcıyla; kırmızı-önce kanıtı.
+> T2 GELEN: GELEN-1'in gelen yolunu ölç; tek gerçek kutunun bu yola nasıl bağlanacağını yaz (ör. kutudan yönlendirme kuralı — kuralı Suer kurar). Kod gerekiyorsa en dar hâli.
+> T3 KULLANICILAR: proje ekibi hesabının nasıl açıldığını ölç; adım adım Suer rehberi. Hesap AÇILMAZ (isimleri Suer verir).
+> T4 SÜREKLİLİK: staging'in uyuma / yeniden başlama / veri kalıcılığı (yedek var mı) ölçülür; test verisinin kaybolma riski rapora.
+> T5 SUER REHBERİ: Render'da girilecek değerler (ekranda görünen İngilizce adlarıyla), sırasıyla; test adresine ilk deneme gönderiminin nasıl yapılacağı.
+> Kabul: zincir ≥ önceki · TABAN · eşitlik · K9 (genişlemiş) · canlıya / leena.app'e temas 0 · gerçek gönderim 0 (CC koşusunda).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **SUER 2 Ara 12:11 — SENTEZ ÖZETİ (ek), AYNEN (5 satır):**
+>
+> ```
+> - Staging Render'da ÜCRETLİ; "uyuma" ölçülmez. T4 YAPILMAZ (Suer 12:16: test verisinin aslı Zoho'da; Zoho en az 1 yıl asıl kaynak).
+> - Satış temsilcisi kullanıcısı UYDURMA KİŞİ ADIYLA açılacak (sanal satış temsilcisi; ileride Elif'in altında 3 tane). Müşteriye gerçek gönderim YOK (Suer 12:16 T3 = a).
+> - Gelen/giden için Suer'in kişisel kutusu KULLANILMAZ. Yerine 2 kutu: (1) ELIZA'da yapay bir SATIŞ TEMSİLCİSİ kullanıcısının kendi kutusu (mailing / kampanya bu kullanıcıdan; dönüşler satış için Elif'e yönlendirilir), (2) info@ (projeyle ilgili).
+> - Müşterilere gerçek gönderim KARARI HENÜZ YOK (Suer'e soruldu). Bu koşuda T1 kilidi aynen; gerçek alıcıya gönderim 0.
+> - T3/T5 rehberine: yapay satış temsilcisi kullanıcısının açılışı (ekran adıyla) · iki kutunun gelen yola bağlanışı · dönüşlerin Elif'e yönlendirilmesinin bugünkü yolu (var mı — ölç; yoksa rapora aday). Hesap AÇILMAZ.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 22:57–23:03 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `26cf983` · ell-docs `main` = `origin/main` = `2270371` · 152 suite (2858 — OKUNABILIRLIK-2 kapanışı) ·
+>   sıradaki migration 118 · sıradaki test portu 46231 · staging migration kaydı `117_ux1_reply_seen` — OKUNABILIRLIK-2 raporunun §9'u ile AYNI (ÖRNEK-VERİ-1 §9'dan sonra dört dilim kapandı). Depolarda oturumdan ÖNCE duran,
+>   benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 24 izlenmeyen · ell-docs `leena/todo.md` + 3 izlenmeyen. Okunanlar (TAMAMI): `docs/CLAUDE_SALES.md` · `docs/CLAUDE_EXHIBITOR.md` · `docs/CLAUDE_SECURITY.md` ·
+>   `docs/CLAUDE_GOTCHAS.md` · `docs/CLAUDE_ARALIK.md` · GELEN-1 raporu §4 · §9 · kütük YON-19 · GUV-01…09 (+ YON-25 · ILT-13 · ILT-16) · ÖRNEK-VERİ-1 ve OKUNABILIRLIK-2 raporları (§9).
+> - **Eşitlik tabanı:** `to1_0` (staging salt-okunur, `aralik-2/eq.js`) — sonuç İŞ 1 kaydında. K9 başlangıcı 19:57:17Z.
+> - **4.00 GİDEN — bütün gönderim noktaları (eliza-next `26cf983`):**
+>   - **Sağlayıcıyı çağıran kod:** sunucuda TEK dosya — `utils/email.js` `sendEmail` (:51) · `sendEmailWithReplyTo` (:98); ikisi de sağlayıcı paketini doğrudan çağırır. Sunucunun yüklemediği 3 el betiği
+>     paketi kendisi çağırır: `test-email.js` · `test-sendgrid.js` (depo kökü) · `public/utils/sendEmail.js` (hiçbir dosya yüklemiyor — `public/` altında durgun kod). Başka sağlayıcı / REST çağrısı 0.
+>   - **Bu iki fonksiyonu çağıranlar:** e-posta işçisi `email_worker.js` `processTask` (:319 — kuyruğun TEK boşaltıcısı) · klasik `routes/emailSend.js` `/single` (:111) ve `/bulk` (:252) — kuyruksuz, istek içinde ·
+>     `utils/email.js`'in kendi `sendRegistrationEmail` / `sendBulkEmails` (çağıranı yok) · `email_worker_backup.js` (izlenen eski kopya, çalıştırılmıyor). `routes/visitors.js` · `routes/webhook.js` doğrudan gönderimleri yorum satırı (kuyruğa geçmiş).
+>   - **Kuyruğa yazan noktalar:** `INSERT INTO email_queue` 29 yer, 16 dosya (klasik: visitors · webhook · reactivation · emailSegments · callcenter · conferenceCertificates · emailInbound · callCenterReport ·
+>     worker'ın kampanya adımı; ELIZA: exhMail · exhReply · invites · mailbox · reportPush · salesMail ×2 · security). Hepsini işçi `processTask` → yukarıdaki iki fonksiyon gönderir.
+>   - **Bugünkü echo kapısı:** sağlayıcıda DEĞİL, kuyruğa YAZARKEN — 16 sunucu dosyasında `EMAIL_ECHO === '1'` (ya da onu soran `echoEnabled`) → satır `status = 'echo'` (işçi yalnız `pending` alır); klasik yazıcılar her zaman `pending` yazar. Sağlayıcı katmanında
+>     tek koşul anahtarın varlığı: `SENDGRID_API_KEY` boş → "SendGrid not configured. Skipping send." ve `true` (gönderilmiş sayılır). Gönderen adres `SENDER_EMAIL` (yoksa koddaki sabit varsayılan adres).
+>     Satışta "kendi adresinden" kararı `SALES_VERIFIED_DOMAINS`.
+>   - **Staging bugün (Render API sarmalayıcısı, yalnız ADLAR — değer okunmadı / yazılmadı):** 19 değişken: `SALES_EVENTS_PUBLIC_KEY` · `SALES_INBOUND_PUBLIC_KEY` · `SALES_VERIFIED_DOMAINS` · `SALES_INBOUND_DOMAIN` ·
+>     `EXH_PAGE_SECRET` · `EMAIL_ECHO` · `LIFFY_HMAC_SECRET` · `INVITE_ECHO` · `BASE_BADGE_URL` · `CORS_EXTRA_ORIGINS` · `ZOHO_WEBHOOK_TOKEN` · `UNSUBSCRIBE_SECRET` · `JWT_SECRET` · `EXPECTED_DB_NAME` · `PG*` ×5.
+>     **`SENDGRID_API_KEY` YOK · `SENDER_EMAIL` YOK.** Hesapta staging için e-posta işçisi servisi YOK (işçi yalnız canlıda). Staging kuyruğu: `sent` 528.933 (son 9 Kas — canlıdan kopya) · `cancelled` 42.077 · `echo` 192 · **`pending` 0**.
+>   - **Sonuç:** bugün staging'de hiçbir yoldan gerçek gönderim yok — ama bunu sağlayan iki ayrı şey var (kuyrukta echo + anahtarın yokluğu); anahtar girilince klasik `/api/email-send/single|bulk` ANINDA gerçek
+>     alıcıya gönderir (kilit yok). Kuyruktaki `echo` / `pending` satırları staging'de hiç kimse göndermez (işçi yok).
+> - **4.01 GELEN (GELEN-1 yolu):** sağlayıcının "Inbound Parse" kancası `POST /hooks/mailbox/inbound` (`routes/mailHooks.js`) — İMZALI (ECDSA, `X-Twilio-Email-Event-Webhook-Signature` / `-Timestamp`; anahtar
+>   `SALES_INBOUND_PUBLIC_KEY`; anahtar ya da gelen alan adı yoksa 503). Eşleşme `utils/mailbox.receive`: (1) alıcı adresi `<anahtar>@<gelen alan adı>` → satış konuşması · (1b) katılımcı gönderiminin anahtarı → KONTRAT ·
+>   (3) anahtarsız → gönderen TEK kurumda kayıtlı kişiyse "Unmatched", değilse saklanmaz (`unattributed`). Staging'in gelen alan adı SAMPLE: kuyruktaki yanıt adreslerinde `replies.satis1.example` (gerçek DNS yok);
+>   `mail_hook_log`'daki bütün kayıtlar CC'nin imzalı benzetimleri (matched 8 · unmatched 13 · matched_contract 5 …). **Gerçek bir kutunun bağlanma seçenekleri:** (a) kutunun KENDİ yanıtları — ELIZA'dan giden e-posta zaten
+>   `Reply-To: <anahtar>@<gelen alan adı>` taşır; yönlendirme kuralı gerekmez · (b) kutuya DOĞRUDAN gelen yeni e-posta — kutudan gelen alan adındaki bir adrese otomatik yönlendirme kuralı; ELIZA onu (3)'e göre işler
+>   (bilinen gönderen → Unmatched; bilinmeyen → saklanmaz). Ortak kutu ("info@") kavramı YOK (MAIL-MENU-1 SORU I1). Ön koşul (ILT-13): gerçek bir alt alan adı + MX kaydı + sağlayıcının gelen yönlendirmesi + imza anahtarı.
+> - **4.02 HESAP:** Admin › Users (`admin-users.html`) › "Invite a user": Email · Name · Role (rol şablonu; `permissions.write` ister) · User type · Office · Sales agent link → "Send invitation" (`POST /api/users/invite`,
+>   `users.write`). Davet e-postası KUYRUKTAN (`utils/invites.js` → `email_queue`); `INVITE_ECHO=1` (staging) → bağlantı ekranda ve yanıtta. Yönetici (`reports_to`) ve satış ekibi kullanıcının sayfasında, YALNIZ Owner.
+>   **Yanıtları başka kullanıcıya (Elif'e) yönlendirme bugün:** konuşmanın sahibini değiştiren uç YOK (`mail_threads.owner_user_id` yazan tek yol okuma işareti); yazma hep sahibinde (`myThread`). Bugünkü tek yol GÖRMEK:
+>   Elif sanal temsilcinin yöneticisi (`reports_to`) ya da satış müdürü (`sales.write` = all) olursa Teambox'ta OKUR, cevaplayamaz → rapora aday.
+> - **OKUMA KARARLARI (koddan ÖNCE — 2 Ara 2026 23:05 +0300, saat `date` ile; hepsi dar ve geri alınabilir, sorular raporda):**
+>   1. **TEK KAPI = yeni `utils/mailGate.js`:** sağlayıcı paketini yükleyen TEK dosya. `utils/email.js`'in iki fonksiyonu ve 3 el betiği sağlayıcıyı ondan alır; her çağrı kapının `send(msg)`'inden geçer.
+>      Kapıyı atlayan yol (paketi başka dosyada yüklemek, sağlayıcının REST adresine gitmek) kaynak taramalı testte KIRMIZI.
+>   2. **Ortam değişkenleri (adlarını ben koydum; değerleri Suer girer — CC ortam değişkeni YAZMAZ):** `EMAIL_TEST_REDIRECT` = test adresi · `EMAIL_LIVE_DELIVERY` = `1` yalnız GERÇEK alıcıya gönderecek sistemde
+>      (staging'de girilmez; yeni canlıda kesim maddesi — ADR-023).
+>   3. **Kip sırası (kapı her gönderimde okur):** anahtar boş → bugünkü gibi hiçbir şey gönderilmez · `EMAIL_TEST_REDIRECT` dolu ve geçerli TEK adres → YÖNLENDİR (her şeyin önünde; `EMAIL_LIVE_DELIVERY`'den de güçlü) ·
+>      dolu ama geçersiz → REDDET · `EMAIL_LIVE_DELIVERY=1` → bugünkü gibi asıl alıcılara · hiçbiri → **REDDET** (T1 güvenli varsayılan: "gerçek gönderim açık + yönlendirme boş" = sağlayıcı ÇAĞRILMAZ, gönderim
+>      başarısız sayılır, günlükte adressiz tek satır). Echo'ya düşürmek yerine ret: kesimde unutulan ayar sessiz kayıp değil, görünür hata olsun.
+>   4. **Yönlendirilen ileti:** `to` = yalnız test adresi · `cc` / `bcc` SİLİNİR · konu başına "[TEST → original: <to>; cc: …; bcc: …] " (en çok 5 adres + "+N more") · başlık `X-ELIZA-Test-Original-To` ·
+>      ekler · gövde · `Reply-To` · gönderen · başlıklar AYNEN (cevap anahtarı çalışır). ⚠️ **SAPMA adayı:** kriter "[TEST → asıl: …]" diyor; CLAUDE.md "Language Rule" kodda yalnız İngilizce → "original" yazıldı (SORU).
+>   5. **Kuyruk staging'de nasıl gider:** staging'de işçi yok → kapı tek başına yetmez. YALNIZ `EMAIL_ECHO=1` (işçisiz test sistemi) VE yönlendirme kipindeyken web süreci içinde bir boşaltıcı tik başlar
+>      (staging'in öteki tikleriyle aynı kalıp): süreç BAŞLADIKTAN SONRA yazılmış `pending` VE `echo` satırlarını alır (öncekiler — 192 eski echo, canlı kopyası satırlar — ASLA), işçinin AYNI `processTask`'ıyla
+>      gönderir (işçi dosyası program olarak çalışınca birebir eskisi gibi; modül olarak yüklenince döngü başlamaz). Yönlendirme boşken tik BAŞLAMAZ → staging bugünkü echo.
+>   6. **Denetim / günlük:** kuyruktan yönlendirilen her satır için TEK `audit_log` `mail.test_redirect` (hedef = kuyruk satırı; `diff { to: asıl, redirected_to }`; kurum = satırın kurumu, yoksa fuarın) — adres
+>      yalnız veritabanında, uygulama günlüğünde ASLA. Klasik `/api/email-send` (kuyruksuz) gönderimi: `email_logs` asıl alıcıyı bugünkü gibi yazar, iletinin konusu + başlığı asıl alıcıyı taşır; denetim satırı YOK (rapor).
+>   7. **Migration YOK.** `EMAIL_ECHO` · `INVITE_ECHO` · kuyruk yazıcıları · gönderen seçimi DEĞİŞMEZ.
+>   8. **T2:** gelen yol hazır (GELEN-1); kutu bağlamak kod değil, alan adı + yönlendirme kuralı işi → yalnız rehber (ortak kutu / Elif'e devretme → rapor adayı). **T3:** yalnız ölçüm + rehber.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging ortam değişkenlerinin DEĞERLERİ (yalnız adlar) · sağlayıcı hesabındaki doğrulanmış gönderen alan adları / Inbound Parse ayarı (dış hesap, erişim yok) · canlı (YON-23).
+> - **Bilinçle yapılmayanlar:** hesap açma · staging ortam değişkeni · T4 (Suer (I-c)).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
