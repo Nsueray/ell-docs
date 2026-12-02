@@ -19948,6 +19948,28 @@
 > - **Eşitlik tabanı:** `ok1_0` (oturum başı, staging salt-okunur, `aralik-2/eq.js`) — sonuç İŞ 1 kaydında.
 > - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-1 · İŞ 1: ORTAK OKUNABİLİRLİK PARÇALARI (O1) + OTOMATİK ÖLÇÜT DENETİMİ (O2) — `signal.css` tek blok (dört yazı düzeyi + kod yüzü · etiket cümle düzeninde normal yazı tipiyle · tonlar 4,5'e koyulaştırıldı · birincil düğme `--primary-d`) · `--font-num` · `C.badge` · `C.tip` · `C.localTime` / `C.zoneNote` · `C.section` desc / tip / badge · `C.secNav` · yeni suite `test_ok1_audit` (gerçek tarayıcı; eski kodda 27 / 61) · LEENA `9d5efa4`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] içindeki (I-a) O1 · O2 ve (I-c) U2 1–7 · U3 + Sentez 15:19 K1 (birincil düğme #b22e1d).
+> - **OKUMA KARARLARI (koddan ÖNCE — §0-m kaydındaki 11 karar; bu işte ek olarak, 2 Ara 2026 18:05 +0300, saat `date` ile):**
+>   1. **Ölçüm tanımları:** "büyük harf + daktilo" = metin öğesi (kendi metni olan, görünen) büyük harfe dönüştürülmüş YA DA mono yüzde ve `code / .mono / .num / form alanı` içinde değil; "biçim" = boy · kalınlık ·
+>      ailenin ilk adı; kontrast = metin rengi / çizilen zemin (yarı saydam zeminler karıştırılır; zemin resmi olan öğe ölçülmez — avatar degradesi); satır = `tbody tr` yüksekliği; açıklama satırı =
+>      `.ui-head .sub` + `.card-desc` içerik kutusu / satır yüksekliği. Yalnız `#ui-root` (UX ölçümü gibi; kabuk sayılmaz).
+>   2. **Kural 4'ün kapsamı:** bölüm menüsü 2.700 px'ten uzun VE ≥ 3 bölüm başlığı olan sayfada aranır — tek listeden oluşan uzun sayfa (Mail › Team › Sent) "bölüm" sayfası değil; satırlar tek satıra inince kısalır.
+>   3. **Yazı düzeyleri gövdeye sınırlı** (`#ui-root`): kabuğun yazı boyları değişmez (menü genişlikleri bozulmasın); yalnız kabuğun grup etiketleri etiket biçimine geçer (büyük harf / mono kalkar).
+> - **Ne yapıldı:** `styles/signal.css` sonuna "OKUNABILIRLIK-1 · O1" bloğu (token'lar dışında renk yok — `test_kabuk2_shell` C4 yeşil) · `utils/fontSets.js` `--font-num` (DM Sans → mono; IBM Plex Sans → metin yüzü) ·
+>   `components.js`: `C.badge` (iş = kırmızı · bilgi = gri · 0 = DOM'da yok) · `C.tip` (+ dinleyiciler: dokunma / dışarı dokunma / Escape / yer) · `C.section` `desc` · `tip` · `badge` (verilmezse bayt bayt aynı) ·
+>   `C.localTime` · `C.zoneName` · `C.zoneNote` · `C.secNav` · `C.secLayout` · `C.secInit` · `C.secGo` · yeni suite + ölçüm yardımcısı + sabit yanıt dosyası (staging SAMPLE kayıtları; SAMPLE olmayan sahibin
+>   13 konuşması ve 1 gönderimi ALINMADI; adresler `.example`; form anahtarı / alan adı değiştirildi) · `docs/CLAUDE_UI2.md` bölümü · `package.json` zincirin sonuna `test_ok1_audit`.
+> - **Eski kodda kırmızı kanıtı:** `test_ok1_audit` eski kodda **27 / 61** (34 ölçüt kırmızısı: üç sayfada biçim 14–17 · büyük harf + daktilo 103–111 · kontrast 2,06–4,45 · satır 59–136 px · başlık-gövde 1 px ·
+>   bölüm menüsü yok · "(UTC)" · balon yok · `C.badge` yok). Bu işten sonra **54 / 62** (kalan 8 = İŞ 3 · İŞ 4'ün sayfa işi: bölüm menüleri · Expo settings / kontrat satırları · balonlar).
+> - **Komşu suite'ler (yerel, taze kurulum):** `test_ui2_ui0` 23/0 · `test_kabuk2` · `test_kabuk2_shell` 21/0 · `test_kabuk2_fonts` 15/0 · `test_tur1b_small` 14/0 · `test_ui_tam` 25/0 · `test_tur1a_list` 33/0 ·
+>   `test_mm1_i4` 14/0 · `test_mm1_i5` 9/0 · `test_ui2_p1b_pages` 7/0 · `test_ui2_ui0_render` 17/1 — R13 kırmızısı ESKİ KODDA DA aynı (stash ile ölçüldü: yerel test veritabanında servis kullanıcısı
+>   (LIFFY servis hesabı) var, liste onu göstermiyor; tam zincirde bu suite servis kullanıcısını açan suite'lerden ÖNCE koşar) → bu işin sonucu değil.
+> - **EŞİTLİK (U4):** `ok1_i1` (18:11–18:16) `ok1_0` ile her satır EŞİT (FARKLI 0) · TABAN 342.00 · TABAN-2 EŞİT. **K9:** 14:53Z'den beri staging'de yeni satır 0 (her tablo; SAMPLE olmayan 0).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni stil (itiş dilim sonunda) · öteki 75 ui2 sayfasının çizimi (kapanışta 1440 duman + ölçüm) · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** kabuğun yazı boyları (yalnız gövde) · tablo satırlarını HER listede tek satıra indirmek (seçenek `oneLine` — sayfa açar; İŞ 2–4) · balonun sayfalara yerleştirilmesi (İŞ 3–4).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
