@@ -19243,6 +19243,47 @@
 >   staging'de onaylı kayıt yok).
 > - **Bilinçle yapılmayanlar:** sayfa numaralarının tek tek bağları (yalnız önceki / sonraki) · `rel=canonical` · veritabanında sayfalama (küme bellekte süzülür — sayım ve süzgeç seçenekleri bütün kümeden).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-5 · İŞ 3: SİTE HARİTASI — `/c/<slug>/sitemap.xml` YALNIZ yayında VE dizinleme izni açık fuarda (kapalı / izinsiz / olmayan → AYNI 404); liste adresi + her yayımlanmış kaydın kalıcı bağlantısı (co-exhibitor dahil), mutlak (tek yardımcı), kimliksiz; bulunma `<head>` bağlantısıyla (robots.txt yazılmadı) (Sentez 2 Ara 04:31 aday "dizinleme açıksa site haritası") · zincir 136 · 2541 / 2541
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-5 · §0-m] içindeki (I-a) alıntısı — "Adaylar (sonraki dilim): … dizinleme açıksa site haritası." + Orchestrator promptu U3 "İŞ 3" ("yalnız yayında VE dizinleme izni açık
+>   fuarda /c/<slug>/sitemap.xml (+ robots satırı ya da bağlantı — okuma kararı); kapalıyken AYNI 404. İç kimlik yok.").
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 12:07 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Adres ve koşul:** `GET /c/<slug>/sitemap.xml` — yalnız fuar YAYINDA **ve** dizinleme izni AÇIK (`catalogue_indexable`) iken 200; kapalı fuar · izinsiz yayındaki fuar · olmayan adres → AYNI 404
+>      gövdesi (bilinmeyen adresinkiyle aynı). Sayfa anahtarı sırrı yoksa (kalıcı bağlantı yok) → aynı 404.
+>   2. **İçerik (sitemaps.org 0.9 `urlset`):** listenin kendi adresi + her yayımlanmış kaydın KALICI bağlantısı (co-exhibitor dahil — İŞ 1 kümesi). Liste sayfaları (`?page=N`) ve görseller YOK; `lastmod` YOK
+>      (yeni bilgi yayımlanmaz). İç kimlik yok (kalıcı bağlantı imzalı anahtar). Değerler XML kaçışlı. Sitemaps sınırı 50.000 adres — üstü kesilir (bir fuar için ölçülmüş üst sınır değil, kural sınırı).
+>   3. **Mutlak adres:** var olan TEK yardımcı `utils/exhKeys.baseUrl(req)` (sabit `EXH_PAGE_BASE_URL` ya da izin listesindeki köken; Host başlığına körü körüne güvenmez — e-postadaki sayfa bağlantılarının kuralı).
+>   4. **Bulunma (robots satırı ya da bağlantı):** `robots.txt` YAZILMAZ (yok; site geneli dosyadır, fuar başına değildir; kataloğun kendi alan adı sonraki DNS işi). Bunun yerine dizinlemeye açık fuarın
+>      liste ve kayıt sayfalarının `<head>`'inde `<link rel="sitemap" type="application/xml" href="/c/<slug>/sitemap.xml">`; izin yokken bağlantı YOK.
+>   5. **Başlıklar:** `application/xml; charset=utf-8` · `nosniff` · `no-store` (anahtar kapanınca hemen 404) · `Referrer-Policy: no-referrer` · aynı CSP; dizinleme açık olduğu için `X-Robots-Tag` YOK.
+>      Hız sınırı: sayfa kovası (aynı 300 / 10 dk — SORU 3 = b).
+> - **Ne yapıldı:** `routes/catalogueWeb.js` — `GET /:slug/sitemap.xml` (aynı `load` — yayımlanmış fuar + yayımlanmış kayıtlar; `indexable` değilse aynı 404; adresler `exhKeys.baseUrl(req)` + liste yolu / kalıcı bağlantı;
+>   XML kaçışlı; en çok 50.000; sayfa hız kovası) · `shell()` dizinlemeye açık fuarın liste ve kayıt sayfalarına `<link rel="sitemap">` koyar · belgeler: `docs/CLAUDE_EXHIBITOR.md` yeni bölüm · CLAUDE.md indeks +
+>   test satırı + port.
+> - **commit:** LEENA `eliza-next` `83bbe72` (itildi 2 Ara 12:54:32 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k5_i3.js` **8 / 8** (M site haritası 4 · H başlık bağlantısı ve mutlak adres 3 · B TABAN; port 46216): kapalı fuar · izinsiz yayındaki fuar · olmayan adres → bilinmeyen adresle AYNI 404
+>     gövdesi · izinle 200 sitemaps.org `urlset` = liste adresi + A · B · co-exhibitor'ın kalıcı bağlantısı (bekleyen yok), mutlak (sabit taban adresi) · kimlik / görsel / sayfa no / tarih yok · başlıklar
+>     (`application/xml` · nosniff · no-store · no-referrer · `X-Robots-Tag` yok) · `<head>` bağlantısı yalnız izinle (liste + kayıt sayfası) · sabit taban adres yokken SAHTE Host başlığı dosyaya girmiyor
+>     (izin listesi / yedek köken) · kapatınca izin dursa da hemen 404. **Eski kodda KIRMIZI:** 4 / 8 (M2 · M4 · H1 · H2 düşüyor).
+>   - **Tam zincir (PG 14, taze kurulum):** 12:49:31 → 12:54:23 **136 suite · 2541 / 2541**, kırmızı yok.
+>   - **Staging (yayında `83bbe72` 2 Ara 09:55:04 UTC; SAMPLE fuarı 15, yayında):** dizinleme KAPALIYKEN site haritası 404 (gövde bilinmeyen adresinkiyle AYNI) · listede bağlantı yok → cc-project dizinlemeyi AÇTI
+>     (09:55:22 UTC) → 200 `application/xml; charset=utf-8` · nosniff · no-store · `X-Robots-Tag` yok · **adres 4 = liste 1 + kart 3**, her kartın bağlantısı dosyada · köken staging'in kendi adı · listede `<link rel="sitemap">` +
+>     meta robots "index, follow" → sahte Host'lu istek: ilk deneme TLS adı yüzünden bağlanamadı (kendi hatam — dizinleme bu sırada açık kaldı), ikinci deneme platformun kenarında **403** (istek uygulamaya
+>     ulaşmadı; uygulama kuralı yerel testte H2) → dizinleme KAPATILDI (09:55:39 UTC; **≈ 17 sn açık**) → site haritası yine aynı 404. Denetim `expo_catalogue.publish` ×2 (aç / kapa dizinleme).
+>   - **EŞİTLİK · SÜRE · TUR · K9 (12:55 → 13:15; yayındaki kod `83bbe72`):** **tur:** ui2 Exhibitors + Expo settings (cc-project + cc-owner; 1280 · 1440 × A · B2 + 390) **20 durum, temiz olmayan 0** ·
+>     oturumsuz web katalog `/c/test` (liste · arama · ana kayıt · co-exhibitor kaydı · olmayan adres · `?page=1` × 390 · 1280 · 1440) **18 durum, temiz olmayan 0** · **süre:** 59 uç (taban `k5_0`), işaretlenen
+>     **0** · **eşitlik:** U4 içindeki koşu İŞ 2'deki gibi bir kez 500 aldı (`GET /api/contracts/4268`, yerel eşitlik aracı → staging salt-okunur veritabanı; ağaç temizdi) ve dosya yazmadı; 13:10 → 13:15 yeniden:
+>     `k5_i3` = `k5_0` **her satır EŞİT** — toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT · **K9:** İŞ 2'den bu yana yeni yazım yalnız `expo_catalogue.publish` ×2 (SAMPLE fuarı 15, dizinleme aç / kapa —
+>     araç hesabı) · SAMPLE olmayan kontratta satır 0 · başka kullanıcının satırı 0 · hız sayacı 232 (turların istekleri).
+> - **GUV okuması (bulgu yok):** yeni yüz yalnız ZATEN yayımlanmış bilgiyi (liste ve kalıcı bağlantılar) tek dosyada verir; dizinleme izni yoksa varlığını bile söylemez (aynı 404) · mutlak adres Host başlığından
+>   değil izinli kökenden (Host başlığı zehirlenmesi yok) · XML kaçışlı · kimlik / görsel / tarih yok · hız sınırı sayfa kovası.
+> - **SAPMA:** (0) eşitlik adımının U4 içindeki koşusu ikinci kez bir 500 ile düştü (yeniden koşuldu, EŞİT — neden ölçülmedi; raporda). (1) staging kanıtında SAMPLE fuarının dizinleme izni ≈ 17 sn açık kaldı (sahte Host isteği hatası yüzünden betik durdu; ikinci betikle kapatıldı, ölçüldü). (2) robots.txt yerine sayfa başlığında bağlantı
+>   (okuma kararı 4 — prompt seçimi bıraktı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek bir arama motorunun site haritasını okuması · staging'de sahte Host'un uygulamaya ulaşması (platform 403 verdi — yerel testte) · kataloğun
+>   kendi alan adıyla adresler (DNS işi).
+> - **Bilinçle yapılmayanlar:** `robots.txt` · `lastmod` · liste sayfa numaraları ve görseller site haritasında · site haritası dizini (50.000'i aşan fuar yok).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
