@@ -19970,6 +19970,31 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni stil (itiş dilim sonunda) · öteki 75 ui2 sayfasının çizimi (kapanışta 1440 duman + ölçüm) · ekran okuyucu.
 > - **Bilinçle yapılmayanlar:** kabuğun yazı boyları (yalnız gövde) · tablo satırlarını HER listede tek satıra indirmek (seçenek `oneLine` — sayfa açar; İŞ 2–4) · balonun sayfalara yerleştirilmesi (İŞ 3–4).
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-1 · İŞ 2: MAIL SAYFALARI — saatler okuyanın saat diliminde, sayfa başında BİR KEZ "Times in your time zone — …" ("(UTC)" başlığı yok) · bölüm cümleleri tek açıklama satırı, kullanıcı dilinde ("echo" / "staging: parked" / "reply key" yok) · listeler tek satır (44 px) · klasör ve anahtar sayıları rozet (kırmızı = iş bekliyor, gri = bilgi, 0 = yok) · LEENA `e1046c9`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] (I-a) O3 (Mail) · O5 · (I-c) U2 1–7 · Sentez 15:19 K2 (saatler kişinin kendi saat diliminde, sayfada bir kez etiket; Mail dahil).
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 18:12 +0300, saat `date` ile):**
+>   1. **Saatin tek kuralı:** `C.localTime` (§0-m kararı 6). Mail'de etiket sayfa başlığının alt satırında; ortak `sales-ui.js` `when` da aynı kurala geçer — iletişim bölümü (Communication) kendi açıklama
+>      satırında saat dilimini söyler (o bölümü kullanan her sayfa: Sales contract · quote · customer · Finance contract · Ops › Exhibitor). Gün (saatsiz tarih) değişmez.
+>   2. **Rozet türleri (kural 5):** kırmızı = okunmamış (Mine · Team) · Needs reply · Unmatched · Web requests (atanmamış); gri = Inbox · Waiting for them · Starred · Drafts. Sayılar sunucunun (yeni sayı yok);
+>      menü dışında aynı iş için ikinci bir yer (başlık / pano) bu sayfada yok → "üç yerde eşit" ölçütü Mail'de tek yer.
+>   3. **Eski suite'lerdeki beklentiler:** kuralın gerektirdiği metin / işaretleme değişikliği satırında notla güncellenir; kalıcı ifadeler ("read only unless yours", "sent by … from ELIZA · read only",
+>      "nothing is generated") yeni cümlelerin İÇİNDE tutulur (gereksiz test değişikliği yok).
+> - **Ne yapıldı:** `sales-mail.html` (saatler · alt satır · bölüm açıklamaları `desc` · tek satırlı listeler · rozetler) · `sales-ui.js` (`when` → `C.localTime` · iletişim bölümünün tek satırı · "Not sent (test system)" ·
+>   "When") · `components.js` (`C.list` `oneLine` — hücre tam metni `title`'da; `C.sideNav` öğe `badge` / `n` · `C.seg` öğe `badge` — verilmezse bayt bayt aynı) · `signal.css` (tek satır kuralı; telefonda kart
+>   satırı aynen) · ölçüm: açıklama satırı içerik kutusundan (dolgu sayılmaz) · belgeler `CLAUDE_UI2` + `CLAUDE_SALES`.
+> - **Eski kodda kırmızı kanıtı:** `test_ok1_audit` Mail satırları eski kodda üç sayfada 4–6 ölçüt kırmızı (§0-m); İŞ 1'den sonra kalan Mail kırmızıları satır 98–125 px + "(UTC)" → bu işten sonra Mail'in
+>   bütün ölçütleri yeşil + D2 (Team 19 · Web requests 1 kırmızı; Mine / Inbox 0 → rozet yok). Suite **55 / 63** (kalan: İŞ 3 · İŞ 4).
+> - **Hükümle değişen beklentiler (satırında "OKUNABILIRLIK-1 (I-c) kural …" notu):** `test_mm1_i1` menü ayrıştırıcısı (rozet bağlantının içinde — " · n" gibi kesilir) · `test_k1_i1` U3 · U4 · `test_k2_i4` · `test_k3_i1`
+>   ("sent by …" cümlesi büyük / küçük harf duyarsız okunur).
+> - **Komşu suite'ler (yerel, taze kurulum):** `test_mm1_i1` 13/0 · `test_mm1_i2` 23/0 · `test_mm1_i3` 16/0 · `test_mm1_i4` 14/0 · `test_mm1_i5` 9/0 · `test_satis1_p4` 22/0 · `test_kq_p6d` 28/0 · `test_k1_i1` 35/0 ·
+>   `test_k2_i4` 21/0 · `test_k3_i1` 17/0 · `test_aralik2_d4` 11/0 · `test_g1_i4` 11/0 · `test_ui_tam_sales` 13/0 · `test_ui_tam2_team` 18/0 · `test_ui_tam2_chain` 33/0 · `test_ui_tam2_pavilion` 16/0 · `test_k3_i6` 7/0 ·
+>   `test_k4_i4` 8/0 · `test_kq_p2` 42/0 · `test_kq_p6e` 15/0 · `test_kq_p7` 25/0 · `test_ui_tam_finance` 9/0 · `test_b1b_quotes` 26/0 · `test_uiq` 12/0 · `test_ui2_ui0` 23/0.
+> - **EŞİTLİK (U4):** `ok1_i2` (18:22–18:26) `ok1_0` ile her satır EŞİT (FARKLI 0) · TABAN 342.00 · TABAN-2 EŞİT. **K9:** 14:53Z'den beri staging'de yeni satır 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de Mail'in yeni çizimi (itiş dilim sonunda) · konuşma / taslak / eşleşmeyen / web isteği görünümleri suite'te yok (sabit yanıtta yok; kapanış dumanında staging'de bakılır) ·
+>   telefon (390) Mail'i bu işte ölçülmedi.
+> - **Bilinçle yapılmayanlar:** Mail'de "yalnız kalınlık farkı" için yeni ayrım · okunmamış dışında yeni sayı · Team klasörlerinde sayı (sunucu vermiyor).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
