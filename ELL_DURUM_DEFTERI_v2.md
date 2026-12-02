@@ -21078,6 +21078,28 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · açılır bölüm AÇIKKEN Fonts'un ölçütleri (örnekler kendi yazı tiplerinde — bilerek).
 > - **Bilinçle yapılmayanlar:** Fonts'ta set başına ayrı örnek açılırı (tek açılır yeterli; bilgi aynı).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · İŞ 6: TELEFON SAYFALARI + GİRİŞ / DAVET — alt sekmeler ve hızlı işlemler not düzeyinde (13 / 400, ≥ 4,5) · giriş / davet marka panelinde daktilo + büyük harf etiket yok, yazı düzeyleri ≤ 6 · davetin geçersiz bağlantı cümlesi tek satır · beş sayfa bütün ölçütleri sağlıyor (yerel ölçüm) · LEENA `407984d`
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) Q3 · Q6 + (I-c) U2-1 · U2-2 · U2-3.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 02:33 +0300, saat `date` ile; dar ve geri alınabilir):**
+>   1. **İş birleştirme (SAPMA):** §0-m kararı 1'in İŞ 6 (mobile-*) ve İŞ 7 (login / invite) işleri bağlam bütçesi için TEK işte (İŞ 6); İŞ 8 = Q4.
+>   2. **Telefon sayfalarının alt sekme çubuğu (U2-1 · U2-2):** sekme adı 10 / 600 `--faint` (2,57) → 13 / 400 `--muted` (≥ 4,5), seçili sekme `--primary` aynen; `.ui-m-sub` 12,5 → 13 px.
+>   3. **Giriş / davet sayfaları (U2-1 · U2-2):** koyu marka panelinin "kicker" ve kutu alt yazısı daktilo + büyük harf + harf aralığı → metin yüzü, cümle düzeni, 13 / 400 · kutu adı ve alt satır 15 → 14 px · form başlığı 24 → 22 / 600 ·
+>      iki ELIZA yazı işareti (18 / 600 · 28 / 600) tek boy 22 / 600 · büyük marka cümlesi (40 / 500) tek görüntü düzeyi olarak kalır. Renkler aynı (tokenlar).
+>   4. **Davet: geçersiz bağlantı cümlesi** tek satır: "Invalid or expired link — ask for a new invitation." (aynı anlam; U3-1: görünür kalır).
+> - **İşin içinde (koddan SONRA — SAPMA):** seçili sekmenin `--primary`'si yüzeyde 4,44 ölçüldü → `--primary-d` (birincil düğmenin tonu). Davette SUNUCUNUN hata cümlesi (uç metni, `test_users_admin`'de sabit) DEĞİŞMEDİ —
+>   sunucu cümle gönderdiğinde sayfa onu yazar (380 px'lik sütunda 2 satır olabilir); yalnız sayfanın kendi cümlesi kısaldı.
+> - **Ne yapıldı:** `signal.css` "OKUNABILIRLIK-3 · İŞ 6" bloğu (`.ui-m-tab` · `.ui-quick-a` · `.ui-m-sub` · `.ui-auth` etiketleri / adları / başlığı / yazı işaretleri) · `invite.html` (cümle) · belgeler. Renk / yazı tipi eklenmedi.
+> - **Test:** `tests/test_ok3_i6.js` (3 — M telefon · A giriş · I davet). **Eski kodda KIRMIZI:** `26677dc` **0 / 3** → **yeni kodda 3 / 3**.
+> - **Komşu suite'ler (yerel, taze kurulum, 02:37–02:38):** 12 suite; kırmızılar yalnız bilinen ortam satırları (`test_kabuk2_shell` N1 · `test_kabuk2` F5 · F6 · `test_ui2_ui0` N3 — yabancı " 2" dosyaları); `test_users_admin` 39 / 39 ·
+>   `test_kabuk2_fonts` 15 / 15 · `test_ok1_audit` 226 / 226.
+> - **Ölçülenler (dev proxy — yerel ağaç + staging verisi, 1440, cc-owner):** mobile-home biçim 8 → ≤ 6, kontrast 2,57 → ≥ 4,5 · mobile-scan biçim 7 → ≤ 6, kontrast → ≥ 4,5 · mobile-visitors kontrast → ≥ 4,5 · login biçim 10 → ≤ 6 · invite biçim 9 → ≤ 6,
+>   açıklama 2 → 1 satır.
+> - **EŞİTLİK (U4):** `ok3_i6` (02:38–02:43) `ok3_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `2875f84` — bu iş itilmedi). **K9:** 22:49Z'den beri bu oturumun /
+>   SAMPLE araç hesaplarının staging yazımı 0 (bu işin staging erişimi yalnız GET — sabit yanıt alımı · ölçüm).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** telefon sayfalarının 390 px'te ölçümü (U4: yalnız 1440) · giriş sayfasının telefon görünümü · staging'de yeni çizim (kapanışta).
+> - **Bilinçle yapılmayanlar:** büyük marka cümlesinin (40 / 500) boyu — tek görüntü düzeyi olarak kaldı; sunucunun davet hata metni (uç metni).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
