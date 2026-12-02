@@ -316,6 +316,10 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
     (Stand 45 · Catalogue 45) kurum ayarıdır: `org_settings` üç boş olabilen kolon (migration 115, yalnız ekleme; BOŞ = başlangıç değeri, değer yazılmadı → davranış değişmedi); TEK okuyucu
     `utils/orgSettings.timing`; Admin › Organization › Sales settings'te alan (`reference.write`, denetimli `org.timing`). Fuarın kendi ilk gönderim günü kazanmaya devam eder. Kodda kalan, rapora aday:
     web isteğinin "amber" eşiği (5 gün) · GELEN-1'in yanıt adresi süresi / günlük sınırı (GELEN-1 SORU 2). [defter:2026-12-02 KÜÇÜKLER-4 · İŞ 3]
+  - **YON-22 eki (Sentez 2 Ara 04:31 — KATALOG-ÇIKTI-1 KABUL, AYNEN):** "SORU 3 = b — web katalog hız sınırları sabit kalır (güvenlik sınırı; YON-22 istisnası olarak kütüğe not)." · prompt İŞ 4 cümlesi, AYNEN: "Web kataloğun hız sınırları (sayfa · görsel) güvenlik sınırıdır; ayara taşınmaz (KC1 SORU 3 = b)." Uygulama: **Taşınmaz — istisna** — herkese açık
+    web kataloğun (`/c`) ağ adresi başına iki hız sınırı (sayfa 300 · görsel 3.000 / 10 dk — `routes/catalogueWeb.js` `RATE_MAX` · `RATE_IMG_MAX` · `RATE_MINUTES`; adres değil özet saklanır) güvenlik sınırıdır,
+    iş parametresi değildir; YON-22'nin "sabit = SAPMA" kuralı bunlara uygulanmaz (erişim günlüğünün 90 günü gibi). Site haritası ve sayfalama aynı sayfa kovasını kullanır (KÜÇÜKLER-5 İŞ 2 · İŞ 3);
+    sayfa başı 48 kart bir GÖRÜNTÜ sabitidir (prompt "sabit sayı"). [defter:2026-12-02 KÜÇÜKLER-5 · İŞ 4]
 - **YON-23** (Sentez 26 Kas karar S2, AYNEN; ID'yi CC tahsis etti) — CANLIDAN OKUMA YALNIZ AÇIK HÜKÜMLE: "canlıdan okuma YALNIZ Sentez bloğu açıkça "canlıda ölç" diyorsa; sorgu
   metni ve sayısı raporda; her canlı temas (okuma dahil) SAPMA listesine MUTLAKA yazılır (TUR-1b raporunda yazılmamıştı — bu da kuraldır)." Uygulama: CC, hüküm yokken canlının
   salt okuma bağlantısını da kullanmaz; ölçüm staging'de yapılır, canlı için "ÖLÇÜLMEDİ" yazılır. [defter:2026-11-26 SENTEZ 26 Kas: "TUR-1b KABUL · S1–S3 + CC Q1–Q3 KARARLARI · TUR BULGULARI · DİLİM ARALIK-2 KRİTERLERİ"]

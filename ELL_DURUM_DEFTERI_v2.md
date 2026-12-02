@@ -19284,6 +19284,21 @@
 >   kendi alan adıyla adresler (DNS işi).
 > - **Bilinçle yapılmayanlar:** `robots.txt` · `lastmod` · liste sayfa numaraları ve görseller site haritasında · site haritası dizini (50.000'i aşan fuar yok).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-5 · İŞ 4: KÜTÜK — YON-22 eki: web kataloğun hız sınırları (sayfa · görsel) güvenlik sınırıdır, ayara taşınmaz (KATALOG-ÇIKTI-1 SORU 3 = b) — kod yok
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-5 · §0-m] içindeki (I-a) alıntısı — "SORU 3 = b — web katalog hız sınırları sabit kalır (güvenlik sınırı; YON-22 istisnası olarak kütüğe not)." + Orchestrator promptu
+>   U3 "İŞ 4".
+> - **OKUMA KARARLARI (yazımdan ÖNCE — 2 Ara 2026 13:15 +0300, `date`):** (1) yer = kütük YON-22'nin ek listesi (son ekten sonra, yeni numara AÇILMAZ — prompt "YON-22 eki"); (2) metin = (I-a) SORU 3 satırı +
+>   promptun İŞ 4 cümlesi AYNEN, ardından "Uygulama" (hangi sınırlar, nerede, neden istisna; sayfalama / site haritası aynı sayfa kovasında; 48'in görüntü sabiti olduğu notu); (3) kod YOK.
+> - **Ne yapıldı:** kütük `ELL_LOCKED_KARARLAR_OZET.md` YON-22'ye bir ek (son ekin — KÜÇÜKLER-4 İŞ 3 — altına): SORU 3 satırı ve İŞ 4 cümlesi AYNEN + uygulama: `/c`'nin iki hız sınırı (sayfa 300 · görsel
+>   3.000 / 10 dk — `routes/catalogueWeb.js` `RATE_MAX` · `RATE_IMG_MAX` · `RATE_MINUTES`) güvenlik sınırıdır, "sabit = SAPMA" kuralı uygulanmaz (erişim günlüğünün 90 günü gibi); sayfalama ve site haritası aynı sayfa
+>   kovasını kullanır; sayfa başı 48 bir görüntü sabitidir. Yeni numara açılmadı. LEENA'da değişiklik YOK.
+> - **commit:** ell-docs: bu kayıt + kütük (aynı commit) · LEENA: YOK.
+> - **Ölçülenler:** kütük eki yazımdan önce `close_k5.py yon22 check` ile yer ölçüldü (YON-22'nin son ekinden sonra); ikinci koşu "nothing" (aynı metni bir daha yazmaz). Kod yok → zincir / staging / tur yok
+>   (İŞ 3'ün zinciri 136 · 2541 son koddur).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** — (kod yok).
+> - **Bilinçle yapılmayanlar:** hız sınırlarını ayara taşımak (hüküm b).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
