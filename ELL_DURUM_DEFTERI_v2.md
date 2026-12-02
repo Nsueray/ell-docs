@@ -19009,6 +19009,49 @@
 >   `SOON_DAYS` — SLA'dan ayrı bir ekran işareti; SAPMA — raporda) · yanıt adresi süresi / anahtar günlük sınırı (GELEN-1 SORU 2 — ayrı karar).
 > - **SAPMA (YON-22):** `utils/salesStats.js` `SOON_DAYS = 5` (bir web isteği 5 günden sonra "amber") kodda sabit kaldı — hükmün sözü SLA ve zincir varsayılanı; rapora aday.
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-4 · İŞ 4 + İŞ 5: LİSTELERDE KAYIT BAĞLANTILARI (kontrat · ödeme · katılımcı listelerinin fuar adı + katılımcı satırının satışçısı → `C.recordLink`; Ops › Exhibitor yanıtında satışçı kimliği) · "Commission payable" sayacı `C.plural` (Sentez 2 Ara 00:39, SORU 3 = a + EK) · zincir 133 · 2501 / 2501
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-4 · §0-m] içindeki (I-a) alıntısı — "SORU 3 = a — kayıt bağlantıları listelerde de (C.recordLink); Ops › Exhibitor satışçı kimliği yanıta eklenir." ·
+>   "EK: "N agents" sayacı C.plural'a (P6e)." + Orchestrator promptu U3 "İŞ 4" · "İŞ 5".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Dec 2026 10:01:04 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Hangi listeler, hangi adlar:** hükmün saydığı üç liste ailesi ve orada GÖRÜNEN kayıt adları — kontrat (Finance › Contracts `finance-contracts.html` · Sales › Contracts `sales-contracts.html`:
+>      Expo sütunu) · ödeme (Finance › Payments `finance-payments.html`: Expo sütunu) · katılımcı (Operations › Exhibitors `ops-exhibitors.html`: birden çok fuarda Expo sütunu + ad hücresinin alt
+>      satırındaki SATIŞÇI). Bu listelerde kişi adı yok; firma adının `C.recordLink` haritasında sayfası yok (harita E2'nin üç türü: fuar · temsilci · kişi — genişletilmez).
+>   2. **Tek harita:** `C.recordLink` — sayfa adresi yazmaz; izin yoksa (nav.json izni) ya da iç sayfa dış oturumdaysa bağ YOK, ad olduğu gibi. Satırın kendi tıklaması bir bağa tıklandığında
+>      çalışmaz (`components.js` satır tıklayıcısı `a`'yı atlar — ölçüldü), iç içe bağ yok (satır `<tr data-href>`).
+>   3. **Ops › Exhibitor yanıtına satışçı KİMLİĞİ:** `GET /api/exh-team/contracts/:id` → `contract.seller_id` = yanıtın ZATEN taşıdığı satışçı adının kaydı (`COALESCE(sr, agent)` — adla aynı seçim);
+>      yeni görünürlük yok (ad zaten yanıtta; kimlik o adın kaydı). Liste satırı (`utils/exhList.js`) `seller_id`'yi zaten taşıyor. Sayfa: "Seller <ad>" → `C.recordLink('agent', …)`.
+>   4. **Dışa aktarım / sıralama değişmez:** sütunun metni (`text`) dışa aktarım ve başlık (`title`) için kalır; yalnız çizim (`html`) bağı ekler.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Dec 2026 10:04:36 +0300, saat `date` ile okundu):**
+>   1. **Kapsam = "Commission payable" kutusu, adı geçtiği İKİ yer:** Finance › Summary (`finance-summary.html:36` — `payable_agents + ' agents'`) ve War Room'daki aynı adlı kutu (`owner-home.html:115` —
+>      `payable_agents + ' agent(s) to pay'`). İkisi de `C.plural` (P6e) ile: "1 agent" / "3 agents" · "1 agent to pay" / "2 agents to pay".
+>   2. **Aynı sınıftan, hükmün adlandırmadığı yerler rapora aday (dokunulmadı):** Commissions sayfası "Due" kutusu (`finance-commissions.html:55` "agent(s) to pay") ve oran eksik cümlesi (`:64`) · temsilci
+>      sayfası "N payouts" (`finance-agent.html:188`) · Exhibitors "co-exhibitor(s)" / "order(s)" yazıları.
+> - **Ne yapıldı:**
+>   - **İŞ 4:** Finance › Contracts · Sales › Contracts · Finance › Payments — Expo sütunu `C.recordLink('expo', …)` (yanıtlar `expo_id`'yi ZATEN taşıyordu — yanıt değişmedi) · Operations › Exhibitors — birden
+>     çok fuarda Expo sütunu (`html` bağ, `text` dışa aktarım / başlık için kaldı) + ad hücresinin alt satırındaki satışçı (`seller_id` satırda vardı) · `routes/exhTeam.js` `operationsOf` → yanıt
+>     `operations.seller_id` (adın seçimiyle aynı: SR, yoksa acente) · Ops › Exhibitor "Seller <ad>" → `C.recordLink('agent', …)`. Satır tıklaması bağa tıklanınca çalışmaz (ölçüldü).
+>   - **İŞ 5:** Finance › Summary "Commission payable" notu `C.plural(n, 'agent', 'agents')` · War Room'un aynı adlı kutusu `C.plural(n, 'agent to pay', 'agents to pay')`.
+>   - Belgeler: `docs/CLAUDE_UI2.md` (KÜÇÜKLER-3 İŞ 6'nın "listeler henüz değil" satırına not + bölüm) · `docs/CLAUDE_EXHIBITOR.md` (yanıt alanı) · `CLAUDE.md` (indeks · test sayısı · port 46214).
+> - **commit:** LEENA `eliza-next` `1621531` (İŞ 4 + İŞ 5 TEK commit — SAPMA; itildi 2 Ara 10:33 +03; staging 10:34'te yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite'ler `test_k4_i4.js` **8 / 8** (A yanıtlardaki kimlikler 2 — Ops › Exhibitor `seller_id` SR / acente / yok; liste yanıtları `expo_id` · L liste sayfaları 4 · H çizilen hücrede yardımcı
+>     1 — izinle bağ, izinsiz düz ad, kimliksiz bağ yok · B TABAN; port 46213) · `test_k4_i5.js` **4 / 4** (P iki kutu 2 · R yardımcı 1 · B TABAN). **Eski kodda KIRMIZI:** `test_k4_i4` 4 / 8 düşüyor ·
+>     `test_k4_i5` 2 / 4 düşüyor (sekiz dosya geçici olarak HEAD hâline alındı, sonra geri kondu).
+>   - **Tam zincir (PG 14, taze kurulum):** ilk koşu 10:21 → 10:26 **133 · 2500 / 2501** — kırmızı `test_ui2_ui0_render` R4 (Finance özetinin metninde "1 agents" sabitlenmiş beklenti — hükmün değiştirdiği
+>     davranış) → beklenti hüküm notuyla güncellendi ("1 agent") → ikinci koşu (10:27 → 10:32) **133 suite · 2501 / 2501**. Hükümle değişen eski beklenti: **1** (R4 — SAPMA).
+>   - **Staging (yayında `1621531`; 10:35; SALT OKUMA, gerçek tarayıcı 1440 px):** `GET /api/exh-team/contracts/7910` (SAMPLE K1) → `operations.seller` "SAMPLE Seller One" · `seller_id` 182 · Owner — çizilen fuar
+>     bağı: Finance › Contracts **50** · Finance › Payments **50** · Sales › Contracts **50** · Exhibitors (tüm fuarlar; fuar + satışçı) **100** · Ops › Exhibitor 7910: Owner satışçı bağı **1**, Project araç
+>     hesabı (commissions.read yok) **0** (ad düz metin olarak görünüyor) · "Commission payable": Finance › Summary "18 agents" · War Room "18 agents to pay"; War Room'da "agent(s)" kalmadı.
+>   - **U4 (staging, yayında `1621531`):** ekran turu (10:37 → 10:41; gerçek tarayıcı; 1280 · 1440 × A · B2 + 390 px; Owner — Finance › Contracts · Payments · Summary · War Room · Sales › Contracts · Exhibitors
+>     (tüm fuarlar) · Ops › Exhibitor 7910; Project — Exhibitors fuar 15): **40 durum · temiz olmayan 0** · **SÜRE** (10:41 → 10:49; 59 uç; taban `k4_0`): işaretlenen **0** · **EŞİTLİK** (`k4_i45`;
+>     10:49 → 10:54): toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**; FARKLI tek satır migration kaydı (İŞ 3'ün 115'i) · **K9:** İŞ 2'den bu yana yeni yazım **0** (bu iş salt okuma).
+> - **SAPMA:** (1) İŞ 4 ve İŞ 5 tek commit ve tek zincir / U4 (KÜÇÜKLER-3'teki emsal; ikisi de yalnız ekran + bir yanıt alanı). (2) Hükümle değişen beklenti `test_ui2_ui0_render` R4 (satırda not).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · dış (external) oturumda listeler (staging'de dış araç hesabı aktif değil; yardımcının dış oturum kuralı KÜÇÜKLER-3 İŞ 6 testinde) · bağa tıklama akışı
+>   (bağların VARLIĞI ve adresleri ölçüldü).
+> - **Bilinçle yapılmayanlar (rapora aday):** firma adlarına bağ (haritada firma türü yok — E2'nin üç türü) · aynı sınıftan elle çoğullar: Commissions "Due" kutusu ("agent(s) to pay") ve oran eksik cümlesi ·
+>   temsilci sayfası "N payouts" · Exhibitors "co-exhibitor(s)" / "order(s)".
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
