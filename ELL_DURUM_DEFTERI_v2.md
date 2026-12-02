@@ -19134,6 +19134,70 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de VIA AGENCY pavyonu (yok) · büyük bir fuarın gerçek onaylı katalog hacmi (staging'de onaylı kayıt yalnız SAMPLE) · Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-5 · İŞ 1: CO-EXHIBITOR SATIRLARI — onaylı KENDİ katalog kaydı olan pavyon co-exhibitor'ı ZIP'te ayrı satır + web katalogda ayrı kart; `pavilion` sütunu sözlüğün SONUNA (28; 27 sütun aynen); ana kontratın satırı ve kalıcı bağlantısı değişmedi; eksik listesi co-exhibitor'ları sayar; kişi alanı yok (Sentez 2 Ara 04:31, SORU 1 = a · SORU 2 = a) · zincir 134 · 2520 / 2520
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-5 · §0-m] içindeki (I-a) alıntısı — "SORU 1 = a — pavyon co-exhibitor'ları, onaylı katalog kaydı varsa ayrı satır (ZIP + web)" · "SORU 2 = a — kişi adı/unvanı/görevi
+>   ve cep telefonu çıktıya GİRMEZ" + Orchestrator promptu U3 "İŞ 1".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 11:51 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Küme (co-exhibitor):** bir co-exhibitor satırı = kümedeki bir pavyon kontratının (fuarın ANA kontratı · İptal / Transfer dışı · `pavilion_mode` dolu) ÇIKARILMAMIŞ (`removed_at IS NULL`)
+>      co-exhibitor'ı + o co-exhibitor'ın KENDİ onaylı katalog sürümü (son inceleme olayı `approved`, olay ve sürüm aynı `co_exhibitor_id` ile — ana kontratın "onaylı" tanımının aynısı). Kullanılan
+>      sürüm co-exhibitor'ın SON onaylı sürümü. DIRECT ve VIA AGENCY aynı (kaydı kim girdiyse). Pavyon sahibinin kendi kaydı olsun olmasın co-exhibitor satırı girer. Çıkarılmış co-exhibitor ne
+>      tabloda ne eksik listesinde.
+>   2. **Ana kontratın satırı DEĞİŞMEZ** (pavyon sahibi dahil): bütün değerleri bugünkü gibi; yalnız yeni sütun boş.
+>   3. **Yeni sütun `pavilion`** — sözlüğün SONUNA (`approved_at`'tan sonra; "ad değişmez, yalnız eklenir" — 28 sütun): co-exhibitor satırında pavyon kontratının FİRMA ADI (Exhibitors listesinin
+>      `pavilion.owner_name`'i — ad, kimlik değil); ana kontrat satırında boş. Tanımı TEK yerde (`utils/catalogueOut.js`).
+>   4. **Co-exhibitor satırının öteki sütunları Exhibitors listesindeki satırından** (ZIP'in bugünkü kuralı: "satırlar listenin kendi satırları"): `company_name` = co-exhibitor kaydının adı ·
+>      `stand_no` = pavyon kontratının stand no'su · `m2` boş · `stand_type` = listenin sözcüğü "Pavilion share" · `af_number` = pavyon kontratınınki; katalog alanları co-exhibitor'ın kaydından
+>      (aynı `fieldsOf` — kişi alanları ve mobil YOK, SORU 2 = a).
+>   5. **Varlıklar:** co-exhibitor'ın görselleri yalnız AYNI kontratın ve AYNI co-exhibitor'ın katalog dosyası (pavyon sahibinin ya da başka co-exhibitor'ın dosyası hücreye girmez → boş + eksik satırı).
+>      Ad kalıbı aynı (`<sıra>_<kısa ad>_<logo|p1..p3>`).
+>   6. **Eksik listesi co-exhibitor'ları sayar:** onaylı kaydı olmayan co-exhibitor → aynı sözcüklerle satır; eksik görsel · onaylanmamış yeni sürüm satırları aynı. `missing.csv`'ye de sona
+>      `pavilion` sütunu (aynı değer). README: co-exhibitor sayısı satırı "tabloda değil" yerine tablodaki co-exhibitor satır sayısını ve `pavilion` sütununu söyler; sözlükte yeni sütun.
+>   7. **Sıralama:** co-exhibitor satırları herkesle birlikte (katalog adı A→Z; stand sırasında pavyonun stand no'suyla) — gruplama yok; tasarımcı `pavilion` sütunuyla gruplar.
+>   8. **Web katalog:** onaylı kaydı olan co-exhibitor AYRI kart + kendi kalıcı bağlantısı: anahtar = HMAC(sayfa anahtarı sırrı, "catalogue-entry:co:" + co-exhibitor kimliği)'nin ilk 16 karakteri —
+>      ana kontratın anahtar ad alanından ayrı, ana kontratların kalıcı bağlantıları DEĞİŞMEZ; veritabanı kimliği adreste yok. Kartta ve kayıt sayfasında "Pavilion <ad>" (aynı `pavilion` değeri).
+>      Arama kuralı aynı (katalog adı · markalar · ürün grupları · ülke). Görseller yalnız co-exhibitor'ın kendi onaylı sürümünün kendi dosyaları. Kapalı / bilinmeyen her şey AYNI 404.
+>   9. **Tek modül:** küme ve alanlar `utils/catalogueOut.js`'te kalır (co-exhibitor sürümleri · dosyaları · pavyon adı · web adayları) — ZIP ve web aynı kümeyi okur (test: iki çıktının kümesi eşit).
+>   10. **Hükümle değişen beklenti:** `test_kc1_i1` C1 sözlüğü 27 sütun sabitliyordu → 28 (SORU 1 = a + prompt "sütun sözlüğü güncellenir"); satırda not.
+> - **Ne yapıldı:** `utils/catalogueOut.js` — sürüm okuyucusu tek fonksiyon (`versionsBy` → `versionsOf` (kontrat) · `coVersionsOf` (co-exhibitor; inceleme olayı AYNI `co_exhibitor_id` ile)), `coCandidates`
+>   (pavyon kontratının çıkarılmamış co-exhibitor'ları + pavyonun firma adı), `filesOf` / `assetsOf` dosyanın hem kontratını hem co-exhibitor'ını denetler, `publishedEntries` co-exhibitor kayıtlarını ekler,
+>   `entryKey(secret, contractId, coId)` (co-exhibitor ad alanı "catalogue-entry:co:"), sözlüğün SONUNA `pavilion` (+ `missing.csv`'nin sonuna) · ZIP ucu (`routes/exhTeam.js`) co-exhibitor satırlarını
+>   Exhibitors listesinin kendi satırlarından alır; README "Of these, co-exhibitors of pavilions: N" (eski "tabloda değil" satırı kalktı); denetim satırında `co_exhibitor_rows` · web yüzü
+>   (`routes/catalogueWeb.js`) kartta ve kayıt sayfasında "Pavilion <ad>"; kalıcı bağlantı aramasında co-exhibitor adayları · belgeler: `docs/CLAUDE_EXHIBITOR.md` yeni bölüm (+ KATALOG-ÇIKTI-1 bölümüne iki
+>   köşeli not) · CLAUDE.md indeks satırı + test satırı + port.
+> - **commit:** LEENA `eliza-next` `db67a11` (itildi 2 Ara 12:00:58 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k5_i1.js` **19 / 19** (Z ZIP 7 · W web 8 · P kişi alanı 1 · U tek modül 2 · B TABAN; port 46214): tablo = onaylı ana kontratlar + KENDİ onaylı kaydı olan co-exhibitor'lar
+>     (DIRECT ve VIA AGENCY); bekleyen (pavyonun kendi v1 onayı ona sayılmıyor) · çıkarılmış · hiç göndermemiş · iptal pavyonun co-exhibitor'ı yok · sözlük = eski 27 aynı sırada + `pavilion` sonda (CSV ·
+>     `CO.COLUMNS` · XLSX) · ana kontrat ve pavyon sahibi satırı değişmedi, `pavilion` boş · co-exhibitor satırı: kendi adı · pavyonun stand no / AF no · "Pavilion share" · m² boş · `pavilion` = pavyonun
+>     firma adı · görselleri YALNIZ kendi dosyaları (pavyonun dosyası boş hücre + eksik satırı; baytlar kendi) · `missing.csv` co-exhibitor'ları pavyon adıyla sayar · README + denetim sayıları · web:
+>     aynı küme (5 kart = 5 satır) · ana kontratın kalıcı bağlantısı AYNI formül, co-exhibitor'ınki ayrı ad alanı · kartta / sayfada "Pavilion …" · co-exhibitor görselleri yalnız kendi · bekleyen / çıkarılmış /
+>     hiç göndermemiş / iptal pavyonun co-exhibitor'ı AYNI 404 · arama marka ve ülkeyle buluyor · adreste / metinde iç kimlik yok · kişi alanları ve mobil hiçbir dosyada / sayfada yok · e-posta 0.
+>     **Eski kodda KIRMIZI:** 0 / 4 + çöküş (Z1 · Z2 · Z3 düşüyor, co-exhibitor satırı yok). Hükümle değişen beklenti: `test_kc1_i1` C1 (sözlük 27 → 28; satırda not). İlgili eski suite'ler
+>     `test_kc1_i1` 20 / 20 · `test_kc1_i2` 17 / 17 · `test_kc1_i3` 9 / 9 (D1 sözlüğün her sütununu alan dosyasında arıyor — `pavilion` belgelendi).
+>   - **Tam zincir (PG 14, taze kurulum):** 11:55:48 → 12:00:46 **134 suite · 2520 / 2520**, kırmızı yok.
+>   - **Staging (yayında `db67a11` 2 Ara 09:01:54 UTC; SAMPLE fuarı 15):** ÖNCE SAMPLE veri ürünün akışıyla — SAMPLE pavyon ATR-200006'nın (DIRECT) SAMPLE co-exhibitor'ı #1: proje ekibi `?co=1` ile
+>     katalog Reopen → co-exhibitor'ın DAR sayfasından logo + 3 foto + gönderim → Project onayı (ilk koşu 2 fotoğrafla 400 `photo_file_ids required` — yüklenen 2 dosya ikinci koşuda kullanıldı; Reopen
+>     olayı iki kez yazıldı); co-exhibitor #2 kayıtsız bırakıldı. **ZIP (cc-project) 200 · tablo 3 satır = veritabanında onaylı ana 2 + co-exhibitor 1 (EŞİT)** · başlık 28 sütun, sonuncusu `pavilion` ·
+>     co-exhibitor satırı: stand "SAMPLE P-01" · m² boş · "Pavilion share" · `pavilion` = SAMPLE pavyonun firma adı · logo + 3 foto `assets/002_…` · ana satırların `pavilion`'ı boş · `missing.csv` 4 satır
+>     (co-exhibitor #2 "nothing submitted" pavyon adıyla · pavyon sahibinin kendi kaydı "waiting for review") · README "Of these, co-exhibitors of pavilions: 1" · ZIP metninde kişi kelimesi YOK · denetim
+>     `catalogue.export` `co_exhibitor_rows: 1`. **Web:** yayın anahtarı cc-project ile AÇILDI (SAMPLE fuarı; kapanışta kapatılacak) → liste 200, **3 kart = ZIP'in 3 satırı (adlar aynı)** · co-exhibitor kartında
+>     "Pavilion SAMPLE …" · kalıcı bağlantısı 200 · logosu 200 `image/png` · kişi kelimesi yok · bilinmeyen adres 404.
+>   - **EŞİTLİK · SÜRE · TUR · K9 (12:04 → 12:20; yayındaki kod `db67a11`):** **tur:** ui2 Exhibitors + Expo settings (cc-project + cc-owner; 1280 · 1440 × A · B2 + 390) **20 durum, temiz olmayan 0** ·
+>     oturumsuz web katalog `/c/test` (liste · arama · ana kayıt · co-exhibitor kaydı · olmayan adres × 390 · 1280 · 1440) **15 durum, temiz olmayan 0** (taşma 0 · 36 px altı denetim 0 · kırık görsel 0 · konsol
+>     hatası 0) · **süre:** 59 uç (taban `k5_0`), işaretlenen **0** · **eşitlik** `k5_i1` = `k5_0` **her satır EŞİT** — toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT · **K9** (oturum başından — 08:32 UTC —
+>     beri staging'de yazılanlar): katalog sürümü 1 · olay 5 · dosya 4 · gönderim kaydı 1 + yanıt anahtarı 1 + kuyruk 1 (onay e-postası, echo) — hepsi SAMPLE pavyon kontratında (SAMPLE olmayan kontratta 0) · fuar
+>     ayarı satırı yalnız SAMPLE fuarı 15 · denetim 5 (`exhibitor.reopen` ×2 · `catalogue.export` · `exhibitor.approve` · `expo_catalogue.publish`), hepsi araç hesaplarının · başka kullanıcının satırı 0 ·
+>     hız sayacı 71 (turların istekleri; adres değil özet).
+> - **GUV okuması (bulgu yok):** kapsam — co-exhibitor kaydı yalnız KENDİ onaylı sürümüyle ve yalnız yayındaki fuarda / yetkili dışa aktarımda; inceleme olayı aynı `co_exhibitor_id`'yi taşımalı (pavyonun onayı
+>   co-exhibitor'a sayılmaz) · dosya — görsel yalnız aynı kontratın VE aynı co-exhibitor'ın katalog dosyası · numaralandırma — co-exhibitor kalıcı bağlantısı da imzalı anahtar (96 bit), adreste kimlik yok,
+>   bilinmeyen / çıkarılmış / bekleyen AYNI 404 · yeni görünür bilgi: pavyon kontratının FİRMA adı (kişi değil; Exhibitors listesinin zaten gösterdiği değer) · kişi alanları ve mobil hiçbir çıktıda yok.
+> - **SAPMA:** (1) hükümle değişen beklenti `test_kc1_i1` C1 (27 → 28 sütun; SORU 1 = a). (2) SAMPLE veri betiğinin ilk koşusu 400 aldı (3 foto zorunlu); ikinci koşu yüklenen dosyaları kullandı, Reopen olayı ×2
+>   (SAMPLE co-exhibitor'da). (3) `eq.js` çalışma ağacını koşar — İŞ 1 eşitliği ağaçta İŞ 2 kodu (yalnız `routes/catalogueWeb.js` · `catalogue-web/catalogue.css`) varken alındı; eşitliğin okuduğu dosyalara dokunulmadı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de VIA AGENCY pavyonu (yok — yerel testte) · tasarım aracının `pavilion` sütunuyla gruplaması (araç yok).
+> - **Bilinçle yapılmayanlar:** pavyon adına göre arama (arama kuralı aynı bırakıldı) · co-exhibitor satırlarını pavyon altında gruplama (sıra A→Z; tasarımcı sütunla gruplar) · pavyon sahibinin "Optional" kataloğunu
+>   eksik listesinden çıkarmak (ana kontrat satırı / eksik satırı DEĞİŞMEZ).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
