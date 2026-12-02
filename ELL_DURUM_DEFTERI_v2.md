@@ -18442,6 +18442,72 @@
 > - **Bilinçle yapılmayanlar:** co-exhibitor'ların katalog kayıtları tabloya alınmadı (K1 "ana kontrat"; README sayısını yazar — soru raporda) · salon sütunu (kontratta alan yok) · şablon /
 >   baskı PDF'i (K3).
 >
+> ## ✅ 2026-12-02 — KATALOG-ÇIKTI-1 · İŞ 2: HERKESE AÇIK WEB KATALOG `/c/<fuar slug'ı>` + fuar başına YAYIN ANAHTARI (varsayılan KAPALI, yalnız Project / Owner, denetimli) + dizinleme izni (varsayılan noindex); kapalı / olmayan adres AYNI 404; yalnız onaylı kayıt; kalıcı bağlantı; kişi alanı yok — migration 112 (yalnız ekleme) (Sentez 1 Ara 22:59, K2) · zincir 124 · 2385 / 2385
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KATALOG-ÇIKTI-1 · §0-m] içindeki (I-a) alıntısı — K2 "HERKESE AÇIK WEB KATALOG (fuar başına)" + Orchestrator promptu U3 "İŞ 2".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 00:46 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Ayarın yeri (0.64):** fuar ayarı `expo_exh_settings` (fuar başına tek satır, AYAR BAŞINA KOLON; serbest jsonb anahtarı yok — `first_send` / `reminders` başka işin). Klasik
+>      `expos.settings` jsonb'ı klasik ekranın beyaz listesiyle yazılır → kullanılmaz. Sonuç: **migration 112, YALNIZ EKLEME:** `catalogue_public boolean NOT NULL DEFAULT false` ·
+>      `catalogue_indexable boolean NOT NULL DEFAULT false` · `catalogue_public_at timestamptz` · `catalogue_public_by uuid REFERENCES users(id)` (var olan satıra dokunmaz; varsayılan KAPALI).
+>      Kod migration'dan önce yayına çıkabilir: kolon yoksa herkese açık yüz HER adrese 404, ayar `ready: false` (yazma 503 `NOT_MIGRATED`).
+>   2. **Adres:** `/c/<expos.slug>` — `slug` var olan, veritabanında TEKİL kolon (staging 214 fuarın 213'ünde dolu). Slug'ı olmayan fuarın adresi yok → anahtar açılamaz (409 `NO_ADDRESS`,
+>      cümleyle). Slug tahmin edilebilir; kapalı fuar ile olmayan adres AYNI 404 gövdesini döner (varlığını söylemez).
+>   3. **Anahtar:** `PUT /api/expo-settings/:expoId/catalogue` `{ public, indexable }` — yalnız Project / Owner (İŞ 1'in kuralı: `operations.write` kapsamı `all` ya da Owner); denetim
+>      `expo_catalogue.publish` (eski → yeni). Expo settings modelinde `catalogue { ready, public, indexable, address, public_at }`.
+>   4. **Katılımcının kalıcı bağlantısı:** `/c/<slug>/e/<anahtar>` — anahtar = HMAC(sayfa anahtarı sırrı `EXH_PAGE_SECRET`, "catalogue-entry:" + kontrat kimliği)'nin ilk 16 karakteri (base64url).
+>      Kontrat kimliği tahmin edilemez ve geri çözülemez; sürümler değişse de bağlantı aynı kalır. Sır yoksa herkese açık yüz kapalıdır (her adres 404; açılışta zaten tek günlük satırı var).
+>   5. **Görseller:** `/c/<slug>/e/<anahtar>/logo` · `/p1` · `/p2` · `/p3` — adreste dosya kimliği YOK; dosya yalnız yayındaki fuarın onaylı kaydına ve o kaydın KENDİ kontratına ait katalog
+>      dosyasıysa verilir (tür kayıtlı içerik türünden; `nosniff`). Başka her şey aynı 404.
+>   6. **Küme = İŞ 1'in kümesi** (tek yükleyici; onaylı sürüm · ana kontrat · Cancelled / Transferred dışarıda) — onaysız kayıt 0.
+>   7. **Gösterilen alanlar:** katalog adı · profil · markalar · ürün grupları · web · e-posta · telefon · adres · şehir · ülke (adıyla) · sosyal medya · stand no · logo · fotoğraflar.
+>      **Gösterilmeyen:** kişi alanları (unvan · ad · soyad · görev) ve `mobile` (kişisel cep) — formdaki genel cümle alan başına işaret değil, (I-a) K2 kuralı → yayımlanmaz (İŞ 1 karar 5 ile
+>      aynı liste). İç kimlik yok: kontrat · firma · kullanıcı · dosya kimliği · AF no · m² · stand tipi yanıtta yok.
+>   8. **Arama:** sunucuda, sayfa yüklemesiyle (betik YOK): `q` (katalog adı · markalar · ürün grupları · ülke adı — katlanmış karşılaştırma) + `group` (ürün grubu) + `country` seçimi.
+>   9. **Başlıklar:** `Content-Security-Policy` yalnız kendi köken (betik yok, satır içi stil yok; `frame-ancestors 'none'`) · `Referrer-Policy: no-referrer` · `nosniff` · HTML `no-store`
+>      (anahtar kapanınca hemen 404). **Dizinleme:** izin kapalıyken `X-Robots-Tag: noindex, nofollow` + meta; açıkken ikisi de yok. Font: sistem fontu (dış kaynak yok).
+>   10. **Hız sınırı:** var olan kalıp (`exhKeys.hit` + `exh_rate_events`, ağ adresi `utils/clientIp`): adres başına 10 dakikada 300 istek (sayfa + görsel). Sabit (güvenlik sınırı) —
+>       ayara taşınması YON-22 açısından rapora aday (SAPMA olarak yazılır).
+>   11. **Yeri:** `routes/catalogueWeb.js`, `/c`'de, `/f` gibi istek günlüğünden ve `/api`'den ÖNCE (oturum okumaz, erişim günlüğü satırı yok). Çerçeve koruması varsayılan (frameGuard
+>       listesine eklenmez). Arayüz dili İngilizce (dil kuralı). Tasarım iskelet (cila yok).
+>   12. **(01:04 eki — kod sırasında, kendi testimde bulundu):** karar 10'daki ORTAK sayaç büyük bir fuarın liste sayfasını kendi logolarıyla doldururdu (300 katılımcı = 300 görsel isteği).
+>       Düzeltme: sayfa ve görsel AYRI sayaç — sayfa 300 / 10 dk · görsel 3.000 / 10 dk; görsel yanıtı tarayıcıda 5 dk tutulur (`private, max-age=300`). Kalıcı bağlantı ve görsel isteği
+>       artık bütün kümeyi değil, anahtarın gösterdiği TEK kontratın sürümlerini okur.
+> - **Ne yapıldı:** migration `112_kc1_catalogue_public.sql` (YALNIZ EKLEME — `expo_exh_settings` +`catalogue_public` · `catalogue_indexable` varsayılan false · `catalogue_public_at` ·
+>   `catalogue_public_by`; hiçbir satır yayımlanmaz; yalnız koşucuyla) · `PUT /api/expo-settings/:expoId/catalogue` `{ public, indexable }` (Project / Owner; denetim `expo_catalogue.publish`;
+>   slug'sız fuar 409 `NO_ADDRESS`; 112 öncesi 503 `NOT_MIGRATED`) + Expo settings yanıtında `catalogue { ready, public, indexable, public_at, address, can_switch }` + ekranda "10 · Web
+>   catalogue" (Publish… onay penceresiyle · Unpublish · arama motorlarına izin / gizle) · `routes/catalogueWeb.js` + `catalogue-web/catalogue.css`, `index.js`'te `/f`'nin yanında (istek
+>   günlüğünden ve `/api`'den önce; oturum okumaz): liste + sunucuda arama (betik YOK) · kalıcı bağlantı `/c/<slug>/e/<anahtar>` (anahtar = sayfa anahtarı sırrıyla HMAC'in ilk 16 karakteri —
+>   veritabanı kimliği değil) · görseller `/c/<slug>/e/<anahtar>/<logo|p1|p2|p3>` (adreste dosya kimliği yok). Küme ve alanlar İŞ 1'in tek modülünden (`utils/catalogueOut.js`).
+> - **commit:** LEENA `eliza-next` `25205b0` (itildi 2 Ara 03:25:50 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kc1_i2.js` **17 / 17** (M migration 1 · W anahtar 4 · P yüz 3 · G gizlilik ve sertleştirme 8 · B TABAN; port 46205): 112 dört kolon ekler, yayımlanmış satır 0, DROP /
+>     UPDATE / DELETE yok · varsayılan KAPALI; Project için `can_switch` true, Office Manager için false · kapalıyken adres 404 ve gövdesi olmayan adresinkiyle AYNI · Office Manager / Sales 409,
+>     boolean olmayan 400, slug'sız fuar 409 `NO_ADDRESS`; hiçbir şey yazılmaz · Project açar: kim / ne zaman satırda, TEK denetim satırı · açıkken yalnız onaylı kayıtlar (bekleyen · onaysız
+>     yeni sürüm · İptal · başka fuar yok) · arama ad / marka / ürün grubu / ülke · kalıcı bağlantı her ziyarette aynı · iç kimlik (kontrat · dosya · kullanıcı · AF no · stand tipi) adreslerde ve
+>     metinde yok · kişi alanları ve mobil yok · görseller yalnız yayındaki onaylı kaydın KENDİ katalog dosyası; dosya kimliği · ".." · başka fuarın adresi · onaysız kayıt · yayında olmayan fuarın
+>     kaydı AYNI 404 · başlıklar (CSP yalnız köken, betik yok, `frame-ancestors 'none'` · no-referrer · nosniff · DENY · no-store) · noindex varsayılan, izin verilince başlık kalkar · kapatınca liste,
+>     kalıcı bağlantı ve görsel hemen 404 · hız sınırı sayfa 300 / 10 dk ve görsel 3.000 / 10 dk AYRI kovada, kovada adres değil özet · çerçeve listesi değişmedi. **Eski kodda KIRMIZI:** yönlendirici
+>     yok (çöküş).
+>   - **Yerel tarayıcı önizlemesi (itişten ÖNCE):** 390 · 1280 px × liste · arama · kayıt · olmayan adres — taşma 0 · 36 px altı denetim 0 · kırık görsel 0 · konsol hatası 0 (404 sayfasının kendi
+>     yükleme satırı dışında).
+>   - **İlgili eski suite'ler:** `test_kabuk2` · `_shell` · `_fonts` · `test_aralik1_settings` · `test_tur1b_expo` · `test_ui_tam2` · `test_kq_p60` (gerçek sunucu çocuk süreçte) · `test_kq_p1`
+>     (çerçeve koruması) · `test_migrate` (R76–R78 yeni dosyayı da kapsar) yeşil.
+>   - **Tam zincir (PG 14, taze kurulum):** 03:08:56 → 03:13:39 (worktree `25205b0`) **124 suite · 2385 / 2385**, kırmızı yok.
+>   - **Staging migration 112:** 03:25 (koşucu, izin listesindeki yönetici bağlantısı, çıktı maskeli; dosyalar `25205b0`'dan): dry-run "DRY-RUN OK: 1 … ROLLBACK" → apply "COMMIT: 1 … recorded" → ikinci apply "Nothing to apply" · kayıt 113 → **114** · yayımlanmış satır **0**.
+>   - **Staging (yayında `25205b0` 2 Ara ~03:26; SAMPLE fuarı 15):** ÖNCE anahtar kapalı: `/c/test` **404** ve gövdesi olmayan adresinkiyle AYNI · cc-project açtı → 200 (`public_at` yazıldı, dizinleme kapalı) · liste 200, kart **2 = veritabanındaki onaylı kayıt 2**, incelemedeki SAMPLE kayıt yok, kişi alanı yok · başlıklar: `X-Robots-Tag: noindex, nofollow` · CSP `default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'` · `no-referrer` · `DENY` · `no-store` · arama "northwind" 1 kart · kalıcı bağlantı 200 · logo 200 `image/png` · yol oyunu ve bilinmeyen anahtar 404 (AYNI gövde) · denetim `expo_catalogue.publish` 1 satır (false → true). Anahtar tur için AÇIK bırakıldı; KAPANIŞTA kapatıldı (ölçüm orada).
+>   - **EŞİTLİK · SÜRE · TUR · K9:** (03:28 → 03:40) **tur:** ui2 Expo settings (cc-project + cc-owner; 1280 · 1440 × A · B2 + 390) **10 durum, temiz olmayan 0** · oturumsuz web katalog `/c/test` (liste · arama · kalıcı bağlantı · olmayan adres × 390 · 1280 · 1440) **12 durum, temiz olmayan 0** (taşma 0 · 36 px altı denetim 0 · kırık görsel 0 · konsol hatası 0; meta robots noindex) · **süre:** 59 uç, işaretlenen 1 — `/api/customers/10` (bu dilimin DOKUNMADIĞI uç; üç yeniden ölçümde ortanca 5 · 6 · 9 ms → kalmadı) · **eşitlik** `kc1_i2` = `kc1_0`: toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır = migration kaydı (113 → 114 · `112_kc1_catalogue_public` — beklenen) · **K9:** yeni denetim `expo_catalogue.publish` ×1 (araç hesabı) · yazılan fuar ayarı satırı yalnız SAMPLE fuarı 15 · SAMPLE olmayan kontratta katalog satırı 0 · hız sayacı satırı 59 (turların istekleri; adres değil özet).
+> - **GUV okuması (bulgu yok; kendi kodumdaki bir sorun itişten önce düzeltildi — okuma kararı 12):** kimlik — oturum okunmaz, yazan uç yok, anahtar yalnız Project / Owner'da · kapsam sızması
+>   — yalnız onaylı kaydın firma alanları; kişi alanları ve mobil yok; iç kimlik yok · numaralandırma — slug tahmin edilebilir ama kapalı fuar / olmayan adres / bilinmeyen anahtar / bilinmeyen
+>   görsel AYNI 404; kayıt anahtarı 96 bit imza (kontrat kimliği geri çözülemez) · dosya yolu — görsel adı sabit dört değerden biri, dosya kaydın yükündeki kimlikten ve yalnız aynı kontratın
+>   katalog dosyası; adresteki ".." ya da kimlik 404 · hız sınırı — ağ adresi başına iki kova (özet saklanır) · başlıklar — CSP (betik yok, satır içi stil yok), no-referrer, nosniff, çerçeve yok,
+>   HTML no-store · arama motoru — varsayılan noindex (başlık + meta).
+> - **SAPMA:** (1) hız sınırı sayıları KOD SABİTİ (sayfa 300 · görsel 3.000 / 10 dk) — YON-22 açısından ayara taşınması aday (güvenlik sınırı; kolon = migration). (2) İŞ 1'in SAPMA 1'i bu iş için
+>   de geçerli (itiş 03:00 sonrası yeşil zincirle). (3) İŞ 2 kod sırasında okuma kararı 10'u değiştirdi (karar 12: sayfa / görsel ayrı sayaç) — kendi testim ve büyük liste düşüncesiyle, itişten önce.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · gerçek bir arama motorunun davranışı · alan adı (`catalogue.elan-expo.com` — Suer DNS işi, bu dilimde yok) · büyük fuarda liste
+>   sayfasının süresi (staging'de onaylı kayıt 2).
+> - **Bilinçle yapılmayanlar:** sayfalama (liste tek sayfa; büyük fuar için aday) · tasarım cilası (iskelet, sistem fontu) · co-exhibitor kayıtları (İŞ 1 ile aynı okuma) · arama motoru için site
+>   haritası.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
