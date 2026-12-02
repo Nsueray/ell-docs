@@ -434,3 +434,10 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   aynı sabitler; yazma 503 `NOT_MIGRATED`).
 > - **Denetim satırları (transfer · atama · plan · payout · temsilci açma · ofis):** migration yok, kesim adımı yok — kesimden sonraki yazımlar denetim satırı bırakır (geriye dönük satır yok).
 > - **Listelerde kayıt bağlantıları · "Commission payable" sayacı · test saat kuralı:** migration yok, kesim adımı yok.
+>
+> **KÜÇÜKLER-5 (2 Ara; Sentez 2 Ara 04:31 — KATALOG-ÇIKTI-1 KABUL, SORU 1 – 3 + adaylar) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Co-exhibitor satırları · sayfalama · site haritası:** migration YOK, kesim adımı YOK. Kesimden sonra pavyon co-exhibitor'larının onaylı kayıtları ZIP'te ve web katalogda kendiliğinden görünür
+>   (yayın anahtarı yine fuar başına KAPALI başlar). ZIP sözlüğüne `pavilion` sütunu SONA eklendi — sütun adına göre okuyan tasarımcı şablonu etkilenmez, sütun SIRASINA göre okuyan bir araç
+>   28. sütunu görür.
+> - **Site haritasının mutlak adresi:** `EXH_PAGE_BASE_URL` (varsa) ya da izin listesindeki köken; kataloğun kendi alan adı (`catalogue.elan-expo.com`, Suer DNS işi) geldiğinde site haritası o adı
+>   taşısın diye bu değişken ona göre verilir (yönlendirme yöntemi o dilimde). Dizinleme izni fuar başına varsayılan KAPALI — kesim hiçbir fuarı dizinlemeye açmaz.

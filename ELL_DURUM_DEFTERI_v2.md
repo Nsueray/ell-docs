@@ -19299,6 +19299,30 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** — (kod yok).
 > - **Bilinçle yapılmayanlar:** hız sınırlarını ayara taşımak (hüküm b).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-5 · KAPANIŞ: kapanış zincirleri PG 14 × 2 + PG 17 = 136 suite · 2541 / 2541 (üçü de yeşil) · kapanış turu (ui2 + oturumsuz web katalog, 390 px dahil) temiz · eşitlik oturum başı = sonu · kütük EXH-26 eki (İŞ 1–3) + YON-22 eki (İŞ 4) · ADR-023 kesim maddesi · SAMPLE fuarının yayın anahtarı KAPALI · SAMPLE hesaplar PASİF
+>
+> - **Kriter kaynağı:** Orchestrator promptu "KAPANIŞ" (yalnız İŞ 1 bittiyse — dört iş de bitti) + LEENA `docs/CLAUDE_GOTCHAS.md` "Closing checks".
+> - **Kapanış zincirleri (son kod `83bbe72`, ana kopya, taze kurulum, art arda):** PG 14 (1) 13:16:08 → **136 · 2541 / 2541** · PG 14 (2) 13:21:08 → **136 · 2541 / 2541** · PG 17.10 13:26:32 → **136 · 2541 / 2541**
+>   (bitiş 13:31:35). Kırmızı yok; zincir gündüz koştu (KÜÇÜKLER-4 test saat bağımlılığını kapattığı için gece penceresi kuralı gerekmedi).
+> - **Kapanış turu + EŞİTLİK + SÜRE + K9 (13:31 → 13:47; son kod yayında `83bbe72`):** **tur:** ui2 Exhibitors + Expo settings (cc-project + cc-owner; 1280 · 1440 × A · B2 + 390) **20 durum, temiz olmayan 0** ·
+>   oturumsuz web katalog `/c/test` (liste · arama · ana kayıt · co-exhibitor kaydı · olmayan adres · `?page=1` × 390 · 1280 · 1440) **18 durum, temiz olmayan 0** · **eşitlik** `k5_close` = `k5_0` (oturum başı):
+>   toplam hak ediş **286.580,52 EUR = 286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** · her satır EŞİT (bu dilimde migration yok → FARKLI satır 0); Suer'in ya da araç hesabı olmayan birinin kaydı yok → DUR
+>   kuralı tetiklenmedi · **süre:** 59 uç (taban `k5_0`), işaretlenen **0** · **K9 (oturum boyunca — 08:32 UTC'den — staging'de yazılanlar, 10:48'de ölçüldü):** katalog sürümü 1 · olay 5 · dosya 4 · gönderim kaydı 1 ·
+>   yanıt anahtarı 1 · kuyruk 1 (echo) — hepsi SAMPLE pavyon kontratında (SAMPLE olmayan kontratta 0) · fuar ayarı satırı yalnız SAMPLE fuarı 15 · denetim 8 (`expo_catalogue.publish` ×4 · `exhibitor.reopen` ×2 ·
+>   `catalogue.export` · `exhibitor.approve`), hepsi araç hesaplarının · başka kullanıcının satırı 0.
+> - **Kütük (yazmadan önce son numaralar ÖLÇÜLDÜ — `close_k5.py close check`):** **EXH-26 eki** — (I-a) SORU 1 satırı ve "Adaylar" satırı AYNEN + uygulama (İŞ 1 co-exhibitor satırları · İŞ 2 sayfalama · İŞ 3 site
+>   haritası; migration yok). **YON-22 eki** İŞ 4 kaydıyla yazıldı (SORU 3 = b — hız sınırları güvenlik sınırı). Yeni numara açılmadı. **ADR-023:** "KÜÇÜKLER-5 — kesim maddeleri" (migration yok, kesim adımı yok ·
+>   ZIP sözlüğünün sonuna `pavilion` — sütun sırasıyla okuyan araç 28. sütunu görür · site haritasının mutlak adresi `EXH_PAGE_BASE_URL` / izinli köken; dizinleme fuar başına varsayılan kapalı).
+> - **SAMPLE durumu (ölçüldü):** SAMPLE fuarı 15'in web kataloğu 10:47:37 UTC'de cc-project ile KAPATILDI (yayın + dizinleme false) → `/c/test` ve site haritası 404 (gövde bilinmeyen adresinkiyle aynı) · staging'de
+>   yayımlanmış fuar **0**, dizinlemeye açık **0** (veritabanından) · SAMPLE araç hesapları **5 / 5 INACTIVE** (13:48 ölçüldü; bu oturum hiçbirini açmadı — kullanılan yalnız sürekli araç hesapları cc-project · cc-owner).
+> - **Kapanış kontrolleri (6 madde — sayılar raporda; özet):** (1) ell-docs `0b2434c` → bu kayıt (çalışma ağacıyla ölçüldü; son ölçüm raporda): URL 0 · e-posta 0 · Drive 0 · sır kalıbı 0 · servis kimliği 0 · Zoho kimliği 0 · kişi adı 0 / 164 · güvenlik
+>   bulgusu ayrıntısı 0 · TABAN-2 tutarı 0 · (2) (I-a) 5 / 5 · (I-b) 1 / 1 satır EQUAL · (3) kütük giriş başlığı 270 · çift başlık 0 · son numaralar YET-27 · ILT-16 · YON-29 · SAT-15 · EXH-26 · KAT-14 · GUV-9 (yeni
+>   numara yok) · (4) rapor sha256 + bulut kopyası raporun "Teslim" bölümünde · (5) `bekci.py` sha256 başta = sonda (`c239c7e8…`); bekçi klasörüne bu oturumun yazdığı dosya **0** (11:32'den beri değişen 4 dosya =
+>   bekçinin kendi günlük / durum dosyaları; "bitti" işaret dosyası raporun son adımı) · (6) SAMPLE hesaplar 5 / 5 pasif.
+> - **commit:** LEENA'da kapanış commit'i YOK (son kod `83bbe72`, yayında; belgeler işlerin commit'lerinde) · ell-docs: bu kayıt + kütük + ADR-023.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de çok sayfalı liste ve VIA AGENCY pavyonu (yerel test / önizleme) · gerçek bir arama motorunun site haritasını okuması · eşitlik aracının U4 içinde
+>   iki kez aldığı 500'ün nedeni (yeniden koşularda yok).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
