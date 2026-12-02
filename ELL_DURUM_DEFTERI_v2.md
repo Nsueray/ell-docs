@@ -20827,6 +20827,18 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** gerçek sağlayıcı kancası ve gerçek info@ yönlendirmesi (staging'in gelen alan adı SAMPLE; Suer'in kurulumu — rapor §1) · Workspace yönlendirmesinin To başlığını koruyup korumadığı.
 > - **Bilinçle yapılmayanlar:** In-Reply-To / References ile eşleştirme (bugünkü kural: kullanılmaz) · tanınmayan gönderenden kişi açma (yalnız "Add as lead" gibi elle — kutuda yok) · spam süzgeci.
 >
+> ## ✅ 2026-12-03 — ORTAK-KUTU-1 · İŞ 3: GİDEN — info@'dan giden info@ adresinden: `POST /api/mailbox/boxes/:box/threads/:id/send` — kutunun listesindeki herkes cevaplar (`sales.write` istenmez); e-posta kutunun ADRESİ (alan adı doğrulanmışsa; değilse sistem adresi) + kutunun ADI + yanıt anahtarı (gelen alan adı varsa; yoksa kutu adresi) taşır — yazanın kendi adresi HİÇBİR alanda yok; yazan iletide + denetimde; kuyruk → işçi → TEK kapı (TEST-ORTAMI-1) · LEENA `90064fb` (yerel)
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 ORTAK-KUTU-1 · §0-m] (I-a) §1 "info@'dan giden info@ adresinden gider" · §3 "cevap info@ adresinden gider" + okuma kararı 6 + uygulama "cevabı yazan kişi denetimde / iletide kayıtlı".
+> - **Ne yapıldı:** `utils/mailBoxes.js` `deliverFromBox` (kendi fonksiyonu — `MB.deliver`'a dokunulmadı): ileti (`user_id` = yazan · `from_name` = kutunun adı · anahtar özeti) + kuyruk satırı (`from_email` = kutu adresi ya da boş ·
+>   `from_name` = kutunun adı · `reply_to` = `<anahtar>@<gelen alan adı>` ya da kutu adresi · `sales_ref`) · konuşma `last_out_at` · `routes/mailBoxes.js` `POST /:box/threads/:id/send` (liste kapısı · doğrulama 400 · `MB.boxRefusal` 409 ·
+>   denetim `mail.send` `diff.mailbox_id` · 201). Şablon, imza, taslak, iletişim günlüğü, huni YOK. Belgeler: CLAUDE_SALES İŞ 3.
+> - **Test:** `tests/test_okt1_i3.js` (7 — S cevap kutudan çıkar · N ret + kişisel cevap aynı (KORUMA) · D test yönlendirme kipinde kapıdan YALNIZ test adresine, "[TEST → original: <yabancı>]", ad = kutu · B; port 46233;
+>   sağlayıcı kayıt modülü, YON-25). **Eski kodda (`768256a`) KIRMIZI:** 0 geçen (uç yok — çöküş). **Yeni kodda 7 / 7.** Komşu: `test_to1_i1` 34 · `test_satis1_p4` 22 · `test_okt1_i1` 13 · `test_okt1_i2` 12 — yeşil.
+> - **U4 (hafif):** staging'e henüz çıkmadı (İŞ 4 itişiyle) → eşitlik / K9 İŞ 1 ölçümü geçerli. Gerçek e-posta YOK.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** gerçek sağlayıcıyla gönderim ve info@ alan adının doğrulanması (Suer'in kurulumu — rapor §1) · staging'de test adresi yok → kuyruk `echo`.
+> - **Bilinçle yapılmayanlar:** kutudan YENİ e-posta başlatma (yalnız gelen konuşmaya cevap) · ek dosya · kutu imzası.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
