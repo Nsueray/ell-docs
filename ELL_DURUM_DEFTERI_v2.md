@@ -20811,6 +20811,22 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de kutu (henüz yok — SAMPLE kutu İŞ 4'ün ucuyla açılır) · 1440 duman (sayfa değişmedi — dilim sonunda).
 > - **Bilinçle yapılmayanlar:** kutuyu kapatma / silme (yok) · Faz 4 (rol / yetki) açılmadı — tek kutu-kişi listesi · varsayılan rol listesi (`DEFAULT_ROLES`) kodda sabit (yalnız AÇILIŞTA uygulanır; sonra liste ayardır — SAPMA adayı, YON-22).
 >
+> ## ✅ 2026-12-03 — ORTAK-KUTU-1 · İŞ 2: GELEN — info@'ya gelen info@'da: imzalı kancanın `MB.receive`'i artık kapı (`utils/mailbox.js` `inbound`); kutu e-postasının yanıt anahtarı → o kutu konuşması · anahtarsız ve alıcılardan biri kutu adresi (To · Cc · zarf) ya da `<yerel kısım>@<gelen alan adı>` (yalnız TEK kutuyu adlandırıyorsa) → kutu; tanınmayan gönderen SAKLANIR (adres + ad), tek kayıtlı kişi bağlanır (kişi açılmaz, sahip yok); eski kişi yolu satır satır aynı · LEENA `dc590bb` (yerel)
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 ORTAK-KUTU-1 · §0-m] (I-a) §1 "info@'ya gelen info@'da" · §3 "gelen info@'ya düşer" + okuma kararı 5.
+> - **Ne yapıldı:** `utils/mailbox.js` — yeni `inbound(client, m)` ("hard bounces" işaretinin ALTINDA): (a) bir kutu e-postasının yanıt anahtarı → o konuşma (`reply_to_message_id`) · (b) anahtar yoksa `MBX.boxOfRecipients`
+>   (tam adres önce; yerel kısım biçimi yalnız TEK kutu adlandırıyorsa — iki kurumun "info@"u → kimsenin değil) → kutu; aynı gönderen + aynı konu ("Re:" / "Fwd:" … atılmış) son konuşmaya, yoksa yeni konuşma; tek kayıtlı kişi →
+>   `contact_id`; sonuç kelimeleri `box` · `box_automatic` · `duplicate` · `own_address` (kutunun kendi adresinden — saklanmaz) · etkin olmayan kutu almaz; iletişim günlüğü satırı ve huni işareti YOK. Gerisi eski `receive`.
+>   Dışa: `receive: inbound` · `receivePerson` (eski) · `inbound`. `routes/mailHooks.js` yine `MB.receive` çağırır (yalnız açıklama satırları). `utils/mailBoxes.js` `boxOfRecipients` tek-kutu kuralı. Belgeler: CLAUDE_SALES İŞ 2.
+> - **İşin içinde verilen kararlar (koddan ÖNCE yazılmadı — rapor "kendi hatalarım"):** (1) `test_g1_i2` U1 `receive` gövdesini `eeac617` ile satır satır karşılaştırıyor → kutu yolu ayrı fonksiyon, eski gövde DOKUNULMADI ·
+>   (2) `test_satis1_p4` I6 kancada `MB.receive(` arıyor → kapı `receive` adıyla dışa açıldı (ilk denemede kanca `MB.inbound` çağırıyordu — I6 kırmızıydı, düzeltildi) · (3) yerel kısım eşleşmesinde çok kiracılı tahmin YOK.
+> - **Test:** `tests/test_okt1_i2.js` (12 — G kutu alır · K kutunun anahtarı · P kişi yolu KORUMA · V liste görür · B TABAN; port 46232; imza anahtarı suite'te üretilir). **Eski kodda (`768256a`, İŞ 1) KIRMIZI:** 0 geçen —
+>   G1–G6 kırmızı + çöküş. **Yeni kodda 12 / 12.** Komşu suite'ler (taze kurulum): `test_g1_i1` 16 · `test_g1_i2` 21 · `test_g1_i3` 11 · `test_g1_i4` 11 · `test_satis1_p4` 22 · `test_kq_p6g` 23 · `test_to1_i1` 34 ·
+>   `test_mm1_i2` 23 · `test_mm1_i3` 16 · `test_okt1_i1` 13 — yeşil.
+> - **U4 (hafif — gelen yol; para / yetki / şema yok):** kod staging'e henüz çıkmadı (İŞ 4'ün itişiyle) → eşitlik / K9 İŞ 1 ölçümü geçerli (`okt1_i1`).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** gerçek sağlayıcı kancası ve gerçek info@ yönlendirmesi (staging'in gelen alan adı SAMPLE; Suer'in kurulumu — rapor §1) · Workspace yönlendirmesinin To başlığını koruyup korumadığı.
+> - **Bilinçle yapılmayanlar:** In-Reply-To / References ile eşleştirme (bugünkü kural: kullanılmaz) · tanınmayan gönderenden kişi açma (yalnız "Add as lead" gibi elle — kutuda yok) · spam süzgeci.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
