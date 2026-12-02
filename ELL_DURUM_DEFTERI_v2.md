@@ -19198,6 +19198,51 @@
 > - **Bilinçle yapılmayanlar:** pavyon adına göre arama (arama kuralı aynı bırakıldı) · co-exhibitor satırlarını pavyon altında gruplama (sıra A→Z; tasarımcı sütunla gruplar) · pavyon sahibinin "Optional" kataloğunu
 >   eksik listesinden çıkarmak (ana kontrat satırı / eksik satırı DEĞİŞMEZ).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-5 · İŞ 2: WEB KATALOG SAYFALAMASI — sayfa başı SABİT 48 kart, `?page=N` (1. sayfa parametresiz — liste adresi aynı), arama sonuçları da sayfalı ve sayfalayıcı aramayı taşır, geçersiz / son sayfadan büyük numara AYNI 404; kalıcı bağlantılar · başlıklar · hız sınırları aynı (Sentez 2 Ara 04:31 aday "büyük fuar için web katalog sayfalaması") · zincir 135 · 2533 / 2533
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-5 · §0-m] içindeki (I-a) alıntısı — "Adaylar (sonraki dilim): … büyük fuar için web katalog sayfalaması …" + Orchestrator promptu U3 "İŞ 2" ("sayfa başı sabit
+>   sayı — okuma kararı; arama sonuçları da sayfalı · kalıcı bağlantılar değişmez · sayfa numarası tahmin edilebilir olabilir ama iç kimlik taşımaz · 404 kuralı aynı").
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 12:04 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Sayfa başı SABİT 48 kart** (`routes/catalogueWeb.js` `PER_PAGE`): ızgara 1 · 2 · 3 · 4 sütunda tam satır doldurur; bir sayfanın logo isteği en çok 48 (görsel hız kovasının 3.000 / 10 dk
+>      sınırı değişmeden). Prompt "sabit sayı" dedi → ayar değil (görüntü sabiti; YON-22 iş parametresi değil — raporda not).
+>   2. **Adres:** `?page=N` — 1. sayfa parametresiz (bugünkü liste adresi AYNEN; `?page=1` de geçerli, aynı sayfa). Arama parametreleri (`q` · `group` · `country`) sayfa bağlantılarında KORUNUR;
+>      arama sonuçları da aynı kuralla sayfalanır; yeni arama 1. sayfadan başlar (formda sayfa alanı yok).
+>   3. **Sayfa numarası tahmin edilebilir (herkese açık liste) ama iç kimlik taşımaz.** Geçersiz değer (tam sayı değil · 0 · eksi · 99999'dan büyük) ve SON sayfadan büyük numara → AYNI 404 gövdesi
+>      (bilinmeyen adresinkiyle aynı — "404 kuralı aynı"). Eşleşmesi olmayan aramanın 1. sayfası bugünkü gibi 200 + "No exhibitor matches".
+>   4. **Sıra değişmez** (katalog adı A→Z, tek katlama — `CO.publishedEntries`); süzgeç ve sıra SONRA kesilir. Sayım satırı bugünkü metin + birden çok sayfa varsa "· page X of Y".
+>   5. **Sayfalayıcı sunucuda çizilir, betik YOK:** `<nav class="cw-pager">` — "← Previous" · "Page X of Y" · "Next →" bağlantıları (≥ 44 px dokunma yüksekliği, ilk / son sayfada o yön çizilmez).
+>   6. **Logolar yalnız sayfadaki kartlar için okunur** (`filesOf` sayfanın dilimine) — büyük fuarda bir sayfa yanıtı küçülür.
+>   7. **Değişmeyenler:** kalıcı bağlantılar (kayıt sayfası, görseller) · kayıt sayfasının "← All exhibitors" bağı (1. sayfa) · başlıklar · noindex kuralı · hız sınırları (SORU 3 = b) · süzgeç seçenekleri
+>      (yayımlanmış kayıtların TAMAMINDAN — sayfadan değil).
+> - **Ne yapıldı:** `routes/catalogueWeb.js` liste ucu — `PER_PAGE = 48`, `?page=N` doğrulaması (tam sayı 1 … 99999; aksi ve son sayfadan büyük → aynı 404 gövdesi), süzgeç + sıradan SONRA kesim, sayım satırına
+>   "· page X of Y", sunucuda çizilen sayfalayıcı (`<nav class="cw-pager">` — "← Previous" · "Page X of Y" · "Next →", arama parametreleri korunur, 1. sayfa parametresiz), logolar yalnız sayfanın kartları için
+>   okunur · `catalogue-web/catalogue.css` sayfalayıcı kuralları (44 px) · belgeler: `docs/CLAUDE_EXHIBITOR.md` yeni bölüm · CLAUDE.md indeks + test satırı + port.
+> - **commit:** LEENA `eliza-next` `12345c4` (itildi 2 Ara 12:26:31 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k5_i2.js` **13 / 13** (G sayfalar 4 · S arama 2 · N geçersiz sayfa 2 · L bağlantı · görsel · başlık 4 · B TABAN; port 46215): 101 onaylı kayıtta sayfalar 48 · 48 · 5, sayım "101 exhibitors ·
+>     page X of 3" · sayfalar boyunca sıra A→Z (aksanlı ad tek katlamayla başta), tekrar / kayıp yok · sayfalayıcı bağları (1. sayfada Previous yok, 2. sayfanın Previous'ı listenin KENDİ adresi, son sayfada Next yok)
+>     · `?page=1` = liste · arama 60 sonuç → 48 + 12, Next aramayı taşır · ülke + arama birlikte · 0 · −1 · sözcük · kesir · boş · iki kez · 100000 · son sayfadan büyük → bilinmeyen adresle AYNI 404 gövdesi ·
+>     sonuçsuz arama 1. sayfa 200 "No exhibitor matches", 2. sayfası 404 · kalıcı bağlantı formülü aynı, 2. sayfadaki kayıt açılıyor, "← All exhibitors" listenin adresine · her sayfa YALNIZ kendi kartlarının
+>     logosunu çiziyor · betik yok, başlıklar aynı · hız sınırları aynı. **Eski kodda KIRMIZI:** 4 / 13 (9 düşüyor — tek sayfa, sayfalayıcı yok, `?page` yok sayılıyor).
+>   - **Tam zincir (PG 14, taze kurulum):** 12:21:22 → 12:26:21 **135 suite · 2533 / 2533**, kırmızı yok.
+>   - **Yerel tarayıcı önizlemesi (101 uydurma kayıt "K5PV …", yerel test veritabanı, iş bitince silindi):** sayfa 1 · 2 · 3 + aramanın 2. sayfası × 390 · 1280 · 1440 → **12 durum, temiz olmayan 0** (taşma 0 ·
+>     36 px altı denetim — sayfalayıcı bağları dahil — 0 · kırık görsel 0 · konsol hatası 0). İlk koşu 390 px'te "kırık görsel 9" saydı: ekran dışındaki tembel yüklenen logolar henüz yüklenmemişti (ölçüm hatası;
+>     sayfa kaydırılarak yeniden ölçüldü → 0).
+>   - **Staging (yayında `12345c4` 2 Ara 09:27:03 UTC; SAMPLE fuarı 15 — 3 kayıt = tek sayfa):** liste 200 · 3 kart · sayfalayıcı YOK · sayım "3 exhibitors" · `?page=1` aynı kartlar · `?page=2` / 0 / sözcük / kesir /
+>     100000 → 404 ×5, gövde bilinmeyen adresinkiyle AYNI · CSP aynı. Çok sayfalı görünüm staging'de ölçülemedi (onaylı kayıt 3) — yerel önizleme + test.
+>   - **EŞİTLİK · SÜRE · TUR · K9 (12:28 → 12:49; yayındaki kod `12345c4`):** **tur:** ui2 Exhibitors + Expo settings (cc-project + cc-owner; 1280 · 1440 × A · B2 + 390) **20 durum, temiz olmayan 0** ·
+>     oturumsuz web katalog `/c/test` (liste · arama · ana kayıt · co-exhibitor kaydı · olmayan adres · `?page=1` × 390 · 1280 · 1440) **18 durum, temiz olmayan 0** · **süre:** 59 uç (taban `k5_0`), işaretlenen
+>     **0** · **eşitlik:** U4 içindeki ilk koşu yerelde koşan eşitlik aracının istediği `GET /api/contracts/5820`'de bir kez 500 aldı ve dosya yazmadı (araç çalışma ağacının kodunu staging'in salt-okunur
+>     veritabanına karşı koşar; değişen dosyalar bu ucun yolunda değil); 12:43 → 12:49 yeniden koşuldu: `k5_i2` = `k5_0` **her satır EŞİT** — toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT · **K9:**
+>     İŞ 1'den bu yana yeni yazım YOK (aynı sayılar; yalnız hız sayacı 152 — turların istekleri, adres değil özet) · SAMPLE olmayan kontratta satır 0 · başka kullanıcının satırı 0.
+> - **GUV okuması (bulgu yok):** sayfa numarası herkese açık listenin sırasıdır, iç kimlik taşımaz; geçersiz / aralık dışı değer aynı 404 (sayfa sayısı dışında yeni bilgi yok — sayım zaten yazılı) · girdi
+>   doğrulaması çizimden önce, regex ile sınırlı (ReDoS yok) · sayfalayıcı bağlarındaki arama değerleri `URLSearchParams` + HTML kaçışlı · betik yok · bir sayfanın logo isteği en çok 48 (görsel kovası aynı).
+> - **SAPMA:** (0) eşitlik adımının ilk koşusu bir kez 500 ile düştü, yeniden koşuldu (yukarıda). (1) sayfa başı 48 KOD SABİTİ — prompt "sabit sayı" dedi; görüntü sabiti, YON-22 iş parametresi sayılmadı (raporda not). (2) İŞ 3 kodu U4 sırasında çalışma ağacında yazıldı (yalnız
+>   `routes/catalogueWeb.js` · test · belge — eşitliğin okuduğu dosyalar değil).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de çok sayfalı liste (onaylı kayıt 3) · büyük fuarın gerçek sayfa süresi (liste hâlâ bütün kümeyi okuyup keser — 158 adaylı fuar için
+>   staging'de onaylı kayıt yok).
+> - **Bilinçle yapılmayanlar:** sayfa numaralarının tek tek bağları (yalnız önceki / sonraki) · `rel=canonical` · veritabanında sayfalama (küme bellekte süzülür — sayım ve süzgeç seçenekleri bütün kümeden).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
