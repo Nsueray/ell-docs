@@ -20294,6 +20294,29 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de çizim (itiş dilim sonunda — kapanışta önce/sonra).
 > - **Bilinçle yapılmayanlar:** Pipeline'ın yatay düzeni (D3 — ADAY) · panonun görsel düzeni (O1 — tasarım fazı) · "Build-up" satırı (verisi yok — işaret kalır).
 >
+> ## ✅ 2026-12-02 — UX-1 · İŞ 5: O2 — Sales settings'te boş kutu yürürlükteki değeri KUTUDA gösterir (zamanlama + kota; boş kayıt yine "varsayılan"), kaydet düğmesi öbür bölümlerin biçimi · Expo settings ilk gönderim alanı fuarın KENDİ değerini taşır, yoksa "now 45 · organization default" · boş kaydedilmiş ilk gönderim günü artık varsayılanı okur · LEENA `2677c28`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] içindeki (I-a) O2 (zincir günlerinin YERİ ADAY — dokunulmadı).
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 20:19 +0300, saat `date` ile):**
+>   1. **Sales settings boş alanlar:** "Response time and chain defaults" ve kota bölümünde boş kutu varsayılanı KUTUNUN İÇİNDE gösterir (`placeholder` = sunucunun `effective` değeri) — boş kutu kaydedilince yine "varsayılan"
+>      demektir (değer yazılmaz; ayar kuralı aynı); etiketteki "(empty = N)" kalkar, yerine "empty = the default" kısa notu. Kaydet düğmesi öbür bölümlerin biçimi (`primary` — "Save limits" gibi).
+>   2. **Expo settings ilk gönderim:** yanıt modeline `first_send_source` (`expo` | `organization` | `default` — `utils/expoSettings.loadRows`, değeri hangi katmandan geldi). Kutu yalnız FUARIN kendi saklı değerini taşır;
+>      fuarın değeri yoksa kutu boş + etikette "now 45 · organization default" (son gün alanlarının "· now …" kalıbı). Boş kaydetmek fuar değerini boşaltır (bugün de öyle — kurum varsayılanına döner).
+>   3. **Zincir günlerinin YERİ** (Sales settings → Operations) ADAY — dokunulmaz.
+>   4. Doğrulama sınıfı: görünüm + okuma modeli (yazma kuralı aynı) → hafif U4.
+> - **Ne yapıldı:** `admin-sales-settings.html` (zamanlama + kota kutularına `placeholder` = yanıtın `effective`'i; etiketlerde "(empty = N)" yok; iki form `primary` kaydet) · `utils/expoSettings.js` `loadRows` (`first_send_own` ·
+>   `first_send_source`; boş / null anahtar değer sayılmaz) · `ops-expo-settings.html` (kutu = fuarın kendi değeri; etiket "· now N · organization default" / "· not set") · belgeler `CLAUDE_OPERATIONS` + `CLAUDE_SALES`.
+> - **Ölçülen ek bulgu (düzeltildi, kayda geçer):** bugünkü kodda Expo settings formu boş ilk gönderim kutusuyla kaydedilince fuar satırına `null` yazılıyor ve `Object.assign` varsayılanı EZİYORDU (`first_send.stand = null` →
+>   zincir "first-send day" eksik der). Kutu artık yalnız fuarın kendi değerini taşıdığı için bu yol sık kullanılacaktı → `loadRows` null anahtarı değer saymaz (KÜÇÜKLER-4 kuralı: "boş fuar değeri kurum varsayılanını okur").
+> - **Yeni suite `test_ux1_i5.js` (9; port 46227):** E model (kendi değer yok → "default" 45 · kendi 30 → "expo" · boş kaydedilmiş → 45, null değil · kurum 60 → "organization") · P sayfalar · B TABAN. **Eski kodda kırmızı:** suite çöker
+>   (`first_send_own` yok) — 0 / 1.
+> - **Hükümle değişen beklenti:** `test_k4_i3` U2 (etiket yerine yer tutucu — satırında not).
+> - **Komşu suite'ler (yerel):** `test_k4_i3` 13/0 · `test_kq_p6f` 20/0 · `test_satis1_p5` 16/0 · `test_ok1_audit` 72/0 · `test_aralik1_settings` 26/0 · `test_ui_tam2` 24/0 · `test_tur1b_expo` 19/0 · `test_ui_tam2_chain` 33/0 ·
+>   `test_kq_close3` 8/0 · `test_ui2_ui0` 23/0.
+> - **EŞİTLİK (U4):** `ux1_i56` (20:30–20:35 — İŞ 5 ile İŞ 6 için bir koşu; ikisi de staging'e itilmedi, ölçülen staging `409a116`) `ux1_0` ile: FARKLI tek satır `migrations` (İŞ 2'nin 117'si — beklenen) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. **K9:** SAMPLE olmayan kayda yazım 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de ayar KAYDI (değer yazmamak için kaydedilmez — UX de kaydetmedi); çizim kapanışta ölçülür.
+> - **Bilinçle yapılmayanlar:** zincir günlerini Operations'a taşımak (ADAY) · öbür ayar sayfalarındaki "(empty = …)" etiketleri (bulgu yalnız bu bölümleri adlandırdı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
