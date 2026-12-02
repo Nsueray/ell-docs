@@ -20533,6 +20533,26 @@
 > - **Bilinçle yapılmayanlar:** `C.list` (liste kalıbı olmayan tablolar — Finance listeleri, ayar tabloları) için varsayılan tek satır / sütun tavanı (hücrede form / düğme olan tablolar kesilirdi; sayfa sayfa iş → OKUNABILIRLIK-3) ·
 >   sayı hücresinin ikinci satırı (H4) · Finance Summary / Finance kontrat / Sales Home / owner-home'un sayfa işleri (kalan listesi).
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-2 · KAPANIŞ: üç kapanış zinciri yeşil (**152 suite · 2858 / 2858** — PG 14 × 2 + PG 17.10, `a7b2d57`) · TEK itiş `0f04f86..26cf983` · staging `26cf983` live 19:31:26Z · P1 staging'de ölçüldü (çubuk görünür, başlıklar çubuğun altında, liste yapışık, 10 madde sığıyor, satır notu 5,35) · 80 sayfa duman: taşma 0 · konsol hatası 0 · bütün ölçütleri sağlayan sayfa 29 → 41 · EŞİTLİK her satır EŞİT · K9 0 · kütük UI-23 eki · düzeltme listesi 1 madde · P3 kalan sayfalar → OKUNABILIRLIK-3
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-2 · §0-m] (I-a) "Kabul" · P5 + UYGULAMA U4 (tam doğrulama bir kez) / KAPANIŞ.
+> - **OKUMA KARARLARI (2 Ara 2026 22:38 +0300, saat `date` ile):** (1) **P5 GÜVENLİ DURMA:** P3 üç sayfa grubundan sonra kesildi (bağlam sınırı) — İŞ 1 · İŞ 2 bitti → KAPANIŞ yapıldı; kalan sayfalar raporda (OKUNABILIRLIK-3 girdisi).
+>   (2) **TEK itiş kuralı ile staging bulgusu:** `#web-catalogue` (son bölüm) adresinde Expo settings sol listesi 64 px yukarı kayıyor (sayfa sonu boşluğu bölüm sarmalının DIŞINDA) → düzeltme listesine; ikinci itiş YOK.
+> - **Zincirler (taze kurulum):** PG 14 (2) 22:08 · PG 17.10 22:15 · PG 14 (1, yeniden) 22:23 — üçü de 152 suite · 2858 / 2858, kırmızı 0. İlk PG 14 koşusu (22:01) `test_k2_i4`'te düştü: benim dev proxy'm aynı
+>   portta (46200) açık kalmıştı (kapatma kalıbı eşleşmedi) — kapatıldı, zincir yeniden koşuldu (kendi hatam; kod değişmedi).
+> - **İtiş / staging:** `git push origin eliza-next` `0f04f86..26cf983` (22:30:31) · Render staging `26cf983` live 19:31:26Z (62 sn). Canlıya temas YOK.
+> - **Staging P1 (1440 × 900, cc-owner — düzen a, üst çubuk 56 px):** kontrat bölüm çubuğu 56–97 px görünür (önce 0–41, çubuğun arkasında) · `#correspondence` 109 · `#history` 110 · `#payment` 110 · "Payment" tıklaması 110 ve çubuk Payment'ı seçer (önce 53 · 0 · 0 · 54) ·
+>   çubuk 10 madde, 1.072 / 1.072 px (önce 13 madde, 1.174 / 1.072) · Badges ve Payment'ta "!" · Expo settings "Web forms" tıklamasından sonra liste 68 px'te ekranda (önce −5.529) · `#web-catalogue` başlığı 68 px (önce 525) ·
+>   üstüne gelinen satırın notu 5,35 (önce 4,42). Düzen b2 (102 px) staging'de ölçülmedi — suite'te ölçüldü.
+> - **Duman + ölçüt — 80 ui2 sayfası (nav.json, 1440, cc-owner):** taşma 0 · konsol hatası 0 · bütün ölçütleri sağlayan **29 → 41** · ölçüt başına bozan sayfa: biçim 29 → 7 · kontrast 23 → 4 · büyük harf 1 → 1 · satır 35 → 32 ·
+>   sütun 20 → 17 · bölüm menüsü 8 → 8 · açıklama 4 → 3 · simge-düğme 5 → 0 · kötüleşen sayfa 0. Dosya `measure_all_after_26cf983.json` (araç dışı).
+> - **EŞİTLİK:** `ok2_close` (22:32–22:36) `ok2_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT.
+> - **SÜRE (taban `ux1_close`, 5 örnek, 64 uç, düşen grup 1 → yeniden koşuldu):** 59 uç karşılaştırıldı; işaretli 2 (`/api/user-auth/me` · `/api/sales-stats/funnel`) — yeniden ölçüm 4–7 ms · 8 ms (= taban) → gürültü; bu dilim hiçbir uca dokunmadı.
+> - **K9:** 18:22Z'den beri 30 tabloda bu oturumun / SAMPLE araç hesaplarının yazımı 0; tek yeni satır `audit_log` `catalogue.export` ×1 — BAŞKA kullanıcının (UX test hattı); SAMPLE olmayan kayda dokunma 0. SAMPLE araç hesapları 5 / 5 pasif (22:37).
+> - **Kütük:** UI-23 eki (OKUNABILIRLIK-2 kapsamı — P1 · P3 AYNEN + uygulama; yeni numara açılmadı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · Suer'in düzeni (b2) staging'de · 390 staging turu (U4: yalnız 1440; 390 suite'te) · ekran okuyucu · Finance Summary / Pipeline / Data'nın sabit yanıtla denetimi (SAMPLE-yalnız yanıt yok).
+> - **Bilinçle yapılmayanlar:** düzeltme listesinin ikinci itişi · P3'ün kalan sayfaları (rapor §1 · §9).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
