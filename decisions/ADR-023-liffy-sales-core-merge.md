@@ -456,3 +456,8 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   (gelen alan adı — ILT-13) yokken kontrata cevap düşmez → sayı 0.
 > - **Eşleşmeyen cevaplar · pano sayıları · ayar alanları · ZIP adı / `missing.csv` `table_no` sütunu (sona eklendi) · biçimlendiriciler:** migration yok, kesim adımı yok. `missing.csv`'yi sütun SIRASINA göre okuyan bir araç
 >   8. sütunu görür; ada göre okuyan etkilenmez.
+>
+> **TEST-ORTAMI-1 (2 Ara; Sentez 2 Ara 12:02 T1 — GUV-10) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Gerçek alıcıya gönderim bayrağı:** eliza-next kodu e-posta sağlayıcısını TEK kapıdan çağırır; anahtar olsa bile `EMAIL_LIVE_DELIVERY=1` YOKSA (ve test yönlendirme adresi de yoksa) her gönderim REDDEDİLİR.
+>   Gerçek müşteriye gönderecek yeni canlıda bu bayrak web servisine VE e-posta işçisine girilir; `EMAIL_TEST_REDIRECT` canlıda BOŞ kalır (doluysa her e-posta o tek adrese gider). Doğrulama: ilk gönderimden
+>   sonra işçi günlüğünde "NOT sent … no delivery mode" satırı 0. Migration yok. Bugünkü canlı (`main`, eski kod) etkilenmez.

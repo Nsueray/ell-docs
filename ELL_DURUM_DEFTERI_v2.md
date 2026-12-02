@@ -20694,6 +20694,25 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** sağlayıcı hesabının Inbound Parse ve gönderen kimliği ekranları (dış hesap, erişim yok — rehberde ekran adları "doğrulanmadı" işaretli) · DNS · Suer'in kutularının yönlendirme seçenekleri (Gmail / Workspace ayarı).
 > - **Bilinçle yapılmayanlar:** hesap açma (Suer isimleri verir; (I-a) T3) · gelen alan adı / anahtar değişkeni (CC ortam değişkeni yazmaz) · ortak kutu ve konuşma devretme kodu (Sentez kararı gerektirir — rapor).
 >
+> ## ✅ 2026-12-02 — TEST-ORTAMI-1 · KAPANIŞ: üç kapanış zinciri yeşil (**153 suite · 2892 / 2892** — PG 14 × 2 + PG 17.10, `9fee56b`) · TEK itiş `26cf983..347ce33` · staging `347ce33` live 20:41:51Z · staging'de test adresi BOŞKEN davranış = bugünkü echo (kanıt) · duman 5 / 5 · EŞİTLİK her satır EŞİT · SÜRE işaret 0 · K9: SAMPLE olmayan kayda yazım 0 · kütük YON-21 iki eki + GUV-10 · ADR-023 kesim maddesi · T5 rehberi raporda
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 TEST-ORTAMI-1 · §0-m] (I-a) "Kabul" + UYGULAMA U4 (tam doğrulama bir kez) / KAPANIŞ / U5.
+> - **OKUMA KARARI (2 Ara 2026 23:59 +0300, `date` ile):** "değişen her sayfa 1440 duman" — bu dilim sayfa değiştirmedi → duman, rehberin gösterdiği 5 ekran (Admin › Templates · Admin › Users · Sales › Mail · Admin › Sales settings ·
+>   Operations › Communications) üstünde koşuldu.
+> - **Zincirler (taze kurulum):** PG 14 (1) 23:20–23:27 · PG 14 (2) 23:27–23:34 · PG 17.10 23:34–23:40 — üçü de 153 suite · 2892 / 2892, kırmızı 0 (önceki 152 · 2858 + `test_to1_i1` 34).
+> - **İtiş / staging:** LEENA `347ce33` (CLAUDE.md test satırı + `docs/CLAUDE_SALES.md` indeks satırı) · `git push origin eliza-next` `26cf983..347ce33` (23:41:14) · Render staging `347ce33` live 20:41:51Z (47 sn). Canlıya / leena.app'e temas YOK.
+> - **Staging kanıtı (test adresi BOŞ — bugünkü davranış):** açılış günlüğünde 4 süreç içi tik, "Test redirect" boşaltıcı satırı YOK · cc-owner (araç hesabı) "Send test to myself" (Web form thank-you) → kuyruk satırı 20:43:07Z `echo`;
+>   20 sn sonra `echo`, `sent_at` boş · `mail.test_redirect` denetim satırı 0 → staging bugünkü gibi her e-postayı park ediyor. Sağlayıcı anahtarı staging'de YOK → gerçek gönderim 0.
+> - **Duman (1440, cc-owner):** 5 / 5 temiz — taşma 0 · konsol hatası 0.
+> - **EŞİTLİK:** `to1_close` (23:44–23:48) `to1_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT.
+> - **SÜRE (taban `ok2_close`, 5 örnek, 64 uç; bir grup bağlantı kopması → yeniden koşuldu):** 59 uç karşılaştırıldı, işaret (ortanca VE en küçük iki katı, ≥ 10 ms) **0**. Bu dilim hiçbir uca dokunmadı.
+> - **K9:** 19:57:17Z'den beri 30 tabloda yeni satır: `email_queue` 1 + `audit_log` `template.test` 1 — ikisi de araç hesabının (cc-owner) yukarıdaki kanıt gönderimi; SAMPLE olmayan kayda yazım / dokunma 0. SAMPLE araç hesapları 5 / 5 pasif.
+> - **Kütük:** YON-21 eki "CANLI = leena.app DOKUNULMAZ; HEDEF = YENİ ALAN ADI" ((I-a) §1 D1 · D2 · Sentez notu AYNEN) · YON-21 eki "K9 GENİŞLER" ((I-a) §2 AYNEN) · **GUV-10** (yeni, ID'yi CC tahsis etti — giden kilidi;
+>   (I-a) T1 + §2 ikinci madde AYNEN + uygulama). **ADR-023:** TEST-ORTAMI-1 kesim maddesi (yeni canlıda gerçek alıcı bayrağı web + işçi). Migration YOK.
+> - **Alıntı denetimi:** (I-a) 24 · (I-b) 1 · (I-c) 5 satır — ham metinle fark 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** yönlendirme kipinin staging'de gerçek sağlayıcıyla çalışması (anahtar + adres Suer'in) · SendGrid / DNS / Gmail ekranları · canlı (YON-23).
+> - **Bilinçle yapılmayanlar:** staging ortam değişkeni · hesap açma · T4 · konuşma devretme / ortak kutu kodu (rapor SORU 3 · 4).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
