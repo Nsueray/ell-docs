@@ -20713,6 +20713,83 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** yönlendirme kipinin staging'de gerçek sağlayıcıyla çalışması (anahtar + adres Suer'in) · SendGrid / DNS / Gmail ekranları · canlı (YON-23).
 > - **Bilinçle yapılmayanlar:** staging ortam değişkeni · hesap açma · T4 · konuşma devretme / ortak kutu kodu (rapor SORU 3 · 4).
 >
+> ## ✅ 2026-12-03 — ORTAK-KUTU-1 · §0-m: ÖLÇÜM (salt okuma) + OKUMA KARARLARI (koddan ÖNCE) — gelen ileti yalnız yanıt anahtarıyla (konuşma / kontrat) ya da gönderenin kayıtlı kişi oluşuyla ("Unmatched") yer bulur, bir ALICI adresine bakan yol YOK · konuşmanın sahibi bir kullanıcı (`owner_user_id NOT NULL`) ve bir kişi (`contact_id NOT NULL`) · giden: From / Reply-To kullanıcının adresinden (`senderFor`), kuyruk → işçi → TEST-ORTAMI-1 kapısı · kişi listesi ayar kalıbı = "Quote signed → recipients" · sıradaki migration 118
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_ORTAK-KUTU-1.md` (sha256 `633f0d22f33edc5d2ca2967a64674a0ebd3762a1d5eacf791f67e667794ca562` · 11.841 bayt — başlamadan önce ölçüldü, beklenenle
+>   AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (ortak kutu kavramı + kişi listesi + görme kuralı + migration) → İŞ 2 (gelen) → İŞ 3 (giden, TEST-ORTAMI-1 kapısından) → İŞ 4 (Admin'de aç / kapa + denetim) →
+>   İŞ 5 (Mail anahtarında "info@" + klasörler + okunmamış) → KAPANIŞ → RAPOR. Faz 4 (rol / yetki) AÇILMAZ — tek kutu-kişi listesi ayarı. Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK ·
+>   Zoho YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 22:48 — SUER KARARI (info@) + KALICI KURAL (SENTEZ_2026-12-02_2248_SUER-INFO_KALICI-KURAL.md), başlık satırı dışında AYNEN (14 satır):**
+>
+> ```
+> ## 1. SUER (2 Ara 22:48, özet; sözleri sohbette)
+> - info@'yu Suer ve proje ekibi (bugün Yaprak) görür — VARSAYILAN.
+> - Kimin göreceğini Suer PANELDEN açıp kapatır (ör. Elif'e açar; yarın işe alınan kişiye açar; ayrılan kişiden kapatır). Kişiler her gün değişebilir.
+> - info@'ya gelen info@'da; info@'dan giden info@ adresinden gider. "Info infodur."
+>
+> ## 2. KALICI KURAL (Sentez; bundan sonra)
+> Kişi bazlı görme/erişim soruları (kim görür, kime açılır) Suer'e SORULMAZ: her zaman "varsayılan + Suer'in panelden açıp kapattığı ayar" olarak tasarlanır. Varsayılan: Suer + proje ekibi. Sentez yalnız varsayılanı yazar.
+>
+> ## 3. ORTAK-KUTU-1 (kriter özeti; prompt sonra)
+> - Ortak kutu kavramı (info@): gelen info@'ya düşer, cevap info@ adresinden gider.
+> - Görme yetkisi: kutu başına kişi listesi; Admin panelinde aç/kapa (denetim kaydıyla). Varsayılan: Owner + Project rolündekiler.
+> - Mail menüsünde "Mine · Team · info@" anahtarı (A taslağındaki gibi).
+> - Faz 4'ü (rol/yetki) açmak DEĞİL: tek kutu-kişi listesi ayarı.
+> Sıra: OKUNABILIRLIK-2 → TEST-ORTAMI-1 → ORTAK-KUTU-1 → GELEN-2 → KÜÇÜKLER-6 → KÜÇÜKLER-7 / OKUNABILIRLIK-3.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 3 Ara 00:01–00:05 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `347ce33` · ell-docs `main` = `origin/main` = `8887585` · 153 suite (2892 — TEST-ORTAMI-1 kapanışı) ·
+>   sıradaki migration 118 · sıradaki test portu 46231 · staging migration kaydı 119 (son `117_ux1_reply_seen`) — TEST-ORTAMI-1 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı):
+>   LEENA `.DS_Store` + 24 izlenmeyen · ell-docs `leena/todo.md` + 3 izlenmeyen. Okunanlar (TAMAMI): TEST-ORTAMI-1 ve MAIL-MENU-1 raporları · `docs/CLAUDE_SALES.md` · `docs/CLAUDE_SECURITY.md` · `docs/CLAUDE_UI2.md` ·
+>   `docs/CLAUDE_GOTCHAS.md`. Ortam: ana kopya + PG 14 (5432) + PG 17 (5433) + Playwright Chromium + staging izin listesi sarmalayıcısı.
+> - **8.00 GELEN (eliza-next `347ce33`):** imzalı kanca `routes/mailHooks.js` `/inbound` (satır 46–84) iletinin alıcılarını `to` = zarf alıcıları + To başlığı (satır 63), ayrıca `to_header` · `cc` olarak
+>   `utils/mailbox.receive`'e verir (satır 184–227). Yer bulma sırası: (1) alıcı adresinde gelen alan adındaki YANIT ANAHTARI → giden iletinin konuşması (satır 194–210) · (1b) katılımcı gönderiminin anahtarı → kontrat
+>   (`utils/exhReply`, satır 213–216) · (3) anahtar yoksa: gönderen TEK kurumda kayıtlı kişiyse "Unmatched" (konuşmasız, satış müdürünün kuyruğu), değilse SAKLANMAZ (satır 219–226). **Alıcı adresine (info@) bakan yol YOK** →
+>   bugün info@'ya yönlendirilen ileti (3)'e düşer. Konuşma tablosu (094): `owner_user_id uuid NOT NULL` · `contact_id NOT NULL` — konuşma "BİR kişi × BİR satışçı".
+> - **8.01 GİDEN:** `utils/mailbox.deliver` (satır 152–177) TEK yer: `senderFor(<kullanıcının seçtiği adres | hesap adresi>)` dört satır (alan adı `SALES_VERIFIED_DOMAINS`'te → From = o adres; gelen alan adı varsa Reply-To =
+>   `<anahtar>@<gelen alan adı>` (yalnız satır 1), yoksa Reply-To = kullanıcının adresi) · kuyruk satırı `from_email` · `from_name` (kullanıcının adı) · `reply_to` → işçi `processTask` → `utils/email.sendEmailWithReplyTo` →
+>   `utils/mailGate.send` (TEST-ORTAMI-1 — TEK kapı; staging'de `EMAIL_ECHO=1` → kuyruk `echo`). Ortak bir kutunun adına gönderen yol YOK.
+> - **8.02 AYAR YETKİSİ · DENETİM · KİŞİ LİSTESİ EKRANI:** Admin › Organization › Sales settings (`admin-sales-settings.html`, nav `reference.write`) — "Quote signed → recipients" = kurum başına KİŞİ LİSTESİ
+>   (`routes/orgSettings.js` `/quote-signed`, `utils/quoteSigned.js` `candidates` · `save`, `C.checks`); yazma `reference.write`; denetim `writeAudit(client, { action, targetType, targetId, diff })` (`utils/audit.js` satır 14).
+>   "Yalnız Owner" kalıbı: `req.access.owner` → 409 `OWNER_REQUIRED` (`routes/users.js` satır 476 · 504 — yöneticiyi ve satış ekibini yalnız Owner atar). Ret kuralı: görünmeyen kayıt 404 (`routes/mailbox.js` `myThread`;
+>   G45 "ret hiç 403 değil"). Proje şablonunda `sales.read` (051) + `communications.read` (071) VAR, `sales.write` YOK → proje ekibi Mail sayfasını açar ama yazamaz.
+> - **8.03 Sıradaki migration:** `migrations/` son dosya `117_ux1_reply_seen.sql` → **118**. Staging `schema_migrations` 119 satır, son `117_ux1_reply_seen`. Staging'de `mail_threads` 39 (işaretli 0) · ortak kutu tablosu YOK ·
+>   organizatör 1'in etkin iç (servis olmayan) kullanıcıları: Owner 2 · Project 1 · Sales 1.
+> - **OKUMA KARARLARI (koddan ÖNCE — 3 Ara 2026 00:05 +0300, saat `date` ile; hepsi dar ve geri alınabilir, sorular raporda):**
+>   1. **Kavram = yeni iki tablo (migration 118, YALNIZ EKLEME):** `mail_boxes` (kurum · adres · ekranda görünen ad · etkin · kim / ne zaman açtı) + `mail_box_members` (kutu × kullanıcı · ekleyen · zaman).
+>      Konuşma kutuya `mail_threads.mailbox_id` (yeni, boş olabilir) ile bağlanır; kutunun konuşmasında karşı taraf kayıtlı bir kişi değilse adı / adresi konuşmada (`party_email` · `party_name`, yeni).
+>   2. **Sahip = kutu (I-a §3 · uygulama):** kutu konuşmasında `owner_user_id` BOŞ ve `contact_id` (tanınmayan gönderende) BOŞ. Bunun için iki `NOT NULL` gevşetilir ve yerine YENİ ADLI iki CHECK eklenir:
+>      "sahip ya kişi ya kutu — tam biri" · "kişi yoksa kutu ve karşı tarafın adresi var". Var olan her satır yeni kurallara uyar (kutusuz satırda sahip ve kişi dolu — eski kural aynen). Veri silinmez,
+>      sütun düşmez; geri dönüş = iki CHECK'i bırakıp NOT NULL'u geri koymak (kutu satırı yokken). ⚠️ SAPMA adayı: "yalnız ekleme" — iki kısıt GEVŞETİLİR (raporda).
+>      Kişiye ait kod yolu etkilenmez: her kişisel sorgu `owner_user_id = <ben>` ister (NULL hiçbir zaman eşit değil); "herkes" okuyan ekip sorgusu ve ekip konuşması kutuyu AÇIKÇA dışlar.
+>   3. **Görme kuralı TEK yerde (`utils/mailBoxes.js`):** kutuyu ve konuşmalarını GÖREN = kutunun kişi listesindeki ETKİN iç kullanıcı; listede olmayan → kutu da konuşma da **404** (bugünkü ret). Listede olan
+>      okur VE cevaplar (kutu ortak masa; `sales.write` istenmez — proje ekibinde yok). Owner listede değilse o da görmez (liste kuraldır; Owner listeyi değiştirebilir).
+>   4. **Listeyi DEĞİŞTİREN = Owner** (`req.access.owner`; ölçüldü: `reference.write` kalıbının Owner-dışı sahipleri olabilir, "kim görür" kararı Suer'in — I-a §1). Owner değil → 409 `OWNER_REQUIRED`.
+>      Kutuyu açan da Owner. **Varsayılan liste:** kutu açılırken kurumun etkin, iç, servis olmayan Owner + Project rolündeki kullanıcıları. Her ekleme / çıkarma AYRI denetim satırı (`mail_box.member_add` /
+>      `mail_box.member_remove`; kutu açılışı `mail_box.create` + varsayılan kişilerin her biri için `member_add`). Kutu silinmez (kapatma bu dilimde yok).
+>   5. **GELEN (İŞ 2):** `utils/mailbox.receive` sırası: (1) yanıt anahtarı → konuşma (kutu konuşması da anahtarla döner) · (1b) katılımcı anahtarı · **(2 YENİ) alıcılardan biri bir kutunun adresi** (zarf alıcısı ·
+>      To · Cc) **ya da `<adresin yerel kısmı>@<gelen alan adı>`** → o kutu: aynı kutuda aynı gönderen + aynı konu ("Re:" / "Fwd:" vb. atılmış) son konuşma varsa ona, yoksa yeni konuşma · (3) bugünkü kişi yolu.
+>      Kutuya gelen TANINMAYAN gönderen de saklanır ("info infodur" — kişisel yolun "tanınmayan saklanmaz" kuralı yalnız kutu adresi için kalkar). Kayıtlı kişi TEK ise konuşma ona bağlanır; kişi oluşturulmaz.
+>      Satış hunisine yazılmaz (`markReplied` yok), iletişim günlüğüne yazılmaz. Otomatik cevap etiketlenir (bugünkü kural).
+>   6. **GİDEN (İŞ 3):** `POST /api/mailbox/boxes/:box/threads/:id/send` — From = kutu adresi (alan adı `SALES_VERIFIED_DOMAINS`'te ise; değilse sistem adresi) · görünen ad = kutunun adı · Reply-To = gelen alan adı
+>      varsa `<anahtar>@<gelen alan adı>` (cevap kutuya döner), yoksa kutu adresi. Kişinin kendi adresi HİÇBİR alana girmez. İleti `user_id` = yazan kişi + denetim `mail.send` (`mailbox_id`). Kuyruk → işçi →
+>      TEST-ORTAMI-1 kapısı (`utils/mailGate.js`) — ayrı yol yok. Taslak, şablon, imza, iletişim günlüğü, huni yok. "do not contact" kişiye yalnız kendi yazdığı iletinin cevabı (bugünkü kural).
+>   7. **Okunmamış:** var olan TEK kural (`unreadSql`, `read_at`) kutu konuşmasında da: işareti listedeki HERHANGİ biri koyar (kutu başına tek işaret); `last_out_at` kutunun cevabı.
+>   8. **Mail (İŞ 5):** anahtar kutusu olan kişide de çizilir: "Mine · Team · <yerel kısım>@" (ekipsiz kişide "Mine · info@"); kutu klasörleri Inbox · Needs reply · Waiting for them · Sent · Starred (yıldız kutunun —
+>      ortak). **Drafts kutuda YOK** (taslak yazanına özeldir; kutu cevabı yazılıp gönderilir — rapor). Görünüm anahtarları: `?box=<id>&view=inbox|awaiting|waiting|sent|starred`.
+>   9. **Admin (İŞ 4):** Admin › Organization › Sales settings'e "Shared mailboxes" bölümü (var olan "Quote signed → recipients" kalıbı: `C.checks` + Kaydet); yalnız Owner'a çizilir. Aday kişiler = etkin, iç,
+>      servis olmayan kullanıcılar.
+>   10. **Doğrulama sınıfı (U4 istisnası — yetki / şema):** İŞ 1 (şema + görme kuralı) ve İŞ 4 (listeyi değiştirme yetkisi) → o işten sonra tam zincir + itiş + staging (İŞ 1'de staging migration: dry-run → apply →
+>       ikinci apply "nothing"). İŞ 2 · İŞ 3 · İŞ 5 → yeni suite (eski kodda kırmızı) + komşular (hafif). Dilim sonunda üç kapanış zinciri + TEK son itiş + 1440 duman. Staging'de kutu SAMPLE adla ("SAMPLE info",
+>       `.example` adres) uygulama ucuyla açılır; gerçek info@ Suer'in kurulumu (rapor §1).
+> - **Eşitlik tabanı:** `okt1_0` (staging salt-okunur, `aralik-2/eq.js`) — sonuç İŞ 1 kaydında. K9 başlangıcı 2026-12-02T21:01:18Z.
+> - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
