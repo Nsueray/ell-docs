@@ -19995,6 +19995,28 @@
 >   telefon (390) Mail'i bu işte ölçülmedi.
 > - **Bilinçle yapılmayanlar:** Mail'de "yalnız kalınlık farkı" için yeni ayrım · okunmamış dışında yeni sayı · Team klasörlerinde sayı (sunucu vermiyor).
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-1 · İŞ 3: OPERATIONS › EXPO SETTINGS — solda yapışkan bölüm listesi (TUR-2 A; 11 bölüm, adres #bölüm, telefonda "Go to section") · başlıklardan numaralar kalktı · her bölüm tek açıklama satırı + tanımlar ipucu balonunda · formlar ve 7 metin bloğunun dil formları açılır-kapanır (`C.fold`) · sayfa 12.474 → 6.556 px (1440, suite verisi) · "Organization default" etiketi KULLANILMADI (ölçüldü) · LEENA `97d27fd`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] (I-a) O3 · (I-c) U2-3 · U2-4 · U2-6 · U3 · UX rev2 taslağı (görsel kaynak) · Sentez 15:19 ("Organization default" kaynağını ölç).
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 18:22 +0300, saat `date` ile):**
+>   1. **Açılır-kapanır = görüntü:** formlar aynı kimliklerle `<details>` içinde (kapalıyken de DOM'da) — kaydetme, uç, alan aynı; metin blokları dil başına ayrı kaydedilir (bugünkü gibi).
+>   2. **Gömme kodları:** UX'in "Copy embed code" düğmesi YENİ bir düğme olurdu (Sentez: düğme eklenmez) → her formun adres + gömme kodu bugünkü metniyle bir açılır parçada.
+>   3. **Balona gidenler (U3-2):** tanım / kaynak / nasıl çalışır (sektör listesi · ilk kurulum günü · paket sürümü · hatırlatma kuralı · otomatik gönderim); uyarılar görünür kalır (U3-1: kaydedilmemiş ön dolu
+>      zamanlama · eksik son tarihler · eksik diller).
+>   4. **#bölüm adresi geç çizilen parçalar varken:** sayfa ilk çizimde kayar, sonra 2,5 sn boyunca (okuyucu kaydırmadıkça) bölüm başlığını üst bantta TUTAR (`C.secInit`; paket editörü · web formları geç gelir).
+> - **Ne yapıldı:** `ops-expo-settings.html` (bölüm menüsü · başlıklar · `desc` · `tip` · `C.fold` · tek satırlı listeler · "Hidden from search engines" · "Published since" okuyanın saat diliminde + bölge) ·
+>   `components.js` (`C.fold`; `C.secInit` tutma) · `signal.css` (açılır parça; "i" düğmesi 13 / 400) · belgeler `CLAUDE_UI2` + `CLAUDE_OPERATIONS`.
+> - **Ölçülenler (`test_ok1_audit`, 1440, suite verisi):** Expo settings yükseklik 12.474 → 6.556 px · biçim 6 · büyük harf + daktilo 0 · en düşük kontrast ≥ 4,5 · satır ≤ 48 · bölüm menüsü 11 bağ · `#web-forms` ile
+>   açınca başlık üst 200 px'te · balonlar: 1440 fare ~300 ms sonra (80 ms'de kapalı, 580 ms'de açık) · klavye odağı · ≤ 240 px · ekran içinde; 390 "i" 32 × 32 · dokununca açılır, dışarı dokununca kapanır.
+>   Suite **68 / 71** (kalan 3: İŞ 4 kontrat sayfası).
+> - **"Organization default":** staging fuar 15 `first_send` kendi değerini saklıyor; kurum ayarı boş; yanıt ikisini birleştiriyor → etiket yanlış olurdu, KULLANILMADI (§0-m kararı 7).
+> - **Hükümle değişen beklenti:** `test_satis1_p5` E4 (`9 · Web forms` → `title: 'Web forms'`; satırında not).
+> - **Komşu suite'ler:** `test_satis1_p5` 16/0 · `test_kc1_i3` 9/0 · `test_ui_tam2` 24/0 · `test_tur1a_fixes` 19/0 · `test_tur1b_expo` 19/0 · `test_ui_tam` 25/0 · `test_aralik1_settings` 26/0 · `test_kc1_i2` 17/0 ·
+>   `test_k4_i3` 13/0 · `test_kq_p8b` 22/0 · `test_ui2_ui0` 23/0.
+> - **EŞİTLİK / K9 (U4):** `ok1_i3` — sonuç İŞ 4 kaydında (koşu bu kayıt yazılırken sürüyordu).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda) · yazma yetkisi olmayan oturumun (salt okuma) görünümü suite'te yok · 390'da bölüm seçimiyle kaydırma ölçülmedi (yalnız balon).
+> - **Bilinçle yapılmayanlar:** "Copy embed code" düğmesi · Deadlines'ın 3 gruba / tabloya bölünmesi (UX taslağı; alanlar aynı kaldı — yalnız uzun dipnot balona) · Readiness'in kutularının kaldırılması (açılır parçada).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
