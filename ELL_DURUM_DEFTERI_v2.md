@@ -18709,6 +18709,42 @@
 >   testte ölçüldü) · sağlayıcının gerçek bir iletiyi ayrıştırması (cc alanının biçimi belgeden; gerçek teslim yok) · Render günlükleri.
 > - **Bilinçle yapılmayanlar:** ek İÇERİĞİ saklama (G7 — ayrı karar) · departman kopyası (İŞ 3) · kontrat sayfalarında tek zaman çizgisi (İŞ 4) · In-Reply-To ile eşleme (anahtar yeter; başlık yalnız saklanır).
 >
+> ## ✅ 2026-12-02 — GELEN-1 · İŞ 3: DEPARTMAN KOPYASI (G3) — kontrata düşen (ve süresi geçmiş anahtarla gelen) cevap, cevaplanan e-postanın kutusuna (Project / Finance) kuyruktan iletilir; döngü koruması · zincir 128 · 2442
+>
+> - **Okuma kararları (koddan ÖNCE yazıldı — 2 Ara 05:45 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Hangi cevap iletilir:** kontrata düşen (matched) ve SÜRESİ GEÇMİŞ anahtarla gelen (unmatched · expired) cevap — Gmail iş akışı dosyalamadan bağımsız sürer. İLETİLMEZ: otomatik cevap
+>      (izin / otomatik yanıtlayıcı — döngü riski), günlük sınırı aşan (sel — departman kutusunu da korur), yinelenen teslim, kendi adresimizden gelen (5. madde).
+>   2. **Kime:** anahtarın KUTUSU (gönderimin kutusu — project | finance) → kurumun `exh_sender_boxes` adresi. Kutu adresi tanımlı değilse kopya YOK (satır yine yazılır, kopya kimliği boş).
+>   3. **Nasıl:** TEK kuyruk satırı (Mode 1 hazır HTML; `EMAIL_ECHO=1` → 'echo', staging'de gönderilmez) — alıcı kutu · yanıt adresi = katılımcının adresi (departman Gmail'den doğrudan cevaplar, bugünkü
+>      gibi) · görünen ad "<gönderen adı> via ELIZA" · konu "[Exhibitor reply · <AF>] <konu>" · başlık `Auto-Submitted: auto-forwarded` (`email_queue.mail_headers`, 094 — departmanın otomatik
+>      yanıtlayıcısı cevaplamaz). Gövde: gönderen · To · cc · zaman · kontrat (AF · firma) · "kontrata dosyalandı" ya da "dosyalanMADI — yanıt adresinin süresi geçmişti, Operations › Communications'tan
+>      dosyalayın" · metin · ek ADLARI ("ELIZA ekleri saklamaz" notuyla). Her değer HTML'e kaçışla; metin `<pre>` değil paragraf.
+>   4. **Kayıt:** `exh_inbound_mail.forward_queue_id` = kopyanın kuyruk satırı (cevap satırı yazılırken; sonradan değişmez).
+>   5. **Döngü koruması:** göndereni kurumun kendi kutusu (`exh_sender_boxes`), sistemin gönderen adresi (`SENDER_EMAIL`) ya da gelen alan adındaki bir adres olan ileti HİÇ işlenmez (satır yok, kopya
+>      yok, sonuç `own_address`); satış yoluna da düşmez.
+>   6. **Ek içeriği:** saklanmadığı için kopyada YOK (yalnız adları) — raporda SORU (ek içeriğini saklamak ayrı karar; ya da Reply-To'ya kutuyu da eklemek).
+> - **Ne yapıldı:** `utils/exhReply.js` + `forwardCopy` (anahtarın kutusu → `exh_sender_boxes` adresi; TEK kuyruk satırı: yanıt adresi = katılımcı · "<ad> via ELIZA" · konu "[Exhibitor reply · <AF>] <konu>" ·
+>   `mail_headers` `Auto-Submitted: auto-forwarded` · gövdede gönderen · To · cc · kontrat · dosyalandı / dosyalanmadı ve nereden dosyalanır · metin · ek ADLARI; her değer kaçışlı) · `ownAddress` (döngü
+>   koruması: kurumun gönderen kutuları — harf büyüklüğü fark etmez — · sistemin gönderen adresi · gelen alan adı). `receive`: kendi adresimizden gelen → `own_address` (hiçbir şey yazılmaz, satış yoluna
+>   da düşmez); kopya kontrata düşen ve süresi geçmiş anahtarlı cevapta; `exh_inbound_mail.forward_queue_id` cevap satırıyla birlikte yazılır. Migration YOK (114'ün kolonu).
+> - **commit:** LEENA `eliza-next` `ef04f89` (staging'de yayında) + ell-docs (bu kayıt).
+> - **Ölçülenler:** yeni suite `test_g1_i3.js` 11 / 11 (F Project kutusuna tek kopya — alan alan, worker'ın başlıkları · gövde kaçışlı, ek adları · Finance kutusu · süresi geçmiş anahtar "dosyalanmadı"
+>   notuyla · otomatik cevap ve yinelenen teslim kopyalanmaz · günlük sınırı aşan kopyalanmaz · L kendi kutumuz / sistem adresi / gelen alan adı → `OWN_ADDRESS`, satır ve kuyruk 0 · kutu yoksa kopya yok ·
+>   kopya kimliği bir kez yazılır · U tek yer, sağlayıcı çağrısı 0 · B TABAN). **Eski kodda kırmızı:** `84868a9` dosyalarıyla F1 başarısız + çöküş. Tam zincir (PG 14, taze kurulum, 05:46 → 05:51):
+>   **128 suite · 2442 / 2442**. **Staging (SAMPLE kontrat 7900; imzalı kanca benzetimi):** cevap → 200 `MATCHED_CONTRACT` + TEK kuyruk satırı: alıcı SAMPLE Project kutusu · yanıt adresi katılımcı · 'echo'
+>   · `Auto-Submitted: auto-forwarded` · konu kalıbı · "via ELIZA" · metindeki işaretleme kaçışlı · otomatik cevap → `AUTOMATIC_CONTRACT`, kopya YOK · Project kutusundan (büyük harfle) gelen → `OWN_ADDRESS`,
+>   satır 0. **U4:** ekran turu 15 durum temiz · SÜRE 59 uç: 3 işaret (`/api/proformas/1/pdf` · `/api/sales-stats/funnel` · `/api/quotes/:uuid/pdf` — bu dilimin DOKUNMADIĞI uçlar) — üçü de üç kez yeniden
+>   ölçüldü, hiçbiri iki katta kalmadı (5–11 · 6–11 · 10–14 ms; taban 6 · 7 · 54) · EŞİTLİK `g1_0` → `g1_i3`: toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır migration kaydı ·
+>   K9: SAMPLE olmayan kontratta satır 0.
+> - **GUV okuması:** kopya yalnız kurumun kendi kutusuna gider (adres referans veriden; dışarıdan gelen hiçbir değer alıcı olamaz — katılımcının adresi yalnız yanıt adresi) · gövdede her değer kaçışlı
+>   (betik / işaretleme canlı değil, testli) · döngü: kendi adreslerimiz işlenmez, otomatik cevap kopyalanmaz, kopya `Auto-Submitted` taşır · sel: günlük sınırı aşan kopyalanmaz · staging'de gerçek e-posta
+>   YOK (echo). Yeni GUV bulgusu YOK.
+> - **SAPMA:** yok (yeni sabit yok; kutu adresi ayardan).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · kopyanın gerçek bir Gmail kutusunda görünüşü ve departmanın otomatik yanıtlayıcısının `Auto-Submitted`'a uyması (echo — gönderim yok) · ek
+>   içeriğinin departmana ulaşması (ELIZA eki saklamıyor — raporda SORU).
+> - **Bilinçle yapılmayanlar:** ek içeriğini saklama / iletme (G7 — ayrı karar) · departmanın Gmail'den verdiği cevabın kontrata yazılması (Gmail entegrasyonu hükümle yok) · elle bağlanan eşleşmeyen cevap
+>   için ikinci kopya (geldiğinde zaten kopyalanmıştı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
