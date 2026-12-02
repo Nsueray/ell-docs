@@ -18615,6 +18615,48 @@
 >   Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-02 — GELEN-1 · İŞ 1: GİDEN YANIT ADRESİ (G1 · G7) — katılımcı e-postası, gelen alan adı yapılandırılmışken kontrata bağlı ANAHTARLI sistem adresiyle çıkar; yapılandırma yoksa gönderim eski kodla bayt bayt aynı · migration 113 (yalnız ekleme) · zincir 126 · 2410
+>
+> - **Okuma kararları (koddan ÖNCE yazıldı — 2 Ara 04:49 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Gelen alan adı = VAR OLAN tek ayar `SALES_INBOUND_DOMAIN`** (ELIZA'nın tek gelen alt alan adı — ILT-13; tek sağlayıcı yönlendirmesi, tek imzalı kanca; (I-a) "ikinci kanca açma"). Yeni ortam
+>      değişkeni YOK; adı "SALES" kalır (canlıda bir ortam adını değiştirmek risk). Ölçüldü (0.73): staging'de SAMPLE değerle tanımlı → İŞ 1 yayına çıkınca staging'de katılımcı e-postaları anahtarlı
+>      yanıt adresi alır (echo; gerçek e-posta yok). "Yapılandırma yok" davranışı yerel testte ölçülür (eski kodla bayt bayt). Prompt staging'i yapılandırılmamış varsaymıştı — bu bir ölçüm farkı, raporda.
+>   2. **Kapsam:** katılımcıya giden her e-posta `exhMail.deliver`'dan geçer (zincir 6 · hatırlatma · sistem e-postaları 5) — anahtar orada, TEK yerde üretilir. "Project / Finance kutusundan katılımcıya
+>      giden Mail" = bu e-postalar (0.70: başka yol yok).
+>   3. **Belirteç:** `salesUnsub.newKey()` (160 bit rastgele; satış postasının üreticisi) — BİR gönderim (bir `deliver` çağrısı = bir `exh_mail_log` satırı) için BİR anahtar; to ve cc alıcılarının
+>      hepsi aynı yanıt adresini alır. Veritabanında YALNIZ sha256'sı (`exh_reply_keys.key_hash`, tekil) + bağlar: kontrat · co-exhibitor · gönderim kaydı · kutu (project | finance). Tam adres yalnız
+>      kuyruk satırında (`email_queue.reply_to`) durur — satış postası ve sayfa bağlantısıyla AYNI bilinen sınır.
+>   4. **Geçerlilik süresi:** fuarın bitiş günü + 180 gün (bitiş günü yoksa gönderim + 365 gün); `expires_at` gönderimde anahtar satırına yazılır (sonradan değişen sayı eski anahtarı değiştirmez).
+>      Sayılar kodda TEK yerde (`REPLY_KEY`) → **YON-22 SAPMA**, raporda SORU (ayara taşımak migration + ekran ister). Süresi geçmiş anahtar İŞ 2'nin konusu (kontrata yazılmaz).
+>   5. **Yapılandırma yoksa YA DA migration 113 yoksa:** yanıt adresi bugünkü gibi (kutu; kutu yoksa NULL) — kuyruk satırı ve worker'ın başlıkları eski kodla bayt bayt aynı; anahtar satırı yazılmaz.
+>      Gönderimi başarısız (alıcısız) olan çağrı anahtar üretmez.
+>   6. **Ekranda / günlükte tam belirteç yok (G7):** ekibin "View" yanıtı yanıt adresini maskeler (ilk 4 karakter + "…" + alan adı); hiçbir log satırı adres ya da anahtar yazmaz.
+>   7. **Migration 113 (yalnız EKLEME):** `exh_reply_keys` (yalnız eklenir — tetikleyici; var olan tabloya dokunmaz). Gelen iletinin tablosu İŞ 2'nin migration'ında (114).
+>   8. **`exhMail.logMail`** eklediği satırın kimliğini döndürür (anahtarı gönderim kaydına bağlamak için); öteki çağıranlar dönüşü kullanmıyor — davranış aynı.
+> - **Ne yapıldı:** `utils/exhReply.js` (yeni): `prepare` (gelen alan adı YOKSA hiçbir şey sormadan `null` — bugünkü gönderim deyim deyim aynı; migration 113 yoksa `null`; varsa yeni anahtar + adres) ·
+>   `bind` (gönderim kaydından sonra anahtar satırı: yalnız sha256 · kontrat · co-exhibitor · gönderim kaydı · kutu · `expires_at`) · `maskAddress` (anahtar biçimli yerel kısım → 4 karakter + "…").
+>   `utils/exhMail.deliver`: yanıt adresi = `prepare`'in adresi, yoksa kutu (eski ifade aynen); `logMail` eklediği satırın kimliğini döndürür. Ekibin "View" yanıtı (`GET /api/exh-team/contracts/:id/mails/:logId`)
+>   yanıt adresini maskeler. Migration `113_g1_reply_keys.sql`: YENİ tablo `exh_reply_keys` (yalnız eklenir — tetikleyici; var olan tabloya dokunmaz; yalnız göç koşucusuyla).
+> - **commit:** LEENA `eliza-next` `8c3ce04` (staging'de yayında, 2 Ara 01:59 UTC) + ell-docs (bu kayıt).
+> - **Ölçülenler:** yeni suite `test_g1_i1.js` 16 / 16 (C yapılandırma yokken: kuyruk satırları · gönderim kaydı · worker başlıkları · deyim sayısı ESKİ dosyayla yan yana (`eeac617`'nin `exhMail.js`'i git'ten
+>   yüklenip koşuldu) — Project ve Finance kutusu · migration 113 yokken · K yapılandırılmışken: aynı gönderimin her satırında aynı anahtarlı adres · gönderim başına tek anahtar · yalnız özet ·
+>   bağlar · süre (fuarın son günü + 180 gün; son günsüz + 365) · alıcısız gönderim anahtar üretmez · gerçek yollar (Approved sistem e-postası · Welcome zincir e-postası) · M maske + uygulama günlüğünde
+>   anahtar / adres yok · U tek yer · D 113 · B TABAN). **Eski kodda kırmızı:** `exhMail.js` + `exhTeam.js` eski hâliyle 4 başarısız + çöküş. Tam zincir (PG 14, taze kurulum, 04:53 → 04:58):
+>   **126 suite · 2410 / 2410** (önceki 125 · 2394). **Staging migration 113:** kuru koşu (1 dosya, ROLLBACK) → uygulama (COMMIT) → ikinci uygulama "Nothing to apply"; kayıt 114 → 115.
+>   **Staging kanıtı (SAMPLE kontrat 7900, fuar 15; cc-project, uygulama ucu "Send link"):** kuyruk satırı yanıt adresi anahtar biçimli (32 karakter) + gelen alan adı uzunluğunda alan adı · anahtar
+>   satırında saklanan = sha256(anahtar), anahtarın kendisi satırda YOK · gönderim kaydına bağlı · kutu project · süre 2027-06-03 (fuarın son günü 2026-12-04 + 180 gün) · ekibin View yanıtı maskeli,
+>   tam anahtar yanıtta YOK. **U4:** ekran turu 10 durum (1280 · 1440 × A · B2 + 390; Ops › Exhibitor 7900 · Exhibitors) — temiz olmayan 0 · SÜRE 59 uç: işaretlenen 0 · EŞİTLİK `g1_0` → `g1_i1`:
+>   toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır = migration kaydı (114 → 115, beklenen) · K9: oturumun staging yazımları audit 1 · kuyruk 1 · olay 1 · gönderim kaydı 1 ·
+>   anahtar 1 — hepsi araç hesabının / SAMPLE kontratın; SAMPLE olmayan kontratta satır 0.
+> - **GUV okuması:** kimlik / kapsam sızması — anahtar 160 bit rastgele, veritabanında yalnız özeti; adresin kendisi yalnız kuyruk satırında (sayfa bağlantısı ve satış postasıyla aynı bilinen sınır) ·
+>   numaralandırma — anahtarda kontrat / kayıt kimliği YOK, tahmin edilemez · ekranda tam anahtar yok (maske), uygulama günlüğünde yok (testle) · dosya yolu / hız sınırı / başlıklar — bu işte yeni uç
+>   yok (gelen taraf İŞ 2). Yeni GUV bulgusu YOK.
+> - **SAPMA:** (1) süre sayıları (180 / 365 gün) kodda TEK yerde (`REPLY_KEY`) — YON-22 sapması; raporda SORU. (2) Prompt staging'i "yapılandırılmamış" varsaymıştı; ölçüldü: gelen alan adı SAMPLE değerle
+>   TANIMLI → staging yapılandırılmış davranışı gösterir; "yapılandırma yok" davranışı yerel testte eski kodla bayt bayt ölçüldü. (3) U4 betiğinin 10 dakikalık sınırı eşitlik adımını kesti — eşitlik
+>   ve K9 ayrıca koşuldu (sonuç yukarıda).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek bir e-posta istemcisinin bu yanıt adresine "Reply" ile yazması (staging echo; gerçek gönderim yok) · Render günlükleri.
+> - **Bilinçle yapılmayanlar:** gelen tarafın eşlemesi, eşleşmeyenler listesi (İŞ 2) · departman kopyası (İŞ 3) · ekran zaman çizgisi ve alan dosyası (İŞ 4) · satış postasının anahtarına dokunulmadı.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
