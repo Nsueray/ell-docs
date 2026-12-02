@@ -20317,6 +20317,29 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de ayar KAYDI (değer yazmamak için kaydedilmez — UX de kaydetmedi); çizim kapanışta ölçülür.
 > - **Bilinçle yapılmayanlar:** zincir günlerini Operations'a taşımak (ADAY) · öbür ayar sayfalarındaki "(empty = …)" etiketleri (bulgu yalnız bu bölümleri adlandırdı).
 >
+> ## ✅ 2026-12-02 — UX-1 · İŞ 6: D1 · D2 · D4 · O5 — ZIP adı fuarın kısa adıyla (slug) · missing.csv `no` = satırın kendi numarası + `table_no` SONA · kart ↔ ZIP farkı tek cümle · zincir yöneticisi cümlesi "Manager" alanının altında (sunucunun) · oran yüzde (`C.pct`) · Users geçmişi okunur satır (`C.diffText`) · web katalog liste logosunda alt metin · LEENA `bbbac86`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] içindeki (I-a) D1 · D2 (yalnız "Manager" cümlesi ŞİMDİ; görünüm ADAY) · D4 · O5 (yalnız alt metin istisnası).
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 20:23 +0300, saat `date` ile):**
+>   1. **D1 ZIP adı:** `catalogue-<fuarın slug'ı>-<gün>.zip` (slug yoksa fuar adının kısa ASCII biçimi — `catalogueOut.shortName`; ikisi de yoksa bugünkü `expo-<id>`). Başlık dışında içerik değişmez.
+>   2. **D1 missing.csv `no`:** sözlükteki tanım ("Row number in this file") — dosyanın kendi satır numarası (1, 2, 3 …; hiç boş değil); tablo satırına gönderme yeni sütun `table_no` SONA (onaylı kaydı olmayan satırda boş).
+>      README'deki "without an approved entry" sayımı `table_no` boşluğuyla yapılır (sayı aynı). Sütun eklenir, ad / sıra değişmez.
+>   3. **D1 iki sayı:** Exhibitors "Catalogue output" bölümüne TEK cümle: kart = katılımcının sırası olan aktif kayıtlar; missing.csv = onaylı kaydı olmayan her katılımcı + eksik görsel / onaylanmamış yeni sürüm.
+>   4. **D2:** zincir yöneticisi cümlesi `utils/team.js` `CHAIN_NOTE` (kuralın yanında) → `/api/users/options` `manager_note` → kullanıcı sayfası "Manager" alanının altında (KÜÇÜKLER-2 İŞ 3 kalıbı; sayfada kopya yok).
+>   5. **D4:** oran tek biçimlendiriciden yüzde (`C.pct` — yeni, components.js; 2 ondalık); Users geçmişinin "Change" hücresi okunur satır (`C.diffText` — anahtar: değer · eski → yeni; tek bileşen).
+>   6. **O5 istisnası:** web katalog liste kartındaki logo `alt` = katalog adı (kayıt sayfasındaki kalıp).
+>   7. Doğrulama sınıfı: görünüm + dosya adı / sütun (ZIP sözlüğüne ekleme) → hafif U4; ZIP için staging'de tek dışa aktarım (cc-owner, SAMPLE fuar 15) kapanışta.
+> - **Ne yapıldı:** `routes/exhTeam.js` (dosya adı · `missing.csv` satırları · README satırı) · `utils/catalogueOut.js` (`MISSING_COLUMNS` + `table_no`) · `ops-exhibitors.html` (tek cümle) · `utils/team.js` `CHAIN_NOTE` · `routes/users.js`
+>   (`manager_note`) · `admin-user.html` (not; geçmiş `C.diffText`) · `components.js` (`C.pct` · `C.diffText`) · `finance-contract.html` (`C.pct`) · `routes/catalogueWeb.js` (logo `alt`) · belgeler `CLAUDE_EXHIBITOR` + `CLAUDE_UI2` + `CLAUDE_SALES`.
+> - **Yeni suite `test_ux1_i6.js` (11; port 46228):** Z ZIP (dosya adı `catalogue-ux1i6-main-<gün>.zip` · `no` 1, 2 · `table_no` son sütun, boş · README) · E cümle · M yönetici cümlesi (tek yer) · F biçimlendiriciler ("0.00000000000000000000" →
+>   "0.00%"; `{ invite_id: 4 }` → "invite id: 4") · O alt metin · B TABAN. **Eski kodda kırmızı:** suite çöker — 0 / 5.
+> - **Hükümle değişen beklentiler (satırında "UX-1 İŞ 6 … D1" notu):** `test_kc1_i1` A1 (dosya adı) · S3 (`no` / `table_no`) · `test_k5_i1` Z6 (sütun listesi; `pavilion` yerinde, `table_no` sonda).
+> - **Komşu suite'ler (yerel):** `test_kc1_i1` 20/0 · `test_k5_i1` 19/0 · `test_kc1_i2` 17/0 · `test_k5_i2` 13/0 · `test_k2_i3` 12/0 · `test_kq_p6a` 36/0 · `test_ui_tam_finance` 9/0 · `test_ui2_ui0` 23/0 · `test_kabuk2` 31/0 ·
+>   `test_ui2_ui0_render` 17/1 (R13 — tek başına koşu, bilinen).
+> - **EŞİTLİK (U4):** `ux1_i56` (20:30–20:35 — İŞ 5 ile İŞ 6 için bir koşu; ikisi de staging'e itilmedi, ölçülen staging `409a116`) `ux1_0` ile: FARKLI tek satır `migrations` (İŞ 2'nin 117'si — beklenen) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. **K9:** SAMPLE olmayan kayda yazım 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** web katalog liste kartının alt metni staging'de (fuar 15 yayında değil; yayın açılmaz) — kod + suite · çizimler kapanışta.
+> - **Bilinçle yapılmayanlar:** D2 cümlesinin görünümü (ADAY) · O5'in öbür maddeleri (telefonda arama formu · önizleme · onay bandı — ADAY) · eski ZIP adlarını tanıyan bir şey (dosya indirilir, adres yok).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
