@@ -20790,6 +20790,27 @@
 > - **Eşitlik tabanı:** `okt1_0` (staging salt-okunur, `aralik-2/eq.js`) — sonuç İŞ 1 kaydında. K9 başlangıcı 2026-12-02T21:01:18Z.
 > - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
 >
+> ## ✅ 2026-12-03 — ORTAK-KUTU-1 · İŞ 1: ORTAK KUTU KAVRAMI + KİŞİ LİSTESİ + GÖRME KURALI — migration 118 (`mail_boxes` · `mail_box_members` · `mail_threads.mailbox_id` · `party_email` · `party_name`; kutu konuşmasında sahip ve kişi boş olabilir, iki YENİ kural: "tam bir sahip — kullanıcı ya da kutu" · "kişisiz konuşma kutunundur ve adresi bilir") · TEK görme kuralı `utils/mailBoxes.js` (listede olmayan → 404, Owner da) · varsayılan liste = etkin Owner + Project · kutunun okuma uçları `routes/mailBoxes.js` (`/api/mailbox/boxes`) · LEENA `768256a` · tam zincir + itiş + staging migration
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 ORTAK-KUTU-1 · §0-m] (I-a) §1 · §2 · §3 + okuma kararları 1–4 · 7 · 10 (koddan önce, `209daba`).
+> - **Ne yapıldı:** `migrations/118_okt1_shared_boxes.sql` (runner-only) · `utils/mailBoxes.js` (yeni — `ready` · `candidates` · `defaults` (`DEFAULT_ROLES` = Project; Owner `is_owner`) · `boxesOf` · `memberBox` · `list` · `create` ·
+>   `setMembers` · `boxOfRecipients` · `baseSubject`) · `routes/mailBoxes.js` (yeni; `index.js`'te `/api/mailbox`'tan ÖNCE `/api/mailbox/boxes`): `GET /:box/threads` (inbox · awaiting · waiting · sent · starred) ·
+>   `GET /:box/threads/:id` · `POST /:box/threads/:id/read` (kutu başına TEK işaret) · `routes/mailbox.js`: ekip görünümünün "herkes"i `t.mailbox_id IS NULL` (118 varken) · `teamThread` kutu konuşmasını reddeder ·
+>   `utils/mailbox.js` `boxRefusal` + sert geri dönüş kancası kişisiz konuşmayı atlar · belgeler (`docs/CLAUDE_SALES.md` yeni bölüm · CLAUDE.md indeks satırı · `leena-db-schema` beceri dosyası).
+> - **İşin içinde verilen karar (koddan ÖNCE yazılmadı — rapor "kendi hatalarım"):** kutu uçları önce `routes/mailbox.js`'e yazıldı; `test_mm1_i2` R6 o dosyada `MB.unreadSql(` sayısını 3'e sabitlediği için testi değiştirmek yerine
+>   uçlar AYRI dosyaya taşındı (`routes/mailBoxes.js`). Davranış aynı.
+> - **Test:** `tests/test_okt1_i1.js` (13 — M migration · D varsayılan liste + denetim · V görünürlük · R kutunun okuma işareti · B TABAN; port 46231). **Eski kodda KIRMIZI:** `347ce33` (ayrı çalışma kopyası, taze kurulum) 0 / 13 —
+>   tablo yok, çöküş. **Yeni kodda 13 / 13.** Yeni kod 118'SİZ veritabanında (kod önce yayına çıkar): `test_mm1_i3` 16 · `test_kq_p6d` 28 · `test_mm1_i2` 22 / 23 (R6 kaynak sayımı — uçlar ayrı dosyaya taşınınca 23 / 23).
+> - **Tam zincir (şema + yetki — U4 istisnası), `768256a`, taze kurulum, PG 14, ayrı çalışma kopyası (00:13–00:20):** 154 suite · **2896 / 2905** — kırmızı 9, ikisi de gerçek tarayıcılı suite (`test_ok1_audit` 8 · `test_ux1_i3` 1),
+>   hepsi "kaynak 404": çalışma kopyası `~/.claude/…` altındaydı, test sunucusunun `res.sendFile`'ı yolda noktayla başlayan klasör gördüğü için font dosyalarına 404 verdi (günlükte `SendStream.error`) — ORTAM.
+>   Aynı iki suite ana kopyada (aynı İŞ 1 kodu) **105 / 105 · 7 / 7**. Sonraki çalışma kopyaları nokta klasörü dışında.
+> - **İtiş / staging:** `git push origin eliza-next` `347ce33..768256a` (00:21:53) · Render staging `768256a` live 21:22:28Z (47 sn) · **staging migration (YON-19):** dry-run 00:22:44 OK (1 dosya, ROLLBACK) → apply 00:22:51
+>   (`118_okt1_shared_boxes`, kayıt 119 → 120) → ikinci apply 00:22:58 "Nothing to apply".
+> - **U4:** eşitlik `okt1_i1` ↔ `okt1_0` — para satırlarının HEPSİ EŞİT (toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**); FARKLI tek satır `migrations` (119 · `117_ux1_reply_seen` → 120 ·
+>   `118_okt1_shared_boxes` — beklenen) · K9: 21:01:18Z'den beri staging'de yazılan veri satırı 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de kutu (henüz yok — SAMPLE kutu İŞ 4'ün ucuyla açılır) · 1440 duman (sayfa değişmedi — dilim sonunda).
+> - **Bilinçle yapılmayanlar:** kutuyu kapatma / silme (yok) · Faz 4 (rol / yetki) açılmadı — tek kutu-kişi listesi · varsayılan rol listesi (`DEFAULT_ROLES`) kodda sabit (yalnız AÇILIŞTA uygulanır; sonra liste ayardır — SAPMA adayı, YON-22).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
