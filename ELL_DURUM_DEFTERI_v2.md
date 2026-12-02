@@ -20253,6 +20253,26 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Ops › Exhibitor'u salt okuma oturumuyla staging'de açmak (araç hesaplarından biri değil; suite'te) · pavyonun co-exhibitor sayfasında "N new replies" (sözleşme başı — suite'te değil).
 > - **Bilinçle yapılmayanlar:** kişi başı okundu · e-posta başına okundu · Sales kontrat sayfasında E-mails bölümü (yeni bölüm yok — cevaplar orada günlükte, "By" = adres) · zil / bildirim.
 >
+> ## ✅ 2026-12-02 — UX-1 · İŞ 3: Y2 — bölüm adresi bölüme kayar: başlık yapışkan çubuğun ALTINA (çubuk yapışmadan da), sayfanın SON bölümleri de üst banda (sayfa sonuna gerektiği kadar boşluk), sayfa içi düz `#` bağlar da aynı yardımcıyla · Y1 YAPILMADI (MAIL-MENU-1 karşıladı) · LEENA `07983e6`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] içindeki (I-a) Y1 · Y2 + 13:45 eki (Y1 yapılmaz) + UYGULAMA U3 İŞ 3 notu ("kaydırma ortak bir yardımcıyla — sayfa içi # bağlar için tek yer").
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 20:04 +0300, saat `date` ile):**
+>   1. **Y1 YAPILMAZ** (13:45 eki — MAIL-MENU-1 M6 kalıcı çözdü; §0-m'de ölçüldü: panel 146 px'te görünür).
+>   2. **Tek yardımcı = `C.secGo`** (OKUNABILIRLIK-1'in): iki eksik orada kapanır — (a) yapışkan çubuğun yüksekliği çubuk henüz yapışmadan da düşülür (yapışkan öğenin `top` değeri + yüksekliği; OKUNABILIRLIK-1
+>      düzeltme listesi 2 — §0-m'de `#history` 14 px, çubuk 41 px); (b) son bölümler üst banda gelebilsin diye sayfanın sonuna gerektiği kadar boşluk (`#ui-sec-room`, yalnız bir adres / bağ bir bölümü
+>      isteyince; başka çizimi değiştirmez).
+>   3. **"Sayfa içi her # bağ":** `data-sec` taşıyan bağlara ek olarak `href="#<id>"` olup sayfada o kimlikte bir bölüm bulunan her bağ aynı yardımcıyla kayar (bugün ui2'de böyle düz bağ yok — ileride eklenecekler için).
+>   4. Ölçüt: (I-c) kural 4 — adresle / bağla açınca bölüm başlığı üst 200 px'te ve çubuğun ALTINDA değil (başlık üstü ≥ çubuk altı). Doğrulama sınıfı: görünüm → hafif U4.
+> - **Ne yapıldı:** `components.js` — `stickyBottom` (yapışkan öğe yapışmamışken `top` + yükseklik) · `secRoom` (`#ui-sec-room`, yalnız bir bölüm istenince; eksik yükseklik kadar) · `C.secGo` onu çağırır · tıklama dinleyicisi
+>   düz `href="#id"` bağını da `C.secGo`'ya verir · belge `CLAUDE_UI2`.
+> - **Yeni suite `test_ux1_i3.js` (7; port 46225; gerçek tarayıcı, `test_ok1_audit`'in sabit yanıtları):** Expo settings `#web-catalogue` üst 200 px'te (eski kodda 618 px) · kontrat `#correspondence` · `#history` çubuğun altında
+>   ve üst 200 px'te · çubuğun son girdisi ("Calls and notes" — eski kodda 535 px) · tek yardımcı. **Eski kodda kırmızı:** 4 / 7 (Y1 · Y4 · Y5).
+> - **Komşu suite'ler (yerel):** `test_ok1_audit` 72/0 · `test_mm1_i4` 14/0 · `test_ui2_ui0` 23/0 · `test_kabuk2_shell` 21/0 · `test_kc1_i3` 9/0 · `test_ui_tam` 25/0 · `test_tur1b_small` 14/0 · `test_ui2_ui0_render` 17/1 — R13
+>   tek başına koşuda kırmızı (yerel veride servis kullanıcısı; OKUNABILIRLIK-1 kaydı: eski kodda da aynı; zincirde yeşil).
+> - **EŞİTLİK (U4):** `ux1_i3` (20:20–20:24) `ux1_0` ile: FARKLI tek satır `migrations` (İŞ 2'nin 117'si — beklenen; bu iş staging'e itilmedi, ölçülen staging `409a116`) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. **K9:** SAMPLE olmayan kayda yazım 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni kaydırma (itiş dilim sonunda — kapanışta önce/sonra) · telefonda "Go to section" ile kaydırma (390 turu yok — U4).
+> - **Bilinçle yapılmayanlar:** Y1'in yan paneli (MAIL-MENU-1 M6 zaten) · bölüm menüsü olmayan sayfalara menü (OKUNABILIRLIK-2).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
