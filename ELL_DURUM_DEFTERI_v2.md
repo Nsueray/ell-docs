@@ -19513,6 +19513,79 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in kendi ekranı / oturumu · 1440 dışındaki genişlikler (UX hattı) · temizlik dosyalarının staging'deki etkisi (koşulmadı) · canlıda hiçbir şey.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK.
 >
+> ## ✅ 2026-12-02 — MAIL-MENU-1 · §0-m: ÖLÇÜM (salt okuma) — Mail menüsü TEK sayfanın kendi listesi (`sales-mail.html` `side()`); Teambox = `/status` `can.team` · ORTAK KUTU (info@) kavramı YOK → bu dilimde yapılmaz · OKUNMAMIŞ kavramı YOK (sütun da kod da yok) → açmak bugün hiçbir şey yazmaz; sayı için migration 116 (yalnız ekleme) gerekir
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_MAIL-MENU-1.md` (sha256 `d21e7853d69eb758662496f931d1f9ce16a1cdef0cfb3b7959e8ca9269dc6e7c` · 12.168 bayt · 100 satır — başlamadan
+>   önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar promptun (I-a) ve (I-b) bölümleridir, AYNEN (satır satır;
+>   kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (M3 + M4 + M2 — menü ve adlar) → İŞ 2 (M1 anahtar + okunmamış sayıları) → İŞ 3 (M5 ekip görünümü) → İŞ 4 (M6 yan panel + M8 telefon) → İŞ 5
+>   (M7 Sales menüsü daralma) → KAPANIŞ → RAPOR. Görünürlük kuralı DEĞİŞMEZ. Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas
+>   YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 13:45 — SUER SEÇİMİ + MAIL-MENU-1 KRİTERLERİ (SENTEZ_2026-12-02_1345_MAIL-MENU-1_KRITER.md), başlık satırı dışında AYNEN (16 satır):**
+>
+> ```
+> ## 1. KAYNAK
+> - UX teslim: 04-UX `UX_2026-12-02_1336_U1-MAIL-MENU-A-B.html` + `UX_2026-12-02_1336_U1-MAIL-MENU-TESLIM.md`.
+> - Suer seçimi: A (UX sohbetinde 13:41 "kesinlikle a"; Sentez sohbetinde 13:42 "Ben A seçiyorum"). Kayıt: 04-UX `UX_2026-12-02_1342_U1-SUER-SECIMI-A.md`.
+>
+> ## 2. MAIL-MENU-1 — KRİTERLER (UX 13:42 dosyasının 8 maddesi; Sentez sınırlarıyla)
+> M1 ANAHTAR: kişinin birden çok kutusu varsa (ekip ve/veya ortak kutu) Mail menüsünün en üstünde "Mine · Team · info@"; tek kutusu olanda HİÇ görünmez. Her bölümde o kutunun Inbox'ında okunmamış sayısı.
+> M2 KLASÖRLER — kendi posta: Inbox · Needs reply · Waiting for them · Sent · Starred · Drafts · Web requests (o işi görene) · Unmatched (o işi görene). Ekipte: Inbox · Needs reply · Waiting for them · Sent.
+> M3 ADLAR: "Awaiting reply" → "Needs reply" · "Waiting for their reply" → "Waiting for them". (Ad tekrarı kalkar.)
+> M4 "Elsewhere" grubu kalkar; "Data" Mail menüsünden çıkar (Sales menüsünde var); "My follow-ups" Mail menüsünde, Settings'in üstünde.
+> M5 EKİP GÖRÜNÜMÜ: kişi süzgeci (Everyone · kişi …; 6 kişiden çoksa açılır liste) · satırda kimin postası · okuma alanında Reply YOK, "Read only — e-mail of …" · açmak "okundu" YAPMAZ. Görünürlük kuralı DEĞİŞMEZ (Suer 1 Ara 21:48 "b": zincir yöneticisi altındakilerin postasını salt okur; yeni görünürlük yok).
+> M6 E-POSTA LİSTENİN YANINDA açılır (sağ panel); 1180 px'ten darda listenin yerine; telefonda tam ekran + Back; Escape kapatır, odak satıra döner. (UX-1 Y1'in kalıcı hâli.)
+> M7 Mail sayfasındayken Sales menüsü simgelere daralır; ad ipucu balonunda (klavye ile de).
+> M8 Telefonda (390) klasörler üstte "Show" açılır listesi; anahtar üstte kalır.
+> SINIR — info@ (ortak kutu): ELIZA'da ortak kutu kavramı bugün VAR MI ölçülür. YOKSA bu dilimde YAPILMAZ: anahtar yalnız "Mine · Team" ile çalışır; ortak kutu rapora aday (Suer'e SORU I1 açık: kim görür, kimin adıyla cevap).
+> Kabul: zincir ≥ önceki · TABAN · eşitlik · K9 · görünürlük testi (temsilci anahtar görmez; ekip kişisi Reply göremez; yönetici yalnız zincirindekini görür) · UX TEST LİSTESİ (M1–M8, A taslağıyla karşılaştırmalı).
+> Sıra: KÜÇÜKLER-5 → ÖRNEK-VERİ-1 → MAIL-MENU-1 → TEST-ORTAMI-1 → UX-1 (Y1 yapılmaz — M6) → GELEN-2 → KÜÇÜKLER-6.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 14:51–14:58 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `83bbe72` · ell-docs `main` = `origin/main` = `c281d23` · 136 suite
+>   (2541 — ÖRNEK-VERİ-1 kapanışı) · sıradaki migration 116 · sıradaki test portu 46217 · staging migration kaydı 117 (son `115_k4_org_timing`) · staging yayında `83bbe72` (live, 2 Ara 09:55 UTC) ·
+>   `bekci.py` sha256 `c239c7e8…` — hepsi ÖRNEK-VERİ-1 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 24 izlenmeyen dosya ·
+>   ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana kopya + PG 14 (5432) + PG 17 (5433) + Playwright Chromium + staging izin listesi sarmalayıcısı.
+> - **UX taslağı (görsel kaynak):** `UX_2026-12-02_1336_U1-MAIL-MENU-A-B.html` — Mac'teki Drive eşlemesinde ADIYLA bulundu ama dosya yerelde inmemişti (okuma "Resource deadlock avoided", 0 bayt);
+>   aynı dosya Drive bağlayıcısıyla SALT OKUNDU (adla arama → içerik). Başındaki 14 VARSAYIM okundu; "Seçenek A" çizimi (anahtar · klasörler · kişi süzgeci · okuma paneli · telefon "Show") kodu
+>   okunarak çıkarıldı. O klasöre yazma YOK.
+> - **5.00 Mail menüsü bugün:** menü modülün sayfa listesi DEĞİL, Mail sayfasının kendi sol listesi: `public/ui2/sales-mail.html` `side()` (satır 68–85, `C.sideNav`) — Inbox · Awaiting reply ·
+>   Waiting for their reply · Starred · Sent · Drafts · [Unmatched · Web requests · unassigned — yalnız `can.unmatched`] · Settings · [Teambox: All threads · Awaiting reply · Waiting for their reply
+>   · Sent — yalnız `can.team`] · Elsewhere: My follow-ups (`sales-home.html#open`) · Data. Adlar üç yerde: `THREAD_VIEWS` (55) · `TEAM_VIEWS` (57) · `side()` metinleri. **Teambox koşulu:**
+>   `GET /api/mailbox/status` → `can.team` = `TEAM.shows(pool, req, { managers: true })` (Owner · `sales.write` kapsamı `all` · altında biri olan; `utils/team.js`).
+> - **5.01 ORTAK KUTU (info@): YOK.** Tablo yok (staging şeması: adı shared / mailbox geçen tablo 0), uç yok, izin yok. En yakın kavram: aynı GÖNDEREN adresini birden çok kullanıcı ekleyebilir
+>   (`user_sender_addresses`, P6g — konuşma YAZANIN); staging'de birden çok kullanıcılı adres 0. → (I-a) SINIR: bu dilimde YAPILMAZ; anahtar yalnız "Mine · Team".
+> - **5.02 Okundu işareti: kavram YOK.** `mail_threads` / `mail_messages`'ta okundu / görüldü sütunu yok (staging şeması ölçüldü), kodda okunmamış yok. `GET /threads/:id` salt okumadır → bugün
+>   açmak (kendi konuşması da ekip konuşması da) HİÇBİR ŞEY yazmaz. M5'in "açmak okundu yapmaz"ı bugün kendiliğinden doğru; M1'in "okunmamış sayısı" için önce kavram gerekir.
+> - **5.03 Sayının maliyeti:** `/status` bugün 5 deyim (görünüm sayıları · taslak · [Unmatched] · [web istekleri] · imza) + `TEAM.shows` (Owner / satış müdürü 0, öteki 1 EXISTS). En dar yol: "Mine"
+>   okunmamışı VAR OLAN sayım deyimine bir FILTER (ek deyim 0); "Team" sayısı yalnız ekip görünümü olan oturumda tek ek sayım.
+> - **Staging verisi (salt okuma, sayılar):** `mail_threads` 38 (organizatör 1, 3 sahip, 20'si gelen iletili) · `reports_to` dolu kullanıcı 1 · organizatör 1'de aktif kullanıcı 6 / 11.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 14:57 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **info@ (ortak kutu) — (I-a) SINIR uygulanır:** ölçüldü, ortak kutu kavramı YOK (5.01) → bu dilimde YAPILMAZ; anahtar yalnız "Mine · Team"; ortak kutu rapora aday (SORU I1 açık).
+>   2. **"Okunmamış" (M1 · M5) — kavram YOK (5.02) → migration 116, YALNIZ EKLEME:** `mail_threads.read_at timestamptz` (boş). Kural TEK yerde (`utils/mailbox.js` `VIEW.UNREAD`): bir konuşma
+>      okunmamıştır = son GERÇEK gelen ileti (`last_in_at`) sahibinin okuma işaretinden, sahibinin son gönderiminden ve "handled" işaretinden YENİ. Var olan satıra değer YAZILMAZ (cevaplanmış /
+>      handled konuşma kendiliğinden okunmuş sayılır). İşareti YALNIZ konuşmanın sahibi koyar (`POST /api/mailbox/threads/:id/read` — `myThread`; ekip görünümünde 404); sayfa sahibin kendi
+>      konuşmasını açınca çağırır. Ekip görünümünde açmak hiçbir şey yazmaz (M5). 116'dan önce: okunmamış = "Needs reply" (aynı ifade, sütunsuz), işaret ucu 503 `NOT_MIGRATED`.
+>   3. **Sayılar (5.03 — en dar yol):** "Mine" sayısı `/status`'un VAR OLAN sayım deyimine bir FILTER (ek deyim 0); "Team" sayısı yalnız ekip görünümü olan oturumda (`can.team`) `/status`'ta
+>      tek ek sayım (zincir yöneticisinde + zincir yürüyüşü) — ekibi olmayan oturum hiçbir şey ödemez. Klasör sayıları bugünkü gibi (değişmez); okunmamış konuşma listede "Unread" çipi taşır.
+>   4. **Team kutusu = ekibin konuşmaları, BENİMKİLER HARİÇ** ("Mine" benimkileri taşır): `/threads?box=team`'e isteğe bağlı `others=1` (+ kişi süzgeci `owner=<kullanıcı>`) — ikisi de var
+>      olan kapsamla VE'lenir (görünürlük genişlemez); parametresiz istek bugünkü yanıtın aynısı (eski bağlantı / test).
+>   5. **Ad ve adres:** M3 yalnız görünen metin; görünüm anahtarları (`?view=awaiting | waiting | team | team-awaiting | team-waiting | team-sent | all`) DEĞİŞMEZ. Team › "Inbox" = bugünkü
+>      `?view=team` (sunucuda `all` — ekibin bütün konuşmaları; görünürlük kümesi aynı). "Web requests · unassigned" → "Web requests" (M2'nin adı).
+>   6. **Kişi süzgecinin kişileri** = o görünümde konuşması olan ekip kişileri (sayısıyla; ekip yanıtında `people`); 6'dan çoksa açılır liste.
+>   7. **M6 yan panel** iki okuma yerine: konuşma (Inbox … Team) VE gönderilen e-posta (Sent · Team › Sent — UX-1 Y1'in doğduğu yer). Var olan okuma bileşenleri (`threadView` · Sent'in
+>      "Message" + "Log") taşınır; yeni okuma bileşeni yok. Satıra tıklama bugünkü gibi adres değiştirir (geri / yenile çalışır); Escape / Close adresten `t` / `id`'yi siler, odak satıra döner.
+>   8. **M7** yalnız Mail sayfasında: sayfa bir işaret koyar (`UI2_RAIL`), kabuk Sales sayfa listesini simgelere daraltır; simgeler `nav.json` öğelerine `icon` alanıyla (kabuğun simge
+>      sözlüğü); ad `title` + odakta/üstünde görünen balon. Öteki sayfalar değişmez; kullanıcının "sayfa listesini gizle" tercihi yazılmaz.
+>   9. **Doğrulama sınıfı:** İŞ 2 ŞEMA değiştirir (migration) → İŞ 2'den sonra tam zincir + itiş + staging (dry-run → apply → ikinci apply "nothing"). Öteki işler hafif (U4). İŞ 3 yetki
+>      DEĞİŞTİRMEZ (süzgeç, kapsamla VE) — koruma testleriyle hafif.
+> - **Eşitlik tabanı (oturum başı, staging salt-okunur; araç `aralik-2/eq.js`):** `mm1_0` = `ov1_close` her satır EŞİT (FARKLI 0; kayıt 14:58–15:00) — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
