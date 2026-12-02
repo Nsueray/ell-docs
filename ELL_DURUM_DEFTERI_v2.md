@@ -20214,6 +20214,45 @@
 >   günlük sınır denemesi SAMPLE kontrata 50 cevap yazardı → satırlı görünüm yalnız yerel suite'te; staging'de istek adresi · boş durum · sayı satırı ölçülür.
 > - **Bilinçle yapılmayanlar:** listede kişi / tarih süzgeci · eşleşmeyen cevap için ayrı sayfa (yeni sayfa yok) · zil (bağlı değil).
 >
+> ## ✅ 2026-12-02 — UX-1 · İŞ 2: Y3 · O3 · G5 — kontratın YENİ katılımcı cevapları (migration 117 — yalnız `exh_reply_seen` tablosu; okundu = proje ekibi kontratın e-postalarını açtı, kontrat başı) · Ops › Exhibitor başlığında "N new replies" + kırmızı rozet · Exhibitors'ta "New replies" görünümü · cevabın kendi simgesi · günlükte cevabın "By"ı = gönderen (O3) · Finance kontrat günlüğü cevapları tekrarlamaz · giden satır sürüm yoksa nedenini yazar (G5) · LEENA `409a116`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] içindeki (I-a) Y3 · O3 · O4 · G5 + UYGULAMA U3 İŞ 2 notu ("yeni" tanımı okuma kararı; kontrat başı — en küçük; migration gerekirse yalnız ekleme).
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 19:56 +0300, saat `date` ile):**
+>   1. **Okundu işareti (Y3) — migration 117 (yalnız ekleme):** yeni tablo `exh_reply_seen` (kontrat başına TEK satır: `contract_id` birincil anahtar · `organizer_id` · `seen_at` · `seen_by`); var olan tabloya
+>      dokunmaz, satır yazmaz. `exh_inbound_mail` (içeriği değişmez — tetikleyici) DEĞİŞMEZ. Tek kural `utils/exhReply.js` (`newSql`): yeni = kontrata düşmüş ya da elle bağlanmış, otomatik OLMAYAN cevap,
+>      kontrata geliş anı (`COALESCE(linked_at, created_at)`) işaretten sonra. İşaret: `POST /api/exh-team/contracts/:id/replies/seen` — yazma kapısı (`operations.write`) + kontrat kapsamı (`target`); denetim
+>      satırı YOK (okuma izi, iş kaydı değil — MAIL-MENU-1 okundu işaretiyle aynı). 117 yokken: sayı çizilmez, işaret 503 `NOT_MIGRATED`.
+>   2. **Görünüm:** Ops › Exhibitor başlığında "N new replies" (kırmızı rozet + #correspondence bağı) ve E-mails çubuğunda kırmızı rozet; sayfa E-mails'i çizdikten sonra işareti ister (yalnız N > 0); salt okuma
+>      oturumu 409 alır, işaret konmaz. Cevap satırı kendi simgesi (`reply` — yeni simge) + "Reply" sözcüğü. Exhibitors listesinde görünüm "New replies" (`view=replies`; sayaç = görünümün satırları; yalnız
+>      ana satır sayar — pavyonun co-exhibitor satırları kontratı paylaşır, iki kez sayılmaz; kontratın durumu ne olursa olsun — bekleyen cevap iştir).
+>   3. **O3:** iletişim günlüğü yanıtında katılımcı cevabı satırına `from` (gönderen adresi; `exh_inbound_mail.communication_id` ile, 114 yokken eklenmez) — satır yalnız o alanı kazanır; "By" = adres.
+>      Finance kontrat sayfası cevapları Communication'da göstermez (Ops sayfasının görüntü süzgeci, bağ `#exhibitor-mail`).
+>   4. **G5:** giden satır sürüm yoksa nedeni: sistem e-postası → "fixed text" · zincir / hatırlatma kaydında sürüm yok → "version not recorded".
+>   5. **O4:** karşılandı (OKUNABILIRLIK-1); bu işte saat değişikliği yok.
+>   6. **Doğrulama sınıfı:** şema (migration 117) → bu işten sonra tam zincir + itiş + staging (dry-run → apply → ikinci apply "nothing") + önce/sonra ölçümü (U4 istisnası).
+> - **Karşılananlar (tekrarlanmadı):** Y3 yeniden eskiye + cevap metni metin yazı tipi (OKUNABILIRLIK-1 İŞ 4 `89140ca` · İŞ 1 `9d5efa4` `.ui-pre`) · O3 Ops › Exhibitor'da cevaplar "Calls and notes"ta gizli (K3, `89140ca`) ·
+>   O4 saatler (OKUNABILIRLIK-1 İŞ 2 `e1046c9` · İŞ 3 `97d27fd` · İŞ 4 `89140ca`).
+> - **Ne yapıldı:** `migrations/117_ux1_reply_seen.sql` · `utils/exhReply.js` (`seenReady` · `NEW_SQL` · `newReplies` · `markSeen`) · `routes/exhTeam.js` (yanıta `replies_new`; `POST /contracts/:id/replies/seen`) ·
+>   `utils/exhList.js` (`row.replies_new` — listenin bütün kontratları için TEK deyim; `views.replies`; `view=replies`) · `routes/communications.js` (cevap satırına `from`) · `sales-ui.js` (`reply` simgesi · G5 sözcükleri ·
+>   "By" = `from`) · `finance-contract.html` (`hideReplies` → `#exhibitor-mail`) · `ops-exhibitor.html` (başlık · rozet · işaret) · `ops-exhibitors.html` (görünüm şeridi · satır etiketi) · `components.js` (`reply` simgesi ·
+>   etiket `replies: 'New replies'`) · belgeler `CLAUDE_EXHIBITOR` + `CLAUDE_OPERATIONS`.
+> - **Yeni suite `test_ux1_i2.js` (17; port 46224):** M migration 117 (yalnız ekleme · 117 öncesi `null` / 503) · N kural · S işaret (salt okuma oturumu 409, yazılmaz · proje ekibi → 0 · tek satır · işaretten sonra gelen ve
+>   işaretten sonra elle bağlanan eski cevap sayılır) · L liste (satır sayısı · görünüm sayısı = satırları) · O günlük (`from`; öteki satır değişmez; saklı kullanıcı aynı) · P sayfalar (kaynak) · B TABAN.
+>   **Eski kodda kırmızı:** 3 / 17 (14 kırmızı).
+> - **Hükümle değişen beklenti:** `test_g1_i4` P2 (Finance kontrat sayfası günlüğü `hideReplies` ile çağırır — satırında not).
+> - **Komşu suite'ler (yerel):** `test_migrate` 80/0 · `test_g1_i4` 11/0 · `test_g1_i2` 21/0 · `test_ok1_audit` 72/0 · `test_tur1b_lists` 24/0 · `test_ui_tam2_team` 18/0 · `test_ui_tam2_page` 50/0 · `test_ui_tam2_pavilion` 16/0 ·
+>   `test_b3_comm` 16/0 · `test_ui_tam_finance` 9/0 · `test_k3_i5` 8/0 · `test_k4_i4` 8/0 · `test_kc1_i3` 9/0 · `test_ui2_ui0` 23/0 · `test_ui_tam` 25/0 · `test_k2_i4` 21/0.
+> - **Tam doğrulama (U4 istisnası — şema):** tam zincir PG 14 taze kurulum (20:05–20:09) **145 suite · 2729 / 2729**, kırmızı 0 · itiş `07983e6`'dan önce `b890c0b..409a116` (20:11:05) · staging `409a116` live 17:11:36Z ·
+>   **staging migration (YON-19):** dry-run 20:11:47 OK (1 dosya, ROLLBACK) → apply 20:11:58 (`117_ux1_reply_seen`, kayıt 118 → 119) → ikinci apply 20:12:03 "Nothing to apply".
+> - **ÖNCE → SONRA (staging, 1440, cc-owner; `m1.js` — `m1_before` / `m1_after_i2`):** E-mails satır simgeleri: 18 satırın 18'i zarf → 3 cevap ok simgesi + 15 zarf · G5: 15 gönderimde sürüm 2 / açıklamasız 13 → sürüm 2 ·
+>   "fixed text" 5 · "version not recorded" 8 · Finance kontrat "Communication"da cevap satırı 2 ("By" cc-project) → 0 + "The exhibitor’s 2 e-mail replies are under E-mails." · Exhibitors görünümleri 4 → 5 ("New replies 4" — uç;
+>   sayfada 7900 açıldıktan sonra 3) · Ops › Exhibitor (SAMPLE 7902, cc-project; `m_head.js`): başlık "1 new reply" + kırmızı rozet (çubuk ve bölüm `ui-badge-work`), sayfa açılınca işaret → 0. Y4 (İŞ 1, aynı
+>   yayında): istek `?expo=15` → fuarsız · "All expos · This expo" · alt başlık kullanıcı dilinde · panoda "Exhibitor replies not on a contract (all expos) — none waiting · File them →" · cc-staging oturumu sayıda 409.
+> - **EŞİTLİK (U4):** `ux1_i2` (20:14–20:19) `ux1_0` ile: FARKLI tek satır `migrations` (118 · `116_mm1_mail_read` → 119 · `117_ux1_reply_seen` — bu işin migration'ı, beklenen); toplam hak ediş 286.580,52 EUR ·
+>   TABAN 342.00 · TABAN-2 EŞİT. **K9:** SAMPLE olmayan kayda yazım 0; staging'e bu işin yazdığı: `exh_reply_seen` 2 satır (SAMPLE 7900 · 7902; araç hesapları cc-owner · cc-project — sayfayı açınca ürünün kendi işareti).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Ops › Exhibitor'u salt okuma oturumuyla staging'de açmak (araç hesaplarından biri değil; suite'te) · pavyonun co-exhibitor sayfasında "N new replies" (sözleşme başı — suite'te değil).
+> - **Bilinçle yapılmayanlar:** kişi başı okundu · e-posta başına okundu · Sales kontrat sayfasında E-mails bölümü (yeni bölüm yok — cevaplar orada günlükte, "By" = adres) · zil / bildirim.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
