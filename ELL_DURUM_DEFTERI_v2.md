@@ -20017,6 +20017,30 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda) · yazma yetkisi olmayan oturumun (salt okuma) görünümü suite'te yok · 390'da bölüm seçimiyle kaydırma ölçülmedi (yalnız balon).
 > - **Bilinçle yapılmayanlar:** "Copy embed code" düğmesi · Deadlines'ın 3 gruba / tabloya bölünmesi (UX taslağı; alanlar aynı kaldı — yalnız uzun dipnot balona) · Readiness'in kutularının kaldırılması (açılır parçada).
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-1 · İŞ 4: OPS › EXHIBITOR (KONTRAT SAYFASI) — üstte yapışkan bölüm çubuğu, tek sütun (Overview · E-mails · E-mail chain · Stand · Catalogue · Badges · Payment · Orders · Operations info · Recipients · Pavilion · History · Calls and notes) · E-mails gönderilen + cevap TEK liste YENİDEN ESKİYE (UX-1 Y3 burada karşılandı) · "Communication" → "Calls and notes", katılımcı cevapları orada görüntü süzgeciyle gizli + "… under E-mails" bağı (K3) · formlar açılır-kapanır · satırlar tek satır · 9.266 → 7.224 px · LEENA `89140ca`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] (I-a) O3 · O5 · (I-c) U2 1–7 · U3 · Sentez 15:19 K2 · K3 · "E-mails bölümü tek liste, yeniden eskiye" · UX rev2.
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 18:27 +0300, saat `date` ile):**
+>   1. **Bölüm çubuğu (kural 4):** kayıt sayfasında üstte yapışkan çubuk (UX rev2); iki sütunlu düzen TEK sütuna iner ki kaydırma sırası çubuğun sırası olsun. Bölüm adları kalır (yalnız
+>      "Correspondence" → "E-mails", "Communication" → "Calls and notes", "Status" → "Overview" — UX / K3); çubukta yalnız sayfanın çizdiği bölümler.
+>   2. **Rozetler (kural 5) yalnız var olan veriyle:** E-mails gri = katılımcının otomatik olmayan cevap sayısı (zaman çizgisi); Payment kırmızı "!" = ödeme gecikti (`payment.state`). "Yeni cevap" sayısı
+>      okundu bilgisi ister (veri değişikliği) → yok (UX'in kendi notu; tasarım fazı adayı).
+>   3. **"Yeniden eskiye" yalnız bu sayfada** (`newest` seçeneği, görüntü sırası); Finance contract sayfası sunucunun sırasında (eskiden yeniye) kalır — Sentez yalnız kontrat sayfasını söyledi.
+>   4. **K3 süzgeci:** iletişim günlüğünde kanal e-posta + yön "in" satırları (GELEN-1'in kontrata yazdığı katılımcı cevapları) bu sayfada gösterilmez; uç, veri, öteki sayfalar aynı.
+>   5. **Süzgeç düğmeleri (All / Replies / Sent) ve "Show N older" eklenmedi** — yeni düğme; liste tamamı görünür (Sentez: düğme eklenmez).
+> - **Ne yapıldı:** `ops-exhibitor.html` (çubuk · tek sütun · bölüm açıklamaları · `C.fold` · tek satırlı listeler · saatler `C.localTime` · "Direct" / "Via agency" · "System" · olay adları cümle düzeninde) ·
+>   `sales-ui.js` (`S.loadComm` `hideReplies` / `repliesAt` · `S.mailTimeline` `newest` · iletişim listesi tek satır) · `components.js` (her `a[data-sec]` bölüme kayar) · ölçüm: en uzun satırın bölümü yazılır ·
+>   belgeler `CLAUDE_EXHIBITOR` + `CLAUDE_UI2`.
+> - **Ölçülenler (`test_ok1_audit`, 1440, suite verisi):** kontrat sayfası 9.266 → 7.224 px · biçim 6 · büyük harf + daktilo 0 · kontrast ≥ 4,5 · satır ≤ 48 (önce 145 — "Calls and notes" satırı) · bölüm çubuğu ·
+>   `#bölüm` ile açınca başlık üst 200 px'te · **suite 72 / 72**.
+> - **Hükümle değişen beklenti:** `test_g1_i4` P2 (`{ view: true, newest: true }`; satırında not).
+> - **Komşu suite'ler:** `test_g1_i4` 11/0 · `test_ui_tam2_team` 18/0 · `test_ui_tam2_chain` 33/0 · `test_ui_tam2_pavilion` 16/0 · `test_ui_tam2_page` 50/0 · `test_ui_tam2_orders` 27/0 · `test_aralik1` 35/0 ·
+>   `test_kabuk2_menu` 25/0 · `test_k3_i6` 7/0 · `test_k4_i4` 8/0 · `test_kq_p8b` 22/0 · `test_tur1b_small` 14/0 · `test_ui_tam` 25/0 · `test_ui2_ui0` 23/0 · `test_ui_tam_sales` 13/0 · `test_kq_p2` 42/0 ·
+>   `test_ui_tam_finance` 9/0 · `test_tur1a_fixes` 19/0 · `test_kc1_i3` 9/0 · `test_kabuk2_shell` 21/0 · `test_b3_comm` 16/0 · `test_satis1_p3` 21/0.
+> - **EŞİTLİK / K9:** `ok1_i3` (18:27–18:31) her satır EŞİT (FARKLI 0) · TABAN 342.00 · TABAN-2 EŞİT · K9 0. `ok1_i4` (18:32–18:38) her satır EŞİT (FARKLI 0) · TABAN 342.00 · TABAN-2 EŞİT · K9 0 (14:53Z’den beri staging’de yeni satır 0).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda — kapanış dumanı) · pavyonun co-exhibitor görünümü (`?co=`) suite'te yok · salt okuma kontrat (sona ermiş fuar) görünümü suite'te yok.
+> - **Bilinçle yapılmayanlar:** süzgeç düğmeleri · "Show N older" · cevap kutusunun ayrı yeşil zemini (yeni renk / bileşen — UX taslağı; bugünkü satır tonu kaldı) · dört durum kartı (Overview bugünkü durum şeridi).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
