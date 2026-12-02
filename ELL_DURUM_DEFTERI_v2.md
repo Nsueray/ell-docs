@@ -20977,6 +20977,32 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · "Columns" kutusunun telefon görünümü (kutu ≤ 640 px'te gizli — kart satırları her alanı gösterir; suite'te ölçülmedi).
 > - **Bilinçle yapılmayanlar:** gizli sütun seçiminin hatırlanması (`C.list` tablolarının liste anahtarı yok — yeni anahtar açılmadı) · form denetimli hücrelerin yüksekliği (Q2: "ayrı kalır").
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · İŞ 2: FINANCE — Collections ve Commissions'a bölüm menüsü · pasif liste satırı ≥ 4,5 · tek satırlı hücrede not aynı satırda (Ledger) · bölüm sütunu sayfayı genişletmez · iletişim bölümü açıklaması tek satır (Finance kontrat) · Collections + Commissions SAMPLE'a indirilmiş sabit yanıtla `test_ok1_audit`'te · 15 Finance sayfasının hepsi bütün ölçütleri sağlıyor (yerel ölçüm) · LEENA `78937bb`
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) Q3 · Q5 · Q6 + (I-c) U2-2 · U2-3 · U2-4 · U2-6 + okuma kararları §0-m 5 · 6.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 02:06 +0300, saat `date` ile; dar ve geri alınabilir):**
+>   1. **İŞ 1'den sonra Finance'ta kalan (yerel ölçüm, staging verisi, 1440):** Collections (bölüm menüsü) · Commissions (kontrast 2,57 + bölüm menüsü) · Finance kontrat (açıklama 2 satır) · Ledger (satır 52). Öteki 11 Finance sayfası
+>      İŞ 1'in ortak varsayılanıyla bütün ölçütleri sağlıyor.
+>   2. **Tek satırlı hücrede not (ortak):** `C.note` / `C.text` bloğu (`.ui-note` · `.ui-text`) tek satırlı bir tablo hücresinde (denetimsiz) önceki metnin ARDINDAN aynı satırda (" · ") — Ledger'ın açıklama hücresi (fuar · not).
+>   3. **Pasif satır (liste kalıbı, ortak):** `.lp-off` satırının yazısı `--faint` (2,57) yerine `--muted` (≥ 4,5); ana hücre `--muted` kalır. Pasif satır yine soluk görünür (ink ↔ muted).
+>   4. **Bölüm menüsü (karar 6 §0-m'deki 5):** Collections — By expo · By representative · Due in 30 days · Without payment · Action list (+ "Receipts to check" bölümü varken onun maddesi); Commissions — Agents · Next payout run ·
+>      Per-line commission (iki bölüme `id`). OK1 kalıbı (`C.secLayout` + `C.secNav` + `C.secInit`); bölümlerin içeriği aynı.
+>   5. **İletişim bölümünün açıklaması (ortak `S.commSection` — Finance kontrat · Sales sayfaları):** "E-mails from ELIZA and entries added by hand · read only." + saat dilimi cümlesi (tek satır); "nothing here can be changed" =
+>      "read only" (U3-1: geri alınamaz bir SONUÇ değil, bir durum — görünür kalır, kısalır).
+> - **İşin içinde (koddan SONRA — SAPMA):** Collections denetime girerken sabit yanıtla **152 px yana taşma** çıktı (staging verisinde 0): "Columns · 2 hidden" kutusu geniş, bölüm sütunu (`.ui-secwrap-b`) ve içindeki `.ui-stack` örtük
+>   `auto` sütunlu grid → en geniş çocuğun genişliğini aldı. İkisine tek sütun `minmax(0, 1fr)` (ortak; Expo settings dahil bütün `C.secLayout` sayfalarında aynı tutuş).
+> - **Ne yapıldı:** `finance-collections.html` · `finance-commissions.html` (bölüm menüsü; Commissions'ın iki bölümüne `id`) · `sales-ui.js` (`S.commSection` açıklaması) · `signal.css` (`.lp-off` `--muted` · tek satırlı hücrede not ·
+>   bölüm sütunu tutuşu) · `test_ok1_audit` PAGES'e 2 sayfa (yorum satırında hüküm) + sabit yanıta 8 YENİ anahtar (staging yanıtları; her listede yalnız SAMPLE kayıtlar — `scrub3.py`; kurum adı "SAMPLE Organizer"; adresler
+>   `.example`; var olan anahtar değişmedi) · belgeler (`docs/CLAUDE_UI2.md`).
+> - **Test:** `tests/test_ok3_i2.js` (8 — M menüler · S stil · D açıklama · P sayfalar / sabit yanıt). **Eski kodda KIRMIZI:** `c29d04f` **0 / 8** → **yeni kodda 8 / 8**; `test_ok1_audit` yeni iki sayfayla 126 / 127 (taşma) → **127 / 127**.
+> - **Komşu suite'ler (yerel, taze kurulum, 02:11–02:14):** 22 suite; kırmızılar yalnız bilinen ortam satırları (`test_ui2_ui0` N3 · `test_kabuk2` F5 · F6 — yabancı " 2" dosyaları; `test_ui2_ui0_render` R13 — tek başına); öteki 19 yeşil.
+> - **Ölçülenler (dev proxy — yerel ağaç + staging verisi, 1440, cc-owner):** Collections bölüm menüsü YOK → var (126.259 px · 6 bölüm; liste kısaltılmadı) · Commissions kontrast 2,57 → ≥ 4,66, menü var · Finance kontrat açıklama 2 → 1 satır ·
+>   Ledger satır 52 → ≤ 48 · 4 sayfa da bütün ölçütleri sağlıyor (öteki 11 Finance sayfası İŞ 1'den beri).
+> - **EŞİTLİK (U4):** `ok3_i2` (02:14–02:20) `ok3_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `2875f84` — bu iş itilmedi). **K9:** 22:49Z'den beri bu oturumun /
+>   SAMPLE araç hesaplarının staging yazımı 0 (bu işin staging erişimi yalnız GET — sabit yanıt alımı · ölçüm).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · Collections'ın gerçek (SAMPLE dışı) verisiyle denetimi — Q5 "hayır" kolu: sabit yanıt yalnız SAMPLE.
+> - **Bilinçle yapılmayanlar:** Collections'ın uzun listelerini kısaltmak / sayfalamak (veri aynı kalır — yalnız menü) · "Receipts to check" bölümü menüye girmedi (geç çizilir; sayfanın en üstünde).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
