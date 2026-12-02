@@ -20190,6 +20190,30 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda; kapanış dumanı + önce/sonra ölçümü) · gerçek telefonda kısa satır (yalnız stil kuralı + suite).
 > - **Bilinçle yapılmayanlar:** ortak kutu · Team klasörlerinde okunmamış dışında sayı (sunucu vermiyor) · ekran genişliği değişince yeniden çizim (kısa / tam karar sayfa çizilirken verilir).
 >
+> ## ✅ 2026-12-02 — UX-1 · İŞ 1: Y4 — "Exhibitor replies not on a contract" TÜM FUARLAR (fuar süzgeci isteğe bağlı) · sayı Communications başlığında ve Ops panosunda (yalnız Project / Owner) · alt başlık kullanıcı dilinde · LEENA `941ba87`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] içindeki (I-a) Y4 ("öncelik 1; cevap kaybı") + UYGULAMA U3 İŞ 1 notu.
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 19:50 +0300, saat `date` ile):**
+>   1. **Liste:** `GET /api/exh-team/inbound` fuarsız (bugün de çalışıyor) varsayılan; sayfa "All expos · This expo" şeridiyle süzer (adres `inbound=expo`); her satır önerilen kontratın FUARINI yazar (yanıta `expo_name` — var olan
+>      birleşime eklenir). Yanıta `count` (200 kesiminden bağımsız toplam) eklenir; `?count=1` yalnız sayıyı döner (pano için; gövde okunmaz). Kim görür: bugünkü kural (`catalogueAdmin` — Project / Owner); değişmez.
+>   2. **Sayaç yerleri:** Operations › Communications başlığında (sayfa başlığının sağında rozet + "… not on a contract" bağı #inbound) ve Ops panosunun "Operational e-mail" kutusunda bir satır (rozet + bağ). İkisi de
+>      TÜM fuarların sayısı (cevap kaybını önleyen sayı fuara bağlı olamaz). Uç 409 dönerse hiçbir şey çizilmez (bugünkü görünürlük). 0 → rozet yok (U2-5), satır "None waiting".
+>   3. **Alt başlık kullanıcı dilinde:** "reply key" / "daily limit" yerine "Replies ELIZA could not file by itself — an old e-mail answered late. Put each one on its contract." · neden etiketleri "answered an old e-mail" /
+>      "too many replies that day".
+>   4. Doğrulama sınıfı: görünüm + okuma ucu (yetki aynı, şema yok) → hafif U4.
+> - **Ne yapıldı:** `utils/exhReply.unmatched` (yanıta `count` — 200 kesiminden bağımsız; satıra `suggested.expo_name`; `countOnly`) · `routes/exhTeam.js` `GET /inbound?count=1` · `ops-communications.html` (varsayılan
+>   bütün fuarlar; "All expos · This expo" şeridi, adres `inbound=expo`; başlıkta "N replies not on a contract" + kırmızı rozet; satırda fuar adı; cümleler) · `ops-dashboard.html` ("Operational e-mail" kutusunda
+>   sayı + "File them →") · belgeler `CLAUDE_EXHIBITOR` + `CLAUDE_OPERATIONS`.
+> - **Yeni suite `test_ux1_i1.js` (11; port 46223):** A uç (bütün fuarlar — 398 gün önce biten fuarın cevapları listede · süzgeç · `count` 200'ü aşınca da doğru · `?count=1` · Owner okur, Office Manager / Sales 409 —
+>   liste ve sayı) · P sayfalar (kaynak) · B TABAN. **Eski kodda kırmızı:** 2 / 11 (9 kırmızı).
+> - **Hükümle değişen beklenti:** `test_g1_i2` P1 (liste artık fuarsız sorar; sayıyı pano da sorar — satırında not).
+> - **Komşu suite'ler (yerel):** `test_g1_i2` 21/0 · `test_g1_i4` 11/0 · `test_k3_i5` 8/0 · `test_ok1_audit` 72/0 · `test_ui2_ui0` 23/0 · `test_ui_tam` 25/0 · `test_kc1_i3` 9/0 · `test_tur1b_expo` 19/0.
+> - **Yerel test veritabanı notu:** tekrarlanan tek başına koşular bir tabloyu PostgreSQL'in 1.600 sütun sınırına getirdi (silinen sütunlar sayılır) — `setup_test_db.js` ile taze kuruldu; kod / test değişikliği değil.
+> - **EŞİTLİK (U4):** `ux1_i1` (19:57–20:02) `ux1_0` ile her satır EŞİT (FARKLI 0) · TABAN 342.00 · TABAN-2 EŞİT. **K9:** 16:26Z'den beri staging'de SAMPLE olmayan kayda yazım 0 (yalnız §0-m'nin `catalogue.export` satırı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de satırlı liste — staging'de süresi geçmiş anahtar üretilemiyor (SAMPLE kontratların fuarları 4 Ara 2026 / 3 Oca 2027'de bitiyor; anahtar ömrü son gün + 180) ve 51 cevaplık
+>   günlük sınır denemesi SAMPLE kontrata 50 cevap yazardı → satırlı görünüm yalnız yerel suite'te; staging'de istek adresi · boş durum · sayı satırı ölçülür.
+> - **Bilinçle yapılmayanlar:** listede kişi / tarih süzgeci · eşleşmeyen cevap için ayrı sayfa (yeni sayfa yok) · zil (bağlı değil).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
