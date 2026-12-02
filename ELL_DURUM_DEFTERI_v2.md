@@ -21025,6 +21025,32 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · Sales rolüyle (SAMPLE satışçı hesapları pasif — açılmadı) çubuğun kısa hâli (izinle çizilmeyen bölüm maddesi) — kaynakta sınandı.
 > - **Bilinçle yapılmayanlar:** My work'ün iki sütunlu düzeni (sol liste yerine çubuk — iki sütunu daraltmamak için).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · İŞ 4: OPS + WAR ROOM — Chain status ve War Room'a bölüm çubuğu · tek satırlı hücrede satır sonu yok (not aynı satırda) · liste kalıbı satırındaki düğme satır boyunda · çubuk grafik etiketi not düzeyinde · Chain status + Rules + Expo reports + War Room SAMPLE'a indirilmiş sabit yanıtla `test_ok1_audit`'te · Ops sayfalarının ve War Room'un hepsi bütün ölçütleri sağlıyor (yerel ölçüm) · LEENA `d1e8796`
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) Q3 · Q5 · Q6 + (I-c) U2-1 · U2-4 · U2-6.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 02:21 +0300, saat `date` ile; dar ve geri alınabilir):**
+>   1. **İŞ 1–3'ten sonra Ops + War Room'da kalan (yerel ölçüm, staging verisi, 1440):** Chain status (bölüm menüsü 2.765 px · 4 bölüm + satır 80) · Rules (satır 55) · Expo reports (biçim 7 — çubuk grafik etiketi 12 / 500) ·
+>      War Room (`owner-home.html`; `index.html` Owner'ı oraya yönlendirir — aynı ölçüm) bölüm menüsü 5.538 px · 7 bölüm. Ops Visitors İŞ 1'den beri tamam.
+>   2. **Tek satırlı hücrede satır sonu (ortak):** tek satırlı tablo hücresinde (`ui-1line` denetimsiz hücre · liste kalıbı `lp-table`) `<br>` gösterilmez; ardındaki not (`.ui-note`) aynı satırda " · " ile (İŞ 2'nin kuralı liste kalıbına da).
+>      Metin aynı; yalnız yerleşim.
+>   3. **Çubuk grafik etiketi (ortak, U2-1):** `.ui-hbar-h` 13 px; ad (`.ui-hbar-k`) 13 / 400, değer (`.ui-hbar-v`) 13 kod yüzü; "not connected" maddesi (`.ui-nc-item`) 13 px.
+>   4. **Bölüm çubuğu (İŞ 3 kalıbı):** Chain status (Problems / Waiting — yalnız çizildiğinde · Exhibitors × e-mails · Next 7 days · E-mail texts; bölümlere `id`) · War Room (Top expos · Revenue by month · Activity ·
+>      Open balance · Alerts · Cash · Aging).
+> - **İşin içinde (koddan SONRA — SAPMA):** Chain status'ta `<br>` kalktıktan sonra satır 80 → 59 kaldı: hücredeki "Open" düğmesi 36 px → liste kalıbı satırındaki düğme 32 px, hücresi 6 px dolgu (`td:has(.btn)`) → ≤ 48 (Exhibitors · Agents ·
+>   Data ölçüldü, bozulmadı). Sabit yanıt betiği (`scrub3.py`) ilk hâlinde tutulan kaydın ALT listelerini de süzüyordu (zincir hücreleri boşaldı) → tutulan kayıt bütün; zincirin e-posta sütunları / metinleri ve kurallar YAPILANDIRMA (kişi /
+>   firma adı yok) — süzülmez.
+> - **Ne yapıldı:** `ops-chain.html` (çubuk; dört bölüme `id`) · `owner-home.html` (çubuk) · `signal.css` (tek satırlı hücrede `<br>` yok + not aynı satırda, liste kalıbına da · satırdaki düğme 32 px · `.ui-hbar-h` 13 / `.ui-hbar-k` 400 ·
+>   `.ui-nc-item` 13) · `test_ok1_audit` PAGES'e 4 sayfa + sabit yanıta 7 YENİ anahtar · belgeler.
+> - **Test:** `tests/test_ok3_i4.js` (7 — B çubuklar · S stil · P sayfalar). **Eski kodda KIRMIZI:** `54c1d3a` **0 / 7** → **yeni kodda 7 / 7**; `test_ok1_audit` → **193 / 193**.
+> - **Komşu suite'ler (yerel, taze kurulum, 02:24–02:25):** 20 suite; kırmızılar yalnız ortam: `test_tur1b_expo` M4 (yabancı "components 2.js" kurşun tarayıcı listesinde — temiz kopyada `54c1d3a` 19 / 19) · `test_kabuk2` F5 · F6 · `test_ui2_ui0` N3 ·
+>   `test_kabuk2_shell` N1 (yabancı " 2" dosyaları) · `test_ui2_ui0_render` R13 (tek başına); öteki 14 yeşil.
+> - **Ölçülenler (dev proxy — yerel ağaç + staging verisi, 1440, cc-owner):** Chain status satır 80 → ≤ 48, çubuk var (2.765 px · 4 bölüm) · Rules satır 55 → ≤ 48 · Expo reports biçim 7 → ≤ 6 · War Room çubuk var (5.538 px · 7 bölüm) ·
+>   Ops Visitors İŞ 1'den beri tamam · `index.html` War Room'a yönlenir — aynı sonuç.
+> - **EŞİTLİK (U4):** `ok3_i4` (02:26–02:32) `ok3_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `2875f84` — bu iş itilmedi). **K9:** 22:49Z'den beri bu oturumun /
+>   SAMPLE araç hesaplarının staging yazımı 0 (bu işin staging erişimi yalnız GET — sabit yanıt alımı · ölçüm).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · `index.html`'in Owner dışı rol yönlendirmesi (kabuğun `roleLanding`'i — değişmedi).
+> - **Bilinçle yapılmayanlar:** Chain status satırındaki düğme metinleri ("Open") ve chip'ler aynen.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
