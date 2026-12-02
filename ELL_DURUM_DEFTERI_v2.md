@@ -20498,6 +20498,41 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** panoya kopyalama gerçek kullanıcı tarayıcısında (suite'te Chromium izinli bağlamda) · staging'de yeni çizim (kapanışta).
 > - **Bilinçle yapılmayanlar:** "Open" düğmesi · süzgecin adrese yazılması (görüntü durumu; yenileyince "All").
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-2 · İŞ 3: P3 — SAYFALARI BOZAN ORTAK PARÇALAR + Ops Dashboard · Exhibitors · Communications — liste satırı tek satır (ikinci satır aynı satırda, tam metin hücrenin `title`'ında) · ≤ 7 sütun (listenin kendi sığdırması) · ortak küçük yazılar dört düzeyde · gri işaretler 4,5'e · sayfalayıcı oku `aria-disabled` · satır menüsü balonu · pano saatleri okuyanın saat diliminde · üç sayfa bütün ölçütleri sağlıyor ve `test_ok1_audit`'e girdi · yerel ölçümde bütün ölçütleri sağlayan sayfa 29 → 38+ / 80 · LEENA `a7b2d57`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-2 · §0-m] (I-a) P3 · P4 · P5 · (I-c) U2-1 · U2-2 · U2-3 · U2-6 · U2-7 · U3-6.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 21:48 +0300, saat `date` ile; dar ve geri alınabilir):**
+>   1. **Ortak parça bir kez (`signal.css` OKUNABILIRLIK-2 İŞ 3 bloğu + `components.js` / `list-ui.js`), sonra sayfa:** 51 bozan sayfanın çoğu AYNI öğelerden bozuluyor (§0-m 7.00) → ilk sayfa grubunun (Ops Dashboard · Exhibitors · Communications) işinde düzelir; ölçüm 80 sayfada.
+>   2. **Liste kalıbı satırı TEK satır (U2-6):** hücrenin ikinci satırı (`lp-c2`) aynı satırda, ilkinin ardından (" · "), hücre "…" ile kesilir; hücrenin tam metni `title`'da. Sayı hücrelerinin ikinci satırı
+>      tutarın altında kalır (ARALIK-2 H4: tutar yarım gösterilmez) → o listeler satır ölçütünde KALIR (kalan listesi).
+>   3. **1440'ta ≤ 7 sütun:** `list-ui.js` `X.fit` genişlik kuralına ek olarak görünen sütunu 7'de durdurur (işlem / seçim sütunu dahil) — aynı sıra: öncelik 3 önce, en sağdaki önce; ana sütun ve öncelik 1 hiç;
+>      kullanıcının kendi işaretlediği sütun kalır (fazlasını isteyen görür). "Columns · N hidden" bunu söyler. Veri / dışa aktarım aynı.
+>   4. **Tonlar:** boş hücre "—" (`lp-dash`) ve kutu oku "→" (`ui-stat-go`) `--muted` · renkli düğmenin içindeki "classic" işareti düğmenin kendi yazı rengi · ilerleyemeyen sayfalayıcı oku `aria-disabled="true"`
+>      (kapalı denetim) + `--muted`.
+>   5. **Küçük yazılar dört düzeye:** 12 / 11 px notlar 13 / 400 · 13 / 600 ve 14 / 600 adlar 14 / 500 (kutu sayısı alt yazısı · "Not connected yet" kutusu · iş kartı sayısı · anlaşma kartı · pano sütunu · liste ana hücresi ·
+>      sütun başlığı düğmesi 13 / 400).
+>   6. **Satır menüsü düğmesi (U3-6):** `title` = `aria-label` (aynı metin).
+>   7. **Denetime giriş:** düzelen sayfa `test_ok1_audit` `PAGES`'e (OK1 kalıbı: `answers.json`'a staging SAMPLE yanıtı bir kez; SAMPLE dışı satır alınmaz, adresler `.example`).
+> - **İş içinde (koddan SONRA — SAPMA):** (a) sütun tavanı YALNIZ listenin kendi çağrısında (`fitted`); doğrudan `X.fit(cols, room, prefs)` çağrısı eski genişlik kuralıyla aynı kaldı — böylece `test_tur1a_list` B2 · B3 ·
+>   `test_tur1b_lists` U6 · `test_tur1b_small` C3 eski beklentileriyle yeşil (hiçbir beklenti değişmedi); (b) Ops Dashboard'un saat çizelgesi (sunucunun UTC saat kovaları) okuyanın saatine çevrilir, bölge bir kez yazılır
+>   (`C.localHour`; yarım saatlik bölgede "UTC" kalır) — sayfa denetime girerken `test_ok1_audit`'in saat ölçütü bunu buldu; (c) Communications: "Exhibitor replies not on a contract" iki sütunun ALTINA, tam genişliğe
+>   (cümlesi `test_ux1_i1`'de sabit; dar sütunda 2 satırdı) · sayfa alt satırı tek cümle · üç listesi tek satır; (d) Sales Pipeline · Data'nın kontrastı (renkli zemindeki not) aynı ortak blokta düzeldi — bu iki sayfa
+>   staging verisiyle bütün ölçütleri sağlıyor ama denetime ALINMADI (yanıtları SAMPLE dışı kayıt içeriyor — sabit yanıta alınamaz).
+> - **Ne yapıldı:** `styles/signal.css` "OKUNABILIRLIK-2 · İŞ 3" bloğu · `components.js` (`C.listTable` hücre `title` · satır menüsü `title` · `C.pager` `aria-disabled` · `C.localHour`) · `list-ui.js` (`X.MAX_COLS` · `fitted`) ·
+>   `ops-dashboard.html` (saatler) · `ops-communications.html` · `test_ok1_audit` PAGES'e üç sayfa (yorum satırında hüküm) + sabit yanıta 11 YENİ anahtar (staging SAMPLE fuar 15; bir satışçının gerçek adı "SAMPLE Person"a
+>   çevrildi; adresler `.example`; var olan anahtar değişmedi).
+> - **Eski kodda kırmızı kanıtı:** yeni suite `test_ok2_i3` eski kodda **2 / 8** (koşucu L1'de durur) → **15 / 15**; `test_ok1_audit` eski kodda yeni üç sayfayla **95 / 105** → **105 / 105**.
+> - **Ölçülenler (dev proxy: yerel çalışma ağacı + staging verisi, 1440, cc-owner; 80 sayfa):** bütün ölçütleri sağlayan **29 → 38** (ölçüm Communications düzeltmesinden önce başladı; sonra Communications · Pipeline · Data da
+>   bütün ölçütleri sağladı → 41) · ölçüt başına bozan sayfa: biçim 29 → 7 · kontrast 23 → 8 → (Pipeline · Data · Communications sonrası) 5 · sütun 20 → 17 · satır 35 → 33 · taşma 0 · konsol hatası 0.
+> - **Komşu suite'ler (yerel, taze kurulum):** `test_ok1_audit` 105/0 · `test_ok2_i1` 31/0 · `test_ok2_i2` 14/0 · `test_tur1a_list` 33/0 · `test_tur1a_agents` 21/0 · `test_tur1a_suppliers` 11/0 · `test_tur1b_lists` 24/0 ·
+>   `test_tur1b_small` 14/0 · `test_k4_i4` 8/0 · `test_k3_i5` 8/0 · `test_ux1_i4` 9/0 · `test_ux1_i1` 11/0 · `test_ui2_ui0` 23/0 · `test_kabuk2` 31/0 · `test_kabuk2_shell` 21/0 · `test_ui_tam` 25/0 · `test_ui_tam_finance` 9/0 ·
+>   `test_ui_tam_sales` 13/0 · `test_kq_p6e` 15/0 · `test_k4_i5` 4/0 · `test_mm1_i4` 14/0 · `test_ux1_i0` 13/0 · `test_satis1_p2_data` 35/0 · `test_satis1_p7` 15/0 · `test_ui2_p1b_pages` 7/0 · `test_tur1a_money` 13/0 ·
+>   `test_ui2_ui0_render` 17/1 (R13 bilinen).
+> - **EŞİTLİK (U4):** `ok2_i3` (22:01–22:06) `ok2_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `0f04f86` — bu iş itilmedi). **K9:** 18:22Z'den beri staging'de SAMPLE olmayan kayda yazım 0 (bu işin staging erişimi: yalnız GET — sabit yanıt alımı · ölçüm).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · sütun tavanının kullanıcı tercihi KAYITLI hesaplarda görünümü (tercih okunur, yazılmaz — suite'te sandbox).
+> - **Bilinçle yapılmayanlar:** `C.list` (liste kalıbı olmayan tablolar — Finance listeleri, ayar tabloları) için varsayılan tek satır / sütun tavanı (hücrede form / düğme olan tablolar kesilirdi; sayfa sayfa iş → OKUNABILIRLIK-3) ·
+>   sayı hücresinin ikinci satırı (H4) · Finance Summary / Finance kontrat / Sales Home / owner-home'un sayfa işleri (kalan listesi).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
