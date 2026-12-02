@@ -21003,6 +21003,28 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · Collections'ın gerçek (SAMPLE dışı) verisiyle denetimi — Q5 "hayır" kolu: sabit yanıt yalnız SAMPLE.
 > - **Bilinçle yapılmayanlar:** Collections'ın uzun listelerini kısaltmak / sayfalamak (veri aynı kalır — yalnız menü) · "Receipts to check" bölümü menüye girmedi (geç çizilir; sayfanın en üstünde).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · İŞ 3: SALES — My work ve Quotes'a bölüm ÇUBUĞU (iki sütunlu / uzun sayfa) · My work alt satırı tek satır · "Quotes to chase" okuyanın saatinde, bölge bir kez ("Sent (UTC)" yerine) · My work + Quotes SAMPLE'a indirilmiş sabit yanıtla `test_ok1_audit`'te · Sales sayfalarının hepsi bütün ölçütleri sağlıyor (yerel ölçüm) · LEENA `54c1d3a`
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) Q3 · Q5 · Q6 + (I-c) U2-3 · U2-4 · U2-7.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 02:15 +0300, saat `date` ile; dar ve geri alınabilir):**
+>   1. **İŞ 1–2'den sonra Sales'te kalan (yerel ölçüm, staging verisi, 1440):** My work / Sales home (açıklama 2 satır + bölüm menüsü — 3.051 px · 9 bölüm) · Quotes (bölüm menüsü — 2.792 px · 3 bölüm). Öteki Sales sayfaları
+>      İŞ 1'in ortak varsayılanıyla bütün ölçütleri sağlıyor.
+>   2. **İki sütunlu pano sayfalarında bölüm ÇUBUĞU** (`C.secNav(…, { bar: true })` — kontrat sayfasının kalıbı; U2-4 "ya da sekmeler"): sol liste iki sütunlu düzeni daraltırdı. My work: Follow-ups · Replies · Web requests ·
+>      Quotes to chase · Signed · Campaigns · Done · Today · Targets (yalnız sayfada olan bölümler — izinle çizilmeyen bölümün maddesi de çizilmez). Quotes (tek sütun, 3 bölüm): aynı çubuk — Quotes · New quote · New company
+>      (yalnız çizilenler); listenin bölümüne `id: 'quotes'`. `#new` adresi (My work'ün "New quote" düğmesi) aynen çalışır.
+>   3. **My work alt satırı tek satır:** "Follow-ups first · replies and web requests · quotes and signed quotes waiting" (aynı bilgi, kısa).
+> - **İşin içinde (koddan SONRA — SAPMA):** My work denetime girerken `test_ok1_audit` "(UTC)" başlığını buldu ("Quotes to chase" › "Sent (UTC)" — UTC günü) → okuyanın saati (`C.localTime`) + bölümde bölge cümlesi (`C.zoneNote()`).
+> - **Ne yapıldı:** `sales-home.html` (çubuk — yalnız çizilen bölümlerin maddesi; alt satır; "Sent" sütunu) · `sales-quotes.html` (çubuk; listenin bölümüne `id: 'quotes'`; `#new` aynen) · `test_ok1_audit` PAGES'e 2 sayfa + sabit yanıta 9 YENİ
+>   anahtar (yalnız SAMPLE kayıtlar; SAMPLE dışı kişi / firma adı 0 — kalanlar ülke, kod, `.example` adresi) · belgeler (`docs/CLAUDE_UI2.md`).
+> - **Test:** `tests/test_ok3_i3.js` (7 — B çubuklar · T metin / saat · P sayfalar). **Eski kodda KIRMIZI:** `78937bb` **0 / 7** → **yeni kodda 7 / 7**; `test_ok1_audit` 148 / 149 ("(UTC)") → **149 / 149**.
+> - **Komşu suite'ler (yerel, taze kurulum, 02:18–02:20):** 15 suite; kırmızı: `test_ui2_ui0_render` R13 (tek başına koşuda bilinen) · `test_ok3_i3` T2 ilk koşuda (sayfanın YORUM satırında "(UTC)" metni kalmıştı — yorum düzeltildi → 7 / 7); öteki 13 yeşil.
+> - **Ölçülenler (dev proxy — yerel ağaç + staging verisi, 1440, cc-owner):** My work açıklama 2 → 1 satır, bölüm menüsü YOK → çubuk (3.051 px · 9 bölüm) · Quotes bölüm menüsü YOK → çubuk (2.792 px · 3 bölüm) · Sales Contract · Company ·
+>   Campaigns bütün ölçütleri sağlıyor (iletişim bölümünün açıklaması İŞ 2'de tek satır).
+> - **EŞİTLİK (U4):** `ok3_i3` (02:20–02:26) `ok3_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `2875f84` — bu iş itilmedi). **K9:** 22:49Z'den beri bu oturumun /
+>   SAMPLE araç hesaplarının staging yazımı 0 (bu işin staging erişimi yalnız GET — sabit yanıt alımı · ölçüm).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · Sales rolüyle (SAMPLE satışçı hesapları pasif — açılmadı) çubuğun kısa hâli (izinle çizilmeyen bölüm maddesi) — kaynakta sınandı.
+> - **Bilinçle yapılmayanlar:** My work'ün iki sütunlu düzeni (sol liste yerine çubuk — iki sütunu daraltmamak için).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
