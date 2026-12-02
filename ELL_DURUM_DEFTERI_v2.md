@@ -19323,6 +19323,90 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de çok sayfalı liste ve VIA AGENCY pavyonu (yerel test / önizleme) · gerçek bir arama motorunun site haritasını okuması · eşitlik aracının U4 içinde
 >   iki kez aldığı 500'ün nedeni (yeniden koşularda yok).
 >
+> ## ✅ 2026-12-02 — ÖRNEK-VERİ-1 · §0-m: ÖLÇÜM (salt okuma) — Suer'in (Owner) Mail'inde konuşma 0 (Inbox · Sent · taslak 0; sahibi olduğu kişi 0) · Teambox Owner'a ÇİZİLİYOR: Mail sayfasının KENDİ sol listesinde "Teambox" grubu (1440 px'de ilk ekranda, y = 502), modül menüsünde "Teambox" adlı giriş YOK; Teambox'ta 22 SAMPLE konuşma (SATIŞ-1) · bir Mail konuşmasının sahibi hiç değişmez → Suer'in Inbox'ı ancak sahibi Suer olan kişilerin konuşmalarıyla dolar · staging'de geçmiş tarihli SAMPLE fuar YOK
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_ORNEK-VERI-1.md` (sha256 `ba25431ecee483cfb691a2b142c9bab9b43fe724cf56e20e9d797cca21898fdf` · 12.240 bayt — başlamadan önce
+>   ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar promptun (I-a) ve (I-b) bölümleridir, AYNEN (satır satır;
+>   kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (V1 satış postası) → İŞ 2 (V2 Teambox) → İŞ 3 (V3 katılımcı cevapları) → İŞ 4 (V4 iz + temizlik betiği — ÇALIŞTIRILMAZ) → KAPANIŞ (V5 rehber
+>   raporda) → RAPOR. Kod değişikliği yalnız V2'de ve yalnız eksik tek koşul varsa; geri kalan iş VERİ — yalnız uygulama uçları + imzalı kanca benzetimi (veritabanına doğrudan yazma YOK). Migration YOK.
+>   Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 11:48 — SUER İSTEĞİ + ÖRNEK-VERİ-1 KRİTERLERİ (2026-12-02_1148_SENTEZ_SUER-ISTEGI_ORNEK-VERI-1_KRITER.md), başlık satırı dışında AYNEN (14 satır):**
+>
+> ```
+> ## 1. SUER (2 Ara 11:48, AYNEN)
+> "Süper, sen bu değişiklikleri yap. Sonra ben bir daha baktırırım. Ben bakmaya çalışıyorum ama ben hiçbir şey anlamıyorum açıkçası. Ama şöyle bir sıkıntı var. Ya bir mail ayarı yapalım. Ben birkaç tane maili oraya aktarayım. Ya sahte mailler koyalım. Inbox'ın boş olması biraz zorlaştırıyor gibi. Ayrıca bir tane Teambox diye bir şey yapmamış mıydık? Onu ben mesela göremiyorum. Sıra mı gelmedi oraya? Bilmiyorum."
+>
+> ## 2. HÜKÜM
+> - Gerçek e-posta aktarımı staging'e YOK (staging'in gelen alan adı SAMPLE değer; gerçek posta oraya ulaşmaz; Suer'in gerçek yazışmaları staging'e taşınmaz). Yol: SAHTE (SAMPLE) e-postalar — imzalı kanca benzetimiyle ve uygulama uçlarıyla; gerçek e-posta çıkmaz (echo).
+> - Sıra: KÜÇÜKLER-5 → ÖRNEK-VERİ-1 → UX-1 → GELEN-2 → KÜÇÜKLER-6 (Suer'in bakabilmesi için örnek veri UX-1'den önce).
+>
+> ## 3. ÖRNEK-VERİ-1 — KRİTERLER
+> V1 MAIL (satış): Suer'in (Owner) Mail › Inbox'ında gerçeğe benzer SAMPLE yazışmalar — en az 12 gelen ileti, 4–5 konu dizisi (teklif sorusu · fiyat pazarlığı · stand yeri · ödeme · ilgisiz/otomatik cevap), bazıları cevaplanmış (Sent'te karşılığı), cc'li ve ekli (ek içeriği saklanmıyorsa yalnız ad) örnekler. Gönderenler SAMPLE kişiler (.example alan adı), SAMPLE firmalarla bağlı. Satışçı hesaplarına da birkaçı (SAMPLE Seller One/Two) → Teambox'ta görünsün.
+> V2 TEAMBOX: Suer neden göremiyor — ÖLÇ (menüde yeri · hangi koşulda çizilir · Owner'da neden yok/var). Owner'ın görmesi gerekiyorsa ve tek koşul eksikse (ör. Owner'a "herkes" takım görünümü) en küçük değişiklik + test; ürün kuralını değiştiriyorsa YAPMA → raporda tek satır SORU.
+> V3 KATILIMCI CEVAPLARI: 3–4 SAMPLE kontratta Correspondence'ta gelen cevaplar (biri cc'li üçüncü kişi ödeyen, biri ekli dekont adıyla, biri otomatik cevap) + "Exhibitor replies not on a contract" listesinde 1 eşleşmeyen (süresi geçmiş anahtarla, eski bir SAMPLE fuarda).
+> V4 İZ: her oluşturulan kayıt SAMPLE işaretli/adlı ve listesi tek dosyada (tablo · kimlik); TEMİZLİK BETİĞİ hazırlanır ama ÇALIŞTIRILMAZ (Suer bakacak). K9: Suer'in kayıtlarına dokunulmaz. Para/ödeme verisi YOK (eşitlik değişmemeli).
+> V5 SUER İÇİN REHBER: raporun 1. bölümü — her sayfa için tam adres + ekranda GÖRÜNEN İngilizce ad parantez içinde (ör. "Mail › Teambox (ekrandaki adı: Mail › Teambox › Sent)") + "ne göreceksin" tek cümle.
+> Kabul: oluşturulan kayıt sayısı = liste dosyası · tarayıcıda Owner Inbox'ta ≥12 ileti görünüyor (ekran turu) · eşitlik aynı · K9 · gerçek e-posta 0 · migration yok.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 13:55–14:07 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `83bbe72` · ell-docs `main` = `origin/main` = `d86320a` · 136 suite
+>   (2541 — K5 kapanışı) · staging migration kaydı 117 (son `115_k4_org_timing`) · `bekci.py` sha256 `c239c7e8…` — hepsi KÜÇÜKLER-5 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim
+>   olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 24 izlenmeyen dosya · ell-docs `leena/todo.md` + 3 izlenmeyen. Okunanlar (her biri TAMAMI, işten önce): CLAUDE_SALES · CLAUDE_EXHIBITOR ·
+>   CLAUDE_UI2 · CLAUDE_SECURITY · CLAUDE_GOTCHAS · GELEN-1 raporu §4 · §9 + `gelen-1/tools/` · UX-1 test notu (Suer'in ekranından: Teambox › Sent açılıyor; satır tıklanınca e-posta listenin altında
+>   açılıyor; eşleşmeyen cevap listesi boş ve yalnız seçili fuarı soruyor).
+> - **EŞİTLİK tabanı (staging, 14:02 → 14:07):** `eq-ov1_0` — KÜÇÜKLER-5 kapanış tablosuyla (`k5_close`) her satır EŞİT: toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **0.1 SUER'İN MAIL'İ BUGÜN:** staging'de organizatör 1'in araç / SAMPLE olmayan TEK etkin Owner kullanıcısı = Suer. Sahibi olduğu Mail konuşması **0** (Inbox 0) · gönderdiği ileti 0 · taslak 0 ·
+>   sahibi olduğu kişi 0 · ona bağlı (reports_to) kullanıcı 0. Kurumun bütün Mail konuşmaları **22** — hepsi SAMPLE satışçıların (Seller One 21 · Seller Two 1); ileti: gelen 6 · giden 27 · taslak 1;
+>   "Unmatched" 0 · sahipsiz web isteği 1 (SATIŞ-1). Gelen alan adı TANIMLI (Owner araç hesabının `/api/mailbox/status` cevabı: `connected: true`); `satis1.example` gönderimleri anahtarlı
+>   (`sender row 1` — 14 anahtarlı gönderim ölçüldü), Owner araç hesabınınki satır 4 (anahtarsız).
+> - **0.2 TEAMBOX'IN ÇİZİLME KOŞULU:** `utils/team.js` `shows` = Owner ise DOĞRU (`seesAll`) · ya da `sales.write` kapsamı `all` · ya da birisi ona bağlı; `GET /api/mailbox/status` → `can.team`
+>   (`routes/mailbox.js:105`). Çizim: `public/ui2/sales-mail.html` `side()` (`:79–82`) — Mail sayfasının KENDİ sol listesinde Inbox · Awaiting reply · Waiting for their reply · Starred · Sent · Drafts ·
+>   Unmatched · Web requests · Settings'ten SONRA "Teambox" başlığı + All threads · Awaiting reply · Waiting for their reply · Sent. **Ölçüm (staging, Owner araç hesabı = Suer ile aynı koşul, 1440 × 900):**
+>   `can.team: true` · "Teambox" başlığı y = 502 px (ilk ekranda) · modül menüsünde "Teambox" adlı giriş YOK (Sales altında yalnız "Mail") · Teambox › All threads 22 satır, konsol hatası 0 · Teambox ›
+>   Sent 62 satır (`views.everybody: true`). UX-1 notu: Suer'in hesabıyla Teambox › Sent AÇILDI. → Suer'in görmemesi bir koşul eksikliği DEĞİL: yeri (Mail'in iç listesi, menüde değil) ve Inbox'ın boş
+>   olması. Daha dar ekranda yeri ÖLÇÜLMEDİ (U4 hız kuralı: yalnız 1440).
+> - **0.3 KONUŞMANIN SAHİBİ (Inbox'a düşme kuralı):** konuşmayı açan üç yol var ve hiçbiri sahibi sonradan değiştirmez: gönderim (`utils/mailbox.js:155` — sahip = gönderen) · "Add as lead" (`routes/mailbox.js:324` —
+>   sahip = kişinin sahibi, yoksa tıklayan) · web formu (`utils/webForms.js:136` — sahip = kişinin sahibi). Gelen ileti bir konuşmaya YALNIZ giden iletinin yanıt anahtarıyla eklenir (`utils/mailbox.js:191–209`);
+>   anahtarsız ileti, gönderen tek kurumda kayıtlıysa "Unmatched" kuyruğuna (yöneticinin) düşer (`:217–226`). Satış iletisinde **cc saklanmaz** (`mail_messages`'ta cc sütunu yok); ek yalnız ad · boyut · tür.
+>   Web formu IP başına saatte 5 (ayar) — 12 ileti için uygun yol değil.
+> - **0.4 ÖRNEK VERİ ÜRETMENİN VAR OLAN YOLLARI:** uygulama uçları (firma `POST /api/customers` · kişi `POST /api/prospects` — yönetici `owner_user_id` verebilir · gönderim `POST /api/mailbox/send` · "Add as
+>   lead" `POST /api/mailbox/messages/:id/add-as-lead` · katılımcıya "Send link" `POST /api/exh-team/contracts/:id/link/send`) · imzalı kanca benzetimi (GELEN-1 aracı: staging'in SAMPLE gelen anahtarıyla
+>   imzalı çok parçalı istek `POST /hooks/mailbox/inbound`) · SATIŞ-1 SAMPLE hesapları (Seller One · Seller Two · Sales Manager · No access — hepsi PASİF; Seller One'ın SATIŞ-1'den kalan "running" SAMPLE
+>   kampanyası var). SAMPLE fuarlar: 15 "test" (2–4 Ara 2026) · 11 (Oca 2027); SAMPLE ana kontratlar fuar 15'te 6 (alıcısı olan: 7899 · 7900 · 7902 · 7903; 7900'de GELEN-1'in 3 cevabı) ve fuar 11'de 8.
+>   Katılımcı cevap anahtarı 2, süresi geçmiş 0; `exh_inbound_mail` 3 (hepsi eşleşmiş) → "Exhibitor replies not on a contract" listesi BOŞ. **Geçmiş tarihli SAMPLE fuar YOK** (anahtarın süresi gönderimde
+>   yazılır: fuarın son günü + 180 — `utils/exhReply.js` `bind`). `exh_inbound_mail` ve `exh_reply_keys` tetikleyiciyle SİLİNEMEZ (113 · 114, yalnız eklenir).
+> - **OKUMA KARARLARI (deftere koddan / veriden ÖNCE — 2 Ara 14:04 +03, `date`; soru sorulmadı, sorular raporda):**
+>   - **K1 · Suer'in Inbox'ı NASIL dolar (ürünün kendi yolu):** bir Mail konuşması (thread) yalnız SAHİBİNİN Inbox'ındadır ve sahibi bir daha değişmez (`utils/mailbox.js` `deliver` = gönderen ·
+>     `routes/mailbox.js` "Add as lead" = kişinin sahibi · web formu = kişinin sahibi). Suer'in oturumu KULLANILMAZ (hesabına dokunulmaz) → yol: cc-owner (Owner araç hesabı, yönetici) SAMPLE kişileri
+>     **sahibi Suer olarak** açar (`POST /api/prospects` `owner_user_id`) → SAMPLE kişiden anahtarsız gelen ileti imzalı kanca benzetimiyle gelir → kişi tek kurumda bilindiği için "Unmatched"
+>     kuyruğuna düşer → cc-owner "Add as lead" der → konuşma kişinin sahibi Suer'in Inbox'ına açılır. Her ilk ileti KENDİ konuşmasını açar (anahtarsız ileti bir konuşmaya eklenmez — ürün kuralı):
+>     Suer'in Inbox'ı = 12 konuşma × 1 gelen ileti, 5 konu (teklif sorusu · fiyat pazarlığı · stand yeri · ödeme · ilgisiz); + 1 ileti "Unmatched"ta bırakılır (Suer "Add as lead"i kendisi dener).
+>     Suer'in kendi kişisine / firmasına / kaydına hiçbir şey bağlanmaz; SAMPLE kişilerin sahibi alanı Suer'i gösterir (Inbox'a düşmenin tek yolu).
+>   - **K2 · Cevaplanmış konuşmalar (Sent karşılığı) · otomatik cevap · cc · ek** = SAMPLE Seller Two'nun konuşmaları (4 dizi; Seller Two geçici AÇILIR, iş bitince PASİF). Suer bunları Teambox'ta
+>     (Owner = herkes, salt okuma) görür. **SAMPLE Seller One AÇILMAZ:** SATIŞ-1'den kalan "running" SAMPLE kampanyası var — hesap açılınca zamanlayıcı vadesi gelmiş adımları gönderir (önceki aşamanın
+>     SAMPLE kaydına dokunmak). Seller One'ın 21 eski konuşması Teambox'ta zaten duruyor.
+>   - **K3 · cc satış tarafında saklanmaz** (`mail_messages`'ta cc sütunu yok — ölçüldü): satış örneğinde cc = cc'deki iş arkadaşının "tümünü yanıtla"sı → konuşmada "Unknown sender" iletisi. cc'nin
+>     kendisi katılımcı tarafında (V3, `exh_inbound_mail.cc_emails`) görünür.
+>   - **K4 · Ek:** kancaya SAMPLE baytlı dosya parçası; ürün yalnız ad · boyut · tür saklar (içerik hiç).
+>   - **K5 · V3 kontratları:** fuar 15'in alıcısı olan SAMPLE kontratları 7899 · 7902 · 7903 (7900'de GELEN-1'in 3 cevabı zaten var → 4 kontrat). Her birine cc-project ile bir "Send link" (anahtarlı
+>     gönderim, echo) → imzalı kanca cevapları (cc'li üçüncü kişi ödeyen · ekli dekont adı · otomatik cevap + ardından gerçek cevap). Kontratın hiçbir alanı değişmez; yalnız yazışma satırı eklenir
+>     ((I-a) V3 "SAMPLE kontrat" der; staging'de başka SAMPLE kontrat yok).
+>   - **K6 · "Süresi geçmiş anahtarla, eski bir SAMPLE fuarda" eşleşmeyen cevap ÜRETİLMEZ:** staging'de geçmiş tarihli SAMPLE fuar YOK (SAMPLE fuar 15: 2–4 Ara 2026 · 11: Oca 2027); anahtarın süresi
+>     gönderimde yazılır (fuarın son günü + 180). Üretmek için ya yeni bir geçmiş SAMPLE fuar + yeni kontrat (para verisi — V4 "YOK") ya SAMPLE fuar tarihi değişikliği (DOKUNMA) gerekir → yapılmaz, SORU.
+>   - **K7 · Adlar ve iz:** firma "SAMPLE …", kişi "SAMPLE …", adresler yalnız `*.ov1.example` (iz ve temizlik için tek işaret). Para / ödeme / kontrat / teklif kaydı YOK.
+>   - **K8 · V2:** Teambox Owner için ÇİZİLİYOR (koşul eksik değil — ölçüldü) → kod değişikliği YOK; menü girişi önerisi SORU.
+>   - **K9 · Temizlik betiği:** SQL, kimlik listesinden, `DELETE … RETURNING`, FK sırasıyla; kuru koşu (ROLLBACK) + gerçek koşu (COMMIT) iki dosya; ÇALIŞTIRILMAZ. `exh_inbound_mail` ve `exh_reply_keys`
+>     tetikleyiciyle SİLİNEMEZ (yalnız eklenir — 113 · 114): V3 temizliği ayrı dosya ve "çalıştırmayın" notuyla (GELEN-1'in SAMPLE satırları da öyle kalıyor). Günlükler (`audit_log` · `mail_hook_log`)
+>     silinmez.
+>   - **K10 · Hesap başına kapsam dışı ret < 10** (güvenlik uyarısı eşiği); yazmalar yalnız uygulama uçlarından ve imzalı kanca benzetiminden; veritabanına doğrudan yazma YOK.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · Suer'in kendi ekranı / genişliği (onun oturumu kullanılmaz) · Teambox'ın 1440 dışındaki genişliklerde yeri · Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
