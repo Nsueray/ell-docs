@@ -448,3 +448,11 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Kesimden sonra ilk gün:** göçen / var olan her konuşmanın okuma işareti BOŞ → son iletisi gelen ve cevaplanmamış her konuşma "okunmamış" sayılır (anahtardaki sayı = "Needs reply" sayısı);
 >   sahibi açtıkça düşer. Geriye dönük işaret YAZILMAZ (kesimde de) — bilinçli.
 > - Ortak kutu (info@) yok — kesim maddesi yok; aday kütükte (SAT-12 altında).
+>
+> **UX-1 (2 Ara; Sentez 2 Ara 11:41 — UX testi hükmü) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration `117_ux1_reply_seen.sql`** (runner-only; yalnız yeni tablo `exh_reply_seen` — kontrat başına bir satır; satır yazmaz): kesimde runner ile, 113 · 114'ten sonra. Staging'de 2 Ara 20:11 uygulandı (dry-run → apply →
+>   ikinci apply "nothing"). Kod 117'den önce de çalışır ("yeni cevap" sayısı çizilmez, işaret ucu 503).
+> - **Kesimden sonra ilk gün:** kontrata düşmüş her katılımcı cevabı "yeni" sayılır (işaret boş) — proje ekibi kontratı açtıkça düşer. Geriye dönük işaret YAZILMAZ (bilinçli). Canlıda GELEN-1'in ön koşulu
+>   (gelen alan adı — ILT-13) yokken kontrata cevap düşmez → sayı 0.
+> - **Eşleşmeyen cevaplar · pano sayıları · ayar alanları · ZIP adı / `missing.csv` `table_no` sütunu (sona eklendi) · biçimlendiriciler:** migration yok, kesim adımı yok. `missing.csv`'yi sütun SIRASINA göre okuyan bir araç
+>   8. sütunu görür; ada göre okuyan etkilenmez.

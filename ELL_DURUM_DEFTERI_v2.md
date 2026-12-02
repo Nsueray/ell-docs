@@ -20340,6 +20340,65 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** web katalog liste kartının alt metni staging'de (fuar 15 yayında değil; yayın açılmaz) — kod + suite · çizimler kapanışta.
 > - **Bilinçle yapılmayanlar:** D2 cümlesinin görünümü (ADAY) · O5'in öbür maddeleri (telefonda arama formu · önizleme · onay bandı — ADAY) · eski ZIP adlarını tanıyan bir şey (dosya indirilir, adres yok).
 >
+> ## ✅ 2026-12-02 — UX-1 · KAPANIŞ: üç kapanış zinciri yeşil (**149 suite · 2765 / 2765** — PG 14 × 2 + PG 17.10, `bbbac86`) · itiş `409a116` (İŞ 2, şema) + TEK son itiş `0f04f86` · staging `0f04f86` live 17:54:07Z · değişen 18 sayfa 1440'ta duman: taşma 0 · konsol hatası 0 · UX bulgularının ÖNCE / SONRA tablosu · EŞİTLİK (tek fark `migrations` — 117) · K9 0 · kütük UI-23 · ILT-16 · EXH-26 ekleri · ADR-023 kesim maddeleri · düzeltme listesi 1 madde
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] (I-a) "Kabul" + UYGULAMA U4 (tam doğrulama bir kez) / KAPANIŞ.
+> - **OKUMA KARARLARI (2 Ara 2026 21:10 +0300, saat `date` ile):**
+>   1. **İtiş sayısı:** İŞ 2 şema değiştirdiği için (migration 117) U4 istisnasıyla bir itiş (`409a116`) + dilim sonunda TEK itiş (`0f04f86`) — staging yayını iki kez. Kapanışta bulunan staging kusuru (aşağıda) dilimi durdurmaz →
+>      düzeltme listesine; ÜÇÜNCÜ itiş yapılmadı.
+>   2. **Önce / sonra karşılaştırması:** önce = §0-m (`m0`, `b890c0b`) ve İŞ 2'den önce (`m1_before`); sonra = `0f04f86` (`m1_close` · `m_extra_close` · `m_head` · `m0_zip close`). `m0`/`m1`'in kontrat `#history` okuması aynı belgede
+>      adres değişimiydi (tarayıcının kendi sıçraması, sayfa yeniden yüklenmez) — taze yükleme ölçümü ayrıca alındı (`dbg_bar`).
+> - **Zincirler (taze kurulum, `closing_chains.sh`):** PG 14 (1) 20:35–20:41 · PG 14 (2) 20:41–20:47 · PG 17.10 20:47–20:53 — üçü de 149 suite · 2765 / 2765, kırmızı 0 (önceki dilim 142 · 2688; +7 suite · +77 kontrol).
+> - **İtiş / staging:** `git push origin eliza-next` `b890c0b..409a116` (20:11:05, İŞ 2'den sonra — staging migration 117 dry-run → apply → ikinci apply "nothing") · son itiş `409a116..0f04f86` (20:53:40) · Render staging `0f04f86`
+>   live 17:54:07Z (32 sn bekleme). Canlıya temas YOK.
+> - **Duman (1440 × 900, cc-owner + cc-project):** Mail (Inbox · Team · Team › Sent · açık e-posta · Sent) · Communications (iki süzgeç) · Ops panosu · Ops › Exhibitor (+ `#history`) · Exhibitors (+ `view=replies` · `counter=catalogue`) ·
+>   Finance kontrat · Expo settings `#web-catalogue` · Sales settings · Pipeline · Users kullanıcı sayfası — 18 / 18: taşma 0 · konsol hatası 0.
+> - **ÖNCE → SONRA (staging, 1440; önce `b890c0b`, sonra `0f04f86`):**
+>
+> | Bulgu | Önce | Sonra |
+> |---|---|---|
+> | Y1 Team › Sent açılan e-posta | panel 146 px, görünür (MAIL-MENU-1) | aynı — karşılandı, iş yapılmadı |
+> | Y2 Expo settings `#web-catalogue` | başlık 618 px (son bölüm) | 26 px |
+> | Y2 kontrat `#history` (taze yükleme) | — (önce ölçümü aynı belgede adres değişimi: 14 px) | 67 px, çubuk 41 px'in altında |
+> | Y3 E-mails simgesi | 18 satırın 18'i zarf | 3 cevap ok simgesi + 15 zarf |
+> | Y3 "yeni cevap" | yok (okundu kavramı yok) | SAMPLE 7902: başlıkta "1 new reply" + kırmızı rozet; açınca 0 |
+> | Y3 Exhibitors görünümü | 4 görünüm | 5 — "New replies 2" |
+> | Y4 eşleşmeyen liste isteği | `?expo=15` (seçili fuar) | fuarsız; "All expos · This expo" şeridi |
+> | Y4 alt başlık / sayaç | "the reply key had expired or reached its daily limit …"; sayaç yok | kullanıcı dili; panoda "none waiting · File them →" (bekleyen 0) |
+> | O1 pano bağları | 1 ("Open Exhibitors →") | 5 (+ 4 sayı bağı `counter=…`) + KPI'da 3 bağ |
+> | O1 geçmiş son gün | işaret yok | "overdue" (Catalogue 28 Kas) |
+> | O1 kutu adı / alt satır | "Exhibitor onboarding pipeline" · "counted as the Exhibitors list counts them" | "Exhibitors · open work" · "… — each number opens the list." |
+> | O2 Sales settings boş kutu | yer tutucu yok, etikette "(empty = 7)" | kutuda "7" (· 45 · 45 · kota), etiket sade |
+> | O2 kaydet düğmesi | `btn-secondary` | `btn-primary` ("Save limits" gibi) |
+> | O2 Expo settings ilk gönderim | birleşik değer 45, kaynak yok | fuar 15 KENDİ değeri 45 (etiket yok — doğru); fuarın değeri yokken "now 45 · organization default" (suite) |
+> | O3 Finance kontrat Communication | cevap 2 satır, "By" cc-project | 0 + "The exhibitor’s 2 e-mail replies are under E-mails." |
+> | O4 saatler | karşılandı (OKUNABILIRLIK-1) | aynı ("Times in your time zone" 1 · "(UTC)" 0) |
+> | O5 liste logosu alt metni | boş | "<katalog adı> logo" (kod + suite; fuar yayında değil) |
+> | D1 ZIP adı | `catalogue-expo-15-2026-12-02.zip` | `catalogue-test-2026-12-02.zip` |
+> | D1 missing.csv `no` | 4 / 4 boş | 0 / 4 boş + `table_no` son sütun; tek cümle |
+> | D2 "Manager" cümlesi | yok | var (sunucunun) |
+> | D3 Pipeline | bağ 0 · "of the stage before" | bağ 4 · "of Lead / Contacted / Replied" |
+> | D4 oran · Users geçmişi | `0.00000000000000000000` · ham JSON 2 | "0.00%" · ham JSON 0 |
+> | G5 giden satır sürümü | 15 gönderimin 2'sinde sürüm, 13 açıklamasız | 2 sürüm · 5 "fixed text" · 8 "version not recorded" |
+> | F1 panel açıkken liste | satır ≤ 64 px, tablo 1.145 px yana kayıyor | kısa: Sent by · Subject · Sent, 44 px, yana 0 |
+> | F2 telefonda satır (390) | 384 px, 7 etiketli hücre | 84 px, 3 satır |
+> | F3 klasör sayısı | Inbox toplamı (gri) + toplamlar | Inbox okunmamış (kırmızı; 0 → yok), toplam yok |
+> | F4 ekip başlığı | "Teambox · Inbox" | "Inbox" + "Team" etiketi |
+> | F5 balon · Unmatched · aria-current | 0 s · 0 iken menüde · yok | 60 ms'de görünmez, 560 ms'de görünür · yok · var |
+>
+> - **Düzeltme listesi (staging'de bulundu, itilmedi):** aynı sayfada yalnız adresin `#bölüm` kısmı değişince (adres çubuğuna yazma · geri düğmesi) tarayıcının kendi sıçraması çalışıyor — başlık yapışkan çubuğun altında kalıyor
+>   (`hashchange` dinleyicisi `C.secGo`'yu çağırmalı). Not (kusur değil): Team › Sent tam listesi (panel kapalı) 1440'ta kart içinde 593 px yana kayıyor — kural "tablo kartın içinde kayar"; sütun sayısı OKUNABILIRLIK-2 girdisi.
+> - **EŞİTLİK:** `ux1_close` (20:58–21:03) `ux1_0` ile: FARKLI tek satır `migrations` (118 · `116_mm1_mail_read` → 119 · `117_ux1_reply_seen` — İŞ 2'nin migration'ı, beklenen) · toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **SÜRE (taban `ok1_close`, 5 örnek, 64 uç; düşen grup 0):** karşılaştırılan 42 uç, işaretli 1 (`/api/contracts/7905` 10 → 127 ms) — üç kez yeniden ölçüldü: ortanca 9 · 9 · 8 ms (= taban) → gürültü (bu dilim o uca dokunmadı).
+>   Dokunulan uçlar (taban listesinde yok — mutlak, cc-project): `/api/exh-team/contracts/7900` ortanca 380 ms · `/api/exh-team/exhibitors?expo=15` 241 · `/api/exh-team/inbound` 6 · `?count=1` 5 · `/api/communications?contract_id=7900` 16 ·
+>   `/api/expo-settings/15` 14 ms; eklenen deyimlerin kendisi (staging, salt okuma `EXPLAIN ANALYZE`): yeni cevap sayımı 0,09–0,13 ms · eşleşmeyen sayım 0,03 ms.
+> - **K9:** 16:26Z'den beri staging'de SAMPLE olmayan kayda yazım 0. Bu oturumun staging'e yazdıkları: `audit_log` `catalogue.export` ×2 (cc-owner, SAMPLE fuar 15 — §0-m ve kapanış ZIP ölçümü) · `exh_reply_seen` 2 satır
+>   (SAMPLE 7900 · 7902; cc-owner · cc-project — sayfayı açınca ürünün kendi işareti) · migration kaydı 117 (YON-19). SAMPLE araç hesapları **5 / 5 pasif** (21:0x ölçüldü; bu dilimde açılmadı).
+> - **Kütük:** UI-23 eki (UX bulgu ilkesi — (I-a) İLKE AYNEN) · ILT-16 eki (Y4 · Y3 AYNEN + uygulama) · EXH-26 eki (D1 AYNEN + uygulama); yeni numara açılmadı (başlık 271). **ADR-023:** UX-1 kesim maddeleri (migration 117 · ilk gün davranışı · `missing.csv` sütunu).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · 1280 ve 390'da staging turu (U4: yalnız 1440; 390 yalnız F2 için bir okuma) · staging'de satırlı eşleşmeyen cevap (süresi geçmiş anahtar üretilemiyor — İŞ 1 kaydı) · salt okuma oturumuyla
+>   Ops › Exhibitor (suite'te) · web katalog yayında görünüm (yayın açılmadı) · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** düzeltme listesinin itişi · "ADAY / tasarım fazı" maddeleri (yan panel · renk / düzen · telefon arama formu · önizleme · onay bandı · Sales→Operations ayar yeri · Pipeline yatay düzen · D2 görünüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
