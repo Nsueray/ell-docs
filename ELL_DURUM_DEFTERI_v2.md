@@ -18805,6 +18805,67 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek bir sağlayıcı teslimi / gerçek Gmail kutusu (echo) · staging'de süresi geçmiş anahtar ve elle bağlama (yerel testte).
 > - **Bilinçle yapılmayanlar:** cevap eklerinin içeriği (G7 — ayrı karar; raporda SORU 1) · süre / sınır sayılarının ayara taşınması (raporda SORU 2) · Sales kontrat sayfasına zaman çizgisi (aday).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-4 · §0-m: ÖLÇÜM (salt okuma) — gece kırmızısının nedeni TEST (ürün "bugün"ü kurumun / ofisin gününden alıyor, üç beklenti UTC gününden; yerel 00:30 taklidinde tam zincir 2450 / 2453, başka beklenti yok) · denetim yazmayan altı yazım yolu sayıldı · iki sabit `org_settings`'te yok (migration 115) · liste adları bağsız, Ops › Exhibitor yanıtında satışçı kimliği yok
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Orchestrator / Sentez promptu `PROMPT_KUCUKLER-4.md` (sha256 `d24c5dc7ebeeaf48972b04026bacc58e65eb309f576b2d26621a95a4d55ca288` · 11.882 bayt · 99 satır —
+>   başlamadan önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar promptun (I-a) ve (I-b) bölümleridir, AYNEN
+>   (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (K4-1 test saat bağımlılığı) → İŞ 2 (denetim: transfer · atama · plan · payout · temsilci · ofis) → İŞ 3 (SLA + zincirin ilk gönderim
+>   varsayılanı ayara — migration) → İŞ 4 (listelerde kayıt bağlantıları + Ops › Exhibitor satışçı kimliği) → İŞ 5 ("N agents" → `C.plural`) → KAPANIŞ → RAPOR. Migration YALNIZ İŞ 3 için ve
+>   YALNIZ EKLEME. Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 00:39 — KÜÇÜKLER-3 KABUL dosyasından B (SORU hükümleri + EK + K4-1), AYNEN (6 satır):**
+>
+> ```
+> ## B. SORULAR (Suer 22:58 kuralı: karar gerektirmeyenleri Sentez verir)
+> - SORU 1 = a — SLA (7) ve zincir ilk gönderim varsayılanı (45) org_settings'e kolon; varsayılan bugünkü değer (davranış değişmez); ayar ekranında alan. Teknik parametre taşıma (YON-22), iş kararı değil.
+> - SORU 2 = a — transfer · atama · ödeme planı · payout · temsilci açma · ofis için denetim satırı (yalnız ekleme, aynı yardımcı).
+> - SORU 3 = a — kayıt bağlantıları listelerde de (C.recordLink); Ops › Exhibitor satışçı kimliği yanıta eklenir.
+> - EK: "N agents" sayacı C.plural'a (P6e).
+> → Hepsi KÜÇÜKLER-4'e (GELEN-1'den sonra). K4-1 = test saat bağımlılığı: test_kq_p2 / test_kq_p3 "bugün" beklentileri kurumun gününe / sabit saate bağlanır (gece zincirleri yeşil koşsun) — ÖNCE bu.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 07:31–07:47 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `971a212` · ell-docs `main` = `origin/main` = `a19cedc` · CLAUDE.md
+>   94.493 karakter · sıradaki migration 115 · sıradaki test portu 46211 · staging migration kaydı 116 · staging yayında `971a212` (2 Ara 03:28 UTC) · `bekci.py` sha256 `c239c7e8…` — hepsi GELEN-1
+>   raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 23 izlenmeyen dosya · ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana
+>   kopya + PG 14.18 (5432) + PG 17 (5433) + Playwright Chromium + staging izin listesi sarmalayıcısı + libfaketime (sahte saatli atılabilir PG 14 kümesi, 5440 — ARALIK-1 aracı yeniden kuruldu).
+>   Okunanlar (her biri TAMAMI, koddan önce): CLAUDE_GOTCHAS (Closing checks dahil) · CLAUDE_ARALIK · CLAUDE_UI2 · CLAUDE_SALES · CLAUDE_OPERATIONS · CLAUDE_SECURITY · `docs/security/README.md` ·
+>   kütük YET-08 (ekleriyle) · YON-22 (ekleriyle) · YON-26…29 · ADR-023 (son bölümler) · KÜÇÜKLER-3 raporu §5 · §9 · EK İŞ 3 · İŞ 6 · İŞ 7 · KAPANIŞ. **"Finance alan dosyası" (okuma kararı):**
+>   LEENA `docs/`'ta finans alan dosyası YOK (ölçüldü: `CLAUDE_*.md` sekiz dosya); CLAUDE.md'ye göre finansın kanonik kaynağı ell-docs defteri + kütüktür → kütük YET-08 / YON-22 ve KÜÇÜKLER-3 İŞ 3
+>   kaydı okundu; `CLAUDE_ARALIK.md` `utils/audit.js`'in ve kontrat / ödeme denetim satırlarının alan dosyasıdır.
+> - **EŞİTLİK tabanı (staging, 07:35 → 07:39):** `eq-k4_0` — GELEN-1 kapanış tablosuyla (`g1_close`) her satır EŞİT: toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **0.80 SAAT:** `test_kq_p2.js:45` ve `test_kq_p3.js:51` `day(n)` = Node'un **UTC** günü + n; `test_kq_p3.js` Q2 belge gününü `to_char(sent_at AT TIME ZONE 'UTC', …)` ile hesaplıyor (`:313`).
+>   Ürün kodu "bugün"ü **kurumun / teklifin ofisinin gününden** alıyor: geçerlilik `routes/quotes.js:379–380` (`OD.dayOf(OD.officeOf(…), CLOCK.now())` + 30) · belge günü `routes/quotes.js:240`
+>   (`issued` = ofisin günü, `today` = ofisin bugünü) — `utils/officeDay.js` (ofisin saat dilimi → ofis ülkesinin → kurumun `default_timezone`'u → Europe/Istanbul). **Neden (tek cümle): ürün
+>   doğru, TEST yanlış — yerel 00:00–03:00 (+03) penceresinde ofisin günü UTC gününden bir gün ileridir ve üç beklenti UTC gününü bekler.** Kanıt: sahte saatli küme + Node ön yüklemesiyle yerel
+>   00:30 (21:30 UTC) taklidi — iki suite 75 / 78 (kırmızı V2 `["2027-01-02",…]` beklenen 2027-01-01 · Q2 · Q7); **tam zincir aynı saatte 129 suite · 2450 / 2453**, kırmızı yalnız bu üçü
+>   (07:48 → 07:52). Tarama: `tests/`'te UTC günü hesaplayan 56 dosya var; ofis gününü soran testler `test_kq_p6b` · `test_tur1a_fixes` · `test_tur1b_expo` (saat verilerek / fuarın gününden) —
+>   aynı sınıftan başka KIRMIZI beklenti ölçülmedi (yalnız 00:30'da koşuldu; öteki saatler İŞ 1'de).
+> - **0.81 DENETİM (yazan: `utils/audit.writeAudit` — 35 dosyada 117 çağrı; kalıp: işlemin kendi bağlantısında, COMMIT'ten önce, eylem `<alan>.<olay>` — 045 CHECK `^[a-z_]+\.[a-z_]+$`):**
+>   denetim YAZMAYAN yollar — transfer `routes/contracts.js:1237` (`POST /:id/transfer`) · atama `:1425` (`PUT /:id/assignment`) · ödeme planı `:1624` (`POST /:id/schedule`) + `:1747`
+>   (`POST /:id/schedule/default`) · payout `routes/payouts.js:65` (`POST /api/agents/:id/payouts` — normal ve storno aynı uç) · temsilci açma `routes/salesAgents.js:245` (`POST /api/sales-agents`) ·
+>   ofis `routes/offices.js:52` (`POST`) + `:70` (`PUT` — ofis kurum dışı global ana kayıttır, `organizer_id` kolonu yok; rol kapısı yok). Bugün denetim YAZANLAR (aynı alanda): `contract.status_change`
+>   `:715` · `contract.operations_update` `:796` · `payment.create` `:1025` · `payment.reverse` `:1191` · `sales_agent.update` `routes/salesAgents.js:324` (temsilci DÜZELTME) · ofisin saat dilimi /
+>   hafta sonu `sales.office_day` (`routes/salesCampaigns.js` ~`:244`) · ofisin varsayılan tüzel kişisi `reference.update` (`routes/referenceData.js:347`).
+> - **0.82 AYAR:** `org_settings` ayar başına KOLON (staging'de 13 kolon: `font_set` · `sales_hard_bounce_limit` · `webform_ip_per_hour` · `webform_thanks_hours` · `sales_daily_limit` ·
+>   `quote_signed_recipients` · `default_timezone` · `sales_daily_ceiling` · `sales_bounce_brake_pct` · `sales_bounce_min_sends` + kimlik / zaman); SLA ve zincir varsayılanı için kolon YOK → migration
+>   (sıradaki 115). SLA: `utils/mailbox.js:271` `VIEW.SLA_DAYS: 7` — okuyanlar `routes/mailbox.js:69` (sayaç `:77` · liste `:89` · `:103` · `:125` · `:127`) · `utils/salesStats.js:97–98` · `:114` ·
+>   `:312` · `:332` · `:336–343`. Zincir ilk gönderim varsayılanı: `utils/expoSettings.js:59` `FIRST_SEND_DEFAULT = { stand: 45, catalogue: 45, buildup: null, badge: null }` — tek okuyan `:101`
+>   (fuarın kayıtlı `first_send`'i boşken). Ekranlar: Admin › Organization › Sales settings (`admin-sales-settings.html`, `reference.write`; kota bölümü P6f kalıbı) · Operations › Expo settings
+>   (`ops-expo-settings.html:160` fuarın kendi ilk gönderim günleri).
+> - **0.83 BAĞLANTI:** `C.recordLink` (`public/ui2/components.js:674`; harita fuar · temsilci · kişi) bugün yalnız DETAY sayfalarında (finance-contract · sales-contract · sales-quote · ops-exhibitor).
+>   Listelerde adlar BAĞSIZ: kontrat — `finance-contracts.html:73` (Expo) · `sales-contracts.html:46` (Expo); ödeme — `finance-payments.html:66` (Expo); katılımcı — `ops-exhibitors.html:121` (Expo,
+>   birden çok fuarda) + satışçı. Ops › Exhibitor yanıtı (`routes/exhTeam.js:78` `COALESCE(sr.name, ag.name) AS seller`) **kimlik taşımıyor**; liste satırı (`utils/exhList.js:86`) `seller_id` taşıyor.
+> - **"N agents" (EK):** `finance-summary.html:36` `cm.payable_agents + ' agents'` (Commission payable kutusu). Aynı sınıf: War Room "Commission payable" kutusu `owner-home.html:115`
+>   (`+ ' agent(s) to pay'`) · `finance-commissions.html:55` · `:64` (elle yazılmış çoğul).
+> - **0.84 SÜRE TABANI (07:39 → 07:46; staging · sunucu süresi · 5 örnek · grup başına ısınma çağrısı):** önceki dilimin 59 ucu (+ ısınma = 64 ölçüm), düşen grup 0; `g1_close`'a göre 1 işaret
+>   (`/api/mailbox/threads` — kod değişmeden; taban `k4_0`).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · yerel 00:30 dışındaki gece saatleri (İŞ 1) · Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
