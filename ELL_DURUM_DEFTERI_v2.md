@@ -19472,6 +19472,28 @@
 > - **Bilinçle yapılmayanlar:** yeni fuar / kontrat açılmadı · SAMPLE fuar tarihleri değişmedi · co-exhibitor'a gönderim yok · alıcı listesi değişmedi.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK.
 >
+> ## ✅ 2026-12-02 — ÖRNEK-VERİ-1 · İŞ 4 (V4): İZ + TEMİZLİK BETİĞİ — bu oturumun staging'de yazdığı her satır TEK dosyada (tablo · kimlik · etiket): veri 215 satır (+ günlük / hız kovası 103), zaman sütunu olan her tablonun taramasıyla fark 0 · temizlik: satış tarafı iki dosya (kuru = ROLLBACK · gerçek = COMMIT; ürünün kendi sıfırlama anahtarı), katılımcı tarafı ayrı ve "ÇALIŞTIRMAYIN" (yalnız-eklenir tablolar, anahtar yok) · staging'de HİÇBİRİ koşulmadı · kod YOK
+>
+> - **OKUMA KARARI (İŞ 4 — çerçevesi §0-m K9'da 14:04; aşağıdaki iki ayrıntı yazarken 14:22–14:24 arasında karar verildi ve bu satır 14:25'te, iş SONRASI yazıldı — raporda SAPMA):** §0-m K9 aynen; iz = zaman sütunu olan her tablonun taramasıyla satır satır karşılaştırılan TEK dosya; temizlik satış tarafında ürünün kendi sıfırlama anahtarıyla (`SET LOCAL ell.allow_ledger_reset = 'on'` — tetikleyicilerin tanıdığı tek kapı), katılımcı tarafında anahtar YOK → ayrı dosya, ROLLBACK ile biter, "çalıştırmayın"; staging'de hiçbir temizlik dosyası koşulmaz (kuru koşu dahil) — sözdizimi yalnız yerel, atılabilir bir kopyada denenir.
+> - **İZ (`tools/trail.js`, salt okuma; dosya `IZ_ORNEK-VERI-1.md` + kimlikler `trail.json` — depo dışı araç klasörü `ornek-veri-1/out/`):** firma 11 · kişi 17 · kişi olayı 76 · kişi × fuar 17 · Mail
+>   konuşması 16 (12'sinin sahibi Suer · 4'ü SAMPLE Seller Two) · Mail iletisi 26 · katılımcı gönderim kaydı 3 · cevap 4 · yanıt anahtarı 3 · kuyruk 12 (hepsi `echo`) · iletişim günlüğü 27 · kontrat
+>   olayı 3 = **veri 215**; günlük (silinmez): denetim 51 · kanca izi 24 · hız kovası 28 → toplam 318. Her satırın işareti: firma / kişi adı "SAMPLE …", adres `*.ov1.example`, katılımcı satırları SAMPLE
+>   kontratlar 7899 · 7902 · 7903. **Karşılaştırma:** `tools/scan_since.js` (zaman sütunu olan her tablo, oturum başından beri) = iz + Suer'in UX hattının satırları (denetim 3 · katalog hız 19 · fuar
+>   ayarı 1) — fark 0; `access_log` (istek günlüğü) ayrı.
+> - **TEMİZLİK (`tools/gen_cleanup.py` → `ornek-veri-1/out/cleanup/`, iz kimliklerinden üretilir):** (a) `OV1_temizlik_satis_KURU.sql` (ROLLBACK) + `…_GERCEK.sql` (COMMIT): önce KORUMA — her kimlik
+>   hâlâ SAMPLE işaretini taşımıyorsa, SAMPLE firmaya başka biri kişi eklediyse, bir SAMPLE kayda teklif / kontrat açıldıysa DURUR (K9); sonra `SET LOCAL ell.allow_ledger_reset = 'on'` (satış
+>   tablolarının tetikleyicilerinin tanıdığı ürün kapısı — yalnız o işlem içinde) ve kimlik kimlik `DELETE … RETURNING id` (ileti → konuşma → kişi günlüğü (kontratsız) → kuyruk (satış) → kişi olayı →
+>   kişi × fuar → kişi → firma; her satırda beklenen sayı). (b) `OV1_temizlik_katilimci_CALISTIRMAYIN.sql`: `exh_inbound_mail` · `exh_reply_keys` · `exh_mail_log` · `exh_events` YALNIZ EKLENİR ve
+>   sıfırlama anahtarı YOK → dosya tetikleyicileri işlem içinde kapatıp açar (tablo sahibi yetkisi) ve **ROLLBACK ile biter**; öneri: koşmayın (GELEN-1'in 7900'deki SAMPLE cevapları da öyle duruyor).
+>   Günlükler (`audit_log` · `mail_hook_log` · `access_log`) hiçbir dosyada silinmez. **Deneme:** staging'de KOŞULMADI (kuru koşu dahil). Sözdizimi ve sıra yalnız yerel, atılabilir bir kopyada
+>   (`ell_comm_test` → geçici veritabanı, sonra silindi): satış dosyası olduğu gibi → koruma "an id is not a SAMPLE person" ile DURDU (beklenen — yerelde o kimlikler SAMPLE değil); korumasız kopyası
+>   → 8 silme cümlesi hatasız, 0 satır, ROLLBACK · katılımcı dosyası → 6 silme cümlesi + tetikleyici adları hatasız, ROLLBACK.
+> - **Dosya özetleri (sha256, ilk 16):** iz `4951461da5602c79` (kapanışta yeniden üretilir — ölçüm saati satırı değişir) · satış KURU `936fd0b63bf43a07` · GERÇEK `43478cfbc3a3ca06` · katılımcı `fb3573f2b0afdc89`.
+> - **EŞİTLİK / K9:** bu işte staging'e yazma 0 → İŞ 3'ün ölçümü geçerli (`eq-ov1_i3` EŞİT · SAMPLE olmayan 0).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** temizlik dosyalarının staging'de gerçek etkisi (koşulmadı — hüküm) · `ell.allow_ledger_reset` yolunun staging yönetici bağlantısıyla davranışı (yerelde tetikleyiciler
+>   aynı kodla kurulu, yerel kopyada denendi).
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK; araçlar ve dosyalar depo dışında.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
