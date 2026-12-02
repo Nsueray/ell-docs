@@ -18866,6 +18866,39 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · yerel 00:30 dışındaki gece saatleri (İŞ 1) · Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-4 · İŞ 1: TEST SAAT BAĞIMLILIĞI (K4-1) — `test_kq_p2` V2 · `test_kq_p3` Q2 · Q7 "bugün"ü ürünün KENDİ gün kaynağından (`utils/officeDay` — teklifin ofisinin günü) alıyor; ürün değişmedi; tam zincir gerçek saatte, yerel 00:30'da ve 02:45'te 129 · 2453 / 2453 (Sentez 2 Ara 00:39, K4-1)
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-4 · §0-m] içindeki (I-a) alıntısı — "K4-1 = test saat bağımlılığı: test_kq_p2 / test_kq_p3 "bugün" beklentileri kurumun gününe / sabit saate bağlanır
+>   (gece zincirleri yeşil koşsun) — ÖNCE bu." + Orchestrator promptu U3 "İŞ 1".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Dec 2026 07:54:00 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Ürün mü test mi:** TEST (§0-m 0.80 — kanıtı: ürün `routes/quotes.js:240` · `:379–380` "bugün"ü `utils/officeDay` ile teklifin OFİSİNİN gününden alıyor, P6b kuralı; üç beklenti UTC gününü
+>      bekliyor). Ürün koduna DOKUNULMAZ.
+>   2. **Testin "bugün"ü ürünle AYNI kaynaktan:** `OD.dayOf(await OD.officeOf(pool, organizer, teklifin office_id), CLOCK.now())` (+ n gün `OD.plusDays`) — V2 (geçerlilik = ofisin bugünü + 30) ·
+>      Q7 (taslak ön izlemesinin tarihi = ofisin bugünü); Q2'nin belge günü = `OD.dayOf(ofis, sent_at)` (UTC `to_char` yerine). Sabit saat (`utils/clock.setForTest`) seçilmedi: Q2'nin
+>      `sent_at`'ı veritabanının saatidir, süreç içi saat onu oynatmaz; aynı kaynak her saatte doğru.
+>   3. **Kapsam:** yalnız ölçülen üç beklenti (V2 · Q2 · Q7). Beklentinin ölçtüğü şey (30 gün · belge günü · "DRAFT" ön izlemesinin bugünü) DEĞİŞMEZ; yalnız "bugün"ün kaynağı. Her değişen satırda not
+>      "K4-1 (Sentez 2 Ara 00:39)" — hükümle değişen beklenti (CLAUDE.md test kuralının istisnası) → defterde SAPMA.
+>   4. **Kanıt:** tam zincir (PG 14, taze kurulum) gerçek saatte + sahte saatle iki gece noktasında — yerel 00:30 (21:30 UTC) ve yerel 02:45 (23:45 UTC); önceki kod 00:30'da 3 kırmızı (§0-m).
+>   5. **Aynı sınıf:** 00:30 taramasında başka kırmızı yok; 02:45 koşusunda bulunan olursa aynı kuralla (ürün doğruysa testin kaynağı) bu işte düzeltilir.
+>   6. **Belge:** kalıcı kural CLAUDE_GOTCHAS notu + kütük eki KAPANIŞTA (prompt U3); CLAUDE.md test notu bu işte güncellenir (gece penceresi artık bu üçü için kırmızı değil).
+> - **Ne yapıldı:** yalnız TEST (ürün kodu değişmedi — §0-m 0.80: ürün doğru). `tests/test_kq_p2.js` V2: "30 gün sonrası" = teklifin ofisinin bugünü + 30 (`OD.dayOf(OD.officeOf(…), CLOCK.now())` +
+>   `OD.plusDays`) — UTC günü değil. `tests/test_kq_p3.js` Q2: belge günü = gönderim anında ofisin günü (`OD.dayOf(ofis, sent_at)`; eskiden `to_char(sent_at AT TIME ZONE 'UTC')`) · Q7: taslak
+>   ön izlemesinin tarihi = ofisin bugünü. Beklentinin ölçtüğü şey değişmedi (30 gün · belge günü · "DRAFT" tarihi), yalnız "bugün"ün kaynağı; değişen her satırda not "K4-1 (Sentez 2 Ara 00:39)".
+>   `CLAUDE.md` test notuna bir satır (testin "bugün"ü ürünün gün kaynağından; gece penceresi ölçüldü).
+> - **commit:** LEENA `eliza-next` `45fa4c3` (itildi 2 Ara 08:09 +03; staging 05:09:43 UTC'de yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Eski kodda kırmızı (kanıt, §0-m):** önceki testler yerel 00:30 taklidinde (iki saat de kaydırılarak — Node ön yüklemesi + libfaketime altında PG 14) 75 / 78; tam zincir aynı saatte 2450 / 2453
+>     (kırmızı V2 · Q2 · Q7). **Yeni testler:** iki suite yerel 00:30 · 02:45 · gerçek saat → 78 / 78 üçünde de.
+>   - **Tam zincir (taze kurulum):** gerçek saat PG 14 (07:55 → 08:00) **129 suite · 2453 / 2453** · yerel 00:30 taklidi (08:00 → 08:04) **129 · 2453 / 2453** · yerel 02:45 taklidi (08:04 → 08:09)
+>     **129 · 2453 / 2453** — kırmızı yok. Aynı sınıftan başka beklenti: 0 (iki gece noktasında da). Hükümle değişen eski beklenti: 3 (V2 · Q2 · Q7 — SAPMA, aşağıda).
+>   - **Staging (yayında `45fa4c3`, 08:09:43 +03) — U4 (08:11 → 08:23):** ekran turu (gerçek tarayıcı; 1280 · 1440 × A · B2 + 390 px; Owner — SAMPLE taslak + imzalı teklif sayfası): **10 durum ·
+>     temiz olmayan 0** · **SÜRE** (59 uç, 5 örnek, sunucu süresi; taban `k4_0`): işaretlenen **0** · **EŞİTLİK** (`k4_i1` = `k4_0`): her satır EŞİT — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** ·
+>     **TABAN-2 EŞİT** · **K9:** oturum başından (07:30) beri staging'de yazılan satır **0** (her tablo; bu iş staging'e bir şey yazmaz).
+> - **SAPMA:** CLAUDE.md test kuralı ("assertion değiştirilmez") — istisnası işledi: hüküm K4-1 (Sentez 2 Ara 00:39) beklentinin "bugün" kaynağını değiştirdi; üç satır, her birinde not.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · gerçek bir gece saatinde koşu (saat iki katmanda kaydırılarak taklit edildi) · ofisi UTC'nin GERİSİNDE bir saat diliminde olan teklif (test
+>   verisinde yok; aynı kaynak her dilimde doğru).
+> - **Bilinçle yapılmayanlar:** sabit saat (`utils/clock.setForTest`) — Q2'nin gönderim anı veritabanının saatidir, süreç içi saat onu oynatmaz (okuma kararı 2) · ürün koduna dokunmak.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
