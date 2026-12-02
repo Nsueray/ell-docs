@@ -19433,6 +19433,21 @@
 >   kişilere / firmalara bağlanmadı.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (veri işi; araçlar depo dışında `~/ell-ui-tools/ornek-veri-1/tools/`).
 >
+> ## ✅ 2026-12-02 — ÖRNEK-VERİ-1 · İŞ 2 (V2): TEAMBOX — Owner'a ÇİZİLİYOR, eksik koşul YOK → kod değişikliği YOK · Suer'in görememesinin ölçülen nedenleri: yeri (modül menüsünde değil, Mail sayfasının KENDİ sol listesinde "Settings"ten sonraki "Teambox" grubu) · Inbox'ın boş olması · Teambox › Sent'te açılan e-postanın listenin altında kalması (UX-1 Y1) · menü girişi önerisi raporda SORU
+>
+> - **OKUMA KARARI (İŞ 2 — 02 Dec 14:15 +03, kod kararından ÖNCE):** ölçülen koşul tam (Owner = `seesAll`) → (I-a) V2'nin "tek koşul eksikse" şartı yok → kod YOK; menü girişi bir gezinme kararı → SORU.
+> - **Ölçüm (§0-m 0.2'nin devamı; staging, 1440 × 900, Owner araç hesabı = Suer ile AYNI koşul — Owner):** `GET /api/mailbox/status` → `can.team: true` (`utils/team.js` `shows` → `seesAll`: Owner) ·
+>   modül menüsü: Sales altında "Mail" var, "Teambox" adlı giriş YOK (`public/ui2/nav.json:124` — Mail tek giriş) · Mail sayfasının sol listesi sırayla Inbox (y 146) · Awaiting reply · Waiting for their reply ·
+>   Starred · Sent · Drafts · Unmatched · Web requests · Settings (y 462) · **"Teambox" grubu (y 502 — ilk ekranda)** · All threads · Awaiting reply · Waiting for their reply · Sent (y 657) · Elsewhere.
+>   İŞ 1'den sonra Teambox › All threads 38 satır (Suer'in 12'si dahil), Teambox › Sent 68 satır; konsol hatası 0. UX-1 notu (Suer'in hesabıyla): Teambox › Sent AÇILDI; bir satıra tıklanınca e-posta
+>   listenin ~6.000 px altında açılıyor ve sayfa kaymıyor (Y1 — "hiçbir şey olmadı" izlenimi).
+> - **Hüküm uygulaması ((I-a) V2):** "Owner'ın görmesi gerekiyorsa ve tek koşul eksikse … en küçük değişiklik" — Owner zaten görüyor; eksik koşul YOK → kod, test, itiş, staging yayını YOK. Menüye ayrı
+>   "Teambox" girişi eklemek bir ekran / gezinme kararıdır (hükmün saydığı "eksik koşul" değil) → raporda SORU. Kütük değişmez (KAPANIŞ: "yalnız V2 kod değiştiyse SAT-12 eki").
+> - **Suer için (rapor §1'e):** Sales › Mail → sol listede "Teambox" başlığının altındaki "All threads". Artık orada Suer'in kendi 12 konuşması + SAMPLE satışçıların konuşmaları var.
+> - **EŞİTLİK / K9:** kod ve veri değişmedi → İŞ 1'in ölçümü geçerli (aynı oturum, bu işte staging'e yazma 0).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in ekran genişliği ve kendi oturumu · 1440 dışındaki genişliklerde grubun yeri (U4 hız kuralı) · Suer'in Teambox'ı neden bulamadığına dair kendi anlatımı ("göremiyorum" dışında).
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
