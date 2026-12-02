@@ -18745,6 +18745,48 @@
 > - **Bilinçle yapılmayanlar:** ek içeriğini saklama / iletme (G7 — ayrı karar) · departmanın Gmail'den verdiği cevabın kontrata yazılması (Gmail entegrasyonu hükümle yok) · elle bağlanan eşleşmeyen cevap
 >   için ikinci kopya (geldiğinde zaten kopyalanmıştı).
 >
+> ## ✅ 2026-12-02 — GELEN-1 · İŞ 4: KONTRATIN TEK E-POSTA ZAMAN ÇİZGİSİ + BELGELER (G5 · G6) — gönderilen ve gelen tek akışta, eskiden yeniye; iki sayfa, her biri kendi bugünkü kuralıyla · zincir 129 · 2453
+>
+> - **Okuma kararları (koddan ÖNCE yazıldı — 2 Ara 06:09 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **TEK kurucu, İKİ kapı, TEK çizim:** `utils/exhReply.timeline(db, { organizerId, contractId, coId? })` gönderilen (`exh_mail_log`) + gelen (`exh_inbound_mail` — kontrata düşen ve elle bağlanan)
+>      satırları ZAMAN SIRASIYLA (eskiden yeniye — "hikâye"), en çok son 200. Kapılar — her biri sayfanın BUGÜNKÜ kuralıyla (G6: yeni genişleme yok): Ops › Exhibitor = `GET /api/exh-team/contracts/:id`
+>      yanıtına `timeline` (`contracts.read` + kontrat kapsamı + `operations.read`; co-exhibitor görünümünde yalnız onunki) · Finance kontrat sayfası = `GET /api/communications/contract-mail?contract_id=`
+>      (`communications.read` + kontratın günlüğünün kapsamı — `targetOf` + `checkScope`, kontratın iletişim günlüğüyle AYNI kural; satışçı yalnız kendi kontrat kapsamında). Çizim `sales-ui.js`
+>      `S.mailTimeline` (iki sayfa aynı fonksiyon).
+>   2. **Gönderilen satır:** zaman · e-posta adı (zincir adı · sistem e-postası adı · "Reminder") · şablon adı + sürüm no (`template_version_id` → `mail_template_versions` · `mail_templates`) · KUTU (anahtar
+>      satırında kutu varsa o; yoksa türetilir: zincir tanımı · sistem e-postaları Project · yalnız Payment bölümlü hatırlatma Finance) · alıcı sayısı (to / cc) · konu · teslim durumu (ilk kuyruk satırı →
+>      `salesMail.deliveryStatus`: queued · sent · failed · echo · unknown) · başarısızsa neden · "yanıt ELIZA'ya döner" işareti (anahtarlı mı). Metin Ops'ta var olan "View" ile (sayfa bağlantısı
+>      gizli) — Finance sayfasında gönderilenin METNİ yok (yalnız üst veri).
+>   3. **Gelen satır:** zaman · gönderen (ad + adres) · To · **cc** · konu · metin · ek adları ("not kept") · otomatik cevap işareti · elle bağlandıysa "filed by hand" · cevapladığı gönderim (ad + zaman) ·
+>      departman kopyası (kutu + teslim durumu).
+>   4. **Ops › Exhibitor "Correspondence":** e-posta listesi zaman çizgisine dönüşür; istekler / ekip notları / formlar AYNEN kalır; bölümün alt başlığı yeni durumu söyler.
+>   5. **Belgeler:** `docs/CLAUDE_EXHIBITOR.md` yeni bölüm "GELEN-1" (yöntem · ayar · anahtar · gelen yol · eşleşmeyenler · departman kopyası · zaman çizgisi · güvenlik · testler) · `docs/CLAUDE_SALES.md`
+>      bayat cümle ("answer 503 while a key is unset (staging today)") düzeltilir + kancanın katılımcı cevabını da taşıdığı notu · `docs/CLAUDE_OPERATIONS.md` kısa bağ (Communications bölümü) ·
+>      CLAUDE.md indeks tablosunda CLAUDE_EXHIBITOR satırı (kapsam + bayt) — kural CLAUDE.md'ye yazılmaz (YON-26).
+> - **Ne yapıldı:** `utils/exhReply.timeline` (TEK kurucu: gönderilen — ad · kutu (anahtar satırının ya da gönderimin kuralı) · şablon + sürüm · to / cc sayısı · konu · teslim durumu · "yanıt ELIZA'ya döner" ·
+>   gelen — gönderen · To · cc · metin · ek adları · cevapladığı e-posta · departman kopyası; eskiden yeniye, en çok 200). Kapılar: `GET /api/exh-team/contracts/:id` yanıtına `timeline` (Ops › Exhibitor ›
+>   Correspondence — "View" aynen) · `GET /api/communications/contract-mail?contract_id=` (Finance kontrat sayfası › "E-mails with the exhibitor"; karar yeri dosyanın TEK yeri `rowAllowed` — kaydın kuralı, takım
+>   seçeneği YOK). Çizim `sales-ui.js` `S.mailTimeline` (iki sayfa aynı fonksiyon; `communications.read` yoksa Finance sayfası tek cümle yazar). Belgeler: `docs/CLAUDE_EXHIBITOR.md` "GELEN-1" bölümü ·
+>   `docs/CLAUDE_OPERATIONS.md` bağ · `docs/CLAUDE_SALES.md` bayat cümle ("answer 503 while a key is unset (staging today)") düzeltildi + aynı kancanın katılımcı cevabını taşıdığı notu · CLAUDE.md indeks
+>   satırları (EXHIBITOR · SALES · OPERATIONS; kapsam + ölçülen bayt). Migration YOK.
+> - **commit:** LEENA `eliza-next` `971a212` (staging'de yayında) + ell-docs (bu kayıt).
+> - **Ölçülenler:** yeni suite `test_g1_i4.js` 11 / 11 (T tek liste, eskiden yeniye, yalnız bu kontrat · gönderilenin kutusu / şablon sürümü / teslim / anahtar işareti · gelenin cc'si / metni / ek adı /
+>   cevapladığı e-posta / kopyası · D Ops yanıtı = kurucu · contract-mail: Project 200 · satışçı KENDİ kontratında 200, başkasınınkinde 409 · Finance 409 — her oturumda kontratın günlüğüyle AYNI yanıt
+>   durumu · 400 / 404 · günlükte otomatik cevap yok · P çizim kum havuzunda (kaçış · sıra · View yalnız istenince · boş cümle) · sayfalar · belgeler · B TABAN). **Eski kodda kırmızı:** `ef04f89`
+>   dosyalarıyla çöküş. İlk tam zincirde `test_k2_i4` U1 kırmızı (dosyadaki `checkScope(` sayısı sabit — "kural bir kez yazılır") → yeni uç dosyanın tek karar yeri `rowAllowed`'a bağlandı (beklenti
+>   DEĞİŞTİRİLMEDİ); tam zincir (PG 14, taze kurulum, 06:22 → 06:27): **129 suite · 2453 / 2453**. **Staging (SAMPLE kontrat 7900; cc-project + cc-owner):** iki kapı da 200, aynı 18 öğe, eskiden yeniye;
+>   kontratın günlüğüyle aynı yanıt durumu · gönderilen 15 (Changes requested · Approved · New link · Reminder · Welcome · Catalogue · Build-up & Breakdown · Badge; kutu project; echo; şablonlu 2; anahtarlı 1) ·
+>   gelen 3 (otomatik 1 · cc'li 1 · bir gönderime cevap 3 · departman kopyalı 1 · To maskeli). **U4:** ekran turu 25 durum (Exhibitor 7900 · Finance contract 7900 · Communications; Project + Owner; beklenen
+>   metinler "Sent — New link" · "Reply — SAMPLE Exhibitor" · "Copy to the Project box" · "E-mails with the exhibitor") — temiz olmayan 0 · SÜRE 59 uç: 2 işaret (`/api/users` · `/api/contracts/7903` — bu
+>   dilimin DOKUNMADIĞI uçlar) üçer kez yeniden ölçüldü, kalmadı (5 ms; 10–19 ms, taban 10 · 11) · EŞİTLİK `g1_0` → `g1_i4`: toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır migration
+>   kaydı · K9: SAMPLE olmayan kontratta satır 0.
+> - **GUV okuması:** genişleme yok — Finance kapısı kaydın kendi kuralından (her oturumda günlükle aynı durum, testli), Ops kapısı sayfanın kuralından; gelenin metni yalnız kontratı okuyabilene · çizimde her
+>   değer kaçışlı (testli) · anahtar ekranda maskeli · sayfa bağlantısı gönderilen metinde gizli (var olan View). Yeni GUV bulgusu YOK.
+> - **SAPMA:** ilk zincir kırmızıydı (yukarıda) — itişten önce düzeltildi; kırmızı zincirle itiş YOK.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de bir SATIŞÇI oturumuyla kapı (SAMPLE satış hesapları pasif; yerel testte ölçüldü) · Sales kontrat sayfası (hükümde adı geçmiyor —
+>   aday).
+> - **Bilinçle yapılmayanlar:** Sales kontrat sayfasına zaman çizgisi (aday) · gönderilen e-postanın METNİNİ Finance sayfasında açmak (yalnız üst veri; metin Ops'ta) · ek içeriği (G7).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
