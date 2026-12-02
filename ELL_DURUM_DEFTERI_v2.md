@@ -18382,6 +18382,66 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de büyük bir fuarın katalog varlık hacmi (staging'de onaylı kayıt 2) · Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-02 — KATALOG-ÇIKTI-1 · İŞ 1: TEMİZ KATALOG DIŞA AKTARIMI — fuar başına TEK ZIP (`catalogue.csv` BOM'lu · `catalogue.xlsx` · `assets/` · `missing.csv` · `README.txt`), yalnız Project / Owner; küme = onaylı katalog kaydı olan ana kontrat; sabit İngilizce sütun sözlüğü; kişi alanı yok; denetim satırı; akışla yazım (Sentez 1 Ara 22:59, K1) · zincir 123 · 2368 / 2368
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KATALOG-ÇIKTI-1 · §0-m] içindeki (I-a) alıntısı — K1 "TEMİZ DIŞA AKTARIM (tablo + varlıklar), fuar başına, tek tık (Operations, Project ekibi)" + Orchestrator
+>   promptu U3 "İŞ 1".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 00:43 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Küme:** bir satır = fuarın ANA kontratı (`parent_contract_id IS NULL`; co-exhibitor DEĞİL) + o kontratın ONAYLI bir katalog sürümü (son inceleme olayı `approved` —
+>      `utils/exhCatalogue`'un "onaylı" tanımının aynısı, kontrat başına). Kontratın durumu: İptal (Cancelled) ve Transfer (Transferred) DIŞARIDA; Active · On Hold · fuarı bitmiş
+>      kontrat İÇERİDE (geçmiş edisyonun kataloğu da dökülebilir). Kapsam: oturumun kontrat kapsamı (Exhibitors listesinin yükleyicisi `utils/exhList.load` — aynı satırlar).
+>   2. **Hangi sürüm:** kontratın SON onaylı sürümü. Daha yeni bir sürüm incelemede / değişiklik istenmiş durumdaysa tablo son ONAYLI sürümü taşır ve kontrat ayrıca `missing.csv`'ye
+>      "newer version not approved yet" satırıyla düşer (Yaprak görür; tabloya onaysız içerik girmez).
+>   3. **Pavyonun co-exhibitor'ları:** K1 "ana kontrat" der → tabloya girmez; README'de sayıları yazılır (soru raporda).
+>   4. **Sütunlar (İngilizce, sabit; sözlük testte sabitlenir):** `no` · `catalogue_name` · `company_name` (kontrattaki ad) · `stand_no` · `hall` YOK (kontratta salon alanı yok —
+>      EXH-20: stand no yazılan metin, kat planına bağ yok) → `m2` · `stand_type` · `af_number` · `profile` · `brands` · `product_groups` (tek okuyucu `exhState.groupsOf` → gruplar +
+>      serbest metin, " · " ile) · `website` · `email` · `phone` · `address` (sokak + 2. satır) · `city` · `country` (ADIYLA — ülke listesi) · `country_code` · `facebook` · `linkedin` ·
+>      `instagram` · `other_social` · `logo` · `photo_1` · `photo_2` · `photo_3` · `catalogue_version` · `approved_at`.
+>   5. **Kişisel alanlar tabloya GİRMEZ:** katalog formundaki kişi alanları (unvan · ad · soyad · görev) ve `mobile` K1'in sütun listesinde yok; formdaki tek cümle ("These details will
+>      be printed and published.") alan başına bir işaret değildir → dar okuma: yayımlanmaz, dökülmez. Bir satırlık liste; gerekirse geri alınır (soru raporda).
+>   6. **Varlık adı:** `assets/<sıra 3 hane>_<katalog adının ASCII kısaltması (harf / rakam / tire, ≤ 30)>_<logo|p1..p3>.<png|jpg|webp>`; uzantı dosyanın İÇERİKTEN tanınmış türünden
+>      (`exh_files.content_type`). Hücre = ZIP içi göreli yol. Dosya yoksa / okunamıyorsa / başka kontrata aitse → boş hücre + `missing.csv` satırı ("logo missing" · "photo 2 missing").
+>   7. **ZIP:** `catalogue.csv` (UTF-8 BOM, RFC 4180, formül önleme — var olan `utils/exportList` kuralı) · `catalogue.xlsx` (aynı tablo, aynı yardımcı) · `assets/` · `missing.csv` (no ·
+>      company_name · af_number · stand_no · state · missing) · `README.txt` (sütun sözlüğü · oluşturma anı UTC · sayılar). ZIP kütüphanesi depoda YOK → yeni paket EKLENMEZ: Node'un kendi
+>      `zlib`'iyle küçük bir yazıcı (`utils/zipWriter.js`; CRC-32 tablosu kendimizden — çalışma ortamının sürümüne bağlanmamak için). **Akış:** dosyalar ZIP'e BİRER BİRER veritabanından
+>      okunup yazılır (bellekte en çok bir görsel); görseller sıkıştırılmadan (stored), metin dosyaları deflate.
+>   8. **Sıralama:** katalogdaki ad A→Z (`utils/listQuery.fold` — aksan ve harf büyüklüğü sırayı değiştirmez), eşitlikte AF no, sonra kontrat kimliği; `?order=stand` = stand no (boş en
+>      sonda; sayısal parçalar sayı gibi), sonra katalog adı.
+>   9. **Yetki:** "Project / Owner" = `operations.write` kapsamı `all` olan oturum (Project şablonu) ya da Owner — var olan Operations yetki kalıbı, yeni izin kodu YOK. Office Manager
+>      (`operations.write` ofis) · Sales · Finance · dış kullanıcı → 409 (`PERMISSION_REQUIRED` / `EXTERNAL_NOT_ALLOWED`; klasik organizatör jetonu → 409 `NOT_USER_SESSION`). Uç:
+>      `GET /api/exh-team/expos/:expoId/catalogue-export` (Exhibitors uçlarının yanında; `?order=name|stand`).
+>   10. **Denetim:** `audit_log` `catalogue.export` (hedef fuar; satır · eksik · varlık sayısı · sıralama) — ZIP yazılmaya başlamadan ÖNCE (yazım yarıda kesilse de iz kalır).
+>   11. **(00:46 eki, koddan önce) CSV hücresi:** ürünün tek CSV kuralı (`utils/exportList` — `= + - @` ile başlayan sayı olmayan metne baş kesme işareti) dış aracın baskısına "'" taşır (telefon
+>       "+90 …"). Dar okuma: kural AYNEN, tek fark — yalnız rakam · boşluk · `+ - ( ) . /`'dan oluşan değer (telefon biçimi; işlev / harf yok → formül değil) olduğu gibi yazılır. `=` ve `@`
+>       ile başlayan ya da harf taşıyan her değer yine korunur. XLSX değerleri aynen (var olan yardımcı).
+> - **Ne yapıldı:** `GET /api/exh-team/expos/:expoId/catalogue-export[?order=name|stand]` (`routes/exhTeam.js`; Exhibitors uçlarının yanında, aynı kapı + `contracts.read`) → TEK ZIP. Küme ve alanlar
+>   YENİ tek modülde (`utils/catalogueOut.js` — web katalog da aynısını okur): ana kontrat · İptal / Transfer dışarıda · kontratın SON onaylı sürümü; satırlar Exhibitors listesinin kendi
+>   yükleyicisinden (stand no · m² · stand tipi listedeki gibi). ZIP yazıcısı `utils/zipWriter.js` (Node'un zlib'i + kendi CRC-32 tablomuz; paket EKLENMEDİ; klasik ZIP; varlık baytları yazım
+>   döngüsünde TEK TEK okunur — bellekte en çok bir görsel; görseller sıkıştırılmadan). Denetim `catalogue.export` (fuar · satır · eksik · varlık · sıralama) akış başlamadan ÖNCE. Belgeler:
+>   `CLAUDE.md` test satırı + port (alan dosyası bölümü İŞ 3'te).
+> - **commit:** LEENA `eliza-next` `241f938` (itildi 2 Ara 03:05:59 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kc1_i1.js` **20 / 20** (A yetki 3 · S küme 3 · C dosyalar 4 · F varlıklar 3 · O sıralama 2 · P kişi alanı 1 · D denetim / akış 3 · B TABAN; port 46204): Project ve Owner
+>     200 + ZIP · Office Manager (`operations.write` ofis) · Sales · dış kullanıcı · klasik organizatör jetonu 409, jetonsuz 401 — dosya yok · tablo = onaylı 3 kontrat (bekleyen · değişiklik
+>     istenen · gönderilmemiş · İptal · Transfer · sipariş kontratı yok) · daha yeni sürümü bekleyen kontrat son ONAYLI sürümüyle (onaysız metin tabloda 0) · sözlük 27 sütun bu sırayla · BOM ·
+>     telefon "+90 …" baş kesmesiz, formül benzeri metin baş kesmeli · XLSX okuyucuyla açılıyor, aynı satırlar · README sayıları · varlık adları ve ZIP içi yollar · başka kontratın dosyası
+>     hücreye girmiyor (boş + eksik satırı) · ad sırası aksan / harf büyüklüğünden bağımsız · stand sırası doğal · kişi alanları (unvan · ad · soyad · görev) ve mobil HİÇBİR dosyada yok · her
+>     başarılı dışa aktarım bir denetim satırı, ret satır yazmıyor · yazıcı "../x" adını reddediyor, CRC denetimli okuma. **Eski kodda KIRMIZI:** modüller yokken çöküş; yalnız modüller
+>     eklenince uç 404 (A1 · A2 kırmızı, ZIP okunamıyor).
+>   - **Biçim:** üretilen ZIP sistemin `unzip -t`'si ve Python `zipfile` ile hatasız açıldı (stored + deflate, UTF-8 ad bayrağı).
+>   - **Tam zincir (PG 14, taze kurulum):** ilk koşu 00:52 → 00:56 — 123 suite · 2365 / 2368, kırmızı YALNIZ `test_kq_p2` V2 + `test_kq_p3` Q2 · Q7 (gece 00:00–03:00 penceresi — SAPMA 1); 03:01:09 → 03:05:52 aynı kod (worktree `241f938`) **123 suite · 2368 / 2368**, kırmızı yok → itiş.
+>   - **Staging (yayında `241f938` 2 Ara 03:06:33; SAMPLE fuarı 15):** önce Exhibitor Page akışıyla SAMPLE veri (proje ekibi Reopen → anahtarlı sayfadan logo + 3 foto + gönderim → Project onayı: ATR-200004 onaylı · ATR-200006 incelemede; ilk denemede `submitted_by` eksikti → 400, ikinci deneme aynı dosyalarla) · cc-project ve cc-owner → **200**, ZIP 12 dosya (8 görsel), BOM var, **tablo 2 satır = veritabanındaki onaylı kayıt 2 (EŞİT)**, `X-ELL-Rows 2` · missing.csv 3 satır (iki kontrat "nothing submitted", ATR-200006 "waiting for review") · ZIP metninde kişi alanı 0 · `?order=stand` 200 (stand no boş olan sonda) · SAMPLE Sales hesabı **409** `PERMISSION_REQUIRED` (Operations kapısı) · denetim `catalogue.export` 3 satır, hepsi araç hesabının.
+>   - **EŞİTLİK · SÜRE · K9:** (03:08 → 03:25; İŞ 1 ekran değiştirmedi — tur yok) **süre:** 59 uç, işaretlenen (ortanca VE en küçük iki kat, ≥ 10 ms) **0** (bir grup bağlantı düşüşüyle bir kez yeniden koşuldu) · **eşitlik** `kc1_i1` = `kc1_0` **her satır EŞİT** — toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT · **K9** (oturum başından beri staging'de yazılanlar): katalog sürümü 2 · olay 9 · dosya 8 — üçü de YALNIZ SAMPLE kontratlarda (SAMPLE olmayan kontratta 0) · denetim 12 (`exhibitor.reopen` ×4 · `user.activate` ×4 · `catalogue.export` ×3 · `exhibitor.approve` ×1), hepsi araç hesaplarının · başka kullanıcının satırı 0.
+> - **GUV okuması (bulgu yok):** kimlik / kapsam — uç yalnız Project / Owner'a, fuar sahipliği tek yardımcıyla; numaralandırma — fuar kimliği zaten ekibin bildiği, yanıt yalnız yetkiliye ·
+>   dosya yolu — ZIP içi adları sunucu üretir (sıra + ASCII kısaltma + sabit sonek), dışarıdan ad alınmaz, yazıcı ".." / mutlak yol / ters bölü reddeder · CSV formül önleme var olan kurala
+>   göre (yalnız telefon biçimli değer istisna) · hız — tek tık + denetim satırı; büyük fuarda bellek tek dosyayla sınırlı · başlıklar `attachment` + `nosniff` + `no-store`.
+> - **SAPMA:** (1) zincir yerel 00:00–03:00 penceresinde koşunca `test_kq_p2` V2 + `test_kq_p3` Q2 · Q7 kırmızı (bu dilimden değil — K3'te oturum başı kodunda da ölçülmüştü; iki suite Node saati
+>   pencere dışına kaydırılınca 42 / 42 + 36 / 36); "kırmızı zincirle itiş yok" kuralı gereği itiş 03:00'ten sonraki YEŞİL zincire bırakıldı. (2) SAMPLE veri betiğinin ilk koşusu `submitted_by` eksikliğiyle 400 aldı; yüklenen 8 dosya ikinci koşuda kullanıldı (yeni yükleme yok) ama Reopen olayı iki kez yazıldı (×4). (3) `eq.js` çalışma ağacının kodunu koşar — ağaçta İŞ 2 / İŞ 3 kodu vardı; eşitlik yalnız komisyon motoru / raporlardan okur, bu dilimin dokunmadığı dosyalar.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · büyük bir fuarın ZIP boyutu / süresi (staging'de onaylı kayıt 2) · InDesign Data Merge'in dosyayı gerçekten okuması (araç bu makinede yok;
+>   biçim kuralları ölçüldü: BOM · sabit başlık · göreli yollar).
+> - **Bilinçle yapılmayanlar:** co-exhibitor'ların katalog kayıtları tabloya alınmadı (K1 "ana kontrat"; README sayısını yazar — soru raporda) · salon sütunu (kontratta alan yok) · şablon /
+>   baskı PDF'i (K3).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
