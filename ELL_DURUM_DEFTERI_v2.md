@@ -21100,6 +21100,33 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** telefon sayfalarının 390 px'te ölçümü (U4: yalnız 1440) · giriş sayfasının telefon görünümü · staging'de yeni çizim (kapanışta).
 > - **Bilinçle yapılmayanlar:** büyük marka cümlesinin (40 / 500) boyu — tek görüntü düzeyi olarak kaldı; sunucunun davet hata metni (uç metni).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · İŞ 8: Q4 UX NOTLARI (yalnız gösterim) — My work'te "0 overdue" yok · Finance kontrat "Contract rate (frozen)" en çok 4 ondalık (`C.rate`, saklanan değer başlıkta) · Admin › Users › History olayı kullanıcı dilinde, saat okuyanın bölgesinde · bütün kutuların gri yer tutucusu ≥ 4,5 · Mail › Sent / Team › Sent panel kapalıyken 7 sütun, yana kayma yok · LEENA `24c2d8b`
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) Q4 · Q6 + (I-c) U2-2 · U2-6 · U2-7.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 02:38 +0300, saat `date` ile; dar ve geri alınabilir; yalnız gösterim — değer / uç / yetki aynı):**
+>   1. **"0 · overdue" (pano):** My work "Follow-ups due" kutusunun alt satırı yalnız 0 OLMAYAN parçaları yazar ("2 overdue · 1 due today"; ikisi de 0 → "nothing overdue"). Sayılar sunucunun.
+>   2. **"Contract rate (frozen)":** Finance kontrat › FX snapshot değeri `C.num(…, { dec: 4 })` ile (4 ondalık, binlik ayırıcı); TAM değer hücrenin `title`'ında. Saklanan kur aynı.
+>   3. **Admin › Users › kullanıcı › History "Event":** kod (`user.role_change`) yerine kullanıcı dilinde ad — TEK etiket sözlüğü `C.label('audit_action', code)` (yeni grup; bilinen yedi kullanıcı olayı: Invited · Invitation sent again ·
+>      Invitation accepted · Details changed · Role changed · Permission set · Permission cleared); sözlükte olmayan kod sözlüğün kuralıyla. "When (UTC)" sütunu okuyanın saatine (`C.localTime` + bölümde `C.zoneNote()`).
+>   4. **Ayar kutusundaki gri yer tutucu:** bütün ui2 kutularında `::placeholder` rengi `--muted` (≥ 4,5) — "boş kutu = varsayılan" kalıbının görünen değeri okunur. Kalıbın yeni sayfalara yayılması (UX-1 SORU 3 = a)
+>      bu işte YALNIZ ölçülür: hangi ayar kutularında kalıp var / yok → rapor (kutu davranışı / uç değişmez).
+>   5. **Mail › Team › Sent, panel kapalı:** liste 7 görünür sütunla, yana kaymadan — tablo kendi genişliğinde (`table-layout: fixed; width: 100%` — kısa listenin kalıbı) hücreler "…" ile kesilir; tam metin `title`'da.
+> - **İşin içinde (koddan SONRA — SAPMA):** "makul hane" için `C.num(…, { dec: 4 })` denendi — biçimleyici ondalığı yalnız TAMAMLAR, kısaltmaz (suite R1 kırmızı) → tek biçimleyiciye `C.rate` (en çok 4, en az 2 ondalık). My work satırına
+>   eklenen `//` yorumu satırın kalanını yorum yaptı (sözdizimi denetiminde yakalandı, `/* */`).
+> - **Ölçülen (karar 4 — kalıbın yayılması yalnız ölçüldü):** "boş kutu = varsayılan" kalıbı Admin › Sales settings (9 sayı kutusundan 7'sinde yer tutucu + "empty = the default" cümlesi) ve Operations › Expo settings'te VAR; Reference
+>   data · Report schedules · Organizations'ta bu türden ayar kutusu yok / kalıp yok → OKUNABILIRLIK-4 girdisi.
+> - **Ne yapıldı:** `components.js` (`C.rate` · `C.list` `o.fit` · etiket sözlüğüne `audit_action` grubu) · `signal.css` (yer tutucu `--muted` · `ui-fitlist`) · `sales-home.html` · `finance-contract.html` · `admin-user.html` ·
+>   `sales-mail.html` (Sent listesi `fit`) · belgeler.
+> - **Test:** `tests/test_ok3_i8.js` (5 — O · R · H · P · M). **Eski kodda KIRMIZI:** `407984d` **0 / 2** (koşucu durur) → **yeni kodda 5 / 5**.
+> - **Komşu suite'ler (yerel, taze kurulum, 02:43–02:46):** 21 suite; kırmızılar yalnız bilinen ortam satırları (`test_kabuk2` F5 · F6 — yabancı "components 2.js" · `test_ui2_ui0_render` R13); `test_ok1_audit` 226 / 226 · `test_users_admin` ·
+>   `test_ux1_i6` · `test_mm1_i1` · `test_mm1_i3` · `test_mm1_i4` · `test_ux1_i0` · `test_kq_p6d` · `test_k1_i1` · `test_okt1_i5` · `test_satis1_p4` yeşil.
+> - **Ölçülenler (dev proxy — yerel ağaç + staging verisi, 1440, cc-owner):** Mail › Team › Sent: 7 sütun, tablo 994 px = kutu 994 px, yana kayma yok, satır 44 (UX ölçümü önce: tablo 1.587 px, kutu 1.062 px) · Mail › Sent aynı ·
+>   My work bütün ölçütleri sağlıyor.
+> - **EŞİTLİK (U4):** `ok3_i8` (02:46–02:52) `ok3_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `2875f84` — bu iş itilmedi). **K9:** 22:49Z'den beri bu oturumun /
+>   SAMPLE araç hesaplarının staging yazımı 0 (bu işin staging erişimi yalnız GET — sabit yanıt alımı · ölçüm).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Admin › Users › kullanıcı sayfasının 1440 ölçümü (kullanıcı kimliği gerekir — kapanış dumanında) · staging'de yeni çizim (kapanışta).
+> - **Bilinçle yapılmayanlar:** "boş kutu = varsayılan" kalıbını yeni ayar sayfalarına yaymak (karar 4 — ölçüldü, rapor) · sunucudaki olay kodları (aynı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
