@@ -19771,6 +19771,183 @@
 >   staging'de ekip görünümü — yalnız Owner ve cc-staging · UX hattının görsel testi (UX TEST LİSTESİ raporda).
 > - **Bilinçle yapılmayanlar:** yeni iş yok · ortak kutu (info@) yapılmadı (aday) · SAMPLE hesaplar açılmadı (5 / 5 pasif) · bekçi klasörüne yazılmadı.
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-1 · §0-m: ÖLÇÜM (salt okuma) — üç sayfanın BUGÜNKÜ ölçüt sayıları (staging `a27feb6`, 1440 × 900, cc-owner): Expo settings 12.333 px · büyük harf + daktilo 111 · biçim 15 · en düşük kontrast 4,45 · Ops › Exhibitor 8.882 px · 103 · 17 · 2,73 · Mail › Team › Sent 6.543 px · 109 · 14 · 2,57 — üçü de (I-c) ölçütlerinin altı / üstü; ortak stil TEK dosya (`signal.css`, 78 / 78 sayfa) · "Organization default" kaynağı FUARIN kendi değeri (etiket kullanılmaz)
+>
+> - **Kriter kaynağı:** aşağıdaki üç alıntı + Sentez promptu `PROMPT_OKUNABILIRLIK-1.md` (sha256 `230f56e31e01fae88e5fbbe27489cc03aa16aff27ba1384dd7bc7a5937c7a388` · 13.557 bayt — başlamadan önce ölçüldü, beklenenle
+>   AYNI). Öncelik (prompttaki sıra): (I-a) > (I-c) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok;
+>   dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (O1 ortak parçalar + O2 otomatik denetim; önce kırmızı) → İŞ 2 (Mail sayfaları) → İŞ 3 (Expo settings + bölüm menüsü) → İŞ 4 (Ops › Exhibitor kontrat
+>   sayfası + bölüm menüsü) → KAPANIŞ → RAPOR. İş mantığı · uç · yetki · veri DEĞİŞMEZ ((I-a) O4). Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK ·
+>   canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 14:18 — UX TEST SONUCU K5 + OKUNABILIRLIK-1 KRİTERLERİ (SENTEZ_2026-12-02_1418_UX-TEST-K5_OKUNABILIRLIK-1_KRITER.md), başlık satırı dışında AYNEN (14 satır):**
+>
+> ```
+> ## 1. UX TEST SONUCU — KÜÇÜKLER-5
+> 04-UX `UX_2026-12-02_1402_TEST-SONUC_KUCUKLER-5.md`: 10 / 10 GEÇTİ (staging, 1440 + 390). Staging'e yazılan: yalnız SAMPLE fuar 15 Publish → Unpublish + ZIP dışa aktarımı ×1 (denetim satırları). Kapanış 404 ölçülmüş.
+> UX notları: (1) pavyon adıyla arama boş → zaten KÜÇÜKLER-7 adayı (K5 SORU 2 = a) · (2) UX-1 maddeleri sırada (beklenen) · (3) listede logolar geç yükleniyor → ADAY (ölçülmedi; KÜÇÜKLER-7'de ölç).
+> UX test hattının ilk turu: liste 13:56 → sonuç 14:02. Hat çalışıyor.
+>
+> ## 2. OKUNABILIRLIK-1 — KRİTERLER
+> Kaynak kurallar: 04-UX `UX_2026-12-02_1404_U2-U3-OKUNABILIRLIK-KURALLARI.md` (U2 1–7 + U3 1–7; prompt'a AYNEN girer). Suer: T1 = a (12:11; "en öne alınabilir").
+> O1 ORTAK PARÇALAR bir kez, ortak stil dosyasında: 3 yazı düzeyi + not düzeyi · etiket biçimi (cümle düzeni, normal yazı tipi) · daktilo yalnız kodlarda · sayı rozeti (kırmızı = iş bekliyor, gri = bilgi, 0 = görünmez) · ipucu balonu bileşeni (fare + klavye + telefonda "i").
+> O2 OTOMATİK ÖLÇÜT DENETİMİ: sayfa başına biçim sayısı · büyük harf + daktilo öğe sayısı · en düşük metin kontrastı · tablo satır yüksekliği · başlık altı açıklama satırı — test zincirine girer (kural bozulursa kırmızı).
+> O3 SAYFALAR (bu dilim): Mail sayfaları (MAIL-MENU-1'in üstüne) → Operations › Expo settings (bölüm menüsü: TUR-2 A) → Ops › Exhibitor (kontrat sayfası; bölüm menüsü). Diğer ui2 sayfaları OKUNABILIRLIK-2.
+> O4 KAPSAM SINIRI: yalnız görünüm ve metin; iş mantığı · uç · yetki · veri DEĞİŞMEZ. Renk paleti ve yazı tipleri ui2'nin var olanları (yeni marka / tasarım dili YOK — tasarım fazı).
+> O5 YAZILIMCI DİLİ (U2-7): bu üç sayfada yazılımcı notları kullanıcı diline; saatler tek kural (UX-1 O4 ile uyumlu: kullanıcının saat dilimi ya da "(UTC)").
+> Kabul: O2 ölçütleri üç sayfada sağlanır (önce/sonra sayılarıyla, 1440) · zincir ≥ önceki · TABAN · eşitlik · K9 · UX TEST LİSTESİ (her kural için sayfa + ölçüt + ne görülmeli).
+> Sıra: ÖRNEK-VERİ-1 (koşuyor) → MAIL-MENU-1 → OKUNABILIRLIK-1 → TEST-ORTAMI-1 → UX-1 → GELEN-2 → KÜÇÜKLER-6.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **(I-c) UX 2 Ara 14:04 — UX_2026-12-02_1404_U2-U3-OKUNABILIRLIK-KURALLARI.md, TAMAMI AYNEN (87 satır · 6.338 bayt; Drive bağlayıcısıyla ham bayt olarak indirildi):**
+>
+> ```
+> # UX → SENTEZ — 2 Ara 14:04 — U2 OKUNABİLİRLİK KURALLARI (son hal, 7 madde) + U3 İPUCU BALONU KURALI
+>
+> Kapsam: yalnız canlı ui2 (tasarım seti değil — Sentez 12:02). Her kuralın sonunda **Ölçüt**: CC'nin ve UX test hattının tarayıcıda sayıyla doğrulayacağı şey.
+> Taslakta uygulanmış hali: `UX_2026-12-02_1336_U1-MAIL-MENU-A-B.html`.
+>
+> ## 0. BUGÜN (ölçüldü, staging, 2 Ara 14:03, 1440 × 900, Suer'in Owner hesabı)
+>
+> | Sayfa | Yükseklik | Ekran | Metin öğesi | Gri büyük harf + daktilo etiket | Yazı biçimi sayısı | En düşük kontrast |
+> |---|---|---|---|---|---|---|
+> | Operations › Expo settings (fuar 15) | 12.273 px | 13,6 | 366 | 101 | 13 | 4,4 : 1 |
+> | Ops › Exhibitor (kontrat 7900) | 8.515 px | 9,5 | 559 | 100 | 15 | 2,7 : 1 ("PASSED") |
+> | Sales › Mail › Teambox › Sent | 6.824 px | 7,6 | 587 | 102 | 12 | 2,3 : 1 ("TEAMBOX", "ELSEWHERE") |
+>
+> - Expo settings'te en sık yazı biçimi **11 px · kalın · daktilo · büyük harf** (81 kez) — sayfanın asıl metninden daha çok.
+> - Teambox › Sent'te tablo satırları 80–136 px (metin 3–6 satıra kırılıyor).
+> - Kontrat sayfasında bölümler arası menü yok.
+> - "Gri büyük harf + daktilo etiket" = text-transform uppercase + IBM Plex Mono.
+> - Kontrast = metin rengi / zemin rengi (WCAG oranı; okunabilir alt sınır 4,5 : 1).
+>
+> ## U2 — OKUNABİLİRLİK KURALLARI
+>
+> **1. En çok 3 yazı düzeyi + 1 küçük not düzeyi.**
+> - Sayfa başlığı 22 px kalın · bölüm (kutu) başlığı 16 px kalın, koyu · içerik 14 px normal · not / üst bilgi 12,5–13 px, gri (#736b60).
+> - Bundan başka boy ve kalınlık yok.
+> - **Ölçüt:** sayfadaki farklı (boy / kalınlık / yazı tipi) birleşimi ≤ 6 (bugün 12–15). Bölüm başlığı ile içerik arasında en az 2 px boy farkı.
+>
+> **2. Gri büyük harf ve daktilo yazısı etiket olarak kullanılmaz.**
+> - Alan adları, bölüm alt yazıları, grup başlıkları normal yazı tipinde, cümle düzeninde ("Build-up day 1", "BUILD-UP DAY 1" değil).
+> - Daktilo yazısı (IBM Plex Mono) yalnız kodlarda: AF / QTR / ATR numarası, IBAN, anahtar.
+> - Sayı sütunlarında hizalama IBM Plex Sans'ın eş genişlikli rakamlarıyla yapılır.
+> - Durum rozetleri ("Overdue", "Approved") büyük harf olmayabilir; olursa en az 11,5 px ve kontrast ≥ 4,5.
+> - **Ölçüt:** büyük harf + daktilo öğe sayısı her sayfada ≤ 5 (bugün ~100) · metin kontrastı her öğede ≥ 4,5 : 1 (bugün en düşük 2,3).
+>
+> **3. Görünür açıklama en çok 1 satır.**
+> - Bölüm başlığının altında en çok bir cümle (~110 karakter); gerisi ipucu balonuna (U3) ya da belgeye.
+> - Sayfa başlığının altındaki alt yazı da tek satır.
+> - **Ölçüt:** başlık altı açıklama satır sayısı ≤ 1 (1440 genişlikte).
+>
+> **4. Uzun sayfada bölüm menüsü.**
+> - 3 ekrandan (1440 × 900'de ≈ 2.700 px) uzun sayfada solda yapışkan bölüm listesi (Expo settings için Sentez'in kabul ettiği TUR-2 A seçeneği) ya da sekmeler.
+> - Her bölümün adresi (#bölüm) var; adresle gelince sayfa çizildikten sonra o bölüme kaydırır (UX-1 Y2'nin genel kuralı).
+> - **Ölçüt:** 2.700 px'ten uzun her sayfada bölüm menüsü var · #bölüm ile açınca bölüm başlığı ekranın üst 200 px'inde.
+>
+> **5. İş bekleyen yerde sayı rozeti.**
+> - Kırmızı rozet = senden iş bekliyor (yeni cevap · eşleşmeyen cevap · atanmamış istek · onay bekleyen).
+> - Gri sayı = yalnız bilgi.
+> - 0 olan rozet görünmez.
+> - Rozet menüde, sayfa başlığında ve panoda AYNI sayıyı gösterir.
+> - **Ölçüt:** aynı iş için üç yerdeki sayı eşit · 0 iken rozet DOM'da görünmüyor.
+>
+> **6. Liste satırı tek satır.**
+> - Liste ve tablolarda her hücre tek satır; uzun metin "…" ile kısalır, tamamı ipucu balonunda ya da detayda.
+> - Satır yüksekliği 40–48 px.
+> - 1440'ta en çok 7 sütun; fazlası "Columns" ile gizlenir.
+> - Telefonda satır iki satıra iner (ad + tarih / konu).
+> - **Ölçüt:** 1440'ta tablo satırı ≤ 48 px (bugün Teambox › Sent'te 80–136 px).
+>
+> **7. Kullanıcı dili.**
+> - Ekranda yazılımcı notu yok (uç adı, "counted as the Exhibitors list counts them", "reply key", "daily limit").
+> - Saatler ya kullanıcının saat diliminde ya "(UTC)" etiketli — bir sayfada tek kural (UX-1 O4).
+> - Arayüz dili İngilizce, cümle düzeni.
+> - **Ölçüt:** UX test hattı her yeni ekranda yazılımcı dili ve etiketsiz saat arar; bulursa KALDI.
+>
+> ## U3 — İPUCU BALONU KURALI (Suer'in "hover" isteği)
+>
+> 1. **Görünür kalır (balona gitmez):** uyarı · geri alınamaz sonuç ("cannot be undone") · karar verdiren sayının anlamı (bir cümleyle) · boş liste mesajı · zorunlu alanın yanlış girildiğini söyleyen hata.
+> 2. **Balona gider:** tanım ("Stuck = …"), nasıl hesaplandığı, kaynak ("from the expo record"), teknik not, kısaltılmış hücrenin tam metni, simge-düğmenin adı.
+> 3. **Açılış:**
+>    - Masaüstünde fareyle üstüne gelince (≈ 300 ms gecikme) ve klavyeyle odaklanınca.
+>    - Telefon ve tablette fare yok → açıklanan şeyin yanında "i" işareti; dokunma alanı en az 32 × 32 px, dokununca açılır, dışarı dokununca kapanır.
+> 4. **Biçim:** koyu zemin, açık yazı, en çok 240 px genişlik, en çok 2 cümle; ekrandan taşmaz (kenara yakınsa yön değiştirir).
+> 5. **Yasak:**
+>    - Kapalı (disabled) düğmeye balon konmaz — neden kapalı olduğu düğmenin yanında yazar.
+>    - Balon tek bilgi kaynağı olamaz (yazdırılan, dışa aktarılan çıktıda gerekiyorsa görünür yazılır).
+> 6. **Simge-düğme:** yalnız simgesi olan her düğmede balon + ekran okuyucu adı (aria-label) aynı metin.
+> 7. **Ölçüt:**
+>    - Simge-düğmelerin %100'ünde balon ve ad var.
+>    - Telefonda "i" dokunma alanı ≥ 32 px.
+>    - Balon 1440 ve 390'da ekran dışına taşmıyor.
+>
+> ## Uygulama sırası önerisi (CC dilimi için)
+>
+> 1. Ortak parçalar (yazı düzeyleri, etiket biçimi, rozet, balon) bir kez, ortak stil dosyasında.
+> 2. Ölçütlerin otomatik denetimi (sayfa başına: biçim sayısı · büyük harf + daktilo sayısı · en düşük kontrast · satır yüksekliği).
+> 3. Sayfa sırası: Mail (U1 A ile birlikte) → Expo settings → Ops › Exhibitor (kontrat) → Ops Dashboard → öbürleri.
+>
+> Sıradaki UX parçası: Expo settings ve kontrat sayfasının önce/sonra taslağı (bu kurallarla).
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 17:53–18:00 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `a27feb6` · ell-docs `main` = `origin/main` = `2690319` · 141 suite (2616 —
+>   MAIL-MENU-1 kapanışı) · sıradaki migration 117 · sıradaki test portu 46221 · staging yayında `a27feb6` — hepsi MAIL-MENU-1 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan
+>   değişiklikler (dokunulmadı): LEENA `.DS_Store` + 24 izlenmeyen dosya · ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana kopya + PG 14 (5432) + PG 17 (5433) + Playwright Chromium (depo DIŞI yerel kopya)
+>   + staging izin listesi sarmalayıcısı.
+> - **(I-c) ve görsel kaynak:** üç UX dosyası Mac'teki Drive eşlemesinde ADIYLA bulundu ama yerelde inmemişti (okuma "Resource deadlock avoided"); Drive bağlayıcısıyla SALT OKUNDU: kurallar dosyası (ham bayt,
+>   6.338 bayt — eşlemedeki boyutla aynı) · `UX_2026-12-02_1450_U2-ONCE-SONRA-TESLIM.md` · `UX_2026-12-02_1535_U2-ONCE-SONRA-rev2-NOT.md` · rev2 taslağı (`…-EXPO-SETTINGS-KONTRAT-rev2.html`, 294.534 bayt; bir
+>   yardımcı ajan "Kurallarla" görünümünün CSS'ini / bölüm menüsünü / balonu özetledi). O klasöre yazma YOK. TUR-2 A: okuma kararı 1.
+> - **6.00 Ortak stil:** `public/ui2/styles/signal.css` (1.193 satır) + `styles/tokens.css` (661) — 78 ui2 sayfasının 78'i `signal.css`'i yükler; hiçbir sayfanın kendi `<style>`'ı yok, üç sayfada `style="`
+>   0 (sayfa dosyasında `class=` zaten yasak — `test_ui2_ui0` K1). Etiket biçimini çizen ortak sınıflar (dosya:satır): `.label` (alan adı — 349: 11 px · 600 · mono · büyük harf · `--muted`) ·
+>   `.card-eyebrow` (bölüm alt yazısı — 390) · `.ui-head .sub` (sayfa alt yazısı — 287: mono) · `.ui-tag` (424) · `.ui-nc` (596) · `.ui-cd-l` (655) · `.ui-snav-g` (Mail'in klasör grubu — 973) ·
+>   `.subnav-glabel` (kabuk — 176) · `.sh-acct-l` (156) · `.ui-m-sec` (921) · `.ui-bridge-t` (882); tablo sayıları `.table .num` (453: mono). Yazı düzeyleri token'da (`tokens.css` 22–30: 10 · 11 · 12 · 13 ·
+>   14 · 15 · 18 · 22 px).
+> - **6.01 Bugünkü ölçüt sayıları (kendi aracım — `tests/helpers/readability.js` `measure`, gerçek tarayıcı, yalnız `#ui-root`; 1440 × 900; cc-owner; 2 Ara 17:59):**
+>
+> | Sayfa | Yükseklik | Ekran | Metin öğesi | Büyük harf + daktilo | Biçim | En düşük kontrast (< 4,5 öğe) | Tablo satırı en çok | Sütun | Başlık-gövde farkı | Bölüm menüsü |
+> |---|---|---|---|---|---|---|---|---|---|---|
+> | Operations › Expo settings (fuar 15) | 12.333 px | 13,7 | 430 | 111 | 15 | 4,45 (34) | 59 px | 7 | 1 px | yok |
+> | Ops › Exhibitor (kontrat 7900) | 8.882 px | 9,9 | 650 | 103 | 17 | 2,73 (32) | 136 px | 7 | 1 px | yok |
+> | Sales › Mail › Team › Sent | 6.543 px | 7,3 | 695 | 109 | 14 | 2,57 (73) | 98 px | 7 | 1 px | yok |
+> | Sales › Mail › Inbox (cc-owner: boş kutu) | 900 px | 1,0 | 21 | 4 | 10 | 2,06 (3) | — | — | 1 px | — |
+>
+>   **UX'in §0 tablosuyla fark** (UX: Suer'in hesabı, 14:03): yükseklik +60 / +367 / −281 px · büyük harf + daktilo 101 → 111 · 100 → 103 · 102 → 109 · biçim 13 → 15 · 15 → 17 · 12 → 14 · en düşük kontrast
+>   4,4 → 4,45 · 2,7 → 2,73 · 2,3 → 2,57. Nedenler: (a) benim sayımım büyük harf OLMAYAN mono öğeleri de sayar (alt yazılar, "Search"); (b) biçim anahtarı boy · kalınlık · aile — `<pre>`'nin tarayıcı
+>   varsayılanı "monospace" ayrı biçim; (c) ilk koşuda kontrat sayfasında 1,01 çıktı = bir avatarın baş harfleri (zemini degrade — araç zemin resmini görmüyordu); araç düzeltildi (zemin resmi olan öğe kontrasttan çıkar), tablo düzeltilmiş koşunun (17:59); (d) farklı hesap
+>   ve saat (Team › Sent satır sayısı). Kontrastı 4,5 altı öğe örnekleri: birincil düğme 4,48 (beyaz / #d8402c — K1) · "Ready" çipi 4,45 · Mail sayaçları 2,06–2,57 (`--faint`) · "echo — staging, not sent" 2,73.
+> - **6.02 İpucu / title bugün:** ortak `title=` kullanımı `components.js`'te 13 yerde (kısaltılmış tutar · "Not connected yet" · kilit · çubuk · grafik); üç sayfada `aria-label` 0; ipucu balonu bileşeni YOK
+>   (yalnız MAIL-MENU-1'in kabuk şeridi `data-tip`). Üç sayfada yalnız simgeli düğme (metinsiz `button` / `a.btn`): 0 (ölçüldü; okuma bölmesinin "Back"i metinli).
+> - **6.03 Ortak parçanın etkisi:** `C.field` 56 · `eyebrow` 64 · `C.page` 54 · `C.tag` 43 · `C.mono` 39 · `C.nc` 14 · `C.pre` 10 dosyada (components.js hariç) — yani `.label` / `.card-eyebrow` / `.ui-head .sub` /
+>   `.ui-tag` değişince ui2'nin hemen bütün sayfaları etkilenir. Ölçü: kapanışta bütün nav.json sayfaları 1440'ta (taşma · konsol hatası · ölçüt sayıları — OKUNABILIRLIK-2 girdisi; zinciri kırmızı yapmaz).
+> - **"Organization default" (Sentez 15:19):** staging salt okuma — `expo_exh_settings` fuar 15 `first_send` = stand 45 · catalogue 45 · buildup 3 · badge 3 (FUARIN kendi değeri) · `org_settings`
+>   `chain_first_send_stand / _catalogue` = NULL (kurum varsayılanı boş → kodun varsayılanı). `utils/expoSettings.js:99–106` ikisini birleştirip döndürür → okuma kararı 7.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 18:00 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **"TUR-2 A" = soldaki yapışkan bölüm listesi.** Defterde / kütükte "TUR-2 A" adıyla bir karar BULUNAMADI (aranan: "TUR-2", "bölüm menü", "sol liste", "yapışkan"); (I-c) kural 4'ün kendi cümlesi
+>      "solda yapışkan bölüm listesi (Expo settings için Sentez'in kabul ettiği TUR-2 A seçeneği)" diyor → Expo settings'te sol yapışkan liste; kontrat sayfasında üstte yapışkan bölüm çubuğu (UX rev2 taslağı).
+>   2. **O1 ortak parçalar `styles/signal.css` + `components.js`'te, BİR KEZ;** yeni renk / yazı tipi YOK — yalnız var olan token'lar (`--muted` #736b60 not rengi · `--primary-d` #b22e1d birincil düğme zemini, K1).
+>      Ortak sınıflar değişince 78 ui2 sayfasının HEPSİ etkilenir (6.03): yalnız ölçüt düzelir; düzen bozulmaz → kapanışta bütün ui2 sayfaları 1440'ta duman (taşma · konsol hatası) ve ölçüm (OKUNABILIRLIK-2 girdisi).
+>   3. **Sayı hücreleri:** (I-c) 2 "sayı sütunları ui yazı tipinin eş genişlikli rakamlarıyla". Yazı tipi listesi bunu zaten biliyor (`utils/fontSets.js` `tnum`): yeni token `--font-num` = takımın ui yüzü
+>      (rakamları eş genişlikliyse) yoksa mono yüzü (DM Sans: `tnum: 'none'` → mono kalır). Ölçümde `.num` / `.mono` / `code` "kod / sayı" sayılır, etiket sayılmaz.
+>   4. **O2 denetimi = gerçek tarayıcıda suite** (`tests/test_ok1_audit.js` + ölçüm `tests/helpers/readability.js` — staging aracı AYNI fonksiyonu çağırır). Playwright depoda kurulu DEĞİL (ölçüldü);
+>      `package.json` değişmez (Render kurulumuna dokunulmaz): suite Playwright'ı depo → `ELL_PLAYWRIGHT` → bu Mac'in yerel kopyası sırasıyla arar; BULAMAZSA KIRMIZI (kuralı tarayıcısız "geçti" saymaz).
+>      Sayfaların verisi: sunucu yerine SABİT yanıt dosyaları (`tests/fixtures/ok1/*.json`) — staging'deki SAMPLE kayıtlardan (fuar 15 · kontrat 7900 · SAMPLE posta) BİR KEZ alınır; e-posta adresleri
+>      `.example`'a, SAMPLE olmayan her ad "SAMPLE …"e çevrilir, SAMPLE olmayan posta satırı alınmaz. Gerekçe: O4 — iş mantığı / uç değişmez, denetlenen yalnız çizim.
+>   5. **Eşikler kod sabiti** (`readability.js` `LIMITS`) — YON-22 iş parametresi değil, görüntü kuralı (kapanışta kütükte not).
+>   6. **Saatler (K2):** yeni `C.localTime` (saatli damga → kişinin tarayıcı saat dilimi, "2 Dec 2026 05:29") + sayfada BİR KEZ "Times in your time zone — <bölge>." Yalnız bu üç sayfa; `C.dateTime`
+>      öteki sayfalar için aynen (OKUNABILIRLIK-2). "(UTC)" başlıkları bu üç sayfada kalkar.
+>   7. **"Organization default" etiketi KULLANILMAZ:** ölçüldü — fuar 15 kendi değerini saklıyor (`expo_exh_settings.first_send` = stand 45 · catalogue 45 · buildup 3 · badge 3); kurum ayarı boş
+>      (`org_settings.chain_first_send_*` NULL). Uç fuar değeriyle kurum varsayılanını BİRLEŞTİRİP döndürüyor; sayfa ikisini ayıramaz → etiket yanlış olurdu; yeni alan / uç EKLENMEZ (Sentez 15:19).
+>   8. **Bölüm menüsü adresi:** her bölümün `id`'si adres (#bölüm); adresle açınca çizimden SONRA o bölüme kayar, başlık üst 200 px'te (UX-1 Y2'nin genel kuralı — bu dilimde, raporda not).
+>   9. **Rozet (kural 5):** ortak `C.badge(n, kind)` — kırmızı = iş bekliyor, gri = bilgi, 0 → hiç çizilmez (DOM'da yok). Bu dilimde yalnız var olan sayılarla (yeni sayı / uç yok).
+>   10. **İpucu balonu (U3):** ortak `C.tip(text, label)` — `button.ui-tipb` ("i", `aria-label` + `aria-describedby`) + `role="tooltip"`; fare ~300 ms, klavye odağı, dokunma (dışarı dokununca kapanır),
+>       Escape; telefonda 32 × 32; ekrandan taşmaz. Simge-düğmeler `data-tip` + `aria-label` aynı metin.
+>   11. **Doğrulama sınıfı:** dört iş de görünüm + metin (para / yetki / şema YOK) → her işten sonra hafif U4; tam zincir + TEK itiş + TEK staging yayını dilim sonunda (KAPANIŞ'tan önce).
+> - **Eşitlik tabanı:** `ok1_0` (oturum başı, staging salt-okunur, `aralik-2/eq.js`) — sonuç İŞ 1 kaydında.
+> - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
