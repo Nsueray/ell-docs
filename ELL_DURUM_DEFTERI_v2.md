@@ -18657,6 +18657,58 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek bir e-posta istemcisinin bu yanıt adresine "Reply" ile yazması (staging echo; gerçek gönderim yok) · Render günlükleri.
 > - **Bilinçle yapılmayanlar:** gelen tarafın eşlemesi, eşleşmeyenler listesi (İŞ 2) · departman kopyası (İŞ 3) · ekran zaman çizgisi ve alan dosyası (İŞ 4) · satış postasının anahtarına dokunulmadı.
 >
+> ## ✅ 2026-12-02 — GELEN-1 · İŞ 2: GELEN CEVAP KONTRATA (G2 · G4 · G7) — aynı imzalı kanca, anahtarlı adrese gelen cevabı kontratın iletişim geçmişine yazar; süresi geçmiş / sınırı aşan → kontrata YAZILMAZ, "eşleşmeyen" + elle tek seferlik bağlama (Project / Owner, denetimli) · migration 114 (yalnız ekleme) · zincir 127 · 2431
+>
+> - **Okuma kararları (koddan ÖNCE yazıldı — 2 Ara 05:17 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Tek kanca, tek eşleyici:** var olan imzalı kanca (`/hooks/mailbox/inbound`) ve `utils/mailbox.receive` genişler — ikinci kanca YOK. Sıra: (1) satış anahtarı (kod AYNEN) → (1b) YENİ: aynı
+>      adres listesinden `exh_reply_keys` → (3) anahtar bulunamadı: bugünkü kişi yolu AYNEN (göndereni tanıyan tek organizatörün Unmatched'i ya da hiçbir şey). Satış postasının bütün
+>      sonuçları (matched · automatic · duplicate · unmatched · unattributed · closed) değişmez.
+>   2. **Geçerli anahtar → kontrat:** `exh_inbound_mail` satırı (YENİ tablo, migration 114): gönderen · gönderen adı · alıcılar (başlık To) · cc · konu (tek satır, ≤ 300) · gövde METİN (`text`, yoksa
+>      HTML'den `providerHook.htmlToText`; ≤ 100.000, kesildiyse işaret) · ek ÜST VERİSİ (ad · boyut · tür; ≤ 50; içerik SAKLANMAZ — G7) · otomatik cevap işareti · In-Reply-To başlığı (≤ 300) ·
+>      anahtar satırı + gönderim kaydı (hangi giden e-postaya cevap) · alındığı an. Satır içeriği DEĞİŞMEZ (tetikleyici; yalnız eşleşmeyen satırın TEK SEFERLİK bağlanması kolonları yazar).
+>   3. **İletişim günlüğü:** otomatik OLMAYAN cevap için `communications` satırı ('in' · 'email' · hedef KONTRAT · özet = konu); `user_id` zorunlu (061) → okuma: orijinal gönderimi başlatan kullanıcı
+>      (`exh_mail_log.by_user_id`), yoksa (otomatik zincir) kurumun ilk etkin Owner'ı — satırın "kimden geldiği" ekranda gönderen adresidir, kullanıcı değil. Otomatik cevap (izin / otomatik yanıtlayıcı)
+>      yalnız `exh_inbound_mail`'de işaretli durur, günlüğe satır yazılmaz (satış postasının kuralı).
+>   4. **Alıcı listelerinde belirteç yok:** saklanan To / cc listelerinde gelen alan adındaki anahtar biçimli adres MASKELİ (`exhReply.maskAddress`); adresler küçük harf, en çok 50.
+>   5. **G4 — yanlış bağlama yok:** anahtar bulundu ama SÜRESİ GEÇMİŞ → kontrata YAZILMAZ; "eşleşmeyen" satırı (organizatör anahtardan bilinir; neden `expired`; önceki kontrat öneri olarak tutulur) ·
+>      anahtar biçimli ama bilinmeyen / geçersiz → bugünkü kişi yolu (1. madde) · imzasız / yanlış imzalı istek kancada reddedilir (bugünkü kural). Yinelenen teslim (aynı Message-ID) → tek satır
+>      (`UNIQUE (organizer_id, dedupe_hash)`, satış postasıyla aynı özet).
+>   6. **Hız sınırı (G7):** kancanın ağ adresi sınırı aynen + anahtar başına günde en çok 50 cevap (`exhKeys.hit`, kova anahtar satırının kimliğinin özeti) — aşan ileti kaybolmaz, "eşleşmeyen"e düşer
+>      (neden `rate_limited`). Sayı kodda (güvenlik sınırı — YON-22 istisna adayı, raporda).
+>   7. **Eşleşmeyenler listesi + elle bağlama (Project / Owner):** `GET /api/exh-team/inbound` (yalnız `catalogueAdmin` = Owner ya da `operations.write` kapsamı all — KC1'in TEK yüklemi; başkası 409)
+>      · `POST /api/exh-team/inbound/:id/link { contract_id, note }`: kurumun kontratı, kapsam kontrolü; bağlanınca kontrat hedefli günlük satırı + `audit_log` `exh_inbound.link` + olay kaydı yok
+>      (iletişim günlüğü yeter); ikinci bağlama 409 `ALREADY_LINKED`. Ekran: Operations › Communications sayfasında bölüm (bu işte).
+>   8. **Kanca alanları:** kanca `cc` alanını ve başlık To'yu AYRICA okur (`m.cc` · `m.to_header`); satış eşleyicisi bunları kullanmaz (davranışı aynı).
+>   9. **Migration 114 (yalnız EKLEME):** `exh_inbound_mail` (+ İŞ 3'ün departman kopyası için `forward_queue_id` kolonu şimdiden, NULL'lanabilir); var olan tabloya dokunmaz.
+> - **Ne yapıldı:** `utils/exhReply.js` + `receive` (anahtar satırı → geçerli: `exh_inbound_mail` 'matched' + otomatik değilse kontrat hedefli `communications` satırı · süresi geçmiş / günlük sınır aşıldı: 'unmatched'
+>   + kontrat yalnız ÖNERİ · bilinmeyen anahtar: `null` → bugünkü yol) · `unmatched` · `linkUnmatched` · `fileUser` · `listOf`. `utils/mailbox.receive`: satış anahtarından SONRA, kişi yolundan ÖNCE tek
+>   blok (1b); fonksiyonun geri kalanı eski kodla satır satır aynı (test). Kanca (`routes/mailHooks.js`): iletiye To / Cc başlık listeleri eklendi (satış eşleyicisi okumaz). Uçlar (`routes/exhTeam.js`):
+>   `GET /api/exh-team/inbound?expo=` · `POST /api/exh-team/inbound/:id/link { contract_id | af_number, note }` — yalnız `catalogueAdmin` (Owner ya da `operations.write` kapsamı all), denetim
+>   `exh_inbound.link`, ikinci bağlama 409 `ALREADY_LINKED`. Ekran: Operations › Communications › "Exhibitor replies not on a contract" (ret → bir cümle; satır: konu · zaman · gönderen · cc · neden ·
+>   metin · ek adları "not kept" · AF numarasıyla dosyala). Migration `114_g1_inbound_mail.sql`: YENİ tablo `exh_inbound_mail` + koruma tetikleyicisi (içerik değişmez; yalnız eşleşmeyenin TEK
+>   seferlik bağlanması ve İŞ 3'ün departman kopyası kimliği bir kez yazılır; silme yok).
+> - **commit:** LEENA `eliza-next` `84868a9` (staging'de yayında) + ell-docs (bu kayıt).
+> - **Ölçülenler:** yeni suite `test_g1_i2.js` 21 / 21 (H kontrata düşen cevap — alan alan · ek yalnız üst veri · kontrat hedefli günlük satırı, gönderimi yapanın adına · aynı Message-ID tek satır · HTML →
+>   metin · otomatik cevap işaretli, günlüğe yok · W imzasız / başka anahtar 401 hiçbir şey yazılmaz · süresi geçmiş anahtar kontrata YOK, eşleşmeyen + öneri · kimsenin vermediği anahtar → UNATTRIBUTED ·
+>   günlük sınır → eşleşmeyen · L liste Project / Owner (Office Manager 409 · Sales 409) · elle bağlama: Office Manager reddi · bilinmeyen AF 400 · Project 200 + günlük satırı + TEK denetim satırı ·
+>   ikinci bağlama 409 · I içerik / çözme / yeniden bağlama / silme veritabanında reddedilir · S yanıtta / izde / uygulama günlüğünde anahtar ve adres YOK · gövde sınırı · U satış dalı eski kodla satır
+>   satır aynı · tek kanca · P sayfa · D 114 · B TABAN). **Eski kodda kırmızı:** `8c3ce04` dosyalarıyla H1 başarısız + çöküş. Tam zincir (PG 14, taze kurulum, 05:22 → 05:26): **127 suite · 2431 / 2431**.
+>   **Staging migration 114:** kuru koşu → uygulama → ikinci uygulama "Nothing to apply"; kayıt 115 → 116. **Staging uçtan uca (SAMPLE kontrat 7900; imzalı kanca benzetimi — staging'in SAMPLE anahtarıyla,
+>   araç klasöründen; adres / anahtar basılmadı):** imzasız → 401 · başka anahtarla imzalı → 401 · İŞ 1'in anahtarlı adresine imzalı cevap → 200 `MATCHED_CONTRACT`: satır kontrat 7900'de 'matched',
+>   gönderen doğru, To 1 (maskeli), cc 1, ek üst verisi 1 (pdf), In-Reply-To dolu, anahtar satırına ve gönderime bağlı, anahtar satırın İÇİNDE YOK, günlük satırı var · kontratın 'in' günlük satırı 0 → 1 ·
+>   aynı Message-ID → 200 `DUPLICATE` · kimsenin vermediği anahtar → 200 `UNATTRIBUTED`, hiçbir kontrata satır 0 · kanca izi yalnız sonuç sözcükleri · eşleşmeyenler listesi cc-project → 200 (0 satır).
+>   **U4:** ekran turu 15 durum (Communications · Exhibitor 7900; Project + Owner) — temiz olmayan 0 · SÜRE 59 uç: işaretlenen 0 · EŞİTLİK `g1_0` → `g1_i2`: toplam 286.580,52 EUR · TABAN 342.00 ·
+>   TABAN-2 EŞİT; FARKLI tek satır migration kaydı (beklenen) · K9: bu oturumun staging yazımları hepsi araç hesabının / SAMPLE kontratın; SAMPLE olmayan kontratta satır 0.
+> - **GUV okuması:** kimlik — kanca imzası değişmedi (imzasız / yanlış 401, testli) · kapsam sızması — cevap yalnız anahtarın bağlı olduğu kontrata; süresi geçmiş anahtar kontrata YAZMAZ; eşleşmeyenleri yalnız
+>   Project / Owner görür; bağlamada kontratın kapsamı sorulur · numaralandırma — anahtar 160 bit; bilinmeyen anahtar bugünkü yoldan (var olup olmadığını söyleyen ayrı bir yanıt yok) · içerik — HTML metne
+>   çevrilir (betik / stil atılır), ek içeriği saklanmaz, gövde 100.000 karakterde kesilir, kanca boyut sınırları önde · hız sınırı — kancanın ağ adresi sınırı aynen + anahtar başına günde 50 · günlük — yanıt ve
+>   iz yalnız sonuç sözcüğü. Yeni GUV bulgusu YOK.
+> - **SAPMA:** (1) anahtar başına günlük sınır (50) kodda — güvenlik sınırı (web kataloğunkiler gibi), YON-22 istisna adayı; raporda. (2) Gelen günlük satırının `user_id`'si gönderimi başlatan kullanıcı, yoksa
+>   kurumun ilk etkin Owner'ı (okuma kararı 3) — satırın "kimden" bilgisi ekranda gönderen adresi; raporda SORU.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de süresi geçmiş anahtar ve elle bağlama (staging veritabanı salt okunur; uygulamada süresi geçmiş anahtar üreten yol yok — yerel
+>   testte ölçüldü) · sağlayıcının gerçek bir iletiyi ayrıştırması (cc alanının biçimi belgeden; gerçek teslim yok) · Render günlükleri.
+> - **Bilinçle yapılmayanlar:** ek İÇERİĞİ saklama (G7 — ayrı karar) · departman kopyası (İŞ 3) · kontrat sayfalarında tek zaman çizgisi (İŞ 4) · In-Reply-To ile eşleme (anahtar yeter; başlık yalnız saklanır).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
