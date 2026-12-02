@@ -461,3 +461,10 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Gerçek alıcıya gönderim bayrağı:** eliza-next kodu e-posta sağlayıcısını TEK kapıdan çağırır; anahtar olsa bile `EMAIL_LIVE_DELIVERY=1` YOKSA (ve test yönlendirme adresi de yoksa) her gönderim REDDEDİLİR.
 >   Gerçek müşteriye gönderecek yeni canlıda bu bayrak web servisine VE e-posta işçisine girilir; `EMAIL_TEST_REDIRECT` canlıda BOŞ kalır (doluysa her e-posta o tek adrese gider). Doğrulama: ilk gönderimden
 >   sonra işçi günlüğünde "NOT sent … no delivery mode" satırı 0. Migration yok. Bugünkü canlı (`main`, eski kod) etkilenmez.
+>
+> **ORTAK-KUTU-1 (3 Ara; Sentez 2 Ara 22:48 — SAT-12 eki · YET-28) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration 118 (`118_okt1_shared_boxes`, runner-only):** iki yeni tablo + `mail_threads`'e üç sütun; `owner_user_id` ve `contact_id` için NOT NULL gevşer, yerine iki YENİ kural ("tam bir sahip — kullanıcı ya da kutu" ·
+>   "kişisiz konuşma kutunundur ve adresi bilir"). Var olan her satır uyar; değer yazılmaz. Kod 118'den ÖNCE de çalışır (kutu yolları kapalı, kişisel / ekip görünümleri aynen).
+> - **Gerçek info@ kurulumu (Suer):** Admin › Organization › Sales settings › "Shared mailboxes" → "Add shared mailbox" (gerçek adres + alıcının gördüğü ad) → kişi listesi (varsayılan etkin Owner + Project) ·
+>   info@ kutusundan gelen alan adındaki `info@<gelen alan adı>` adresine yönlendirme kuralı (Workspace "routing") · info@'nun alan adı sağlayıcıda doğrulanmış ve `SALES_VERIFIED_DOMAINS`'te ise cevap info@ adresinden
+>   çıkar, değilse sistem adresinden kutunun adıyla. Bugünkü canlı (`main`, eski kod) etkilenmez.

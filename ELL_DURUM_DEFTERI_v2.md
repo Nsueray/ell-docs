@@ -20876,6 +20876,31 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** 1280 / 390 px (U4: yalnız 1440 duman) · ekran okuyucu.
 > - **Bilinçle yapılmayanlar:** kutuda Drafts · kutudan yeni e-posta başlatma (Compose) · kutu konuşmasını bir kişiye atama.
 >
+> ## ✅ 2026-12-03 — ORTAK-KUTU-1 · KAPANIŞ: üç kapanış zinciri yeşil (**158 suite · 2941 / 2941** — PG 14 × 2 + PG 17.10 temiz kopyada, `404654a`) · itiş `1ca4875..7d7574b` + kapanış düzeltmesi `2875f84` (duman yakaladı) · staging live · duman 6 / 6 · EŞİTLİK (yalnız `migrations` satırı — 118) · SÜRE kalıcı işaret 0 · K9: SAMPLE olmayan kayda yazım 0 · kütük SAT-12 eki + YET-28 + YON-30 · ADR-023 kesim maddesi
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 ORTAK-KUTU-1 · §0-m] (I-a) + UYGULAMA U4 (tam doğrulama dilim sonunda) / KAPANIŞ / U5.
+> - **Zincirler (taze kurulum):** PG 14 (1) 00:53–01:00 **158 · 2941 / 2941** · PG 14 (2) 01:00–01:07 **158 · 2941 / 2941** (ana kopya, `404654a`) · PG 17.10 ana kopyada 01:07–01:14 158 · 2940 / 2941 — tek kırmızı
+>   `test_g1_i2` P1: `public/ui2/` içinde oturum sırasında beliren YABANCI dosyalar ("components 2.js" · "ops-dashboard 2.html" · "sales-mail 2.html" — oluşturma damgası 2 Ara 20:18, izlenmeyen; bu oturumun değil, DOKUNULMADI, git'e
+>   girmez, staging'e çıkmaz) → PG 17.10 aynı commit'in TEMİZ kopyasında 01:15–01:21 **158 · 2941 / 2941**. Önceki dilim sayısının (153 · 2892) altında değil (+5 suite · +49).
+> - **İtiş / staging:** CLAUDE.md test satırı `7d7574b` → `git push origin eliza-next` `1ca4875..7d7574b` (01:21:59) · staging live 22:22:29Z (32 sn) · **1440 duman ilk koşu 3 / 6 "temiz değil":** Admin bölümündeki kutu adı
+>   salt-okunur kutunun DEĞERİNDE (ölçüm metni — sayfa doğru, değer ölçüldü) · cc-project (Project) kutu sayfalarında 409 konsol hatası = sayfanın her açılışta istediği şablon listesi (Project'te şablon izni yok; Mail'de
+>   ÖNCEDEN de vardı) → **kapanış düzeltmesi `2875f84`:** kutu görünümü şablon listesi istemez (`test_okt1_i5` P3 bunu da arar); komşular yeşil (15 suite; `test_ui2_ui0` N3 yalnız ana kopyadaki yabancı dosyalar yüzünden —
+>   temiz kopyada 23 / 23 · `test_g1_i2` 21 · `test_kabuk2_shell` 21) → itiş `7d7574b..2875f84` (01:25:56) · staging `2875f84` live 22:26:34Z → **duman 6 / 6 temiz** (cc-owner: Mail · kutu Inbox · Sales settings ·
+>   cc-project: kutu Sent · kutu konuşması yanında · cc-staging: Mail) — taşma 0 · konsol hatası 0.
+> - **Staging (`2875f84`):** `/api/mailbox/status` → cc-owner `boxes` = [info@ · "SAMPLE info"] (+ ekip) · cc-project (Project) = [info@] · cc-staging = [] (listede değil).
+> - **EŞİTLİK:** `okt1_close` (01:39–01:44) ↔ `okt1_0`: para satırlarının HEPSİ EŞİT — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**; FARKLI tek satır `migrations` (120 · `118_okt1_shared_boxes` — beklenen) ·
+>   `okt1_close` ↔ `okt1_i4` her satır EŞİT.
+> - **SÜRE (taban `to1_close`, 5 örnek, 59 uç + `/api/mailbox/status` · `/api/mailbox/threads`):** işaret 2 (`/api/proformas?quote_id=` · `/api/mailbox/references` — bu dilimin DOKUNMADIĞI uçlar) → 3'er kez yeniden ölçüldü:
+>   references 2 · 3 · 4 ms (taban 3) · proformas ortanca 19 · 86 · 18 ms, en küçük 17 · 27 · 17 (taban 14 / 13 — yalnız bir tekrarda iki kat) → **kalıcı işaret 0**. `/api/mailbox/status` 7 → 10 ms (kutu sorusu + 1 deyim).
+> - **K9 (21:01:18Z'den beri):** `audit_log` 5 (hepsi araç hesabı: kutu açma 1 · üye ekleme 3 · `mail.send` 1) · `mail_threads` 2 + `mail_messages` 3 (SAMPLE kutu — kanca + araç hesabı) · `email_queue` 1 (`echo`) ·
+>   `mail_box_members` 3 (varsayılan: iki Owner + Project; biri araç hesabı OLMAYAN Owner — kutunun satırı, kullanıcının kendi kaydı değişmedi) · SAMPLE konuşma 41'in okuma işareti dumanda (cc-project) · SAMPLE olmayan kayda
+>   yazım / dokunma 0. SAMPLE araç hesapları 5 / 5 pasif (01:44).
+> - **Kütük:** SAT-12 eki — ORTAK KUTU (info@), MAIL-MENU-1'in ADAY'ı KAPANDI ((I-a) §1 üç satır + §3 iki satır AYNEN + Uygulama) · **YET-28** (yeni, ID'yi CC tahsis etti) — ortak kutunun kişi listesi, Faz 4 değil
+>   ((I-a) §3 iki satır AYNEN + Uygulama) · **YON-30** (yeni, ID'yi CC tahsis etti) — KALICI KURAL ((I-a) §2 AYNEN). **ADR-023:** ORTAK-KUTU-1 kesim maddeleri (migration 118 · gerçek info@ kurulumu).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** gerçek info@ yönlendirmesi ve info@ alan adının sağlayıcıda doğrulanması (Suer — rapor §1) · gerçek sağlayıcıyla gönderim (YON-25) · iki kurumun aynı yerel kısımlı kutusu (kural kodda; testte
+>   tek kurum) · 1280 / 390 px (U4: yalnız 1440) · canlı (YON-23).
+> - **Bilinçle yapılmayanlar:** kutuda Drafts · kutudan yeni e-posta (Compose) · kutu kapatma · yabancı " 2" dosyalarına dokunma.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
