@@ -427,3 +427,10 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   cevapları bugünkü gibi departman kutusuna gider (geriye dönük anahtar yok).
 > - **Departman kopyası:** kuyruk satırı `mail_headers` kolonunu kullanır (094) — canlı worker aynı kodla (`salesMail.workerExtras`) başlığı uygular; gönderen kutular (`exh_sender_boxes`) canlıda
 >   dolu olmalı (yoksa kopya yazılmaz, cevap yine kontrata düşer).
+>
+> **KÜÇÜKLER-4 (2 Ara; Sentez 2 Ara 00:39 — KÜÇÜKLER-3 KABUL, SORU 1 – 3 + EK + K4-1) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration 115 (`115_k4_org_timing.sql`), yalnız EKLEME — göç koşucusuyla:** `org_settings` + `web_request_sla_days` · `chain_first_send_stand` · `chain_first_send_catalogue` (boş olabilen, aralık kısıtlı);
+>   hiçbir satıra değer yazmaz → canlıda kesimden sonra her kurum bugünkü 7 gün / 45 / 45 ile sürer; değeri Owner Admin › Sales settings'ten verir. Kod migration'dan önce yayına çıkabilir (115 yokken
+>   aynı sabitler; yazma 503 `NOT_MIGRATED`).
+> - **Denetim satırları (transfer · atama · plan · payout · temsilci açma · ofis):** migration yok, kesim adımı yok — kesimden sonraki yazımlar denetim satırı bırakır (geriye dönük satır yok).
+> - **Listelerde kayıt bağlantıları · "Commission payable" sayacı · test saat kuralı:** migration yok, kesim adımı yok.

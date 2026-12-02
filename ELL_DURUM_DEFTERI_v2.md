@@ -19052,6 +19052,37 @@
 > - **Bilinçle yapılmayanlar (rapora aday):** firma adlarına bağ (haritada firma türü yok — E2'nin üç türü) · aynı sınıftan elle çoğullar: Commissions "Due" kutusu ("agent(s) to pay") ve oran eksik cümlesi ·
 >   temsilci sayfası "N payouts" · Exhibitors "co-exhibitor(s)" / "order(s)".
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-4 · KAPANIŞ — kapanış zincirleri PG 14 × 2 + PG 17 = 133 suite · 2501 / 2501 (gündüz; gece saatleri İŞ 1'de kaydırılmış saatle yeşil); kapanış turu temiz; eşitlik oturum başı = sonu; kütük YET-08 · YON-22 · YON-25 ekleri; ADR-023 kesim maddeleri (migration 115)
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-4 · §0-m] + Orchestrator promptu U3 "KAPANIŞ" + LEENA `docs/CLAUDE_GOTCHAS.md` "Closing checks". İŞ 1 – İŞ 2 bitti → kapanış yapıldı.
+> - **Kapanış zincirleri (son kod `44dd7fd`, taze kurulum, ardışık):** PG 14 (1) 10:55 → **133 · 2501 / 2501** · PG 14 (2) 10:59 → **133 · 2501 / 2501** · PG 17.10 11:05 → **133 · 2501 / 2501**
+>   (11:10 bitti). Zincir gece koşmadı (gerçek saat 10:55–11:10); gece penceresinin kanıtı İŞ 1'in kaydırılmış saatli tam zincirleri (yerel 00:30 + 02:45 — 129 · 2453 / 2453; İŞ 1'den sonra eklenen
+>   suite'ler gün bağımlı beklenti taşımıyor).
+> - **LEENA kapanış commit'i:** `44dd7fd` — `docs/CLAUDE_GOTCHAS.md` test saat kuralı notu ("A test's "today" comes from the product's own day source").
+> - **Kapanış turu (staging, `44dd7fd` — kod `1621531` ile aynı; 11:10 → 11:14; 1280 · 1440 × A · B2 + 390 px):** Owner — Sales settings · Finance › Contracts · Payments · Summary · War Room · SAMPLE
+>   taslak teklif · SAMPLE kontratın Finance sayfası · SAMPLE satışçının sayfası · Ops › Exhibitor 7910; Project — Expo settings (fuar 15) · Exhibitors (fuar 15): **55 durum · temiz olmayan 0** (yatay
+>   taşma 0 · konsol hatası 0 · 36 px altı düğme 0 · beklenen metin eksiği 0).
+> - **EŞİTLİK (oturum başı `k4_0` = sonu `k4_close`; 11:22 → 11:26):** toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**; FARKLI tek satır migration kaydı (116 → 117, bu dilimin
+>   115'i). **K9** (oturum başından — 07:30 — beri, tablo → sayı): denetim kaydı **5** (araç hesabı; SAMPLE kontrat + SAMPLE satışçı) · payout **2** (SAMPLE satışçı, net 0) · plan kalemi **1** (SAMPLE
+>   kontrat) · öteki her tablo **0** · SAMPLE olmayan kontrata yazılan satır **0** · araç hesabı olmayan birinin yazdığı satır **0**; Suer'in kaydına dokunulmadı.
+> - **SÜRE (59 uç; 11:14 → 11:22; taban `k4_0`):** 2 işaret — `/api/contracts/7903` 10 (9) → 165 (20) (İŞ 2'nin dosyası; okuma ucuna dokunulmadı) · `/api/web-forms/routes` 7 (6) → 25 (19)
+>   (dokunulmayan uç); üçer kez yeniden ölçüldü (11:28 → 11:30): 7903 en küçük 10 · 11 · 10 ms · web-forms 9 · 8 · 7 ms — iki katında KALMADI → kural tetiklenmedi.
+> - **SAMPLE araç hesapları:** bu oturum hiçbirini açmadı; 11:29'da ölçüldü — SAMPLE (`.example`) hesaplar **5 / 5 INACTIVE**; kullanılan yalnız sürekli araç hesapları (cc-owner · cc-project).
+> - **Kütük (yazmadan önce ölçüldü: son numaralar YET-27 · ILT-16 · YON-29 · SAT-15 · EXH-26 · KAT-14 · GUV-9; çift başlık 0):** **YET-08 "Uygulama" eki** (İŞ 2 — (I-a) SORU 2 AYNEN + Uygulama) ·
+>   **YON-22 eki** (İŞ 3 — (I-a) SORU 1 AYNEN + Uygulama: **taşındı**; kalan sabitler aday) · **YON-25 eki** (test saat kuralı — (I-a) K4-1 satırı AYNEN + Uygulama; yer okuma kararı: YON-25 "TEST VE
+>   SAĞLAYICI" testlerin davranış kuralını taşıyan madde). Yeni numara açılmadı. Yazdıktan sonra: son numaralar aynı · çift başlık 0.
+> - **ADR-023:** KÜÇÜKLER-4 kesim maddeleri — migration 115 (yalnız ekleme; değer yazmaz → canlıda 7 / 45 / 45 ile sürer; kod migration'dan önce yayına çıkabilir) · denetim satırları / liste bağlantıları /
+>   sayaç / test kuralı: migration yok, kesim adımı yok.
+> - **Kapanış kontrolleri (LEENA `docs/CLAUDE_GOTCHAS.md` "Closing checks"):** (1) genel deponun farkı (ell-docs `a19cedc` → bu kayıt dahil çalışma ağacı): URL 0 · e-posta adresi 0 (commit'lerin sabit
+>   ortak yazar satırları sayılmadı) · Drive bağı / klasör kimliği 0 · sır kalıbı 0 · servis kimliği 0 · tam Zoho kimliği 0 · kişi adı 0 / 164 · güvenlik bulgusu ayrıntısı 0 · TABAN-2 tutarı 0 — kapanış
+>   commit'inden SONRA yeniden ölçülür (rapor) · (2) alıntılar (I-a) 6 / 6 · (I-b) 1 / 1 EŞİT · (3) kütük çift başlık 0, son numaralar YET-27 · ILT-16 · YON-29 · SAT-15 · EXH-26 · KAT-14 · GUV-9 (yeni
+>   numara yok) · (4) rapor sha256 + bulut kopyası: raporda (Teslim) · (5) bekçi `bekci.py` sha256 başta = sonda `c239c7e8…`; bekçi klasörüne bu oturumun yazdığı dosya **0** (07:30'dan beri değişen 5 dosya
+>   = GO (oturumdan önce) + bekçinin kendi günlük / durum dosyaları; "bitti" işaret dosyası son adımdır — YON-28) · (6) SAMPLE araç hesapları PASİF 5 / 5 (11:29).
+> - **commit:** ell-docs (bu kayıt + kütük + ADR-023) · LEENA `44dd7fd` (yalnız belge).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · kapanış zincirinin GERÇEK bir gece saatinde koşusu (İŞ 1'de iki saat de kaydırılarak taklit edildi) · raporun buluttaki kopyasının
+>   içeriği (geri okunmaz).
+> - **Bilinçle yapılmayanlar:** rapora aday maddeler (raporda §9): amber eşiği (5 gün) ayara · aynı sınıftan elle çoğullar · firma adına kayıt bağı · ofis uçlarına rol kapısı.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
