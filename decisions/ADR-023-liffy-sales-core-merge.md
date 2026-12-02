@@ -410,3 +410,11 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   kullanıcı Mail'de ve Campaigns'te HERKESİN yazışmasını ve kampanyasını okur (salt okuma) — yetki Users sayfasından verilirken bilinmelidir.
 > - **Bekçi · CC otomatik güncellemesi · Drive eşitlemesi:** ürün değil; kesim maddesi yok.
 > - **Ürün grubu hücresinin ayracı (Sentez 1 Ara 14:20 K4):** bu dilimde kod YOK — koşul (kesim provası raporunun ayracı gerçek dosyada göstermesi) oluşmadı.
+>
+> **KATALOG-ÇIKTI-1 (2 Ara; Sentez 1 Ara 22:59 K1 · K2) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration 112 (`112_kc1_catalogue_public.sql`, yalnız EKLEME — göç koşucusuyla):** `expo_exh_settings` +`catalogue_public` · `catalogue_indexable` (ikisi de varsayılan false) ·
+>   `catalogue_public_at` · `catalogue_public_by`. Hiçbir fuarı yayımlamaz; kesim hiçbir yayın anahtarını açmaz — canlıda her fuarın web kataloğu KAPALI başlar, açan Project / Owner'dır.
+>   Kod migration'dan önce yayına çıkabilir (kolon yokken `/c` her adrese 404, anahtar 503 `NOT_MIGRATED`).
+> - **Herkese açık `/c` yüzü:** sayfa anahtarı sırrı (`EXH_PAGE_SECRET`) kalıcı bağlantıları türetir — sır değişirse web kataloğun kalıcı bağlantıları da değişir (Exhibitor Page bağlantıları gibi);
+>   canlı ortamda sır yoksa web katalog kapalı kalır. Alan adı (`catalogue.elan-expo.com`) Suer DNS işi — bu dilimde yok; o gün `/c` adresi alan adına yönlendirilir (yöntem o dilimde).
+> - **Dışa aktarım:** migration yok, kesim adımı yok. Klasik ZIP (< 4 GiB) — çok büyük bir fuarın varlık hacmi canlıda ölçülmedi.

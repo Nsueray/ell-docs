@@ -1269,3 +1269,15 @@ Kesim provası direktifi (KES-01..05) aynen; GUV-04 dilimi provadan önce. Hotfi
   taslağın üstüne yazılmaz (ikinci koşu hiçbir şey yazmaz). Sütunlar ETİKETLE çözülür (adaylar + operatörün eşleme dosyası; ad uydurulmaz). CSV hücresi düz metindir;
   görsel klasör içinden, türü içerikten; bağlantı indirilmez. Raporda ve ekranda ad / adres yok. Gerçek dosya ve canlı koşu kesim provasında (ADR-023). [defter:2026-11-28
   SENTEZ 28 Kas 10:05] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA P9]
+- **EXH-26** (Sentez 1 Ara 22:59 — KATALOG-ÇIKTI-1 K1 · K2; Suer 1 Ara 22:58 "a"; ID'yi CC tahsis etti) — KATALOG ÇIKTISI: TEMİZ DIŞA AKTARIM + HERKESE AÇIK WEB KATALOG. REQ §2.4
+  amendment (23 Kas), AYNEN: "Kept in ELL: submission form, review/approve, per-expo deadline lock with override, missing-submission counter, audit, clean export (table + assets), public web catalogue. Not built in ELL: template editor, print-grade PDF engine, inline page comments. Layout = a few master templates designed up front by a designer; per-expo output generated automatically in an external tool from ELL's export — no manual page layout." Uygulama: TEK modül iki çıktının KÜMESİNİ ve ALANLARINI tutar — küme = fuarın ANA kontratı (sipariş ve co-exhibitor değil;
+  Cancelled / Transferred dışarıda) + ONAYLI katalog sürümü (son inceleme olayı onay — EXH-08'in tanımı); kullanılan sürüm kontratın SON onaylı sürümü (incelemedeki daha yeni sürüm
+  çıktıya girmez). **Dışa aktarım** (Operations › Exhibitors, tek fuar; yalnız Project / Owner — `operations.write` kapsamı all ya da Owner; yeni izin kodu yok): TEK ZIP — `catalogue.csv`
+  (UTF-8 BOM'lu; telefon biçimli değer olduğu gibi, öteki formül önleme aynen) · `catalogue.xlsx` · `assets/` (logo + ürün fotoğrafları, ad `<sıra>_<kısa ad>_<logo|p1..p3>.<uzantı>`, hücrede
+  ZIP içi göreli yol) · `missing.csv` (kim · ne eksik) · `README.txt`; sütun adları İngilizce ve SABİT (27 sütun; ad değişmez, yalnız eklenir); sıralama katalog adı A→Z ya da stand no;
+  akışla yazılır (paket eklenmedi); her dışa aktarım bir denetim satırı. **Web katalog** `/c/<fuarın slug'ı>`: fuar başına YAYIN ANAHTARI varsayılan KAPALI + dizinleme izni varsayılan
+  KAPALI (noindex) — açma / kapama yalnız Project / Owner, denetimli (migration 112, yalnız ekleme); kapalı fuar, olmayan adres, bilinmeyen kayıt ya da görsel AYNI 404; arama ad · marka ·
+  ürün grubu · ülke; katılımcı başına kalıcı bağlantı (veritabanı kimliği değil, imzalı anahtar); sayfada betik yok, yalnız kendi kökeni, çerçeve yok, sayfa / görsel ayrı hız sınırı.
+  **Kişisel alan kuralı:** katalog formunda alan başına "yayımlanır" işareti yok (tek genel cümle) → formun kişi alanları (unvan · ad · soyad · görev) ve kişisel cep (mobile) iki çıktıda da
+  YOK; yalnız firma alanları. Şablon editörü · baskı PDF motoru · alan adı · tasarımcı şablonları bu maddede yok (K3). [defter:2026-12-02 KATALOG-ÇIKTI-1 · §0-m]
+  [defter:2026-12-02 KATALOG-ÇIKTI-1 · İŞ 1] [defter:2026-12-02 KATALOG-ÇIKTI-1 · İŞ 2] [defter:2026-12-02 KATALOG-ÇIKTI-1 · İŞ 3]
