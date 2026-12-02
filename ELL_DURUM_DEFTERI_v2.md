@@ -20860,6 +20860,22 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in kendi ekranında bölüm (araç hesabı cc-owner ile) · kutuyu kapatma (yok).
 > - **Bilinçle yapılmayanlar:** kutunun adını / adresini değiştirme · kutuyu kapatma · rol bazlı otomatik liste güncellemesi (yeni Project kullanıcısı kendiliğinden EKLENMEZ — varsayılan yalnız açılışta; Owner panelden ekler: KALICI KURAL "varsayılan + panel").
 >
+> ## ✅ 2026-12-03 — ORTAK-KUTU-1 · İŞ 5: MAIL ANAHTARI "Mine · Team · info@" + KUTU KLASÖRLERİ + OKUNMAMIŞ — `/api/mailbox/status` `boxes` (listesinde olduğum kutular, her biri Inbox okunmamış sayısıyla — TEK kural) · kutunun yıldız / "handled" işaretleri (kutunun — listede herkes görür) · `sales-mail.html`: anahtar kutusu olan kişide de çizilir, `?box=<id>` klasörleri Inbox · Needs reply · Waiting for them · Sent · Starred (Drafts yok), konuşma listenin yanında + kutunun cevap formu ("Sent from <kutu> as “<ad>” — not from your own address"), açınca kutunun okuma işareti · LEENA `404654a` (yerel; itiş kapanışta)
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 ORTAK-KUTU-1 · §0-m] (I-a) §3 "Mail menüsünde 'Mine · Team · info@' anahtarı (A taslağındaki gibi)" + promptun görsel kaynağı (A: info@ klasörleri Inbox · Needs reply · Waiting for them · Sent · Starred · Drafts) + okuma kararları 7 · 8.
+> - **Ne yapıldı:** `routes/mailbox.js` `/status` → `boxes: MBX.boxesOf(pool, req, UNREAD)` (var olan `UNREAD` ifadesi geçirilir — dosyada `MB.unreadSql(` hâlâ 3) · `routes/mailBoxes.js` `POST /:box/threads/:id/star` · `/handled` ·
+>   `sales-mail.html`: `BOX` (adres `box=`) · `BOX_VIEWS` · `switcher()` (Mine · [Team — yalnız `can.team`] · her kutu `<yerel kısım>@` + kırmızı okunmamış rozeti) · `side()` kutu klasörleri · `boxList` · `boxThreadView` ·
+>   `showBox` · cevap formu `f-boxreply` · `boxstar` / `boxhandled` · `listUrl` kutuyu taşır. Yeni bileşen YOK (`C.seg` · `C.sideNav` · `C.list` · `C.readPane` · `C.form`). Belgeler: CLAUDE_SALES İŞ 5.
+> - **Okuma kararı uygulaması (§0-m 8):** A taslağındaki kutu "Drafts" klasörü YAPILMADI — taslak yazanına özeldir, kutu cevabı yazılıp gönderilir (rapor SORU).
+> - **SAPMA (hükümle değişen beklenti):** `test_kq_p6d` U1 ve `test_k1_i1` U3 anahtarın kaynağını `if (!ST.can.team) return ''` diye sabitliyordu → anahtar artık `can.team` YA DA sunucunun listelediği kutuyla
+>   çizilir; iki satırda not "Hüküm Sentez 2 Ara 2026 22:48 (ORTAK-KUTU-1 — 'Mine · Team · info@')"; Team kısmı hâlâ yalnız `can.team` (satırlar onu da arar). Güncellemeden ikisi de kırmızı — ölçüldü (k1_i1 U3 komşu koşusunda yakalandı).
+> - **Test:** `tests/test_okt1_i5.js` (7 — S `/status` · M kutunun işaretleri · P sayfa (gerçek çizim: anahtar "Mine info@ 1" · kutu klasörleri · yanında okuma + cevap formu + okuma işareti isteği · listede olmayana tek cümle ·
+>   KORUMA: ekipsiz + kutusuz satışçıda anahtar yok) · B TABAN; port 46235). **Eski kodda (`768256a`) KIRMIZI:** 1 / 7 (yalnız B). **Yeni kodda 7 / 7.** Komşu (taze kurulum): `test_mm1_i1..i5` 13 · 23 · 16 · 14 · 9 · `test_ux1_i0` 13 · `test_kq_p6d` 28 · `test_k1_i1` 35 · `test_ok1_audit` 105 · `test_ui2_ui0` 23 ·
+>   `test_ui_tam` 25 — yeşil.
+> - **U4 (hafif — görünüm + kutunun kendi işaretleri; yetki kuralı İŞ 1'de):** staging'e dilim sonu itişiyle; eşitlik / K9 kapanışta.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** 1280 / 390 px (U4: yalnız 1440 duman) · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** kutuda Drafts · kutudan yeni e-posta başlatma (Compose) · kutu konuşmasını bir kişiye atama.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
