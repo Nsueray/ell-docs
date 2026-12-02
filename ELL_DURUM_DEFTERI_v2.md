@@ -20399,6 +20399,68 @@
 >   Ops › Exhibitor (suite'te) · web katalog yayında görünüm (yayın açılmadı) · ekran okuyucu.
 > - **Bilinçle yapılmayanlar:** düzeltme listesinin itişi · "ADAY / tasarım fazı" maddeleri (yan panel · renk / düzen · telefon arama formu · önizleme · onay bandı · Sales→Operations ayar yeri · Pipeline yatay düzen · D2 görünüm).
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-2 · §0-m: ÖLÇÜM (salt okuma) — staging `0f04f86`, 1440 × 900, cc-owner (düzen a): 80 ui2 sayfasından 51'i en az bir ölçütü bozuyor (satır 35 · biçim 29 · kontrast 23 · sütun 20 · bölüm menüsü 8 · simge-düğme 5 · açıklama 4 · büyük harf 1) · P1 kusurları bugün: yapışkan kontrat çubuğu 56 px'lik üst çubuğun ARKASINDA (görünmez), bölüm başlıkları 0–54 px'te (çubuğun altında), Expo settings sol listesi tıklamadan sonra ekranda yok, üstüne gelinen satır notu 4,42
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_OKUNABILIRLIK-2.md` (sha256 `ba07370ee148f9ae3785b6a1fb685aa63b8757cbabdd6cc90cc1848f88815de0` · 12.710 bayt — başlamadan önce ölçüldü, beklenenle
+>   AYNI). Öncelik (prompttaki sıra): (I-a) > (I-c) > (I-b) > UYGULAMA. (I-c) = OKUNABILIRLIK-1 §0-m kaydındaki AYNEN alıntı (87 satır) — burada tekrar edilmedi. Uygulama bölümü deftere KOPYALANMADI.
+>   Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (P1 GENİŞ — Sentez 20:21 eki: yapışkan ofset · P1b · P1c · P1d · P1e · kusur 1) → İŞ 2 (P2 görüntü düğmeleri) → İŞ 3… (P3 sayfa grupları) → KAPANIŞ → RAPOR.
+>   İş mantığı · uç · yetki · veri DEĞİŞMEZ (P4). Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK.
+> - **SENTEZ 2 Ara 19:26 — OKUNABILIRLIK-2 KRİTERLERİ (SENTEZ_2026-12-02_1926_OKUNABILIRLIK-2_KRITER.md), başlık satırı dışında AYNEN (10 satır):**
+>
+> ```
+> Kaynak: OKUNABILIRLIK-1 KABUL (01-SENTEZ 2026-12-02_1926) §B–§C · UX kuralları (04-UX UX_2026-12-02_1404_U2-U3-OKUNABILIRLIK-KURALLARI.md) · OK1 ölçümü `~/ell-ui-tools/okunabilirlik-1/out/measure_all_after_b890c0b.json`.
+> Suer: T1 = a (2 Ara 12:11 "en öne alınabilir"; "ekranlar çok karışık, gezemiyorum").
+>
+> P1 ÖNCE İKİ KUSUR (OK1 SORU 1 = a): üstüne gelinen / seçili satırdaki gri not kontrastı ≥ 4,5 · kontrat `#correspondence` (ve her #bölüm) adresle açınca başlık yapışkan çubuğun ALTINDA kalmaz.
+> P2 GÖRÜNTÜ DÜĞMELERİ (OK1 SORU 3 = a; UX rev2 taslağında çizili): kontrat E-mails'te All / Replies / Sent süzgeci + "Show N older" · Expo settings Web forms'ta "Copy embed code". Yalnız görüntü; uç / veri yok.
+> P3 KALAN ui2 SAYFALARI: ölçüm dosyasında ölçütü bozan bütün sayfalar (I-c kuralları 1–7 + U3). Sıra: en çok kullanılan önce — Ops Dashboard · Exhibitors listesi · Communications · Finance Summary · Finance kontrat · Sales Pipeline · Data · sonra ötekiler. Her düzelen sayfa `test_ok1_audit` PAGES'e girer (sabit SAMPLE yanıtla).
+> P4 KAPSAM SINIRI: OK1 ile aynı (yalnız görünüm ve metin; iş mantığı / uç / yetki / veri değişmez; yeni renk / yazı tipi yok). Yeni ortak parça gerekmez — OK1'in parçaları kullanılır.
+> P5 SINIR: bağlam / süre yetmezse GÜVENLİ DURMA; kalan sayfalar listesi raporda → OKUNABILIRLIK-3.
+> Kabul: P1 + P2 staging'de ölçülür · düzelen her sayfa ölçütleri sağlar (önce/sonra tablosu) · zincir ≥ önceki · TABAN · eşitlik · K9 · UX TEST LİSTESİ.
+> Sıra: UX-1 (koşuyor) → OKUNABILIRLIK-2 → TEST-ORTAMI-1 → GELEN-2 → KÜÇÜKLER-6 → KÜÇÜKLER-7.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 21:22–21:29 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `0f04f86` · ell-docs `main` = `origin/main` = `6698238` · 149 suite (2765 — UX-1 kapanışı) ·
+>   sıradaki migration 118 · staging yayında `0f04f86` (17:54:07Z) — hepsi UX-1 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 24 izlenmeyen ·
+>   ell-docs `leena/todo.md` + 3 izlenmeyen. Okunanlar (TAMAMI): OKUNABILIRLIK-1 ve UX-1 raporları · (I-c) · `docs/CLAUDE_UI2.md` · `docs/CLAUDE_GOTCHAS.md` · UX test sonucu `UX_2026-12-02_1954_TEST-SONUC_OKUNABILIRLIK-1.md`
+>   (9 GEÇTİ · 6 KALDI; yerel Drive eşlemesi okunamadı → Drive bağlayıcısıyla ADIYLA, salt okuma) · rev2 taslağı (294 KB; bir yardımcı ajan Drive bağlayıcısıyla okudu, "Kurallarla" görünümünü özetledi; iş kopyası yok).
+> - **Eşitlik tabanı:** `ok2_0` (21:24–21:28, staging salt-okunur, `aralik-2/eq.js`) = `ux1_close` her satır EŞİT — toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. K9 başlangıcı 18:22Z; o andan staging'de SAMPLE olmayan kayda yazım 0.
+> - **7.00 Bütün ui2 sayfaları (nav.json, 80 adres; OK1 aracı `measure_all.js`, ölçüm `tests/helpers/readability.js`):** taşma 0 · konsol hatası 0 · bütün ölçütleri sağlayan 29 / 80. Bozan sayfa, kullanım sırasıyla (ölçüt · değer):
+>   Ops Dashboard biçim 8 · Exhibitors biçim 7, satır 63, simge-düğme 32 · Communications kontrast 1,21, açıklama 2, satır 84 · Finance Summary biçim 7, kontrast 2,57, satır 59 · Finance kontrat biçim 8, kontrast 1,21, açıklama 2, satır 64 ·
+>   Sales Pipeline biçim 9, kontrast 2,57 · Data biçim 7, kontrast 2,57, satır 65, sütun 8, simge-düğme 50 · sonra 44 sayfa daha (dosya `measure_all_before_0f04f86.json`, araç dışı).
+>   **Ortak nedenler** (sayfalar arasında aynı öğe): kontrast 2,57 = boş hücre işareti "—" ve "→" (`--faint`; 99 öğe) · 1,21 = "classic" işareti · 2,38 = sayfalayıcı okları · biçim 7–8 = liste kalıbının 12 px ikinci satırı (`lp-c2`), 13/600 sütun başlığı
+>   (`lp-th`), 14/600 ana hücre (`lp-main`) · satır 59–65 px = liste kalıbının iki satırlı hücresi · simge-düğme = liste satır menüsü düğmesi (adsız).
+> - **7.01 P1 kusurları bugün (staging, cc-owner — düzen a, üst çubuk 56 px; aracım `p1_measure.js`, yalnız okur):** kontrat (7900) bölüm çubuğu `top: 0` → 0–41 px, üst çubuğun ARKASINDA (görünmez) · `#correspondence` başlığı 53 px ·
+>   `#history` 0 · `#payment` 0 · çubuktan "Payment" tıklanınca 54 px (hepsi 56 px'lik çubuğun altında; Suer'in düzeninde b2 ile 102 px — UX ölçümü) · çubuk 13 madde, 1.174 px içerik / 1.072 px yer (kesik) ·
+>   Expo settings sol listesi "Web forms" tıklamasından sonra −5.529 px'te (yapışmıyor: kapsayıcısı liste kadar kısa) · `#web-catalogue` 525 px · Mail › Team › Sent üstüne gelinen satırın notu **4,42**.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 21:31 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Sıra:** Sentez 20:21 eki "İŞ 1 genişler, ÖNCE bunlar" → İŞ 1 = P1 GENİŞ + P1b · P1c · P1d · P1e + kusur 1 + UX-1 düzeltme listesi 1 (aynı sayfada `#bölüm` değişince — aynı ortak yardımcı `C.secGo`) · İŞ 2 = P2 · İŞ 3… = P3 sayfa grupları,
+>      kullanım sırasıyla (Ops Dashboard · Exhibitors · Communications · Finance Summary · Finance kontrat · Sales Pipeline · Data · ötekiler); sayfaların ortak bozan parçası (liste kalıbı · tonlar) ilk sayfa grubunun işinde bir kez düzelir.
+>   2. **TEK ortak değer `--sticky-top`** (`styles/signal.css`): üst çubukların yapışkan yüksekliği — düzen a 56 px (`--bar-h`) · düzen b2 102 px (`--bar-h` + `--crumb-h`) · ≤ 900 px 46 px (`--crumb-h`; modül satırı orada
+>      yapışmaz). Yapışkan bölüm listesi / çubuğu `top`'u ve bölüm başlıklarının `scroll-margin-top`'u bu değerden; `C.secGo`'nun hesabı kabuğun yatay yapışkan çubuğunu (`.sh-bar`) da sayar.
+>   3. **Expo settings sol listesi:** kapsayıcısı (`.ui-secwrap-n`) grid satırı boyunca uzar → liste sayfa boyunca yapışabilir. Telefonda "Go to section" seçimi aynı değerin altına yapışır.
+>   4. **Çubukta seçili = ekrandaki bölüm:** var olan izleyici (`secSpy`) aynı ofsetle; test tıklamadan sonra seçili maddeyi okur.
+>   5. **P1d — kontrat çubuğu 10 madde (taslak sırası):** Overview · E-mails · Stand · Catalogue · Badges · Payment · Orders · Contract details · Calls and notes · History. "E-mail chain" E-mails bölümünün İÇİNDE alt blok —
+>      adı ve adresi (`#chain`) aynen (taslağın "Automatic e-mails" adı KULLANILMADI: kuralın gerektirmediği metin değişikliği, adresler kırılmasın); "Contract details" = Operations info · E-mail language and recipients ·
+>      Pavilion alt blokları (adresleri `#operations` · `#recipients` · `#co-exhibitors` aynen çalışır). Kırmızı "!" = sunucunun durum şeridinde (`state.strip`) `overdue` olan HER bölüm (yeni veri yok).
+>   6. **Alt blok görünümü:** kartın içindeki kart çerçevesiz, üst kenarla ayrılır (ortak CSS; yeni renk yok).
+>   7. **P1b:** her Build-up metni TEK satır = `C.fold` satırı (ad · dil çipleri · "Edit"); açınca bugünkü üç dil formu (dil başına kaydetme aynı).
+>   8. **P1c:** "Deadlines and timing" üç grup başlığı TEK formun içinde (tek "Save deadlines and timing", alan adları aynı); Reminders tablosu (`C.list`; hücrelerde bugünkü girdiler); uzun dipnot iki balona
+>      (rozet formu cümlesi → "Deadlines" balonu · hatırlatma cümleleri → "Reminders" balonu); ön-dolu uyarısı GÖRÜNÜR kalır (U3-1).
+>   9. **P1e:** staging'de ölçüldü — SAMPLE 7900'ün cevabında depolanan metin ham `<b>` içeriyor, `&lt;` varlığı YOK → ekranda TEK kaçış (düz metin; HTML çalıştırılmaz). Çift kaçış hatası DEĞİL → metin
+>      gösterimi DEĞİŞMEZ (GUV okuması raporda). Cevap satırı ayırt edilir: açık yeşil zemin (var olan `--pos-l` yüzeyle karışık) + ince kenar + simge tonu `pos`; kontrast ölçülür (≥ 4,5).
+>   10. **Kusur 1:** üstüne gelinen / seçili satırda not yazısı (`--muted`) yalnız o hâlde `--ink`'e karıştırılır (4,5'e).
+>   11. **P2 (yalnız görüntü):** E-mails süzgeci `C.seg` öğesinde `act` (düğme, `aria-pressed`; sayı etiketin içinde "All · 18") · ilk 8 satır + "Show N older" · Expo settings Web forms her formda "Copy embed code"
+>       (bugünkü gömme kodunu panoya kopyalar; yanında "Copied." — taslakta geri bildirim yok, okuyucu ne olduğunu bilsin diye). Uç / veri yok.
+>   12. **P3 denetimi:** düzelen her sayfa `test_ok1_audit` `PAGES`'e girer; sabit yanıtı staging SAMPLE kayıtlarından OK1 kalıbıyla alınır (SAMPLE dışı satır alınmaz, adresler `.example`).
+>   13. **Doğrulama sınıfı:** bütün işler görünüm + metin (para / yetki / şema YOK) → her işten sonra hafif U4; tam zincir + TEK itiş + TEK staging yayını dilim sonunda (KAPANIŞ'tan önce).
+> - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
