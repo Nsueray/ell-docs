@@ -19737,6 +19737,40 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de (dilim sonu yayınında duman) · UX'in "şeritteki düğmeyle açık hali" (M7'de yok — yapılmadı) · ekran okuyucu.
 > - **Bilinçle yapılmayanlar:** daralma Mail dışındaki sayfalara yayılmadı · kullanıcıya açma / kapama düğmesi eklenmedi (var olan "sayfa listesini gizle" düğmesi aynı).
 >
+> ## ✅ 2026-12-02 — MAIL-MENU-1 · KAPANIŞ (SÜRDÜR oturumunda): iki kapanış kırmızısının düzeltmesi + üç kapanış zinciri yeşil (141 suite · 2616/2616) + TEK itiş / staging yayını + duman 7/7 + EŞİTLİK + SÜRE + K9 + kütük (SAT-12 eki · ortak kutu ADAYI · ADR-023 kesim maddesi) · LEENA `2bb8cd7` · `a27feb6`
+>
+> - **SÜRDÜR notu (uyku):** MAIL-MENU-1 oturumu İŞ 1 – İŞ 5'i bitirip KAPANIŞ'a girdi; ilk kapanış zinciri (PG 14, `cd7b1dd`, 16:30–16:36) **141 suite · 2613/2615 — 2 kırmızı**: `test_ui_tam` A2
+>   (RAP-11: Sales sayfasında hesap yok — `sales-mail.html` "Everyone" sayısını `.reduce` ile topluyordu) · `test_tur1b_small` W1 (signal.css'te `max-width: 1180px` yasak — sayfa genişliği tek değişken).
+>   Oturum 16:40'ta ikinci zinciri durdurup iki düzeltmeyi yazdı (16:41:09), 16:45'te Mac uykuya geçti ("Your computer went to sleep mid-response"); bekçi 16:51'de kapattı. **Yarım kalan:** düzeltmelerin
+>   commit'i · kapanış zincirleri · itiş · staging · kütük · KAPANIŞ kaydı · rapor. Yerelde itilmemiş: `812d867` · `1c1d080` · `cd7b1dd` (İŞ 3–5); itilmiş: `3b225b5` · `d056d58` · `df50ed5` · `5128dda`.
+>   **SÜRDÜR oturumu (17:05, Sentez promptu `PROMPT_MAIL-MENU-1-SURDUR.md` sha256 `87f2f25e…` · 3346 bayt) yeniden yaptı:** ölçüm → düzeltmelerin doğrulanması → commit → üç zincir baştan → itiş → staging →
+>   duman / eşitlik / süre / K9 → kütük → bu kayıt → rapor. Yeni iş YOK. (I-a) / (I-b) alıntısı §0-m kaydındadır (yeniden alıntılanmadı).
+> - **OKUMA KARARLARI (SÜRDÜR — 02 Dec 2026 17:44 +0300, saat `date` ile; ⚠️ F5 eklendikten SONRA yazıldı — sıra hatası, raporda "kendi hatalarım"):**
+>   1. **İki düzeltme önceki oturumundur** (16:41:09 dört dosya: `sales-mail.html` · `signal.css` · `routes/mailbox.js` · `test_mm1_i4.js`) — çalışma ağacında commit'siz duruyordu; günlükle eşlendi
+>      ("Now the two fixes", 16:40:58), içerik okunup aynen alındı. `.DS_Store` (26 Eyl) ve 24 izlenmeyen dosya bu oturumun değil — dokunulmadı.
+>   2. **1180 sınırı:** `max-width: 1180px` 1180'i İÇERİYORDU (tam 1180'de panel tek); `width < 1180px` İÇERMEZ (1180'de yan yana) — M6 "1180 px'ten darda" ile aynı; geri alınabilir tek satır.
+>   3. **Yeni sunucu alanı `people_total`** bu dilimin kendi suite'inde (`test_mm1_i3`) ayrı bir F5 ile sınandı; var olan satırlar değişmedi (eski bir suite'in beklentisi değişmedi).
+> - **Ne yapıldı (`2bb8cd7` — "MAIL-MENU-1 KAPANIŞ düzeltmesi"):** `GET /api/mailbox/threads?box=team` yanıtına `people_total` (kişilerin sayılarının toplamı = "Everyone" sayısı; `people`'ın yanında, aynı
+>   deyim; kendi kutumda anahtar yok) · `sales-mail.html` `d.people_total`'ı çizer (`.reduce` yok) · `signal.css` okuma paneli kırılımı `@media (width < 1180px)` · `test_mm1_i4` S1 aralık biçimini okur ·
+>   `test_mm1_i3` **F5** (yeni; sunucu değişikliği olmadan kırmızı — P1 ile birlikte 2 kırmızı) · belgeler: CLAUDE_SALES (İŞ 3) · CLAUDE_UI2 (`C.readPane`) · indeks boyutları. `a27feb6`: CLAUDE.md test satırı
+>   (141 suite · 2616/2616 · portlar 46170–46220, sıradaki boş 46221). **Hükümle değişen eski beklenti YOK.**
+> - **Doğrulama:** tek başına `test_ui_tam` 25/0 · `test_tur1b_small` 14/0 · `test_ui2_ui0` 23/0 · `test_mm1_i1…i5` 13 · 23 · 16 · 14 · 9 — yeşil. **Gerçek tarayıcı (yerel):** 14/14 — 1179 px panel tek ·
+>   1180 ve 1181 px yan yana · 1100 · 390 (tam ekran + Back · "Show" listesi, anahtar üstte) · Mail'de Sales listesi 64 px.
+> - **Kapanış zincirleri (`2bb8cd7`, her biri taze kurulum):** PG 14 (1) 17:08–17:14 **141 · 2616/2616** · PG 14 (2) 17:14–17:19 **141 · 2616/2616** · PG 17.10 17:19–17:24 **141 · 2616/2616**. Önceki dilim
+>   sayısının (ÖRNEK-VERİ-1: 136 · 2541) altında değil.
+> - **İtiş:** `eliza-next` `5128dda..a27feb6` 17:25:06 (+03) — TEK itiş · **staging yayını** `a27feb6` live 2026-12-02T14:25:45Z (TEK). Migration yok (116 İŞ 2'de uygulandı; staging kaydı 118 · `116_mm1_mail_read`).
+> - **Duman (staging, araç hesapları; yazma yok):** cc-owner 1440 Inbox (klasör adları "Needs reply" · "Waiting for them"; "Awaiting reply" / "Elsewhere" yok; anahtar "Mine · Team") · Mail'de Sales listesi
+>   simge şeridi (64 px) · Team (39 satır, "Owner" sütunu, "Everyone" şeridi) · ekip konuşması listenin YANINDA, "Read only — e-mail of …", cevap formu yok · 390 "Show" listesi, anahtar üstte · cc-staging
+>   1440 (`can.team` false → anahtar yok) — **7 / 7 temiz** (taşma 0 · konsol hatası 0).
+> - **EŞİTLİK:** `mm1_0` → `mm1_close` yalnız `migrations` satırı farklı (117 · `115_k4_org_timing` → 118 · `116_mm1_mail_read` — İŞ 2'nin migration'ı, beklenen); `mm1_i5` → `mm1_close` her satır EŞİT.
+>   **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **SÜRE (`mm1_0` → `mm1_close`):** 59 uç, işaretli (ortanca VE en küçük iki katı, ≥ 10 ms) **0**; `/api/mailbox/status` 18 → 5 ms · `/api/mailbox/threads?box=team` 7 → 7 ms.
+> - **K9:** 11:51Z'den beri araç / SAMPLE hesaplarının staging yazımı **0** (her tablo); başka kullanıcıların satırları (denetim 2 · konuşma 1 · ileti 1 · iletişim 2) İŞ 5 ölçümüyle aynı — bu oturum yazmadı, dokunmadı.
+> - **Kütük:** SAT-12 eki (M1 – M8 AYNEN + Uygulama) · ADAY — ortak kutu (info@) (SINIR satırı AYNEN + ölçüm) · ADR-023 MAIL-MENU-1 kesim maddeleri (migration 116; ilk gün okunmamış = "Needs reply").
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23 — temas yok) · staging'de 1180 sınırının gerçek ekranda denenmesi (yalnız yerel tarayıcı) · ekran okuyucu · zincir yöneticisi (SAMPLE manager pasif) ile
+>   staging'de ekip görünümü — yalnız Owner ve cc-staging · UX hattının görsel testi (UX TEST LİSTESİ raporda).
+> - **Bilinçle yapılmayanlar:** yeni iş yok · ortak kutu (info@) yapılmadı (aday) · SAMPLE hesaplar açılmadı (5 / 5 pasif) · bekçi klasörüne yazılmadı.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

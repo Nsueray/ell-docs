@@ -441,3 +441,10 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   28. sütunu görür.
 > - **Site haritasının mutlak adresi:** `EXH_PAGE_BASE_URL` (varsa) ya da izin listesindeki köken; kataloğun kendi alan adı (`catalogue.elan-expo.com`, Suer DNS işi) geldiğinde site haritası o adı
 >   taşısın diye bu değişken ona göre verilir (yönlendirme yöntemi o dilimde). Dizinleme izni fuar başına varsayılan KAPALI — kesim hiçbir fuarı dizinlemeye açmaz.
+>
+> **MAIL-MENU-1 (2 Ara; Sentez 2 Ara 13:45 — Mail menüsü A) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration `116_mm1_mail_read.sql`** (runner-only; yalnız `ADD COLUMN mail_threads.read_at`, değer yazmaz): kesimde runner ile, 094–115'ten sonra. Staging'de 2 Ara 15:35 uygulandı (dry-run → apply →
+>   ikinci apply "nothing"). Kod 116'dan önce de çalışır (okunmamış = "Needs reply"; işaret ucu 503).
+> - **Kesimden sonra ilk gün:** göçen / var olan her konuşmanın okuma işareti BOŞ → son iletisi gelen ve cevaplanmamış her konuşma "okunmamış" sayılır (anahtardaki sayı = "Needs reply" sayısı);
+>   sahibi açtıkça düşer. Geriye dönük işaret YAZILMAZ (kesimde de) — bilinçli.
+> - Ortak kutu (info@) yok — kesim maddesi yok; aday kütükte (SAT-12 altında).
