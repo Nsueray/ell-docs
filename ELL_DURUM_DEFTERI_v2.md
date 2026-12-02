@@ -19586,6 +19586,29 @@
 > - **Eşitlik tabanı (oturum başı, staging salt-okunur; araç `aralik-2/eq.js`):** `mm1_0` = `ov1_close` her satır EŞİT (FARKLI 0; kayıt 14:58–15:00) — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
 > - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
 >
+> ## ✅ 2026-12-02 — MAIL-MENU-1 · İŞ 1: MAIL MENÜSÜNÜN KLASÖRLERİ VE ADLARI — "Awaiting reply" → "Needs reply" · "Waiting for their reply" → "Waiting for them" (menü · liste başlığı · durum çipi; görünüm anahtarları aynı) · sıra Inbox · Needs reply · Waiting for them · Sent · Starred · Drafts · Web requests · Unmatched · My follow-ups · Settings · "Elsewhere" ve "Data" Mail menüsünden çıktı (Sentez 2 Ara 13:45 — M2 · M3 · M4) · LEENA `3b225b5`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 MAIL-MENU-1 · §0-m] içindeki (I-a) alıntısı — M2 (klasörler) · M3 (adlar) · M4 ("Elsewhere" kalkar; "Data" çıkar; "My follow-ups" Settings'in üstünde) + Sentez promptu U3 "İŞ 1".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 15:00 +0300, saat `date` ile okundu; dar ve geri alınabilir):**
+>   1. **Ad (M3) her görünen yerde:** klasör adı · liste başlığı · durum çipi ("Awaiting reply" → "Needs reply"; çipteki "Waiting for them" zaten bu ad) — ad tekrarı kalkar. Görünüm anahtarları ve sunucu
+>      yanıtı değişmez. Web isteği görünümünün kendi BAŞLIĞI ("Web requests · unassigned") kalır; menüdeki adı M2'nin adı "Web requests".
+>   2. **Klasör sırası (M2):** Inbox · Needs reply · Waiting for them · Sent · Starred · Drafts · [Web requests · Unmatched — yalnız `can.unmatched` olan oturumda, bugünkü koşul] · My follow-ups ·
+>      Settings. Ekip (İŞ 2'nin anahtarına kadar bugünkü "Teambox" grubu, adlarıyla): Inbox (`?view=team`) · Needs reply · Waiting for them · Sent.
+>   3. **M4:** "Elsewhere" grubu ve "Data" girişi Mail menüsünden çıkar (Data Sales menüsünde — `nav.json` `sales-data` ölçüldü); "My follow-ups" (aynı adres `sales-home.html#open`) Settings'in üstünde.
+>   4. **Hükümle değişen beklenti:** `test_satis1_p4` G2 (Inbox sayfasında "Awaiting reply" · "Waiting for their reply" bekleniyordu) — satırda not "Hüküm Sentez 2 Ara 2026 13:45, MAIL-MENU-1 M3".
+> - **Ne yapıldı (yalnız `public/ui2/sales-mail.html`):** `side()` klasör listesi yeni sırada; adlar `THREAD_VIEWS` / `TEAM_VIEWS` / `side()` / `stateChips` içinde. Ekip klasörleri (İŞ 2'nin anahtarına kadar
+>   "Teambox" grubu): Inbox (`?view=team`) · Needs reply · Waiting for them · Sent. Sunucu DEĞİŞMEDİ (görünüm anahtarları, `/status` sayıları, liste yanıtları aynı — N4 testi).
+> - **Test:** yeni suite `tests/test_mm1_i1.js` (13 — N adlar: menü · eski adresler yeni adla açılır · çip · sunucu aynı · F klasörler ve sıra: satışçı / satış müdürü · "Elsewhere" ve "Data" yok, "My follow-ups"
+>   Settings'in hemen üstünde · Data Sales menüsünde · T ekip klasörleri ve adresleri · B TABAN; port 46217). **Eski sayfada kırmızı:** aynı suite `83bbe72`'nin sayfasıyla 8 / 13 kırmızı (N1 · N2 · N3 ·
+>   F1 · F2 · F3 · T1 · T3). Hükümle değişen beklenti: `test_satis1_p4` G2 (satırda not). Komşu suite'ler: `test_satis1_p4` 22 / 22 (taze kurulumda; zincir artığı veriyle tek başına koşunca H1 — imzalı
+>   olay kancası — eski kodda da aynı kırmızıydı, taze kurulumda yeşil) · `test_satis1_p5` 16 · `test_kq_p6d` 28 · `test_k1_i1` 35 · `test_k2_i4` 21 · `test_k3_i1` 17 · `test_ui_tam_sales` 13 ·
+>   `test_aralik2_d4` 11 · `test_kabuk2_shell` 21 — hepsi yeşil. ui2 sözdizimi 93 dosya · 257 betik · 0 hata.
+> - **U4 (hafif — sayfa metni; para / yetki / şema yok):** eşitlik `mm1_i1` = `mm1_0` her satır EŞİT (FARKLI 0) — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** · K9: oturum başından (11:51 UTC)
+>   bu oturumun staging'de yazdığı satır **0**; aynı aralıkta araç hesabı OLMAYAN kullanıcının (UX hattı, Suer'in hesabı) yazdığı satırlar görüldü (Mail gönderimi 1 · "Add as lead" 1 + günlük / kuyruk
+>   satırları) — dokunulmadı. Süre tabanı `mm1_0` alındı (64 yol, 5'er örnek, başarısız grup 0). İtiş / staging yayını YOK (U4: tam doğrulama dilim sonunda bir kez; İŞ 2 şema değiştirdiği için onun sonunda).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de görünüm (itiş yok — duman kontrolü İŞ 2 yayınından sonra) · 390 / 1280 px (U4: yalnız 1440 duman).
+> - **Bilinçle yapılmayanlar:** klasör sayıları değişmedi (okunmamış sayısı İŞ 2) · Web isteği görünümünün kendi başlığı "Web requests · unassigned" kaldı · ekip grubu bu işte kaldı (İŞ 2 anahtarla değiştirir).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
