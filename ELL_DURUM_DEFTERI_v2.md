@@ -20957,6 +20957,26 @@
 >      TEK staging yayını dilim sonunda. Dev proxy port **46290**'da (46200'ü `test_k2_i4` kullanır); işten sonra kapatılır.
 > - **Bu kayıtla değişen:** yalnız defter. (Q1'in tek satırlık kodu bu kayıttan ÖNCE yerel çalışma ağacında denendi — ölçüm için; commit İŞ 1'de. Rapor "kendi hatalarım".)
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · İŞ 1: Q1 + Q2 — Expo settings `#web-catalogue` (son bölüm) ile açılınca sol liste yapışık kalır (sayfa sonu boşluğu bölüm sarmalının İÇİNDE; staging'de önce 132 px yukarıda — düzen a ve b2) · her `C.list` tablosu varsayılan TEK SATIR + 1440'ta en çok 7 sütun ("Columns · N hidden"; form denetimli hücre ayrı) · tutar kesilmez · form grup başlığı bölüm başlığının bir alt düzeyi (14 / 500) · yerel ölçümde bütün ölçütleri sağlayan sayfa 41 → 60 / 80 · LEENA `c29d04f`
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) Q1 · Q2 · Q6 + Sentez 3 Ara 00:29 eki (grup başlıkları) + okuma kararları 2 · 3 · 4 · 7 (koddan önce, `d6d052d`).
+> - **Ne yapıldı:** `components.js` — `secRoom` boşluğu sol listeli sayfada `.ui-secwrap-b`'nin içine koyar · `C.list` varsayılan tek satır (`oneLine: false` eski tablo), form denetimli hücre `ui-ctl` (kesilmez, `title` yok) ·
+>   `C.LIST_MAX_COLS` 7 · `C.listHide(cols, max)` (çekilme sırası: `prio: 3` → düz → tutar, en sağdaki önce; ilk sütun · `prio: 1` · `ctl` hiç) · gizli sütun `ui-colx` + `data-ci`, tablonun üstünde "Columns · N hidden" kutusu
+>   (tek dinleyici; işaretlenen sütun `ui-colshow`; hatırlanmaz) · `C.fgroup` başlığı kendi sınıfında `ui-fgroup-h` · `signal.css` (tutar hücresi kesilmez, çift tek satırda, liste kalıbının tutar hücresindeki ikinci satır tutarın ardından;
+>   gizli sütun yalnız masaüstünde; kutu biçimi mevcut tokenlarla) · belgeler (`docs/CLAUDE_UI2.md` yeni bölüm · CLAUDE.md indeks satırı).
+> - **İşin içinde (koddan SONRA — SAPMA):** grup başlığı ilk denemede `.card-title` sınıfıyla 14 / 500 yapıldı → `test_ok1_audit` Expo settings "heading − body ≥ 2 px" (0) KIRMIZI (denetim `.card-title`'ı BÖLÜM başlığı okur) →
+>   başlık kendi sınıfına (`ui-fgroup-h`) alındı; hükümle değişen beklenti `test_ok2_i1` T2 (seçici; satırında not).
+> - **Test:** `tests/test_ok3_i1.js` (15 — L liste varsayılanı · S stil · Q gerçek tarayıcı, Expo settings `#web-catalogue` düzen a · b2; port 46236). **Eski kodda KIRMIZI:** `2875f84` (ayrı çalışma kopyası) **1 / 6** (koşucu L4'te durur) →
+>   **yeni kodda 15 / 15**.
+> - **Komşu suite'ler (yerel, taze kurulum, 02:00–02:04):** 35 suite; kırmızılar: `test_ui2_ui0` N3 · `test_kabuk2` F5 · F6 · `test_kabuk2_shell` N1 = depodaki YABANCI " 2" dosyaları (adları kırmızı satırda; benim değil) · `test_ui2_ui0_render` R13
+>   (tek başına koşuda bilinen) · `test_tur1b_small` D2 (yerel saat 02:0x — gün sınırı; `PGOPTIONS='-c timezone=UTC'` ile 14 / 14) · `test_ok1_audit` 104 / 105 (grup başlığı — yukarıda düzeltildi → 105 / 105) · öteki 28 suite yeşil.
+> - **Ölçülenler (dev proxy — yerel çalışma ağacı + staging verisi, 1440, cc-owner):** Q1 `#web-catalogue` liste üstü düzen a −64 → **68** · düzen b2 −18 → **114** (başlık 68 / 114, değişmedi) · 80 sayfa: bütün ölçütleri sağlayan
+>   41 → **59** (grup başlığı düzeltmesiyle Expo settings de → 60) · taşma 0 · konsol hatası 0.
+> - **EŞİTLİK (U4):** `ok3_i1` (02:05–02:10) `ok3_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `2875f84` — bu iş itilmedi). **K9:** 22:49Z'den beri bu oturumun / SAMPLE
+>   araç hesaplarının staging yazımı 0 (yeni satırlar: `audit_log` 1 · `mail_messages` 1 · `email_queue` 1 — BAŞKA kullanıcı; dokunulmadı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (kapanışta) · "Columns" kutusunun telefon görünümü (kutu ≤ 640 px'te gizli — kart satırları her alanı gösterir; suite'te ölçülmedi).
+> - **Bilinçle yapılmayanlar:** gizli sütun seçiminin hatırlanması (`C.list` tablolarının liste anahtarı yok — yeni anahtar açılmadı) · form denetimli hücrelerin yüksekliği (Q2: "ayrı kalır").
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
