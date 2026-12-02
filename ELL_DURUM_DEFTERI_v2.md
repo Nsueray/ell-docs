@@ -18957,6 +18957,58 @@
 > - **Bilinçle yapılmayanlar:** dönüşümün (convert) plan tohumlama yolu ve göç yolu — hükmün sözü iki plan ucu · ofisin saat dilimi / hafta sonu (zaten `sales.office_day` yazıyor) · ofis uçlarına rol
 >   kapısı (ayrı karar).
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-4 · İŞ 3: AYAR (YON-22) — web isteği SLA'sı (7 gün) ve zincirin ilk gönderim varsayılanı (Stand 45 · Catalogue 45) artık KURUM AYARI (migration 115, yalnız ekleme; boş = bugünkü değer → davranış değişmedi); TEK okuyucu `utils/orgSettings.timing`; Admin › Sales settings'te alan (Sentez 2 Ara 00:39, SORU 1 = a) · zincir 131 · 2489 / 2489
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-4 · §0-m] içindeki (I-a) alıntısı — "SORU 1 = a — SLA (7) ve zincir ilk gönderim varsayılanı (45) org_settings'e kolon; varsayılan bugünkü değer
+>   (davranış değişmez); ayar ekranında alan. Teknik parametre taşıma (YON-22), iş kararı değil." + Orchestrator promptu U3 "İŞ 3".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Dec 2026 09:45:52 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Migration 115 (`115_k4_org_timing.sql`, yalnız EKLEME, yalnız göç koşucusuyla):** `org_settings` + üç BOŞ olabilen kolon — `web_request_sla_days` · `chain_first_send_stand` ·
+>      `chain_first_send_catalogue` (+ aralık CHECK'leri, yeni adlarla). P6f kalıbı (106): BOŞ = başlangıç değeri (7 · 45 · 45), değer kodda TEK yerde adlandırılır; migration hiçbir satıra değer yazmaz →
+>      davranış DEĞİŞMEZ (bugün her kurumun okuduğu 7 / 45 / 45). Zincirin ilk gönderim varsayılanı iki kolon (stand · catalogue) — build-up ve badge'in varsayılanı bugün de YOK (boş kalır).
+>   2. **TEK yardımcı:** `utils/orgSettings.js` `timing(db, organizerId)` → `{ sla_days, first_send: { stand, catalogue }, stored, ready }` (kolon varlığı yalnız OLUMLU önbellekli; 115'ten önce
+>      ya da satır yokken başlangıç değerleri). Okuyan HER yer onu çağırır: Mail (`routes/mailbox.js` durum + liste) · Sales Home + Stats (`utils/salesStats.js`) · fuar ayarının boş ilk gönderim günü
+>      (`utils/expoSettings.loadRows`). `MB.VIEW.SLA_DAYS` sabiti KALKAR (ikinci kaynak kalmasın).
+>   3. **Ayar ekranı:** Admin › Organization › Sales settings'e bir bölüm "Response times and chain defaults" — `GET | PUT /api/org-settings/timing` (`reference.write` — bugün Owner; ayar ekranının
+>      izni), değer aralık dışıysa 400 `VALIDATION`, boş = başlangıç değeri, 115'ten önce yazma 503 `NOT_MIGRATED`, her değişiklik `org.timing` denetim satırı (eski → yeni), değişiklik yoksa satır
+>      yok. Ekran yalnız sunucunun verdiğini çizer.
+>   4. **İleriye dönük (YON-22):** SLA her okumada ayardan (geçmiş kayıt saklanmaz — gecikme her okumada hesaplanır); fuarın KAYITLI ilk gönderim günü varsa o kazanır (bugünkü gibi) — kurum değeri
+>      yalnız fuarın değeri BOŞKEN okunur.
+>   5. **Test:** yeni suite — migration ÖNCESİ şemada (kolonlar geri alınan bir işlemde düşürülerek) ve sonrasında BOŞ ayarla yanıtlar bugünkü sabitlerle aynı · ayar değişince okuyan her yer yeni değeri
+>      okuyor · yetki / aralık / denetim · migration'ın kendi kuralı (yeniden koşma "nothing" — göç koşucusu).
+>   6. **Staging:** migration CC koşar (kuru → uygula → ikinci "nothing"); ayar DEĞİŞTİRİLMEZ (Suer'in kurumu — değer yazılırsa eşitlik ve SAMPLE dışı ekranlar etkilenir); yalnız GET ve ekran turu.
+> - **Ne yapıldı:**
+>   - **Migration `115_k4_org_timing.sql`** (göç koşucusuyla; yalnız EKLEME): `org_settings` + `web_request_sla_days` (1–90) · `chain_first_send_stand` · `chain_first_send_catalogue` (1–365) — boş
+>     olabilen, varsayılan DEĞERİ YOK; hiçbir satıra değer yazmaz; var olan kolon değişmez; kısıt adları yeni.
+>   - **`utils/orgSettings.js` `timing(db, organizerId)`** — başlangıç değerlerinin (7 · 45 · 45) adlandırıldığı TEK yer ve TEK okuyucu; 115'ten önce / satır yokken / boşken başlangıç değeri. Okuyanlar:
+>     Mail (`routes/mailbox.js` — durum `sla_days` + `overdue`, liste `sla_days` + satırın `overdue`'su) · Sales Home ve Stats › Web (`utils/salesStats.js`) · zincir (`utils/expoSettings.loadRows` — fuarın
+>     KENDİ değeri yine kazanır; kurum değeri yalnız boşken). `MB.VIEW.SLA_DAYS` sabiti KALKTI.
+>   - **Uç:** `GET | PUT /api/org-settings/timing` (`reference.write`; her alan `{ stored, effective, fallback, range }`; gönderilmeyen anahtar değerini korur · null / boş = başlangıç değeri · aralık dışı
+>     400 `VALIDATION` · 115'ten önce yazma 503 `NOT_MIGRATED` · her değişiklik `org.timing` denetim satırı eski → yeni, değişiklik yoksa satır yok).
+>   - **Ekran:** Admin › Organization › Sales settings › "Response time and chain defaults" (üç sayı alanı; başlangıç değeri ve aralık yanıttan; yanıt `ready` değilse çizilmez).
+>   - **Belgeler:** `docs/CLAUDE_SALES.md` (bölüm + `MB.VIEW` satırındaki bayat "7-day SLA" cümlesi düzeltildi) · `docs/CLAUDE_OPERATIONS.md` (zincir için gösterici) · `CLAUDE.md` (indeks · test sayısı ·
+>     port 46213).
+> - **commit:** LEENA `eliza-next` `d436cc1` (itildi 2 Ara 09:57 +03; staging yayında 09:58) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k4_i3.js` **13 / 13** (M migration 2 · D boş ayar = bugün 1 · P 115 ÖNCESİ şema 1 · S uç 3 · R okuyanlar 3 · U kod 2 · B TABAN; port 46212): migration yalnız ekliyor,
+>     satır yazmıyor · boş ayarda Mail durum / liste · Home · Stats 7, 5 günlük web isteği geç DEĞİL, zincir 45 / 45 · **115 öncesi şemada (kolonlar geri alınan işlemde düşürülerek) yeni kod aynı sabitleri
+>     veriyor** · Owner okur / yazar, satışçı 409 · SLA 5 + Stand 60 kaydı → TEK denetim satırı · aynı değer satır yazmıyor · aralık dışı / kesirli 400 · SLA 5'te aynı istek her okuyanda GEÇ · fuarın kendi
+>     değeri kazanıyor · boşaltınca başlangıç değerleri · tek okuyucu / tek yer (kaynak taraması). **Suite eski kodda KIRMIZI** (yardımcı yok — çöküş; 2 / 3).
+>   - **Tam zincir (PG 14, taze kurulum; 09:51 → 09:56):** **131 suite · 2489 / 2489**, kırmızı yok (`test_migrate` 115 dahil). Hükümle değişen eski beklenti: 0.
+>   - **Staging migration (yönetici bağlantısı, YON-19):** kuru koşu → "DRY-RUN OK: 1 migration(s) … ROLLBACK" (`115_k4_org_timing`) · uygulama → 115 · ikinci uygulama → "Nothing to apply" · kayıt
+>     116 → **117**. Her kurumun üç değeri BOŞ (ölçüldü) — staging'de ayar YAZILMADI (okuma kararı 6).
+>   - **Staging okuma kanıtı (yayında `d436cc1`):** `GET /api/org-settings/timing` (Owner) 200 · `ready: true` · SLA `{ stored: null, effective: 7 }` · Stand / Catalogue `{ stored: null, effective: 45 }` ·
+>     Project araç hesabı (izin yok) 409 `PERMISSION_REQUIRED` · Mail durum / liste · Home `sla_days` **7** · SAMPLE fuar 15'in Expo settings'i `first_send` stand 45 · catalogue 45 (değişmedi).
+>   - **U4 (staging, yayında `d436cc1`):** ekran turu (09:59 → 10:04; 1280 · 1440 × A · B2 + 390 px; Owner — Sales settings · Home · Mail; Project — SAMPLE fuar 15'in Expo settings'i): 20 durum,
+>     **2 işaret** (Owner 1440 × A: Sales settings "hata durumu" + Home metin eksiği — aynı sayfalar öteki dört genişlik / düzende temiz) → iki sayfa 10:18'de YENİDEN gezildi: **10 durum · temiz olmayan 0**
+>     (o anki staging hatası; konsol hatası 0) · **SÜRE** (10:04 → 10:11; 59 uç; taban `k4_0`): 1 işaret `/api/mail-templates` 6 (5) → 64 (18) — bu işin DOKUNMADIĞI uç; üç kez yeniden ölçüldü
+>     (10:19): 9 (6) · 6 (6) · 12 (9) ms — iki katında KALMADI · **EŞİTLİK** (`k4_i3`; 10:12 → 10:16): toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**; FARKLI tek satır =
+>     migration kaydı (116 → 117 — bu işin 115'i) · **K9:** İŞ 2'den bu yana yeni yazım **0** (bu iş staging'e ayar yazmadı; migration şema ekledi).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · staging'de ayarı DEĞİŞTİRMEK (Suer'in kurumu; yerel testte ölçüldü) · değişen ilk gönderim gününün zincirin bir sonraki adımında gerçek
+>   planlamaya etkisi staging'de (yerelde `loadRow` ile).
+> - **Bilinçle yapılmayanlar:** build-up ve badge'in ilk gönderim varsayılanı (bugün de yok) · hatırlatma ön doldurması (14 / 7 gün — bir FORM önerisi, plan okumaz) · "amber" eşiği (5 gün,
+>   `SOON_DAYS` — SLA'dan ayrı bir ekran işareti; SAPMA — raporda) · yanıt adresi süresi / anahtar günlük sınırı (GELEN-1 SORU 2 — ayrı karar).
+> - **SAPMA (YON-22):** `utils/salesStats.js` `SOON_DAYS = 5` (bir web isteği 5 günden sonra "amber") kodda sabit kaldı — hükmün sözü SLA ve zincir varsayılanı; rapora aday.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
