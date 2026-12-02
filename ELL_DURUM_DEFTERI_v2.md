@@ -19714,6 +19714,29 @@
 > - **Bilinçle yapılmayanlar:** satıra tıklama sayfayı yeniden yükler (adres değişir — geri / yenile tutar); panelin içi betikle yeniden çizilmez · "Unmatched" / "Drafts" / "Web requests" görünümleri
 >   panele alınmadı (okuma değil, iş listesi — M6 e-posta okumasını adlandırır).
 >
+> ## ✅ 2026-12-02 — MAIL-MENU-1 · İŞ 5: MAIL SAYFASINDA SALES MENÜSÜ SİMGELERE DARALIR — ad ipucu balonunda (üstüne gelince VE klavye odağında); yalnız Mail sayfası ister (`UI2_RAIL`), öteki sayfalar bayt bayt aynı (Sentez 2 Ara 13:45 — M7) · LEENA `cd7b1dd`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 MAIL-MENU-1 · §0-m] içindeki (I-a) alıntısı — M7 ("Mail sayfasındayken Sales menüsü simgelere daralır; ad ipucu balonunda (klavye ile de)") + §0-m okuma kararı 8 + Sentez
+>   promptu U3 "İŞ 5".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 16:22 +0300, saat `date` ile okundu; §0-m kararı 8'in uygulaması; dar ve geri alınabilir):**
+>   1. **Yalnız Mail sayfası:** sayfa `window.UI2_RAIL = true` der; kabuk (`shell.js` `ui2RenderSubnav`) o sayfada `<html data-rail="1">` koyar ve Sales sayfa listesinin her satırını simge + görünmeyen
+>      ad (ekran okuyucu okur) + `data-tip` (ad) olarak çizer. Öteki sayfaların işaretlemesi bayt bayt aynı. Kullanıcının "sayfa listesini gizle" tercihi (`eliza-side`) ne okunur ne yazılır —
+>      gizliyse gizli kalır.
+>   2. **Simgeler `nav.json`** öğelerinde `icon` alanı (Sales öğeleri; kabuğun simge sözlüğüne eklenen çizgi simgeler — UX taslağındaki çizimler); simgesi olmayan öğe nokta simgesi alır.
+>   3. **Daralma yalnız ≥ 901 px** (900 px altında liste zaten çekmece — bugünkü davranış); daralmış genişlik 64 px (`--side-w` o sayfada); grup başlıkları ve modül başlığı gizlenir, katlanmış grup
+>      satırları görünür. **Ad balonu:** satırın üstüne gelince VE klavye odağında (`:focus-visible`) — CSS, yalnız tokenlerle.
+>   4. **Doğrulama sınıfı:** yalnız görünüm → hafif U4 + yerel gerçek tarayıcı (1440: liste genişliği, balon üstünde / odakta, öteki sayfa aynı).
+> - **Ne yapıldı:** `shell.js` — simge sözlüğüne 14 çizgi simge (UX taslağının çizimleri); `ui2RenderSubnav` `UI2_RAIL` isteyen sayfada `data-rail="1"` + satır = simge + görünmeyen ad + `data-tip` ·
+>   `nav.json` — 13 Sales satırına `icon` · `styles/signal.css` — 901 px ve üstü daralma kuralları · `sales-mail.html` — `window.UI2_RAIL = true`.
+> - **Test:** yeni suite `tests/test_mm1_i5.js` (9 — R kabuk (sandbox) · N nav.json / sayfa · S stil; veritabanı yok, TABAN satırı yok — TABAN eşitlik tablosunda). **Eski kodda kırmızı:** 6 (R1 · N1 · N2 ·
+>   S1 · S2 · S3); R2 · R3 · R4 (öteki sayfalar ve kullanıcının gizleme tercihi) eski kodda da yeşil = KORUMA. Hükümle değişen beklenti: `test_ui2_ui0` K2 (kabuğun sınıf izin listesi + `sh-sub-ico` ·
+>   `sh-lbl`; satırda not). Komşu suite'ler (taze kurulum): `test_kabuk2_shell` 21 · `test_ui2_ui0` 23 · `test_kabuk2_menu` 25 · `test_kq_p6e` 15 · `test_tur1b_expo` 19 · `test_mm1_i1` 13 · `test_mm1_i2` 23 ·
+>   `test_mm1_i4` 14 — yeşil. **Gerçek tarayıcı (yerel; `mm1_local_pane.js`):** 1440 Mail'de sayfa listesi 64 px, "Pipeline" üstüne gelince balon "Pipeline", klavye odağında (`:focus-visible`) "Data", "Mail"
+>   adı satırda (ekran okuyucu için, görünmez), taşma 0, konsol hatası 0 · öteki Sales sayfası (Pipeline) tam genişlik, `data-rail` yok — İŞ 4'ün dokuz ölçümüyle birlikte **11 / 11**.
+> - **U4 (hafif — yalnız görünüm):** eşitlik `mm1_i5` = `mm1_i4` her satır EŞİT (**286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**) · K9: bu oturumun staging veri yazımı 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de (dilim sonu yayınında duman) · UX'in "şeritteki düğmeyle açık hali" (M7'de yok — yapılmadı) · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** daralma Mail dışındaki sayfalara yayılmadı · kullanıcıya açma / kapama düğmesi eklenmedi (var olan "sayfa listesini gizle" düğmesi aynı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
