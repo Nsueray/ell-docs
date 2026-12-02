@@ -20461,6 +20461,27 @@
 >   13. **Doğrulama sınıfı:** bütün işler görünüm + metin (para / yetki / şema YOK) → her işten sonra hafif U4; tam zincir + TEK itiş + TEK staging yayını dilim sonunda (KAPANIŞ'tan önce).
 > - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-2 · İŞ 1: P1 GENİŞ — TEK ortak değer `--sticky-top` (düzen a 56 · b2 102 · telefon 46 px): bölüm listesi / çubuğu üst çubukların ALTINA yapışır, bölüm başlıkları onların altına iner (adres · tık · aynı sayfada `#` değişimi) · Expo settings sol listesi sayfa boyunca yapışık · kontrat çubuğu 10 madde, gecikmiş her bölümde kırmızı "!" (Badges dahil), 1440'ta kesik yok · Build-up metinleri tek satır (44 px) · Deadlines üç grup + Reminders tablosu, dipnot balonlarda · cevaplar kendi zemininde · üstüne gelinen satırın notu ≥ 4,5 · LEENA `c45e717`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-2 · §0-m] (I-a) P1 · P4 + Sentez 20:21 eki (P1 GENİŞ · P1b · P1c · P1d · P1e · kusur 1) · (I-c) U2-4 · U2-6 · U3 · UX rev2 taslağı.
+> - **Okuma kararları:** §0-m kaydındaki 1–10 (koddan ÖNCE). **İş içinde verilen kararlar (koddan SONRA yazıldı — SAPMA):** (a) `--sticky-top` `tokens.css`'te bildirilir (0 — kabuksuz sayfa), düzene göre `signal.css`'te
+>   kurulur (`test_ui2_ui0` H2: kullanılan her token `tokens.css`'te); (b) telefonda (≤ 900 px) "Go to section" kutusunun KENDİSİ yapışır (tek sütunda listenin kapsayıcısı yalnız kendi boyu kadar) ve `C.secGo` onu da sayar;
+>   (c) cevap satırının simge tonu aynı kaldı (`signal`; yalnız zemin + kenar eklendi — taslağın yeşil simgesi kuralın gerektirmediği görsel değişiklik, `test_ux1_i2` P1 de onu sabitliyor); (d) aynı sayfada `#`
+>   değişimi (`hashchange`) aynı yardımcıdan geçer (UX-1 düzeltme listesi 1).
+> - **Ne yapıldı:** `styles/tokens.css` `--sticky-top` · `styles/signal.css` (düzen başına değer · liste / çubuk `top` · `section[id]` `scroll-margin-top` · `.ui-secwrap-n` uzar · telefon kutusu · satır notu ·
+>   iç içe bölüm · satır-fold · form grubu · cevap zemini) · `components.js` (`C.secGo` `.sh-bar` + telefon kutusu · `hashchange` · `C.fold` `o.row` · `C.fgroup` · `C.formRow` · `C.rows` `mark: 'in'`) ·
+>   `ops-exhibitor.html` (10 maddelik çubuk · "!" durum şeridinden · zincir E-mails içinde · "Contract details" · Calls and notes History'den önce) · `ops-expo-settings.html` (metin satırları · üç grup + tablo · balonlar) ·
+>   `sales-ui.js` (cevap `mark: 'in'`) · yeni yardımcı `tests/helpers/ok1Harness.js` (test_ok1_audit'in tarayıcı düzeneği) · belgeler `CLAUDE_UI2` · `CLAUDE_EXHIBITOR` · `CLAUDE_OPERATIONS`.
+> - **Eski kodda kırmızı kanıtı:** yeni suite `test_ok2_i1` eski kodda **6 / 31** → bu işten sonra **31 / 31** (düzen a · b2 · 390; bölüm başlığı çubukların altında, çubuk görünür, liste yapışık, 10 madde, "!" her gecikmişte, metin
+>   satırları 44 px, Reminders tablosu, dipnot balonda, cevap zemini, üstüne gelinen satırın notu 4,66).
+> - **Komşu suite'ler (yerel, taze kurulum):** `test_ok1_audit` 72/0 · `test_ux1_i3` 7/0 · `test_ux1_i2` 17/0 · `test_ux1_i5` 9/0 · `test_g1_i4` 11/0 · `test_ui_tam2_chain` 33/0 · `test_ui_tam2_team` 18/0 · `test_ui_tam2_page` 50/0 ·
+>   `test_ui_tam2_pavilion` 16/0 · `test_ui_tam2_orders` 27/0 · `test_satis1_p5` 16/0 · `test_aralik1_settings` 26/0 · `test_tur1b_expo` 19/0 · `test_kabuk2_shell` 21/0 · `test_ui2_ui0` 23/0 · `test_tur1b_small` 14/0 ·
+>   `test_mm1_i4` 14/0 · `test_ui_tam` 25/0 · `test_kc1_i3` 9/0 · `test_k4_i3` 13/0 · `test_kq_p8b` 22/0 · `test_ux1_i0` 13/0 · `test_k3_i6` 7/0 · `test_k4_i4` 8/0 · `test_ui_tam_finance` 9/0 · `test_aralik1` 35/0 ·
+>   `test_tur1a_fixes` 19/0 · `test_kabuk2_menu` 25/0 · `test_kabuk2_fonts` 15/0 · `test_ui2_ui0_render` 17/1 — R13 bilinen (tek başına koşuda servis hesabı; eski kodda da, zincirde yeşil).
+> - **EŞİTLİK (U4):** `ok2_i1` (21:43–21:47) `ok2_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT (staging `0f04f86` — bu iş itilmedi). **K9:** 18:22Z'den beri staging'de SAMPLE olmayan kayda yazım 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda — kapanışta önce/sonra) · Suer'in hesabının düzeni (b2 — suite'te b2 ölçüldü) · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** taslağın "Automatic e-mails" adı (zincir adı ve adresi aynen) · yeşil cevap simgesi · Operations info alanlarının 3 sütunlu ızgarası (taslak; bugünkü form aynı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
