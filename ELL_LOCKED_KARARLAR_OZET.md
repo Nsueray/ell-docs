@@ -823,6 +823,13 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   form bölümü geniş sütunda durur". Uygulama: iki sütunlu sayfada içerik sütununu taşıramaz; liste + form taşıyan bölüm geniş sütuna konur. Ek (2. aşama kapanışı): liste
   kaydırma kutusu içindekilerin kapsayıcı bloğudur — yalnız okunan metinler tabloyla kayar, dar ekranı genişletmez. [defter:2026-11-29 DİLİM KATALOG+QUOTE · 1. AŞAMA
   KAPANIŞI (§0 + P1–P5)]
+- **UI-23** (Sentez 2 Ara 14:18 OKUNABILIRLIK-1 O1–O5 + UX 2 Ara 14:04 U2 1–7 · U3 1–7; ID'yi CC tahsis etti) — OKUNABİLİRLİK KURALI: "gövdede en çok 3 yazı düzeyi + 1 not düzeyi ·
+  büyük harf ve daktilo etiket olarak kullanılmaz (daktilo yalnız kodlarda) · başlık altında en çok bir açıklama satırı · uzun sayfada bölüm menüsü (#bölüm adresi) · iş bekleyen yerde sayı rozeti
+  (kırmızı iş · gri bilgi · 0 görünmez) · liste satırı tek satır (≤ 48 px, ≤ 7 sütun) · kullanıcı dili, saatler okuyanın saat diliminde (sayfada bir kez etiket) · tanımlar ipucu balonunda,
+  uyarılar görünür". Ölçütler ve eşikler: (I-c) kural metni — kod sabiti (`tests/helpers/readability.js` `LIMITS`; görüntü kuralı, iş parametresi değil — YON-22 dışı); otomatik denetim
+  `tests/test_ok1_audit.js` (gerçek tarayıcı; bu dilimde Mail · Expo settings · Ops › Exhibitor zorunlu, öteki ui2 sayfaları OKUNABILIRLIK-2). Ortak parçalar TEK yerde: `styles/signal.css`
+  "OKUNABILIRLIK-1 · O1" bloğu + `components.js` (`C.badge` · `C.tip` · `C.localTime` / `C.zoneNote` · `C.section` desc · `C.secNav` · `C.fold` · `C.list` oneLine). [defter:2026-12-02
+  OKUNABILIRLIK-1 · §0-m] [defter:2026-12-02 OKUNABILIRLIK-1 · KAPANIŞ]
 
 ### KAT — katalog / quote → kontrat köprüsü (yeni grup, 2026-10-24, Paket 3)
 

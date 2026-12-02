@@ -20041,6 +20041,39 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni çizim (itiş dilim sonunda — kapanış dumanı) · pavyonun co-exhibitor görünümü (`?co=`) suite'te yok · salt okuma kontrat (sona ermiş fuar) görünümü suite'te yok.
 > - **Bilinçle yapılmayanlar:** süzgeç düğmeleri · "Show N older" · cevap kutusunun ayrı yeşil zemini (yeni renk / bileşen — UX taslağı; bugünkü satır tonu kaldı) · dört durum kartı (Overview bugünkü durum şeridi).
 >
+> ## ✅ 2026-12-02 — OKUNABILIRLIK-1 · KAPANIŞ: üç kapanış zinciri yeşil (**142 suite · 2688 / 2688** — PG 14 × 2 + PG 17.10, `89140ca`) · TEK itiş `a27feb6..b890c0b` · staging `b890c0b` live 15:55:41Z · üç sayfa staging'de 1440'ta BÜTÜN ölçütleri sağlıyor · 80 ui2 sayfası duman: taşma 0 · konsol hatası 0 · EŞİTLİK (her satır EŞİT) · K9 0 · kütük UI-23 · düzeltme listesi 2 madde (üstüne gelinen satırın notu 4,42 · kontrat sayfasında ikinci bölümün adresi çubuğun altında)
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] (I-a) "Kabul" + UYGULAMA U4 (tam doğrulama bir kez) / KAPANIŞ.
+> - **OKUMA KARARLARI (2 Ara 2026 18:54 +0300, saat `date` ile):**
+>   1. **TEK itiş kuralı ile staging bulgusu:** dumanda bulunan iki görüntü kusuru (aşağıda) dilimi durdurmaz → düzeltme listesine; İKİNCİ itiş YAPILMADI.
+>   2. **Süre ölçümü kısmi:** staging veritabanına bağlantı iki kez zaman aşımına uğradı (uygulamanın değil, ölçüm aracının bağlantısı); dilim hiçbir uca dokunmadı (O4) → kısmi sonuç kayda geçer, yeniden koşu: aynı.
+> - **Zincirler (taze kurulum, `closing_chains.sh`):** PG 14 (1) 18:38–18:43 · PG 14 (2) 18:43–18:49 · PG 17.10 18:49–18:54 — üçü de 142 suite, kırmızı 0. İlk koşuda sayaç yeni suite'in özet satırını okuyamadı
+>   (`test_ok1_audit` exit 0, 72 / 72 — 2616 + 72 = 2688); özet satırı zincirin biçimine çevrildi (yalnız çıktı), PG 14 (2) ve PG 17 onu saydı.
+> - **İtiş / staging:** `git push origin eliza-next` `a27feb6..b890c0b` (18:54:57) · Render staging `b890c0b` live 15:55:41Z (47 sn bekleme). Canlıya temas YOK.
+> - **Staging ölçümü (1440 × 900, cc-owner, fare köşede):**
+>
+> | Sayfa | Yükseklik | Ekran | Büyük harf + daktilo | Biçim | En düşük kontrast | Satır en çok | Açıklama satırı | Bölüm menüsü |
+> |---|---|---|---|---|---|---|---|---|
+> | Operations › Expo settings (fuar 15) | 12.333 → 6.556 px | 13,7 → 7,3 | 111 → 0 | 15 → 6 | 4,45 → 4,66 | 59 → 45 px | 1 → 1 | yok → var |
+> | Ops › Exhibitor (kontrat 7900) | 8.882 → 7.224 px | 9,9 → 8,0 | 103 → 0 | 17 → 6 | 2,73 → 4,82 | 136 → 45 px | 0 → 1 | yok → var |
+> | Sales › Mail › Team › Sent | 6.543 → 3.432 px | 7,3 → 3,8 | 109 → 0 | 14 → 5 | 2,57 → 4,66 | 98 → 44 px | 1 → 1 | — (tek liste) |
+> | Sales › Mail › Inbox | 900 → 900 px | 1,0 → 1,0 | 4 → 0 | 10 → 5 | 2,06 → 4,66 | — | 1 → 1 | — |
+>
+> - **#bölüm adresi (staging):** Expo settings `#web-forms` başlık 91 px · kontrat `#history` 53 px · kontrat `#correspondence` (ikinci bölüm) **0 px — çubuğun altında** (ilk yüklemede çubuk henüz yapışmadığı için
+>   yüksekliği düşülmüyor) → düzeltme listesi 2. Saat dilimi etiketi kontrat sayfasında var; Expo settings'te saat yok (yayında değil).
+> - **Duman — bütün ui2 sayfaları (nav.json, 80 adres, 1440, cc-owner):** taşma 0 · konsol hatası 0 (önce de 0 / 0). Bütün ölçütleri sağlayan sayfa 11 → 29; ölçüt başına bozan sayfa önce → sonra: biçim 67 → 29 ·
+>   kontrast 64 → 24 · büyük harf + daktilo 52 → 1 · başlık-gövde 55 → 0 · satır 37 → 35 · sütun 20 → 20 · bölüm menüsü 10 → 8 · açıklama 5 → 4 · simge-düğme 5 → 5 (OKUNABILIRLIK-2 girdisi; dosya
+>   `measure_all_after_b890c0b.json`, araç dışı).
+> - **Düzeltme listesi (staging'de bulundu, itilmedi):** (1) üstüne gelinen / seçili liste satırında gri not 4,42 / 4,34 : 1 (`--muted` üstünde `--line-2` / `--primary-l`) — dinlenik hâlde 4,66 · (2) kontrat sayfasında
+>   `#correspondence` adresi başlığı çubuğun altına getiriyor (C.secGo çubuk yüksekliğini çubuk yapışmadan önce de düşmeli).
+> - **EŞİTLİK:** `ok1_close` (19:08–19:13) `ok1_0` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. (İlk deneme 19:08 staging bağlantı zaman aşımıyla düştü; yeniden koşuldu.)
+> - **SÜRE (taban `mm1_close`, 5 örnek):** iki koşu — her ikisinde 5 gruptan 2'si veritabanı bağlantı zaman aşımıyla düştü → 42 uç karşılaştırıldı; işaretli uç 1. koşu 2 (`/api/sales-campaigns/options` ·
+>   `/api/sales-stats/campaigns`), 2. koşu 2 (`/api/users/options` · `/api/prospects?list=1`) — iki koşuda FARKLI uçlar → gürültü; bu dilim uç değiştirmedi. Mail uçları: `/api/mailbox/status` 5 → 7 · `/threads` 4 → 5 ms.
+> - **K9:** 14:53Z'den beri staging'de yeni satır 0 (her tablo); SAMPLE olmayan kayda dokunma 0. SAMPLE araç hesapları 5 / 5 pasif (19:15 ölçüldü; bu dilimde açılmadı).
+> - **Kütük:** UI-23 (okunabilirlik kuralı; eşikler kod sabiti — görüntü kuralı, YON-22 dışı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · ekran okuyucu · gerçek telefon (390 yalnız suite'te, balon için) · 1280 ve 390'da staging turu (U4: yalnız 1440) · süre ölçümünün düşen 2 grubu.
+> - **Bilinçle yapılmayanlar:** düzeltme listesinin ikinci itişi · öteki ui2 sayfalarının sayfa işi (OKUNABILIRLIK-2).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
