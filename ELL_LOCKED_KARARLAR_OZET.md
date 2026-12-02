@@ -705,6 +705,19 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   ortak kutuda yazışmanın sahibi yazandır. [defter:2026-11-28 SENTEZ 28 Kas 10:05 · 15:30 (EK-1) · 22:40 (EK-2)] [defter:2026-11-30 DİLİM KATALOG+QUOTE · 2. AŞAMA P6g]
   - **ILT-15 eki (Sentez 30 Kas 22:25 H6, AYNEN):** "H6 P6g KABUL: hesap adresi kod istemez; alan adı listesi servisin ayarından okunur, sağlayıcıya sorulmaz." Uygulama:
     değişiklik yok (2. aşamanın okuma kararı kabul edildi). [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA §0-c]
+- **ILT-16** (Sentez 1 Ara 23:18 — GELEN-1 kriterleri; Suer 1 Ara 22:58 "a"; ID'yi CC tahsis etti) — KATILIMCI CEVAPLARI KONTRATA: SİSTEM POSTA KUTUSU ÜZERİNDEN YÖNLENDİRME. AYNEN:
+  "HÜKÜM — yöntem: SİSTEM POSTA KUTUSU ÜZERİNDEN YÖNLENDİRME (Gmail entegrasyonu değil). Gerekçe: satış postasında imzalı sağlayıcı kancası zaten var (ENVANTER-2 §8-5); Gmail hesaplarına erişim/izin gerektirmez; departman bölünmesi kopya iletimiyle korunur." · "G1 GİDEN: zincir e-postaları (ve Project/Finance kutusundan katılımcıya giden Mail'ler) reply-to olarak kontrata bağlı, TAHMİN EDİLEMEZ belirteçli sistem adresi taşır — YALNIZ gelen alan adı yapılandırılmışsa (ortam ayarı). Yapılandırılmamışsa bugünkü davranış AYNEN (departman reply-to). Canlıda alan adı + sağlayıcı yönlendirmesi Suer işi (DNS — ILT-13); bu dilimde yok." · "G4 YANLIŞ BAĞLAMA YOK: geçersiz / süresi geçmiş / bilinmeyen belirteç → kontrata YAZILMAZ; bugünkü kişi-günlüğü yolu (gönderen e-postası) ya da "eşleşmeyen gelen" listesi (Project/Owner görür, elle kontrata bağlar — denetimli)."
+  Uygulama: ayar = ELIZA'nın TEK gelen alan adı (`SALES_INBOUND_DOMAIN` — ILT-13'ün alt alan adı; yeni ortam değişkeni yok). Ayar YOKKEN katılımcı e-postası bayt bayt bugünkü gibi çıkar (yanıt adresi
+  departman kutusu — eski kodla yan yana testli). Ayar VARKEN her katılımcı gönderimi (zincir · hatırlatma · sistem e-postaları) "anahtar + gelen alan adı" biçimli sistem yanıt adresiyle çıkar: gönderim başına TEK
+  anahtar (160 bit rastgele), veritabanında YALNIZ özeti; kontrat · co-exhibitor · gönderim · kutu · süre (fuarın son günü + 180 gün) bağlı; ekranda maskeli, günlükte yok. Gelen: AYNI imzalı kanca
+  (ikinci kanca yok) — geçerli anahtar → cevap KONTRATIN iletişim geçmişine (gönderen · To · cc · konu · HTML'den temizlenmiş metin · ek YALNIZ üst verisi · In-Reply-To · cevapladığı gönderim;
+  kayıt değişmez) + kontrat hedefli günlük satırı; süresi geçmiş anahtar ya da anahtar başına günlük sınırı (50) aşan → kontrata YAZILMAZ, "eşleşmeyen" listesine (yalnız Project / Owner görür,
+  elle TEK seferlik bağlar — denetimli); kimsenin vermediği anahtar → bugünkü kişi yolu; aynı Message-ID tek satır. Departman kopyası: kontrata düşen (ve süresi geçmiş anahtarla gelen) cevap,
+  cevaplanan e-postanın kutusuna (Project / Finance) kuyruktan iletilir (yanıt adresi katılımcı, `Auto-Submitted`); otomatik cevap · sınırı aşan · yinelenen kopyalanmaz; kendi adresimizden gelen hiç
+  işlenmez. Görünüm: Ops › Exhibitor ve Finance kontrat sayfasında TEK zaman çizgisi (gönderilen + gelen, cc dahil, eskiden yeniye) — her sayfa kendi bugünkü kuralıyla; yeni genişleme yok.
+  Süre ve sınır sayıları kodda (YON-22 sapması — rapor SORU). **Canlı ön koşulu (Suer — ILT-13):** gelen alt alan adının DNS kaydı + sağlayıcının gelen yönlendirmesi + kanca anahtarı; o güne kadar
+  canlıda hiçbir şey değişmez. [defter:2026-12-02 GELEN-1 · §0-m] [defter:2026-12-02 GELEN-1 · İŞ 1] [defter:2026-12-02 GELEN-1 · İŞ 2] [defter:2026-12-02 GELEN-1 · İŞ 3]
+  [defter:2026-12-02 GELEN-1 · İŞ 4]
 - **ILT — KAPSAM DIŞI (sonraki paketler):** gelen e-postaların sisteme düşmesi ("B4 inbound") · 8 e-postalık operasyonel zincir (REQ §2.7, Paket 5 sonrası ayrı paket) · WhatsApp · pazarlama kampanyası. [defter:2026-11-05 SENTEZ: PROMPT 1b KABUL + 7 KARAR + PROMPT 2 DİREKTİFİ]
 
 ### UI — arayüz (yeni grup, 2026-10-22, Sentez — UI-0)

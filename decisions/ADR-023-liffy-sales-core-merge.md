@@ -418,3 +418,12 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Herkese açık `/c` yüzü:** sayfa anahtarı sırrı (`EXH_PAGE_SECRET`) kalıcı bağlantıları türetir — sır değişirse web kataloğun kalıcı bağlantıları da değişir (Exhibitor Page bağlantıları gibi);
 >   canlı ortamda sır yoksa web katalog kapalı kalır. Alan adı (`catalogue.elan-expo.com`) Suer DNS işi — bu dilimde yok; o gün `/c` adresi alan adına yönlendirilir (yöntem o dilimde).
 > - **Dışa aktarım:** migration yok, kesim adımı yok. Klasik ZIP (< 4 GiB) — çok büyük bir fuarın varlık hacmi canlıda ölçülmedi.
+>
+> **GELEN-1 (2 Ara; Sentez 1 Ara 23:18 G1–G7) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration 113 (`113_g1_reply_keys.sql`) + 114 (`114_g1_inbound_mail.sql`), yalnız EKLEME — göç koşucusuyla:** iki yeni tablo (`exh_reply_keys` yalnız eklenir · `exh_inbound_mail` içeriği
+>   değişmez); var olan tabloya dokunmaz, satır yazmaz. Kod migration'dan önce yayına çıkabilir (tablolar yokken yanıt adresi bugünkü gibi, gelen yol bugünkü gibi).
+> - **Açılış (Suer — ILT-13):** gelen alt alan adının DNS kaydı → sağlayıcının gelen yönlendirmesi `/hooks/mailbox/inbound`'a → canlı ortamda `SALES_INBOUND_DOMAIN` + `SALES_INBOUND_PUBLIC_KEY`.
+>   Bu üçü yokken katılımcı e-postaları bugünkü gibi departman kutusuna cevaplanır (değişiklik yok). Açıldığı andan sonra gönderilen e-postalar anahtarlı adres taşır; ÖNCE gönderilmiş e-postaların
+>   cevapları bugünkü gibi departman kutusuna gider (geriye dönük anahtar yok).
+> - **Departman kopyası:** kuyruk satırı `mail_headers` kolonunu kullanır (094) — canlı worker aynı kodla (`salesMail.workerExtras`) başlığı uygular; gönderen kutular (`exh_sender_boxes`) canlıda
+>   dolu olmalı (yoksa kopya yazılmaz, cevap yine kontrata düşer).

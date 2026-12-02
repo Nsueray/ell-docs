@@ -18787,6 +18787,24 @@
 >   aday).
 > - **Bilinçle yapılmayanlar:** Sales kontrat sayfasına zaman çizgisi (aday) · gönderilen e-postanın METNİNİ Finance sayfasında açmak (yalnız üst veri; metin Ops'ta) · ek içeriği (G7).
 >
+> ## ✅ 2026-12-02 — GELEN-1 · KAPANIŞ — kapanış zincirleri PG 14 × 2 + PG 17 = 129 suite · 2453 / 2453; kapanış turu temiz; eşitlik oturum başı = sonu; kütük ILT-16 (yeni: katılımcı cevapları kontrata); ADR-023 kesim maddeleri (migration 113 · 114, gelen alan adı / DNS)
+>
+> - **Kapanış zincirleri (son kod `971a212`, taze kurulum, ardışık):** PG 14 (1) 06:45 → **129 · 2453 / 2453** · PG 14 (2) 06:50 → **129 · 2453 / 2453** · PG 17.10 06:55 → **129 · 2453 / 2453** (06:59 bitti).
+> - **Kapanış turu (staging, `971a212`):** 35 durum (Ops › Exhibitor 7900 · Finance contract 7900 · Communications · Exhibitors; Project + Owner; 1280 · 1440 × A · B2 + 390) — temiz olmayan 0 (yatay taşma 0 · konsol
+>   hatası 0 · 36 px altı düğme 0; beklenen metinler var).
+> - **EŞİTLİK (oturum başı `g1_0` = sonu `g1_close`):** toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır migration kaydı (114 → 116, bu dilimin 113 + 114'ü). K9: bu oturumun
+>   staging yazımları — audit 1 · günlük 2 · kuyruk 2 · olay 1 · gönderim kaydı 1 · anahtar 1 · gelen 3 · hız olayı 11 — hepsi araç hesabının / SAMPLE kontrat 7900'ün; SAMPLE olmayan kontratta satır 0;
+>   Suer'in kaydına dokunulmadı.
+> - **SÜRE (59 uç):** 1 işaret (`/api/user-auth/preferences` — bu dilimin DOKUNMADIĞI uç) üç kez yeniden ölçüldü: 2 ms (taban 2) — kalmadı.
+> - **Kütük:** **ILT-16** (yeni) — (I-a) HÜKÜM + G1 + G4 AYNEN + Uygulama + canlı ön koşulu (Suer DNS — ILT-13). **ADR-023:** GELEN-1 kesim maddeleri (migration 113 · 114 yalnız ekleme · açılış = gelen alt alan
+>   adının DNS'i + sağlayıcı yönlendirmesi + `SALES_INBOUND_DOMAIN` / `SALES_INBOUND_PUBLIC_KEY`; o güne kadar canlıda değişiklik yok · departman kopyası `mail_headers` (094) ile).
+> - **Kapanış kontrolleri (LEENA `docs/CLAUDE_GOTCHAS.md` "Closing checks"):** genel deponun farkı (ell-docs `a392882` → bu kayıt dahil çalışma ağacı): URL 0 · e-posta adresi 0 · Drive bağı 0 · sır kalıbı 0 · servis
+>   kimliği 0 · tam Zoho kimliği 0 · kişi adı 0 / 164 · güvenlik bulgusu ayrıntısı 0 · TABAN-2 tutarı 0 · alıntılar (I-a) 14 / 14 · (I-b) 1 / 1 EŞİT · kütük çift başlık 0, son numaralar ILT-16 · YON-29 · SAT-15 ·
+>   EXH-26 · KAT-14 · GUV-9 · bekçi `bekci.py` sha256 başta = sonda · SAMPLE araç hesapları PASİF 5 / 5 (06:46'da ölçüldü; bu oturum açmadı). Raporun özeti ve bulut kopyası raporda.
+> - **commit:** ell-docs (bu kayıt + kütük + ADR-023). LEENA'da kapanış commit'i YOK (son kod `971a212`).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek bir sağlayıcı teslimi / gerçek Gmail kutusu (echo) · staging'de süresi geçmiş anahtar ve elle bağlama (yerel testte).
+> - **Bilinçle yapılmayanlar:** cevap eklerinin içeriği (G7 — ayrı karar; raporda SORU 1) · süre / sınır sayılarının ayara taşınması (raporda SORU 2) · Sales kontrat sayfasına zaman çizgisi (aday).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
