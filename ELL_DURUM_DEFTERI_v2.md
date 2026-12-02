@@ -18899,6 +18899,64 @@
 >   verisinde yok; aynı kaynak her dilimde doğru).
 > - **Bilinçle yapılmayanlar:** sabit saat (`utils/clock.setForTest`) — Q2'nin gönderim anı veritabanının saatidir, süreç içi saat onu oynatmaz (okuma kararı 2) · ürün koduna dokunmak.
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-4 · İŞ 2: DENETİM KAYDI — transfer · atama · ödeme planı · payout (+ storno) · temsilci açma · ofis artık birer denetim satırı yazıyor (var olan yardımcı, yazımla aynı işlemde, COMMIT'ten önce; ödeme / payout / plan satırları ve motor değişmedi) (Sentez 2 Ara 00:39, SORU 2 = a) · zincir 130 · 2476 / 2476 · eşitlik EŞİT
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 KÜÇÜKLER-4 · §0-m] içindeki (I-a) alıntısı — "SORU 2 = a — transfer · atama · ödeme planı · payout · temsilci açma · ofis için denetim satırı (yalnız ekleme,
+>   aynı yardımcı)." + Orchestrator promptu U3 "İŞ 2".
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Dec 2026 08:24:26 +0300, saat `date` ile okundu; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Yardımcı ve kalıp:** var olan `utils/audit.writeAudit` — işlemin KENDİ bağlantısında, COMMIT'ten ÖNCE (KÜÇÜKLER-3 İŞ 3 kalıbı); denetim yazımı hata verirse yazım geri alınır (500, bugünkü
+>      hata yolu). Aktör = oturum kullanıcısı (`req.user_id`; klasik jetonla boş). Eylem adları 045 kalıbında ve var olan adlarla aynı aileden: `contract.transfer` · `contract.assignment_update`
+>      (yanında `contract.operations_update` var) · `contract.schedule_update` (iki plan ucu — elle ve varsayılan; `diff.source` hangisi olduğunu söyler) · `payout.create` · `payout.reverse` (aynı uç; `payment.*`
+>      ile aynı ayrım) · `sales_agent.create` (yanında `sales_agent.update` var) · `office.create` · `office.update`.
+>   2. **Hedef:** kontrat uçlarında KONTRAT (kontratın denetim geçmişi tek yerde; transferde KAYNAK kontrat, diff yeni kontratı adlandırır) · payout'ta TEMSİLCİ kaydı (`sales_agent`) · temsilci açmada
+>      yeni kayıt · ofiste ofis (`office`; ofis kurum dışı global kayıttır — denetim satırının `organizer_id`'si yazan oturumun kurumu).
+>   3. **Diff (değerler, serbest metin YOK):** transfer `{ to_contract_id, to_af_number, expo_id: [eski, yeni], status: [eski, 'Transferred'], transferred_payments }` · atama — DEĞİŞEN alan başına
+>      `{ from, to }` (üç rol kimliği + üç oran; kontrata kopyalanan oran dahil, yazımdan SONRA okunur) · plan `{ source, revision, items, total, currency, dropped_match_count }` (kalem notları
+>      YAZILMAZ) · payout `{ payout_id, amount, currency, amount_eur, payout_date, payout_method, paid_office_id }` (+ storno: `reverses_payout_id`) — notlar YAZILMAZ · temsilci açma — açılan kaydın
+>      alanları (ad · tür · e-posta · ofis · ülke · para birimi · varsayılan oranlar · ekip / grup) · ofis `{ name, country_code, is_active }` (düzeltmede yalnız değişen).
+>   4. **Değişiklik yoksa satır yok:** atama (eski satır `FOR UPDATE` okunur, sonrası karşılaştırılır) ve ofis düzeltmesi (eski satır okunur). Transfer · plan · payout · açma her seferinde yeni bir olaydır.
+>   5. **DOKUNULMAZ:** ödeme / payout / plan satırları, defter hareketleri, komisyon motoru, yanıtlar ve hata kodları. Plan ucu yazımı aynı; dönüşümün (convert) plan tohumlama yolu (`applyScheduleRevision`'ın
+>      öteki çağıranı) denetim YAZMAZ — hükmün sözü iki uç. Temsilci açma ve ofis uçları bugün tek ifadelik `pool` yazımı: denetimle aynı işlem olması için işlem içine alınır (yanıt aynı).
+>   6. **Staging (K9):** yalnız SAMPLE ve geri alınabilir adımlar — SAMPLE kontratta atama değişikliği + geri alma · SAMPLE kontrata bir plan revizyonu · SAMPLE temsilciye payout + stornosu (net 0).
+>      Transfer (yeni kontrat doğurur, geri alınmaz) · temsilci açma (kalıcı kayıt) · ofis (DOKUNMA listesi: ofis satırları) staging'de YAPILMAZ — yerel testte ölçülür.
+> - **Ne yapıldı (yardımcı `utils/audit.writeAudit`, yazımın kendi işlem bağlantısında, COMMIT'ten ÖNCE; aktör = oturum kullanıcısı; serbest metin kopyalanmaz):**
+>   - `routes/contracts.js` — `POST /:id/transfer` → `contract.transfer` (KAYNAK kontrat: yeni kontratın kimliği ve AF numarası · fuar [eski, yeni] · durum [eski, Transferred] · taşınan ödeme sayısı) ·
+>     `PUT /:id/assignment` → `contract.assignment_update` (altı alanın DEĞİŞENLERİ `{ from, to }` — yeni satışçıya kopyalanan oran dahil, kopyadan SONRA okunur; eski satır `FOR UPDATE`; değişiklik
+>     yoksa satır YOK) · `POST /:id/schedule` + `POST /:id/schedule/default` → `contract.schedule_update` (kaynak · revizyon · kalem sayısı · toplam · para birimi · düşen eşleşme; kalem notları
+>     yazılmaz; yardımcı `auditSchedule`). Dönüşümün plan tohumlama yolu (`routes/quotes.js`) satır YAZMAZ.
+>   - `routes/payouts.js` — `POST /api/agents/:id/payouts` → `payout.create` | `payout.reverse` (TEMSİLCİ kaydı hedefli; payout kimliği · işaretli tutar · para birimi · EUR · tarih · yöntem · ödeyen
+>     ofis · stornoda `reverses_payout_id`); not alanı yazılmaz.
+>   - `routes/salesAgents.js` — `POST /` → `sales_agent.create` (yazılan alanlar; boşlar atlanır); ekleme + denetim artık TEK işlem (yanıt aynı).
+>   - `routes/offices.js` — `POST /` → `office.create` · `PUT /:id` → `office.update` (değişen alanlar; değişiklik yoksa satır YOK); ofis global kayıt — satırın kurumu yazan oturumun kurumu; ikisi de
+>     artık tek işlem (yanıtlar ve kodlar aynı).
+>   - Belgeler: `docs/CLAUDE_ARALIK.md` (KÜÇÜKLER-3 İŞ 3'ün "denetlenmiyor" satırına bu kayda gösteren not + sona bölüm) · `CLAUDE.md` (indeks satırı · test sayısı · port 46212). Finansın
+>     kaydı bu defterdir.
+> - **commit:** LEENA `eliza-next` `7c8161e` (itildi 2 Ara 08:33 +03; staging 05:34:00 UTC'de yayında) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_k4_i2.js` **23 / 23** (A atama 4 · S plan 3 · T transfer 3 · P payout 4 · G temsilci 2 · O ofis 3 · X geri alınan yazım 1 · U kod 2 · B TABAN; port 46211):
+>     her yeni satır doğru eylem / hedef / aktör / değerlerle TEK satır, yazımla aynı işlem saatinde · aynı atama / aynı ofis yeniden → satır yok · reddedilen her yazım (400 · 404 · 409) → satır yok ·
+>     notlar (hesap numarası biçimli serbest metin) denetime düşmüyor · ödeme / payout / plan satırları uçların hep yazdığı gibi (transferde orijinal ödeme değişmedi, kapama + kopya) · payout net
+>     0,00 · denetim yazılamazsa yazım da geri alınıyor (500) · dönüşümün plan yolu satır yazmıyor. **Suite eski kodda KIRMIZI:** 11 beklenti düşüyor + çöküş (dört rota dosyası geçici olarak
+>     HEAD hâline alındı, sonra geri kondu).
+>   - **Tam zincir (PG 14, taze kurulum; 08:28 → 08:33):** **130 suite · 2476 / 2476**, kırmızı yok. Hükümle değişen eski beklenti: 0.
+>   - **Staging (yayında `7c8161e`; 08:35; YALNIZ SAMPLE — Owner araç hesabı):** SAMPLE K1 kontratı (ATR-200036): SR oranı +1 → aynı yeniden → geri (200 × 3) · varsayılan plan yeniden üretildi (201;
+>     etkin plan ÖNCEKİYLE AYNI içerik) · SAMPLE satışçı kaydına 1,00 EUR payout → 201 · stornosu → 201. Yeni denetim satırı: kontrat **3** (`contract.assignment_update` × 2 — yalnız `sr_pct` ·
+>     `contract.schedule_update` × 1) · satışçı **2** (`payout.create` · `payout.reverse`); "aynı yeniden" satır yazmadı; not kopyalanan satır 0; oran başladığı değerde; payout'lar net **0,00 EUR**.
+>     Transfer · temsilci açma · ofis staging'de YAPILMADI (okuma kararı 6 — yerel testte).
+>   - **U4 (staging, yayında `7c8161e`):** ekran turu (08:35 → 08:37; gerçek tarayıcı; 1280 · 1440 × A · B2 + 390 px; Owner — SAMPLE kontratın Finance sayfası · SAMPLE satışçının sayfası · Agents
+>     listesi): **15 durum · temiz olmayan 0** · **SÜRE** (08:37 → 08:44; 59 uç; taban `k4_0`): işaretlenen **0** · **EŞİTLİK** (`k4_i2` = `k4_0`; 09:39 → 09:43): her satır EŞİT — toplam hak ediş
+>     **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (SAMPLE payout + stornosu net 0; plan ve atama hak edişi değiştirmez) · **K9** (oturum başından beri): denetim kaydı **5** (hepsi araç
+>     hesabından — `contract.assignment_update` × 2 · `contract.schedule_update` · `payout.create` · `payout.reverse`) · payout **2** (SAMPLE satışçı) · plan kalemi **1** (SAMPLE kontrat) · öteki her
+>     tablo 0; SAMPLE olmayan kontrata yazılan satır **0**; araç hesabı olmayan birinin yazdığı satır **0**.
+> - **SAPMA:** U4 betiğinin eşitlik adımı 08:44'te staging'e bağlıyken TAKILDI (54 dakika yanıtsız; tablo yazılmadı) — süreç durduruldu, eşitlik 09:39'da yeniden koşuldu (4 dk, EŞİT). Bekleme
+>   döngümün 10 dakikalık sınırı aşmasıyla takılma geç fark edildi (kendi hatam).
+> - **Güvenlik okuması:** bulgu yok. Denetim satırlarına serbest metin (ödeme / payout / plan notu) yazılmıyor; oran ve tutarlar Owner'ın denetim ekranına düşer (`security.read` / Owner) — temsilci
+>   düzeltmesinin (`sales_agent.update`) bugünkü kalıbıyla aynı. Ofis uçlarının rol kapısı yok (bilinen, `routes/offices.js` başlığı — "Faz 4"); bu iş kapıyı değiştirmedi, yalnız iz bırakıyor.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · staging'de transfer / temsilci açma / ofis (geri alınamaz ya da DOKUNMA listesinde — yerelde ölçüldü) · denetim yazımının staging'de hata verip
+>   yazımı geri alması (yerelde) · klasik organizatör jetonuyla bu uçlar (aktör boş kalır).
+> - **Bilinçle yapılmayanlar:** dönüşümün (convert) plan tohumlama yolu ve göç yolu — hükmün sözü iki plan ucu · ofisin saat dilimi / hafta sonu (zaten `sales.office_day` yazıyor) · ofis uçlarına rol
+>   kapısı (ayrı karar).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
