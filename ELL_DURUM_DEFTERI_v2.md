@@ -18508,6 +18508,32 @@
 > - **Bilinçle yapılmayanlar:** sayfalama (liste tek sayfa; büyük fuar için aday) · tasarım cilası (iskelet, sistem fontu) · co-exhibitor kayıtları (İŞ 1 ile aynı okuma) · arama motoru için site
 >   haritası.
 >
+> ## ✅ 2026-12-02 — KATALOG-ÇIKTI-1 · İŞ 3: GİRİŞ NOKTALARI + BELGELER — Operations › Exhibitors'ta (tek fuar, yalnız Project / Owner) "Catalogue output": Export catalogue (ZIP) · Export by stand number (ZIP) · web kataloğun durumu ve adresi · anahtara bağlantı; alan dosyası bölümü + CLAUDE.md indeksi · zincir 125 · 2394 / 2394
+>
+> - **Kriter kaynağı:** Orchestrator promptu U3 "İŞ 3" ((I-a) K1 "tek tık (Operations, Project ekibi)" + K2'nin uygulaması).
+> - **OKUMA KARARLARI (hükümsüz kalan noktalar; dar ve geri alınabilir) — ⚠️ dosyaya koddan SONRA yazıldı (2 Ara 2026 01:13 +0300, `date`; kod 01:06–01:08 — SAPMA, İŞ 3 kaydında):**
+>   1. **Yer:** Operations › Exhibitors (yeni sayfa YOK, nav.json değişmez) — tek fuar seçiliyken "Catalogue output" bloğu: Export catalogue (ZIP) · Export by stand number (ZIP) · web kataloğun durumu +
+>      adresi · anahtara bağlantı (Expo settings › 10). Çok fuarlı görünümde çizilmez (dışa aktarım fuar başına).
+>   2. **Kimin gördüğü:** blok yalnız Project / Owner'a (İŞ 1'in kuralı); karar sunucuda — liste yanıtının `single.catalogue.can_export`'u. Başka oturumda blok hiç çizilmez (ölü düğme yok).
+>   3. **İndirme:** dosya oturumla çekilir ve tarayıcıya dosya olarak verilir (Expo settings'teki belge indirme kalıbı); sonuç satırı tablodaki satır sayısını yazar (`C.plural`).
+>   4. **Bayat işaret:** ui2'de "katalog çıktısı yok" türü işaret bulunmadı (tarandı); bayat olan alan dosyasındaki "There is NO catalogue export in the product" cümlesi — düzeltilir.
+> - **Ne yapıldı:** `GET /api/exh-team/exhibitors?expo=<tek fuar>` yanıtının `single` bloğuna `catalogue { ready, public, indexable, public_at, address, can_export }` (çok fuarda `single` yok) ·
+>   `ops-exhibitors.html` "Catalogue output" bloğu yalnız `can_export` ile çizilir; ZIP oturumla çekilip dosya olarak verilir, sonuç satırı tablodaki satır sayısını yazar · yeni sayfa yok, nav.json
+>   değişmedi · belgeler: `docs/CLAUDE_EXHIBITOR.md` yeni bölüm ("KATALOG-ÇIKTI-1 — the CATALOGUE OUTPUT": uçlar · ZIP yapısı · 27 sütunluk sözlük · yayın kuralı · güvenlik notu) + bayat "There is
+>   NO catalogue export" cümlesi düzeltildi · `docs/CLAUDE_OPERATIONS.md` kısa bölüm · `CLAUDE.md` indeks satırları (iki alan dosyasının boyutu ve bölümü) + test satırı + port.
+> - **commit:** LEENA `eliza-next` `eeac617` (itildi 2 Ara 03:42:12 +03) · ell-docs: bu kayıt.
+> - **Ölçülenler:**
+>   - **Test:** yeni suite `test_kc1_i3.js` **9 / 9** (E liste yanıtı 2 · U sayfa 4 — sayfanın kendi `catalogueStrip` işlevi ürünün `components.js`'iyle tarayıcısız koşturularak · D belgeler 2 · B
+>     TABAN; port 46206). **Eski kodda KIRMIZI:** E1 düşüyor + çöküş (`single.catalogue` yok).
+>   - **Tam zincir (PG 14, taze kurulum):** 03:28:25 → 03:33:09 (worktree `eeac617`) **125 suite · 2394 / 2394**, kırmızı yok.
+>   - **Staging (yayında `eeac617` 2 Ara 03:42:48):** SAMPLE fuarı 15, cc-project: liste yanıtı 200, `single.catalogue` = `{ ready: true, public: true, indexable: false, address: "/c/test", can_export: true }` (anahtar İŞ 2 kanıtından açık).
+>   - **EŞİTLİK · SÜRE · TUR · K9:** (03:44 → 03:57) **tur:** Exhibitors + Expo settings (cc-project + cc-owner; 1280 · 1440 × A · B2 + 390) **20 durum, temiz olmayan 0** — beklenen metinler ("Catalogue output" · "Export catalogue (ZIP)" · "Export by stand number (ZIP)" · "Web catalogue published") sayfada · **süre:** 59 uç, işaretlenen 3 — `/api/communications?quote_id=…` · `/api/proformas/1/pdf` · `/api/sales-stats/campaigns` (üçü de bu dilimin DOKUNMADIĞI uçlar; kapanış zincirleri yerelde aynı anda koşuyordu): yeniden ölçümde ilk ikisi tabanda, proforma PDF'i 3 ölçümden birinde yüksek → 3 ölçüm daha: ortanca 6 · 7 · 6 ms (taban 6) → kalmadı · **eşitlik** `kc1_i3` = `kc1_0`: toplam 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır = migration kaydı (114, beklenen) · **K9:** yeni yazım yok (denetim satırları İŞ 2 ile aynı); SAMPLE olmayan kontratta katalog satırı 0.
+> - **GUV okuması (bulgu yok):** yanıta eklenen tek bilgi fuarın yayın durumu ve adresi (yalnız `contracts.read` + Operations kapısından geçen oturuma); `can_export` yalnız ekranın çizimidir —
+>   karar yine dışa aktarım ucunda (İŞ 1).
+> - **SAPMA:** (1) İŞ 3'ün okuma kararları dosyaya koddan SONRA yazıldı (kod 01:06–01:08, dosya 01:13 — `date`). (2) Süre ölçümü, kapanış zincirleri yerelde koşarken alındı (zaman tasarrufu; uzaktaki sunucu süresi ölçülür — işaretlenen üç dokunulmamış uç yeniden ölçümde kalmadı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey · tarayıcıda gerçek indirmenin dosya diyaloğu (tur indirme düğmesine basmaz; ZIP'in kendisi İŞ 1 kanıtında uçtan indirildi).
+> - **Bilinçle yapılmayanlar:** çok fuarlı listede fuar başına dışa aktarım · Ops Dashboard'a ayrı kutu.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
