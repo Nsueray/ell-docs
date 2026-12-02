@@ -19448,6 +19448,30 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in ekran genişliği ve kendi oturumu · 1440 dışındaki genişliklerde grubun yeri (U4 hız kuralı) · Suer'in Teambox'ı neden bulamadığına dair kendi anlatımı ("göremiyorum" dışında).
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK.
 >
+> ## ✅ 2026-12-02 — ÖRNEK-VERİ-1 · İŞ 3 (V3): katılımcı cevapları — 3 SAMPLE kontratın (7899 · 7902 · 7903, fuar 15) "Correspondence"ında 4 yeni cevap: cc'li üçüncü kişi ödeyen (7899) · ekli dekont adı (7902, pavyon) · otomatik cevap + ardından gerçek cevap (7903); 7900'deki GELEN-1 cevaplarıyla 4 kontrat · departman kopyası 3 (echo) · "Exhibitor replies not on a contract" için süresi geçmiş anahtarlı örnek ÜRETİLMEDİ (geçmiş tarihli SAMPLE fuar yok — §0-m K6, SORU) · kod YOK · migration YOK
+>
+> - **OKUMA KARARI (İŞ 3 — 02 Dec 14:19 +03, veriden ÖNCE):** §0-m K5 · K6 aynen; ek: her kontrata TEK "Send link" (cc-project — proje ekibinin ekranındaki düğmenin ucu; kontratın alıcı listesine echo); cevabın konusu o gönderimin gerçek konusunun önüne "Re: / Ynt: / RE:" eki (otomatik cevapta "Absence du bureau :"); gönderenler `*.ov1.example`; cc'deki ödeyen üçüncü kişi de `*.ov1.example`; dekont ADI ek olarak (içerik saklanmaz); kanca cevabı başına yalnız sonuç kelimesi kaydedilir.
+> - **Ne yapıldı (staging, 14:19 → 14:20 +03; `tools/ov1_v3.js run`):** her kontrata cc-project ile TEK "Send link" (`POST /api/exh-team/contracts/:id/link/send` → 200 · `queued`; anahtarlı yanıt adresi, echo) →
+>   o gönderimin yanıt adresine imzalı kanca benzetimiyle cevaplar: 7899 `MATCHED_CONTRACT` (cc: ödeyen üçüncü kişi — "SAMPLE Gulf Trading FZE") · 7902 `MATCHED_CONTRACT` (ek: dekont adı, 92 KB) · 7903
+>   `AUTOMATIC_CONTRACT` (otomatik cevap — kontrat günlüğüne satır yazmaz, kopyalanmaz) + `MATCHED_CONTRACT`. Ret 0.
+> - **Ölçülenler:** cevap satırları (`exh_inbound_mail`) 3 → **7** (yeni 4: eşleşmiş 4 · otomatik 1 · cc'li 1 · ekli 1 · kontrat günlüğü satırı 3 · departman kopyası 3) · yanıt anahtarı 2 → 5 (süresi geçmiş 0) ·
+>   gönderim kaydı (`exh_mail_log`) +3 · kontrat olayı (`exh_events`) +3 · kuyruk +6 (3 "New link" + 3 kopya — hepsi `echo`). İki kapı (cc-project · cc-owner aynı): Ops › Exhibitor zaman çizgisi
+>   7899 **15** (gelen 1) · 7902 **12** (gelen 1) · 7903 **14** (gelen 2); Finance kontrat sayfası (`GET /api/communications/contract-mail`) 7899 15 · **7902 29** · 7903 14. 7902'deki fark VERİDEN değil:
+>   7902 bir PAVYON kontratı — Ops › Exhibitor'ın ana satırı yalnız ana kontratın gönderimlerini (11 + 1 cevap) gösterir, Finance sayfası co-exhibitor gönderimleri dahil kontratın HEPSİNİ (28 + 1) —
+>   ölçüldü (`co_exhibitor_id`), sonraki dilime girdi. "Exhibitor replies not on a contract" (fuar 15): 0 satır.
+>   **Kısa duman kontrolü (1440 px):** Ops › Exhibitor 7899 · 7902 · 7903 + Operations › Communications (cc-project) · Finance kontrat 7899 · 7903 (cc-owner) = 6 sayfa — konsol hatası 0 · yatay taşma 0 ·
+>   beklenen metinler (gönderen adı · cc adresi · dekont adı · "E-mails with the exhibitor") tam.
+> - **İZ (işten sonra, `tools/trail.js`):** veri satırı 193 → **215** (+22: gönderim kaydı 3 · cevap 4 · anahtar 3 · kuyruk 6 · kontrat günlüğü 3 · olay 3); günlük: denetim 51 · kanca izi 24 · hız kovası 28
+>   (kanca 24 + cevap anahtarı 4). Tablo taraması: zaman sütunu olan her tablo — bu oturumun satırları + Suer'in UX hattının 3 denetim satırı, 19 katalog hız satırı ve 1 fuar ayarı satırı = taramanın
+>   sayısı (fark 0; `access_log` istek günlüğüdür, sayılmadı).
+> - **K9 (işten sonra):** SAMPLE olmayan yeni / değişen kişi · firma · konuşma 0 · yeni teklif / kontrat / ödeme 0 · değişen kontrat 0 · etkin SAMPLE hesap 0. Yazılan her katılımcı satırı SAMPLE kontratta
+>   (`company_name` "SAMPLE …").
+> - **EŞİTLİK (işten sonra):** `eq-ov1_i3` (staging, bitiş 14:25, 274 sn) — `ov1_0` ile her satır EŞİT: toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**; FARKLI satır 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** süresi geçmiş anahtarla eşleşmeyen cevap ve elle bağlama (§0-m K6 — üretilmedi) · cevapların Suer'in KENDİ ekranında görünümü (Owner araç hesabıyla ölçüldü; Suer de
+>   Owner) · departman kopyasının gerçek bir kutuya varışı (echo).
+> - **Bilinçle yapılmayanlar:** yeni fuar / kontrat açılmadı · SAMPLE fuar tarihleri değişmedi · co-exhibitor'a gönderim yok · alıcı listesi değişmedi.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
