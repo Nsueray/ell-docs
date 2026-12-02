@@ -19083,6 +19083,57 @@
 >   içeriği (geri okunmaz).
 > - **Bilinçle yapılmayanlar:** rapora aday maddeler (raporda §9): amber eşiği (5 gün) ayara · aynı sınıftan elle çoğullar · firma adına kayıt bağı · ofis uçlarına rol kapısı.
 >
+> ## ✅ 2026-12-02 — KÜÇÜKLER-5 · §0-m: ÖLÇÜM (salt okuma) — co-exhibitor = pavyon kontratının ALT KAYDI (`exh_co_exhibitors`, kontrat değil); katalog kaydı aynı tablolarda `co_exhibitor_id` ile (sürüm · olay · dosya) · bugün iki çıktının kümesi co-exhibitor'ı DIŞARIDA bırakıyor (`utils/catalogueOut.js` üç yerde `co_exhibitor_id IS NULL`) · web katalog listesi TEK SAYFA (bütün kayıtlar bir yanıtta) · robots / site haritası YOK · staging'de pavyon 1 (SAMPLE, DIRECT, 2 co-exhibitor), co-exhibitor katalog kaydı 0
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Orchestrator / Sentez promptu `PROMPT_KUCUKLER-5.md` (sha256 `fb97cc373fa85686e93ed36d0497cc98a800d1fb074661cbc2d36fc853d945d9` · 10.596 bayt · 92 satır —
+>   başlamadan önce ölçüldü, beklenenle AYNI). Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar promptun (I-a) ve (I-b) bölümleridir, AYNEN
+>   (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (co-exhibitor satırları — ZIP + web; SORU 1 = a) → İŞ 2 (web katalog sayfalaması) → İŞ 3 (site haritası — yalnız dizinleme açık fuarda) → İŞ 4
+>   (kütük: YON-22 eki — hız sınırı istisnası; SORU 3 = b) → KAPANIŞ → RAPOR. Migration beklenmiyor (gerekirse YALNIZ EKLEME). Kişi alanı kuralı aynı (SORU 2 = a). Suer'in staging kayıtları SAMPLE
+>   değildir (K9); Suer'in fuarında yayın anahtarı AÇILMAZ. Staging ortam değişkeni yazma YOK · Zoho çağrısı YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 04:31 — KATALOG-ÇIKTI-1 KABUL dosyasından B (SORU hükümleri + adaylar), AYNEN (5 satır):**
+>
+> ```
+> ## B. SORULAR (Suer 22:58 kuralı: karar gerektirmeyenleri Sentez verir)
+> - SORU 1 = a — pavyon co-exhibitor'ları, onaylı katalog kaydı varsa ayrı satır (ZIP + web). Gerekçe: matbaa kataloğunda pavyon katılımcıları da yer alır; geri alınabilir.
+> - SORU 2 = a — kişi adı/unvanı/görevi ve cep telefonu çıktıya GİRMEZ (kişisel veri varsayılanı). Suer/Yaprak baskıda kişi adı isterse b ayrı küçük iş.
+> - SORU 3 = b — web katalog hız sınırları sabit kalır (güvenlik sınırı; YON-22 istisnası olarak kütüğe not).
+> - Adaylar (sonraki dilim): co-exhibitor satırları · büyük fuar için web katalog sayfalaması · dizinleme açıksa site haritası.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 2 Ara 11:32–11:49 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `44dd7fd` · ell-docs `main` = `origin/main` = `0b2434c` · 133 suite
+>   (2501 — K4 kapanışı) · sıradaki migration 116 · sıradaki test portu 46214 · staging migration kaydı 117 (son `115_k4_org_timing`) · staging yayında `1621531` (2 Ara 07:33 UTC; `44dd7fd` yalnız
+>   belge) · `bekci.py` sha256 `c239c7e8…` — hepsi KÜÇÜKLER-4 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 23 izlenmeyen
+>   dosya · ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana kopya + PG 14 (5432) + PG 17 (5433) + Playwright Chromium + staging izin listesi sarmalayıcısı. Okunanlar (her biri TAMAMI, koddan önce):
+>   CLAUDE_EXHIBITOR (katalog çıktısı bölümü dahil) · CLAUDE_OPERATIONS · CLAUDE_UI2 · CLAUDE_SECURITY · CLAUDE_GOTCHAS · `docs/security/README.md` · kütük EXH-15 · EXH-26 · YON-22 (ekleriyle) ·
+>   YON-26…29 · ADR-023 (son bölümler) · KATALOG-ÇIKTI-1 raporu (TAMAMI).
+> - **EŞİTLİK tabanı (staging, 11:33 → 11:38):** `eq-k5_0` — KÜÇÜKLER-4 kapanış tablosuyla (`k4_close`) her satır EŞİT: toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+> - **0.90 PAVYON:** co-exhibitor = pavyon kontratının ALT KAYDI (`exh_co_exhibitors`, migration 072; `removed_at` ile çıkarılır — silinmez); kontrat DEĞİL. Katalog kaydı ana kontratınkiyle AYNI
+>   tablolarda, `co_exhibitor_id` dolu: sürüm `exh_submissions` · olay `exh_events` (inceleme `approved` / `changes_requested`, `data.version`) · dosya `exh_files` (`utils/exhPage.js:292` yazımı
+>   `co_exhibitor_id`'yi taşır) · türetme `utils/exhState.js:208` `loadContext(…, coExhibitorId)` (`coEq` — `:195`). Co-exhibitor katalog açabiliyor: DIRECT'te kendi DAR sayfasından (Stand fascia ·
+>   Catalogue · Badges — EXH-15), VIA AGENCY'de acente kendi sayfasından `X-Exh-Co` ile (`routes/exhPublic.js:95`); proje ekibi `?co=` ile inceler. Pavyon SAHİBİNİN kataloğu "Optional"
+>   (`utils/exhState.js:288`). **Bugünkü küme (iki çıktı) co-exhibitor'ı dışarıda bırakıyor:** `utils/catalogueOut.js:67` + `:70` (`versionsOf` — `co_exhibitor_id IS NULL`) · `:87` (`filesOf`) ·
+>   `:136` `publicCandidates` (yalnız `contracts`); ZIP yolu `routes/exhTeam.js:516` (`mains` — `!r.co_exhibitor_id`) + README.de yalnız sayı satırı (`:584`). Exhibitors listesinde co-exhibitor
+>   kendi SATIRI (`utils/exhList.js:96–129`: şirket adı = co-exhibitor adı · stand no = pavyon kontratınınki · m² boş · stand tipi "Pavilion share" · `pavilion.owner_name` = pavyon kontratının firma adı ·
+>   AF no = pavyon kontratınınki). **Staging:** pavyon kontratı 1 (SAMPLE, fuar 15, DIRECT, Active) · co-exhibitor 2 (ikisi de canlı, ikisinin de dar sayfa anahtarı var) · VIA AGENCY 0 · co-exhibitor
+>   katalog sürümü **0** · onay olayı 0 · katalog dosyası 0.
+> - **0.91 WEB KATALOG:** liste `routes/catalogueWeb.js:111–154` — `load` (`:67`) fuarın BÜTÜN onaylı kayıtlarını okur (`CO.publishedEntries`: aday kontratlar + hepsinin sürümleri + alanlar),
+>   arama sunucuda süzgeçle (`:120–126`: `q` katalog adı · markalar · ürün grupları · ülke adı, katlanmış; `group`; `country`), **sayfalama YOK — eşleşen her kayıt TEK yanıtta kart**, kartların
+>   logosu için `filesOf` eşleşenlerin hepsine (`:137`); sayım satırı `C.plural` (`:147`). Kalıcı bağlantı `/c/<slug>/e/<16 karakter>` (`:157`, HMAC — `catalogueOut.js:156`). **En büyük staging
+>   fuarında olası kayıt** (ana kontrat, İptal / Transfer dışı): fuar 9 → **158** (sonra 149 · 143); staging'de katalog kaydı olan kontrat toplam 4 (4 sürüm), onaylı olanlar yalnız SAMPLE fuarı 15'te.
+> - **0.92 DİZİNLEME:** izin = fuar ayarı `expo_exh_settings.catalogue_indexable` (migration 112, varsayılan false; yazan tek uç `PUT /api/expo-settings/:expoId/catalogue`); izin yokken
+>   `X-Robots-Tag: noindex, nofollow` (`routes/catalogueWeb.js:44`) + meta robots (`:48`). **`robots.txt` YOK** (`public/robots.txt` yok; kodda robots yolu yok) · **site haritası YOK** (dosya ya da yol
+>   yok). Mutlak adres kurmanın var olan yolu: `utils/exhKeys.baseUrl(req)` (`:54` — sabit `EXH_PAGE_BASE_URL` ya da izin listesindeki köken; Host başlığına körü körüne güvenmez). Staging'de
+>   yayımlanmış fuar 0 · dizinlemeye açık fuar 0 (SAMPLE fuarı 15: ikisi de false).
+> - **0.93 SÜRE TABANI (11:39 → 11:47; staging · sunucu süresi · 5 örnek · grup başına ısınma çağrısı):** önceki dilimin 59 ucu (+ ısınma = 64 ölçüm), düşen grup 0; `k4_close`'a göre 1 işaret
+>   (`/api/sales-stats/templates` — kod değişmeden; taban `k5_0`).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de VIA AGENCY pavyonu (yok) · büyük bir fuarın gerçek onaylı katalog hacmi (staging'de onaylı kayıt yalnız SAMPLE) · Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
