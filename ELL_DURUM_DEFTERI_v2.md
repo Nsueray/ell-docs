@@ -20651,6 +20651,31 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging ortam değişkenlerinin DEĞERLERİ (yalnız adlar) · sağlayıcı hesabındaki doğrulanmış gönderen alan adları / Inbound Parse ayarı (dış hesap, erişim yok) · canlı (YON-23).
 > - **Bilinçle yapılmayanlar:** hesap açma · staging ortam değişkeni · T4 (Suer (I-c)).
 >
+> ## ✅ 2026-12-02 — TEST-ORTAMI-1 · İŞ 1: T1 GİDEN KİLİDİ — sağlayıcıya TEK kapı `utils/mailGate.js` · `EMAIL_TEST_REDIRECT` (her e-posta yalnız tek test adresine, "[TEST → original: …]") · `EMAIL_LIVE_DELIVERY=1` (gerçek alıcı) · ikisi de yokken anahtar olsa bile RET (güvenli varsayılan) · işçisiz test sisteminde açılıştan sonraki kuyruk satırları kapıdan test adresine + satır başı denetim kaydı · LEENA `9fee56b` (yerel; itiş kapanışta TEK)
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 TEST-ORTAMI-1 · §0-m] (I-a) §2 · §4 T1 · "Kabul" + okuma kararları 1–7 (koddan önce, `0686393`).
+> - **Ne yapıldı (kod):** `utils/mailGate.js` (yeni) — sağlayıcı paketini yükleyen TEK dosya; kip her gönderimde ortamdan okunur (anahtar yok → bugünkü "not configured" · yönlendirme → yalnız test adresi, cc / bcc / kişiselleştirme
+>   düşer, konu "[TEST → original: <to>; cc: …; bcc: …] " (5 adres + "+N more"), başlık `X-ELIZA-Test-Original-To`, gövde · ekler · Reply-To · gönderen AYNEN; canlı bayrağından güçlü · geçersiz adres → ret · `EMAIL_LIVE_DELIVERY=1`
+>   → asıl alıcılar · hiçbiri → ret, sağlayıcı çağrılmaz, gönderim başarısız) · `startTestDrain`: YALNIZ `EMAIL_ECHO=1` + yönlendirme kipinde web sürecinde 5 sn'lik tik, süreç başladıktan SONRA yazılmış `pending` + `echo`
+>   satırlarını işçinin AYNI `processTask`'ıyla gönderir (eskiler asla) ve satır başı `audit_log` `mail.test_redirect` (`diff { to, redirected_to, subject }`) yazar. `utils/email.js` iki fonksiyonu kapıdan geçer (günlük:
+>   "sent to the TEST address only (N original recipients)" / "NOT sent … — <neden>", adressiz). `email_worker.js`: `let pool` + `usePool` · ayrıntı sorgusu `loadTasks`'a TAŞINDI (metin aynı) · `module.exports` + döngü /
+>   zamanlayıcılar / sinyal işleyicileri yalnız `require.main === module` iken. `index.js` açılışta tiki bir kez başlatır. 3 el betiği `asProvider()`. Migration YOK. Belgeler: `docs/CLAUDE_SALES.md` (yeni bölüm) ·
+>   CLAUDE.md "J. Email Gönderim Mimarisi" işaret satırı · `leena-db-schema` beceri dosyasının ortam değişkeni tablosu (iki yeni ad).
+> - **Gönderim noktası sayısı (ölçüldü, kabul kriteri):** sağlayıcı çağrısı önce 2 (`utils/email.js`) + 3 el betiği → şimdi 1 (`mailGate.send`), paketi yükleyen dosya 1; iki fonksiyonu çağıran 3 dosya (işçi · klasik Send Emails ·
+>   izlenen eski işçi kopyası); kuyruk yazıcısı 29 yer / 16 dosya → hepsi işçi `processTask` → kapı. Atlayan yol: 0 (kaynak taraması — depodaki 241 .js).
+> - **Test:** `tests/test_to1_i1.js` (34 — G kip · S tek kapı · W işçi modül olarak · Q boşaltıcı · L günlük · B TABAN; port kullanmaz). **Eski kodda KIRMIZI:** 2 / 21 (G2 · G3: anahtar varken mod yokken eski kod
+>   sağlayıcıyı 3 kez çağırdı · G14: asıl alıcıya gitti · S1: paketi 4 dosya yüklüyor · kapı dosyası olmadığı için S5'te düştü) → yeni kodda **34 / 34**. Komşu suite'ler (taze kurulum, 23:12–23:13): `test_kq_p1` 47 ·
+>   `test_p3c` 9 · `test_boot_guards` 16 · `test_kq_p60` 25 · `test_satis1_p4` 22 · `test_satis1_p6` 14 · `test_ui_tam2_chain` · `test_g1_i1` 16 · `test_g1_i2` 21 · `test_g1_i3` 11 · `test_p4_closing` 9 ·
+>   `test_line_item_immutable` 11 · `test_kabuk2_fonts` 15 · `test_kq_p6g` 23 — hepsi yeşil.
+> - **SAPMA (hükümle değişen beklenti):** `test_kq_p1` F4 ve `test_p3c` S4 gerçek bir gönderimin günlüğünü / From'unu sınar; güvenli varsayılanla anahtar TEK BAŞINA gönderemez → iki suite o adım için
+>   `EMAIL_LIVE_DELIVERY=1` kurar ve kaldırır (satırında "TEST-ORTAMI-1 (I-a) T1" notu; doğrulama yok değişmedi). Kanıt: kurulum değişmeden F4-1 · F4-3 · S4 kırmızı (ölçüldü). ⚠️ SAPMA adayı: konu eki İngilizce
+>   "original" (kriter "asıl"; CLAUDE.md Language Rule) — rapor SORU.
+> - **EŞİTLİK:** `to1_0` (23:03–23:07) `ok2_close` ile her satır EŞİT · `to1_i1` (23:14–23:18) `to1_0` ile her satır EŞİT (FARKLI 0) — toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT.
+> - **K9:** 19:57:17Z'den beri 30 tabloda yeni satır 0 (bu oturum staging'e yazmadı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** gerçek sağlayıcıyla gönderim (anahtar yok; YON-25 — yalnız kayıt modülü) · staging'de yönlendirme kipi (değişken Suer'in) · klasik `/api/email-send` yolunun denetim satırı (kuyruksuz; yazılmıyor —
+>   asıl alıcı `email_logs`'ta ve iletinin konusunda) · tam zincir (U4 — kapanışta bir kez).
+> - **Bilinçle yapılmayanlar:** kuyruk yazıcılarının echo kararı (dokunulmadı) · ekrana "test kipi" işareti (istenmedi) · itiş / staging yayını (kapanışta TEK).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
