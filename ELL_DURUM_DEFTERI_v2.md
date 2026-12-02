@@ -20273,6 +20273,27 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni kaydırma (itiş dilim sonunda — kapanışta önce/sonra) · telefonda "Go to section" ile kaydırma (390 turu yok — U4).
 > - **Bilinçle yapılmayanlar:** Y1'in yan paneli (MAIL-MENU-1 M6 zaten) · bölüm menüsü olmayan sayfalara menü (OKUNABILIRLIK-2).
 >
+> ## ✅ 2026-12-02 — UX-1 · İŞ 4: O1 + D3 — pano sayısı saydığı satırları açar (sayaç başına TEK yüklem, liste süzgeci `counter=`) · geçmiş son gün "overdue" · kutu adı "Exhibitors · open work", alt satır kullanıcı dilinde · Exhibitors kutuları da sayılan satırlara · Pipeline aşama sayıları Stats › Funnel'a, yazım "N% of <aşama>" · LEENA `db7e9ce`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 UX-1 · §0-m] içindeki (I-a) O1 (işlev kısmı) · D3 (sayı tıklanırlığı + yazım birliği; yatay düzen ADAY).
+> - **OKUMA KARARLARI (koddan ÖNCE, 2 Ara 2026 20:17 +0300, saat `date` ile):**
+>   1. **O1 bağlar = listenin TEK kuralı:** pano ve Exhibitors kutularının sayısı `exhList.counters`'ın saydığı satırlardır; bağ, AYNI yüklemle süzen gizli süzgece gider — `counter=catalogue | stand | no_stand_type | badges`
+>      (`exhList` `COUNTER_ROWS`: sayaç ve süzgeç aynı fonksiyonu çağırır → sayı = liste). Var olan `catalogue=todo` / `stand=todo` bağları (sayıyla eşit DEĞİLDİ — §0-m) bu süzgece geçer; görünüm bağları
+>      (`view=stuck` · `view=waiting`) zaten eşit, aynen kalır.
+>   2. **"Gecikti":** son gün fuarın kendi gününe göre geçmişse (`days_left < 0`) kırmızı "overdue" işareti (panoda ve Exhibitors kutusunda "N days ago" yanında). Yeni hesap yok — sayaçta `days_left` var.
+>   3. **Ad ve alt satır:** "Exhibitor onboarding pipeline" → "Exhibitors · open work"; "0 · 1 without a stand type" iki satır ("Stand design — exhibitor's turn" · "No stand type yet"); alt satır "Counts of the
+>      active exhibitors — each number opens the list." (yazılımcı notu yok).
+>   4. **D3 (Pipeline):** aşama sayıları Stats › Funnel'a bağ (var olan adres, fuar taşınır); yazım Stats'ınki: "N% of <önceki aşama>". Yatay düzen ADAY (dokunulmaz).
+>   5. Doğrulama sınıfı: liste süzgeci (okuma) + görünüm → hafif U4.
+> - **Ne yapıldı:** `utils/exhList.js` (`COUNTER_ROWS` — sayaç ve süzgeç aynı yüklem; `filter` `counter=`) · `ops-dashboard.html` (bağlar · "overdue" · ad · "No stand type yet" · alt satır; KPI kutusunun "N active · N stuck · N waiting
+>   for us" bağları) · `ops-exhibitors.html` (kutular `counter=…` · "overdue" · gizli süzgeç bildirimi) · `sales-pipeline.html` (bağ + yazım) · belgeler `CLAUDE_OPERATIONS` + `CLAUDE_SALES`.
+> - **Yeni suite `test_ux1_i4.js` (9; port 46226):** U tek yüklem (48 yapay satır, her durum) · A uç (`counter=badges` 3 = sayaç · `counter=no_stand_type` 2 = sayaç) · P sayfalar (kaynak) · B TABAN. **Eski kodda kırmızı:** 2 / 9.
+> - **Komşu suite'ler (yerel):** `test_k3_i5` 8/0 · `test_tur1b_lists` 24/0 · `test_ui_tam2_team` 18/0 · `test_kc1_i3` 9/0 · `test_ok1_audit` 72/0 · `test_ui2_ui0` 23/0 · `test_ui_tam` 25/0 · `test_k4_i4` 8/0 · `test_satis1_p7` 15/0 ·
+>   `test_ux1_i1` 11/0 · `test_ux1_i2` 17/0.
+> - **EŞİTLİK (U4):** `ux1_i4` (20:25–20:29) `ux1_0` ile: FARKLI tek satır `migrations` (İŞ 2'nin 117'si — beklenen; bu iş staging'e itilmedi, ölçülen staging `409a116`) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. **K9:** SAMPLE olmayan kayda yazım 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de çizim (itiş dilim sonunda — kapanışta önce/sonra).
+> - **Bilinçle yapılmayanlar:** Pipeline'ın yatay düzeni (D3 — ADAY) · panonun görsel düzeni (O1 — tasarım fazı) · "Build-up" satırı (verisi yok — işaret kalır).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
