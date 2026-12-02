@@ -20839,6 +20839,27 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** gerçek sağlayıcıyla gönderim ve info@ alan adının doğrulanması (Suer'in kurulumu — rapor §1) · staging'de test adresi yok → kuyruk `echo`.
 > - **Bilinçle yapılmayanlar:** kutudan YENİ e-posta başlatma (yalnız gelen konuşmaya cevap) · ek dosya · kutu imzası.
 >
+> ## ✅ 2026-12-03 — ORTAK-KUTU-1 · İŞ 4: ADMIN'DE AÇ / KAPA + DENETİM — `GET | POST /api/org-settings/mail-boxes` · `PUT /mail-boxes/:id/members`: YALNIZ Owner (`reference.write` tek başına yetmez → 409 `OWNER_REQUIRED`), yalnız etkin iç kullanıcı, ekleme / çıkarma başına TEK denetim satırı, çıkarılan anında göremez · Admin › Organization › Sales settings › "Shared mailboxes" (kişi başına bir kutu, "sees it", "Save people", "Add shared mailbox"), yalnız Owner'a çizilir · LEENA `1ca4875` · tam zincir + itiş + staging
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 ORTAK-KUTU-1 · §0-m] (I-a) §1 "Kimin göreceğini Suer PANELDEN açıp kapatır" · §2 KALICI KURAL · §3 "Admin panelinde aç/kapa (denetim kaydıyla)" + okuma kararları 4 · 9 · 10.
+> - **Ne yapıldı:** `routes/orgSettings.js` — `ownerOnly` (`reference.write` kapısı + `req.access.owner`) · `GET /mail-boxes` (kutular + kişileri + aday kişiler + kural cümlesi) · `POST /mail-boxes` (`MBX.create`) ·
+>   `PUT /mail-boxes/:id/members` (`MBX.setMembers`; `user_ids` yoksa 400; bilinmeyen kutu 404) — yanıt her seferinde bütün liste · `admin-sales-settings.html` — "Shared mailboxes" bölümü ("Quote signed → recipients" kalıbı;
+>   sunucu 200 vermezse çizilmez) + "sees it" sözcüğü tikle gider gelir (kendi `change` dinleyicisi). Belgeler: CLAUDE_SALES İŞ 4.
+> - **Kendi hatam (zincirde yakalandı):** ilk sürüm "Quote signed" tik sözcüğü dinleyicisini genişletti → `test_kq_close3` R2 (o satırı birebir arar) KIRMIZI (ilk İŞ 4 zinciri `4577125`: 157 suite · 2924 / 2934) →
+>   eski dinleyici AYNEN bırakıldı, kutu için ayrı dinleyici; yerel, itilmemiş commit düzeltildi (`1ca4875`; İŞ 5 üstüne yeniden alındı). Aynı zincirin öteki 9 kırmızısı İŞ 1'deki çalışma kopyası ortamı (nokta klasörü).
+> - **Test:** `tests/test_okt1_i4.js` (10 — A Owner · W kim yapamaz · P sayfa · B TABAN; port 46234). **Eski kodda (`768256a`) KIRMIZI:** 0 geçen (uç yok — çöküş). **Yeni kodda 10 / 10.** `test_kq_close3` 8 / 8.
+> - **Tam zincir (yetki — U4 istisnası), `1ca4875`, taze kurulum, PG 14, nokta klasörü DIŞINDA çalışma kopyası (00:37–00:44):** **157 suite · 2934 / 2934**, kırmızı 0.
+> - **İtiş / staging:** `git push origin 1ca4875:eliza-next` `768256a..1ca4875` (00:44:46; İŞ 5 yerelde kaldı) · Render staging `1ca4875` live 21:45:24Z (47 sn). Migration yok (118 İŞ 1'de).
+> - **Staging kanıtı (araç hesapları, uygulama uçlarıyla; veritabanı yalnız okundu):** cc-owner "SAMPLE info" kutusunu açtı (SAMPLE `.example` adresiyle) → 201 · kişi listesi 3 (Owner 2 · Project 1 — VARSAYILAN; Owner'lardan biri araç
+>   hesabı olmayan Owner'dır) · denetim `mail_box.create` 1 + `mail_box.member_add` 3 · cc-project (Owner değil, `reference.write` yok) listeyi isteyince 409 `PERMISSION_REQUIRED` · İŞ 2 kanıtı: iki SAMPLE ileti imzalı kancadan
+>   (yönlendirme adresi · Cc) → ikisi de `BOX`, kutuda 2 konuşma (sahipsiz, kişisiz) · İŞ 3 kanıtı: cc-project kutudan cevapladı → 201, kuyruk `echo` · gönderen adı "SAMPLE info" · sistem adresi · anahtarlı yanıt adresi · yazan
+>   kayıtlı · denetim `mail.send` (`mailbox_id`) 1.
+> - **U4:** eşitlik `okt1_i4` ↔ `okt1_0` — para satırlarının HEPSİ EŞİT (**286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**); FARKLI tek satır `migrations` (İŞ 1'den, beklenen) · **K9** (21:01:18Z'den beri): `audit_log` 5
+>   (hepsi araç hesabı) · `mail_threads` 2 + `mail_messages` 3 (SAMPLE kutu — kanca + araç hesabı) · `email_queue` 1 (`echo`) · SAMPLE olmayan kayda yazım / dokunma 0. ⚠️ Varsayılan liste araç hesabı OLMAYAN Owner'ı da SAMPLE
+>   kutuya ekledi (1 üyelik satırı — kutunun satırı; kullanıcının kendi kaydı değişmedi) → İŞ 5 yayınından sonra o hesabın Mail anahtarında "info@" görünür; panelden kaldırılabilir (rapor).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in kendi ekranında bölüm (araç hesabı cc-owner ile) · kutuyu kapatma (yok).
+> - **Bilinçle yapılmayanlar:** kutunun adını / adresini değiştirme · kutuyu kapatma · rol bazlı otomatik liste güncellemesi (yeni Project kullanıcısı kendiliğinden EKLENMEZ — varsayılan yalnız açılışta; Owner panelden ekler: KALICI KURAL "varsayılan + panel").
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
