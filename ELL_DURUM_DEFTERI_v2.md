@@ -20901,6 +20901,62 @@
 >   tek kurum) · 1280 / 390 px (U4: yalnız 1440) · canlı (YON-23).
 > - **Bilinçle yapılmayanlar:** kutuda Drafts · kutudan yeni e-posta (Compose) · kutu kapatma · yabancı " 2" dosyalarına dokunma.
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · §0-m: ÖLÇÜM (salt okuma) + OKUMA KARARLARI (koddan ÖNCE) — staging `2875f84`, 1440 × 900, cc-owner: 80 ui2 sayfasından 39'u en az bir ölçütü bozuyor (satır 32 · sütun 17 · bölüm menüsü 8 · biçim 7 · kontrast 4 · açıklama 3 · büyük harf 1) — OK2 §9'un 39 sayfasıyla AYNI liste (yalnız Admin › Sales settings 3.189 → 3.573 px · 6 → 7 bölüm: ORTAK-KUTU-1'in bölümü) · taşma 0 · konsol hatası 0 · Q1 kayması 132 px (düzen a ve b2) · Q5: SAMPLE-yalnız kurum ucu var, açılmadı
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_OKUNABILIRLIK-3.md` (sha256 `707359021af92f663a550d901a59cbeca1320453bb099291b6c4166c10caddb3` · 12.800 bayt — başlamadan önce ölçüldü, beklenenle
+>   AYNI). Öncelik (prompttaki sıra): (I-a) > (I-c) > (I-b) > UYGULAMA. (I-c) = OKUNABILIRLIK-1 §0-m kaydındaki AYNEN alıntı (87 satır) — burada tekrar edilmedi. Uygulama bölümü deftere KOPYALANMADI.
+>   Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (Q1 + Q2) → İŞ 2… (Q3 sayfa grupları: Finance → Sales → Ops + owner-home / index → Admin → mobile → login / invite) → İŞ son (Q4) → KAPANIŞ → RAPOR.
+>   Yalnız görünüm ve metin (Q6): iş mantığı · uç · yetki · veri DEĞİŞMEZ. Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK.
+> - **SENTEZ 2 Ara 22:58 — OKUNABILIRLIK-3 KRİTERLERİ (SENTEZ_2026-12-02_2258_OKUNABILIRLIK-3_KRITER.md), başlık satırı dışında AYNEN (9 satır):**
+>
+> ```
+> Kaynak: OKUNABILIRLIK-2 KABUL (01-SENTEZ 2026-12-02_2257) §B · OK2 raporu §9 "KALAN SAYFALAR" (39 sayfa) · UX test notları (04-UX UX_2026-12-02_2158 + 1818). Suer: T1 = a (okunabilirlik öne).
+>
+> Q1 ÖNCE KUSUR: Expo settings `#web-catalogue` (son bölüm) adresle açılınca sol liste 64 px kaymaz (OK2 §9 düzeltme listesi: sayfa sonu boşluğu bölüm sarmalının içinde).
+> Q2 ORTAK VARSAYILAN (OK2 SORU 2 = a): `C.list` dışındaki tablolara da tek satır + 1440'ta en çok 7 sütun ("Columns" ile gizleme); form / düğmeli hücreler ayrı kalır. Sonra kalan sayfalar.
+> Q3 KALAN 39 SAYFA (OK2 raporu §9 listesi; staging 26cf983 ölçümüyle): sıra — Finance (collections · contracts · payments · ledger · commissions · accounts · transfers · expenses · payments-agent · summary · contract) → Sales (home · quotes · contracts · campaigns · performance · imports · convert-queue) → Ops (chain · rules · visitors · reports) + owner-home/index → Admin → mobile-* → login/invite. Bölüm menüsü gereken uzun sayfalar (finance-collections ≈200.979 px dahil) OK1 bölüm menüsü kalıbıyla.
+> Q4 UX NOTLARI: pano "0 · overdue" yazılmaz · Finance "Contract rate (frozen)" gösterimi makul hane (değer aynı) · Admin › Users History "Event" sütunu kullanıcı dilinde · ayar kutusundaki gri yer tutucu kontrastı ≥ 4,5 (ya da kutu altında "Default: N") · bütün ayar sayfalarında "boş kutu = varsayılan" yer tutucu kalıbı (UX-1 SORU 3 = a) · Mail › Team › Sent panel kapalıyken ≤ 7 görünür sütun, yana kayma yok.
+> Q5 DENETİM (OK2 SORU 3 = a, koşullu): gerçek veri gösteren sayfalar (Finance Summary · Pipeline · Data …) için önce ölç — uygulama uçlarıyla SAMPLE-yalnız bir kurum açılabiliyor mu; evetse sabit yanıtlar oradan, düzelen her sayfa `test_ok1_audit` PAGES'e; hayırsa SAMPLE'dan türetilmiş sabit yanıt (SAMPLE dışı ad 0), raporda.
+> Q6 SINIR: OK1/OK2 ile aynı (yalnız görünüm ve metin; iş mantığı / uç / yetki / veri değişmez; değer gösterimi değişir, değer değişmez). Bağlam yetmezse GÜVENLİ DURMA; kalan liste → OKUNABILIRLIK-4.
+> Kabul: Q1 staging'de ölçülür · düzelen her sayfa ölçütleri sağlar (önce/sonra) · kötüleşen 0 · zincir ≥ önceki · TABAN · eşitlik · K9 · UX TEST LİSTESİ.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 3 Ara 01:49–01:56 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `2875f84` · ell-docs `main` = `origin/main` = `cc5bf74` · 158 suite (2941 — ORTAK-KUTU-1 kapanışı) ·
+>   sıradaki migration 119 · sıradaki test portu 46236 — ORTAK-KUTU-1 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı): LEENA `.DS_Store` + 27 izlenmeyen (5'i yabancı
+>   " 2" kopyası: `public/ui2/components 2.js` · `ops-dashboard 2.html` · `sales-mail 2.html` · `routes/exhTeam 2.js` · `tests/test_aralik2_templates 2.js`) · ell-docs `leena/todo.md` + 3 izlenmeyen. Okunanlar (TAMAMI):
+>   ORTAK-KUTU-1 ve OKUNABILIRLIK-2 raporları · OKUNABILIRLIK-1 raporu §4 · (I-c) · `docs/CLAUDE_UI2.md` · `docs/CLAUDE_GOTCHAS.md` · UX test sonucu `UX_2026-12-02_2332_TEST-SONUC_OKUNABILIRLIK-2.md` (14 GEÇTİ · 0 KALDI ·
+>   1 YAPILMADI; yerel Drive eşlemesi okunamadı → Drive bağlayıcısıyla ADIYLA, salt okuma). `bekci.py` sha256 başta `c239c7e8f0ce823a…`.
+> - **Eşitlik tabanı:** `ok3_0` (01:50–01:55, staging salt-okunur, `aralik-2/eq.js`) = `okt1_close` her satır EŞİT — toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT. K9 başlangıcı 2026-12-02T22:49:00Z.
+> - **9.00 Bütün ui2 sayfaları (nav.json, 80 adres; OK2 aracı `measure_all.js`, ölçüm `tests/helpers/readability.js`):** taşma 0 · konsol hatası 0 · bütün ölçütleri sağlayan 41 / 80. Bozan 39 sayfa OK2 §9 ile aynı;
+>   ölçüt başına: satır 32 · sütun 17 · bölüm menüsü 8 · biçim 7 · kontrast 4 · açıklama 3 · büyük harf 1. Fark: Admin › Sales settings 3.573 px · 7 bölüm (önce 3.189 · 6 — ORTAK-KUTU-1 "Shared mailboxes").
+> - **9.01 Q5 (salt ölçüm):** SAMPLE-yalnız kurumu açan uygulama ucu var (`POST /api/security/organizers/invite`, yalnız Owner) — karar 6.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 01:58 +0300, saat `date` ile; hükümsüz kalan noktalar; dar ve geri alınabilir):**
+>   1. **Sıra ve işler:** İŞ 1 = Q1 + Q2 (+ Sentez 00:29 ekinin "fgroup" başlık düzeyi — ortak parça) · İŞ 2 Finance · İŞ 3 Sales · İŞ 4 Ops + owner-home / index · İŞ 5 Admin · İŞ 6 mobile-* · İŞ 7 login / invite ·
+>      İŞ 8 Q4 (UX notları) · KAPANIŞ. Bağlam / süre sıradaki işe yetmezse o işe başlanmaz (GÜVENLİ DURMA); kalan liste → OKUNABILIRLIK-4.
+>   2. **Q1:** `C.secGo`'nun sayfa sonu boşluğu (`#ui-sec-room`) sol listeli sayfada bölüm sarmalının İÇİNE (`.ui-secwrap-b`) konur → listenin sütunu sayfa sonuna kadar uzar, liste yapışık kalır. Kayma ÖLÇÜLDÜ (staging `2875f84`,
+>      1440, `#web-catalogue`): düzen a liste üstü −64 px (olması gereken 68) · düzen b2 −18 px (olması gereken 114) → kayma iki düzende de **132 px**. OK2 raporunun "64 px"i listenin konumu (−64), kayma değil; UX ölçümü ≈133 px doğru.
+>   3. **Q2 okuması:** "`C.list` dışındaki tablolar" = liste kalıbında (`ui2List` / `C.listTable` — OK2'de tek satır + 7 sütun aldı) OLMAYAN tablolar = `C.list` bileşeninin tabloları (OK2 SORU 2 a: "`C.list`'e varsayılan").
+>      Varsayılan TEK SATIR (`oneLine: false` eski sarılan tabloyu bırakır) · form denetimi taşıyan hücre (input · select · textarea · form · details) olduğu gibi kalır (kesilmez, `title` almaz) · 1440'ta en çok 7 sütun
+>      (`C.LIST_MAX_COLS`, satırın işlem sütunu dahil) — fazlası liste kalıbının sırasıyla çekilir: `prio: 3` önce, sonra düz sütunlar, sonra tutar sütunları (tutarlar en son), en sağdaki önce; ilk sütun · `prio: 1` ·
+>      denetimli sütun hiç. Gizli sütunlar işaretlemede DURUR (dışa aktarım ve telefonun kart satırları hepsini gösterir); tablonun üstünde "Columns · N hidden" kutusu (işaretlenen sütun görünür; hatırlanmaz — `C.list`
+>      tablolarının liste anahtarı yok, yeni anahtar açılmaz).
+>   4. **Tutar (ARALIK-2 H4 — tutar yarım gösterilmez):** tek satırlı tabloda tutar hücresi KESİLMEZ; işlem birimi + EUR çifti (`C.pair`) tek satırda yan yana. Liste kalıbının tutar hücresindeki ikinci satır da (`lp-c2`)
+>      tutarın ARDINDAN aynı satırda, kesilmeden (değerler aynı; yalnız yerleşim).
+>   5. **Bölüm menüsü (U2-4):** 2.700 px'ten uzun, ≥ 3 bölümlü sayfalara OK1 kalıbı `C.secNav` + `C.secLayout` (yapışkan sol liste; telefonda "Go to section"); finance-collections dahil. Uzun listelerin kendisi kısaltılmaz (veri aynı).
+>   6. **Q5 (salt ölçüm):** uygulama ucu VAR — `POST /api/security/organizers/invite` (yalnız Owner; yeni kurum + ilk Owner + davet e-postası, staging'de echo). AÇILMADI: kurum geri alınamaz (silme ucu yok), içine sözleşme /
+>      ödeme / temsilci / ofis girmek bu dilimin "yalnız görünüm" sınırını aşar ve eşitlik ölçüsüne yeni para satırı sokar → Q5'in "hayır" kolu: denetime giren sayfanın sabit yanıtı staging SAMPLE kayıtlarından türetilir
+>      (SAMPLE dışı ad 0; adresler `.example`); SAMPLE dışı kayıt içeren yanıtı olan sayfa denetime ALINMAZ, staging verisiyle önce / sonra ölçülür ve raporda adı geçer.
+>   7. **"fgroup" başlığı (Sentez 3 Ara 00:29 eki):** `C.fgroup` başlığı bölüm başlığının (16 / 600) bir alt düzeyi: 14 / 500 ((I-c) kural 1'in içerik düzeyi + vurgu) — ortak parça, bütün `C.fgroup` kullanan sayfalarda.
+>   8. **Q4 (İŞ 8'de, koddan önce ayrıca yazılır):** yalnız gösterim — değer / uç / yetki aynı.
+>   9. **Doğrulama sınıfı:** bütün işler görünüm + metin (para / yetki / şema YOK) → her işten sonra hafif U4 (yeni suite eski kodda kırmızı + komşu suite'ler + eşitlik + K9 + yerel commit + defter); tam zincir + TEK itiş +
+>      TEK staging yayını dilim sonunda. Dev proxy port **46290**'da (46200'ü `test_k2_i4` kullanır); işten sonra kapatılır.
+> - **Bu kayıtla değişen:** yalnız defter. (Q1'in tek satırlık kodu bu kayıttan ÖNCE yerel çalışma ağacında denendi — ölçüm için; commit İŞ 1'de. Rapor "kendi hatalarım".)
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
