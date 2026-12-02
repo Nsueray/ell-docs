@@ -19653,6 +19653,33 @@
 > - **Bilinçle yapılmayanlar:** ortak kutu (info@) — kavram yok, SORU I1 · klasör sayıları (Inbox sayısı bugünkü gibi toplam; okunmamış yalnız anahtarda ve satır çipinde) · Teambox › Sent listesine
 >   "benimkiler hariç" UYGULANMADI (sunucunun listesi; kendi satırım "you" işaretli) · denetim satırı yok (okuma işareti iş kaydı değil).
 >
+> ## ✅ 2026-12-02 — MAIL-MENU-1 · İŞ 3: EKİP GÖRÜNÜMÜ — kişi süzgeci (6 kişiye kadar "Everyone · kişi (n)" şeridi, fazlası "Person" açılır listesi; seçim adreste) · ekip konuşmasında cevap formu yerine "Read only — e-mail of …" · görünürlük kuralı DEĞİŞMEDİ (koruma testleri) (Sentez 2 Ara 13:45 — M5) · LEENA `812d867`
+>
+> - **Kriter kaynağı:** [defter:2026-12-02 MAIL-MENU-1 · §0-m] içindeki (I-a) alıntısı — M5 (kişi süzgeci · satırda kimin postası · okuma alanında Reply YOK, "Read only — e-mail of …" · açmak okundu yapmaz ·
+>   görünürlük kuralı değişmez) + §0-m okuma kararı 6 + Sentez promptu U3 "İŞ 3" (her işte yetki testi; eski kodda da yeşil olan "koruma testi").
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 2 Ara 2026 15:52 +0300, saat `date` ile okundu; §0-m kararı 6'nın uygulaması; dar ve geri alınabilir):**
+>   1. **Kişi süzgeci sunucuda:** `GET /api/mailbox/threads?box=team&owner=<kullanıcı>` — var olan ekip kuralıyla VE'lenir (zincir dışındaki biri seçilirse liste boş; görünürlük genişlemez); biçimi
+>      tutmayan değer yok sayılır. Parametresiz istek bugünkü yanıt.
+>   2. **Süzgecin kişileri** = o görünümde (arama dahil, kişi süzgeci hariç) konuşması olan ekip kişileri, sayısıyla — ekip yanıtında `people: [{ id, name, threads }]` (yalnız `box=team` isteğinde tek
+>      ek deyim; ad sırası). Sayfa: 6 kişiye kadar "Everyone · kişi (n) …" şeridi (`C.seg`), 6'dan çoksa araç çubuğundaki formda "Person" açılır listesi (Everyone + kişiler). Seçim adreste (`owner=`;
+>      geri / yenile tutar).
+>   3. **Satırda kimin postası:** bugünkü "Owner" sütunu (ilk sütun) kalır. **Okuma alanı (ekip konuşması):** cevap formunun yerinde tek cümle "Read only — e-mail of <sahibin adı>. The reply comes
+>      from them." (sayfa metni; sunucunun `why_not` metni değişmez); işlem düğmesi yok (bugünkü gibi); açmak hiçbir şey yazmaz (İŞ 2 — sayfa işaret istemez, sunucu 404).
+>   4. **Doğrulama sınıfı:** yetki DEĞİŞMEZ (süzgeç kapsamla VE) → hafif U4 + koruma testleri (temsilci anahtar görmez · ekip konuşmasında Reply / gönder ucu 404 · zincir dışı kişinin postası görünmez).
+> - **Ne yapıldı:** `routes/mailbox.js` — ekip yanıtına `people` (o görünümün kişileri, sayılarıyla; arama uygulanır, kişi süzgeci uygulanmaz; tek ek deyim, yalnız ekip isteğinde; ada göre) + `owner` (seçimin
+>   yankısı); `&owner=<kullanıcı>` ekip kuralıyla VE (ekip dışı → boş liste; kimlik biçiminde olmayan değer yok sayılır); kendi kutum değişmedi. `sales-mail.html` — `peopleStrip` / `peopleField`
+>   (6 sınırı: `PEOPLE_STRIP`), adresteki `owner` satır bağlantısında da taşınır, ekip konuşmasında tek cümle.
+> - **Test:** yeni suite `tests/test_mm1_i3.js` (15 — F sunucudaki süzgeç · V görünürlük · P sayfa · B TABAN; port 46219). **Eski kodda:** 7 kırmızı (F1 · F2 · F3 · P1 · P2 · P3 · P4 — yeni davranış);
+>   **KORUMA testleri eski kodda da YEŞİL:** V1 (ekip konuşmasına gönder · handled · star · taslak · okuma işareti → reddedilir, hiçbir şey yazılmaz — ürün 404 döner: G45 "ret hiç 403 değil") · V2
+>   (zincir yöneticisi okur, zincir dışını okuyamaz; açmak yazmaz) · V3 (temsilcide ekip görünümü yok) · P5 (zincir dışı konuşma sayfada kapalı) · P6 (temsilcinin Mail'inde anahtar ve süzgeç yok) ·
+>   F4 (kendi kutum aynı). Komşu suite'ler (taze kurulum): `test_ui2_ui0` 23 · `test_kq_p6d` 28 · `test_k1_i1` 35 · `test_k2_i4` 21 · `test_k3_i1` 17 · `test_satis1_p4` 22 · `test_aralik2_d4` 11 ·
+>   `test_kabuk2_shell` 21 · `test_mm1_i1` 13 · `test_mm1_i2` 23 · `test_mm1_i3` 15 — hepsi yeşil. ui2 sözdizimi 0 hata.
+> - **U4 (hafif — yetki DEĞİŞMEDİ, süzgeç kapsamla VE):** eşitlik `mm1_i3` = `mm1_i2` her satır EŞİT (**286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**) · K9: bu oturumun staging veri yazımı 0
+>   (araç hesabı olmayan kullanıcının aralıktaki satırları İŞ 1'dekilerle aynı, artış yok). İtiş / staging yayını YOK (dilim sonunda tek tam doğrulama).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de çizim (itiş dilim sonunda) · 6'dan çok kişili gerçek ekip staging'de yok (yalnız yerel test P3) · ürün "403" değil 404 döner — promptun "403" sözcüğü
+>   ürünün ret kuralıyla (G45) okundu.
+> - **Bilinçle yapılmayanlar:** Teambox › Sent'e kişi süzgeci eklenmedi (M5 konuşma görünümü; Sent listesinde "Sent by" sütunu var) · sunucunun `why_not` metni değişmedi.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
