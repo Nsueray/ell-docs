@@ -22318,6 +22318,24 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · klasik ekranın (`expo-list.html`) tarayıcıda tıklanması (aynı uç, gövdesiz — testte klasik token'la) · staging'de kayıt formu / terminal / bütçe kopyası (fuar 15'te o satırlar yok — yerel testte kanıtlandı).
 > - **Bilinçle yapılmayanlar:** ayrı izin kodu + migration (rapor SORU) · `copy-from-previous` (VAR OLAN fuara kopya) değişmedi · web katalog YAYINI ve zincir anahtarı kopyalanmadı (kendi uçları) · elle girilmiş 8 son tarih kopyalanmadı (yeni tarihlerle yeniden hesap — N2).
 >
+> ## ✅ 2026-12-03 — KLON-1 · İŞ 2 (N1 + N4 ekran) + KAPANIŞ: Expo settings "New edition from this expo" (küçük form) · "Copied from" / "Prices copied" notları · Expos satır menüsü · TEK kapanış zinciri 196 / 3509 · TEK itiş · duman 9 / 9 temiz · eşitlik EŞİT · kütük EXH-18 eki + GUV-10 eki
+>
+> - **İŞ 2 (LEENA `049cc7e`):** Operations › Expo settings başlığında "New edition from this expo" — YALNIZ sunucunun `new_edition.can`'ı doğruysa (ucun kendi kuralı); `#new-edition` küçük formu (ad = sunucunun önerisi, yıl +1 · başlangıç · bitiş isteğe bağlı · "Create") → `POST /api/expos/:id/clone` → YENİ fuarın Expo settings'i; `?new=1` formu açar.
+>   Yeni dönemde üstte "Copied from <eski> — check the changed parts." (eski fuara bağlantı) ve Extra equipment'ta "Prices copied from <eski> — review." (liste boş değilse). Operations › Expos satır menüsünde "New edition from this expo" (liste yanıtının `can.edition`'ı ile; Owner · Project evet, Office Manager hayır).
+>   Klasik `expo-list.html` onay cümlesi neyin kopyalanıp neyin kopyalanmadığını söyler (aynı uç). Okuma kararı: notlar kopyanın denetim satırı durdukça görünür (incelendi bayrağı eklenmedi — migration yok).
+>   `test_kl1_i2.js` **13/13** (E GERÇEK TARAYICI, `test_ok1_audit`'in sabit yanıtları + türetilmiş üç Expo settings yanıtı · L menü + `can.edition` · K tek uç · B TABAN; port 46263 · 46264) — eski kodda 1/3, koşu durur.
+> - **commit:** LEENA `049cc7e` (İŞ 2) · `8172df9` (CLAUDE.md test satırı · port · alan dosyası indeks satırları) · ell-docs bu kayıt + kütük.
+> - **KAPANIŞ ZİNCİRİ (TEK, PG 14, taze kurulum, temiz kopya `049cc7e`, 16:18:56–16:29:13):** **196 suite · 3509/3509 · kırmızı 0** (önceki 193 / 3447 → +3 suite / +62). Hükümle değişen beklenti YOK.
+>   Ana kopyada yalnız yabancı " 2" dosyaları yüzünden kırmızı olanlar (temiz kopyada yeşil): `test_kabuk2` F5 · F6 · `test_tur1b_expo` M4 · `test_ui2_ui0` N3 · `test_kabuk2_shell` N1.
+> - **TEK İTİŞ:** LEENA `eliza-next` `fd0c0cd..8172df9` (16:29:38; İŞ 1'den sonraki yetki istisnası itişi `b265637..fd0c0cd` 16:11:12) · staging `8172df9` canlı 13:30:09Z (32 sn). Migration YOK (staging kaydı değişmedi).
+> - **KISA DUMAN (1440 px, staging, araç hesapları):** 9 sayfa — `cc-owner`: Expo settings 15 (düğme) · 15 + `?new=1` (form) · 406 (iki not) · Expos · Chain status 15 ("test address") · Exhibitors 15 · Templates · Finance › contract 7900 (Proforma); `cc-project`: Expo settings 406 — konsol hatası 0 · yatay taşma 0 · temiz olmayan 0.
+> - **EŞİTLİK `kl_close` (16:40–16:45):** `kl_0` ile her satır EŞİT, FARKLI 0 — TABAN 342.00 · TABAN-2 EŞİT · toplam hak ediş 286.580,52 EUR.
+> - **SÜRE `kl_close` (taban `g3_close`, 60 uç + ekip yolları, 5 örnek):** başarısız grup 0 · işaret 3 (`/api/quotes/:uuid` · `…/pdf` · `/api/mailbox/status` — bu dilim dokunmadı) → 3 kez yeniden ölçüldü: en küçükler 7–21 ms, ortancalar 7–49 ms (bir teklif satırında 124 / 155 ms ortanca, en küçük 8–9 ms — ağ) → işaret TEKRARLANMADI.
+> - **K9 (11:36:46Z'den beri, salt okunur):** araç hesabı yazımı = `expo.new_edition` 1 denetim satırı + SAMPLE fuar 406'nın satırları (katılımcı ayarı 1 …); araç hesabı olmayan kullanıcı 1 satır (Suer'in `catalogue.export`'u — dokunulmadı, değiştirilmedi); SAMPLE olmayan kontrata yazım 0; Suer'in fuarından klon 0.
+> - **Kütük:** EXH-18 eki (KLON-1 yeni dönem — (I-a) N1–N6 AYNEN + uygulama) · GUV-10 eki (KLON-1 İŞ 0). Yeni numara yok. Migration yok → ADR-023 kesim maddesi yok (kod kesimde kendiliğinden gelir).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · staging'de UI'dan "Create"e basılarak yeni dönem (tarayıcı kanıtı yerel testte; staging kanıtı aynı uçla API'den — İŞ 1) · Suer'in kutusundaki yeni Reply-To / konu (gerçek e-posta göndermedim) · PG 17 zinciri (hız kararı: yok).
+> - **Bilinçle yapılmayanlar:** " 2" dosyaları (Suer kararı) · ayrı izin kodu · `copy-from-previous` · staging'de ikinci klon.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
