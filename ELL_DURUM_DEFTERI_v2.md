@@ -21315,6 +21315,28 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de bir SATIŞÇI oturumuyla sayfa (SAMPLE satış hesapları pasif; yerel testte ölçüldü) · sağlayıcı panelindeki olay seçimi.
 > - **Bilinçle yapılmayanlar:** İŞ 4 (aday) · Sales sayfasında gönderilen e-postanın METNİNİ açmak (Finance'taki gibi yalnız üst veri).
 >
+> ## ✅ 2026-12-03 — GELEN-2 · KAPANIŞ — kapanış zincirleri PG 14 × 2 + PG 17 = 168 suite · 3159 / 3159 (temiz kopya, `9a753d7`); TEK son itiş `e96df13`; staging 1440 px duman kontrolü 7 sayfa temiz; eşitlik oturum başı = sonu; süre: kalan işaret 0; kütük ILT-16 eki + YON-22 eki; ADR-023 kesim maddeleri (119 · 120)
+>
+> - **Kapanış zincirleri (son kod `9a753d7`, temiz kopya `~/ell-ui-tools/gelen-2/wt` — yabancı " 2" dosyası 0; taze kurulum, ardışık):** PG 14 (1) 05:25 → **168 · 3159 / 3159** · PG 14 (2) 05:32 → **168 · 3159 / 3159** · PG 17.10
+>   05:39 → **168 · 3159 / 3159** (05:46 bitti). Önceki dilim 165 · 3112 → +3 suite (`test_g2_i1` 24 · `test_g2_i2` 15 · `test_g2_i3` 8).
+> - **İtişler:** İŞ 1 `d8ceddc` (migration — U4 istisnası) · İŞ 2 `7e3f9ea` + `f3c0e6d` (migration) · son itiş `9a753d7` + `e96df13` (CLAUDE.md test satırı + indeks satırları); her itişten önce zincir yeşil. Staging yayında `e96df13`
+>   (3 Ara 02:46:49Z); staging migration kaydı 120 → 122.
+> - **Kısa duman kontrolü (staging `e96df13`, 1440 × 900):** cc-project — Ops › Exhibitor 7900 · Communications · Finance contract 7900 · Sales contract 7900; cc-owner — Admin › Sales settings · Sales contract 7900 · Finance contract 7900:
+>   **7 sayfa · temiz olmayan 0** (yatay taşma 0 · konsol hatası 0 · beklenen metinler var: "SAMPLE-receipt.pdf" · "not kept" · "E-mails with the exhibitor" · "Reply — " · "Exhibitor reply address").
+> - **EŞİTLİK (oturum başı `g2_0` = sonu `g2_close`):** toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır migration kaydı (120 · 118 → 122 · 120 — bu dilimin 119 + 120'si). K9 (01:17Z'den beri): bu
+>   oturumun staging yazımları — iletişim günlüğü 1 · kuyruk 2 · olay 1 · gönderim kaydı 1 · anahtar 1 · gelen 1 · dosya 2 · denetim 1 · hız olayı 2 — hepsi araç hesabının / SAMPLE kontrat 7900'ün; SAMPLE olmayan kontratta satır 0;
+>   araç hesabı olmayan kullanıcının yazımı 0; Suer'in kaydına dokunulmadı. Para / ödeme değişmedi.
+> - **SÜRE (59 uç + ekip uçları, 5 örnek, taban `g2_0`):** ilk ölçümde 2 işaret (`/api/communications/sent` 41 → 113 ms · `/api/sales-campaigns/allowance` 5 → 31 ms); yeniden ölçüm: `allowance` 3 / 3 kalmadı (4 ms) · `sent` 6 koşunun 4'ünde
+>   en küçük süre tabanın altında (16 · 25 · 16 · 16 ms) → kalmadı (ölçüt: ortanca VE en küçük iki kat). `/sent`'in kodu değişmedi (`routes/communications.js` farkı yalnız 16 EKLENEN satır — yeni indirme ucu; silinen 0).
+> - **Kütük:** **ILT-16 eki — GELEN-2** ((I-a) SORU 1 · SORU 2 · Adaylar AYNEN + Uygulama) · **YON-22 eki** (SORU 2 + prompt İŞ 2 cümlesi AYNEN; taşınan: yanıt adresi süresi · istisna: günlük sınır 50 + ek boyut sınırları). Yeni numara yok;
+>   giriş başlığı 274 · çift başlık 0 · son numaralar ILT-16 · YON-30 · SAT-15 · EXH-26 · KAT-14 · GUV-10 · UI-23. **ADR-023:** GELEN-2 kesim maddeleri (migration 119 · 120 · kanca belleği · aday: olay kancasının üç olay türü).
+> - **SAMPLE araç hesapları:** 5 / 5 PASİF (05:47 ölçüldü; bu oturum açmadı — kullanılan yalnız sürekli araç hesapları cc-project · cc-owner).
+> - **Bekçi:** `bekci.py` sha256 başta (04:14) `c239c7e8f0ce823a…` = sonda (aynı); bekçi klasörüne yazılan tek dosya: bu oturumun "bitti" dosyası (son adım).
+> - **commit:** ell-docs (bu kayıt + kütük + ADR-023). LEENA kapanış commit'i `e96df13` (CLAUDE.md).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek sağlayıcı teslimi / gerçek Gmail kutusu (echo) · 1280 / 390 px (U4: yalnız 1440) · ÖRNEK-VERİ-1 eki (geçmiş tarihli SAMPLE fuar + 0 tutarlı SAMPLE kontrat + süresi geçmiş
+>   anahtarla eşleşmeyen cevap) YAPILMADI — raporda SAPMA + SORU.
+> - **Bilinçle yapılmayanlar:** İŞ 4 (aday — sağlayıcı olay seçimi) · eşleşmeyen cevabın dosyasını dosyalanmadan indirme · virüs taraması (aday).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

@@ -468,3 +468,11 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Gerçek info@ kurulumu (Suer):** Admin › Organization › Sales settings › "Shared mailboxes" → "Add shared mailbox" (gerçek adres + alıcının gördüğü ad) → kişi listesi (varsayılan etkin Owner + Project) ·
 >   info@ kutusundan gelen alan adındaki `info@<gelen alan adı>` adresine yönlendirme kuralı (Workspace "routing") · info@'nun alan adı sağlayıcıda doğrulanmış ve `SALES_VERIFIED_DOMAINS`'te ise cevap info@ adresinden
 >   çıkar, değilse sistem adresinden kutunun adıyla. Bugünkü canlı (`main`, eski kod) etkilenmez.
+>
+> **GELEN-2 (3 Ara; Sentez 2 Ara 07:31 — ILT-16 eki · YON-22 eki) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration `119_g2_inbound_files.sql`** (runner-only; yeni tablo `exh_inbound_files` — yalnız eklenir — + `exh_inbound_mail (forward_queue_id)` dizini; değer yazmaz): kesimde runner ile, 113 · 114 · 117'den sonra. Staging'de 3 Ara 04:44 uygulandı
+>   (dry-run → apply → ikinci apply "nothing"). Kod 119'dan önce de çalışır (ek içeriği saklanmaz — GELEN-1 davranışı).
+> - **Migration `120_g2_reply_address_days.sql`** (runner-only; `org_settings`'e iki boş olabilen kolon; değer yazmaz → boş = 180 / 365): kesimde runner ile, 115'ten sonra. Staging'de 3 Ara 05:10 uygulandı (aynı üç adım).
+> - **Bellek:** gelen kanca bir ek parçasını en çok 15 MB bellekte tutar (istek sınırı 30 MB, değişmedi) — web servisinin bellek payı buna göre (canlıda gelen alan adı açılana kadar kanca kapalı → etkisi yok).
+> - **Aday (yapılmadı):** katılımcı e-postalarının teslim / bounce durumu — sağlayıcı olay kancasında `delivered` · `dropped` · `bounce` olaylarının seçilmesi (sağlayıcı paneli, Suer / BT) + ekleme migration'ı. Canlıda olay kancası
+>   bugün bağlı değil.
