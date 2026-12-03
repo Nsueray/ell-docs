@@ -21868,6 +21868,100 @@
 >   UX hattının görsel testi (raporda UX TEST LİSTESİ).
 > - **Bilinçle yapılmayanlar:** SAMPLE Finance hesabı UX testi için açık bırakılmadı · web katalog yayına alınmadı · bekçi klasörüne yazılmadı (yalnız "bitti" dosyası, son adım).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-4 · §0-m: ÖLÇÜM (salt okuma) + İŞ 1–5 OKUMA KARARLARI (koddan ÖNCE) — 80 / 80 sayfa ölçütleri sağlıyor (staging `36bbcba`, 1440) · "Columns" menüsü İKİ davranış: liste kalıbında 8 (hepsi hatırlıyor) · `C.list` tablolarında 17 (16 sayfa — hiçbiri hatırlamıyor, 6'sında adsız kutu, 4'ünde tablo kutudan geniş; adsız kutuların 5'i satırın İŞLEM düğmesi ve sınır yüzünden GİZLENİYOR) · ayar kutularının 15'i kalıpta, 8'i dışında · telefonda (390) bölüm ÇUBUĞU 5 sayfada yana taşıp kesiliyor · kontrat 7896'da 1 tutar kesik + 16 px taşma · "Hand over to…" kendini zaten süzüyor
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + (I-c) UX 2 Ara 14:04 kuralları ([defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] içinde AYNEN — burada işaret) + Sentez promptu `PROMPT_OKUNABILIRLIK-4.md` (sha256 `494a76ceb76e20c16f16a326daa7a65160aa37ade86220ab6f9be28d75a10e8e` · 14.128 bayt — başlamadan önce ölçüldü, beklenenle AYNI).
+>   Öncelik (prompttaki sıra): (I-a) > (I-c) > (I-b) > UYGULAMA. Uygulama bölümü (Sentez 3 Ara 11:27 HIZ KARARI · 10:42 EKİ · 01:48 UYARI dahil) deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (Q2 — tek "Columns" davranışı, ortak parça) → İŞ 2 (Q1 — boş kutu = varsayılan) → İŞ 3 (Q4 — telefon bölüm gezinmesi + 10:42 eki: 390'da para kutuları · "Hand over to…")
+>   → İŞ 4 (Q3 + Q5 + Q6) → İŞ 5 (Q7) → KAPANIŞ (TEK zincir PG 14 — 11:27 HIZ KARARI) → RAPOR. Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho YOK · canlıya temas YOK (okuma dahil) ·
+>   gerçek e-posta YOK (echo).
+> - **SENTEZ 3 Ara 09:03 — OKUNABILIRLIK-4 KRİTERLERİ (SENTEZ_2026-12-03_0903_OKUNABILIRLIK-4_KRITER.md), başlık satırı dışında AYNEN (11 satır):**
+>
+> ```
+> Kaynak: OK3 KABUL (01-SENTEZ 2026-12-03_0415) §B · K6 KABUL (2026-12-03_0820) §B · UX test sonuçları 04-UX UX_2026-12-03_0457 (OK3) + 0836 (K6). Suer: T1 = a (okunabilirlik öne).
+>
+> Q1 BOŞ KUTU = VARSAYILAN (OK3 SORU 2 = b): bütün ayar kutuları (Admin · Expo settings · Sales settings · diğerleri — önce ÖLÇ, liste) aynı kalıp: boş kutu, içinde soluk varsayılan değer (kontrast ≥ 4,5), açıklama tek satır. Değer / davranış DEĞİŞMEZ.
+> Q2 "COLUMNS" MENÜLERİ TEK DAVRANIŞ (OK3 SORU 1 hükmü REVİZE — UX iki farklı davranışı karıştırıyor): her "Columns" menüsü seçimi HATIRLAR (liste kalıbının list-prefs'i, kullanıcı × tablo), "Reset to automatic" + "hidden at this width" aynı. Payments menüsünde adsız kutu (Reversal sütunu) adlı; "N hidden" sayısı seçimle güncellenir; tablo kutusundan taşmaz.
+> Q3 COLLECTIONS › ACTION LIST (1440): tablo 1.309 px / kutu 922 px — "Open" ve "Age" ekran dışında. Ana rakam (Open) kaydırmadan görünür; "Age" hücresi tek satır (ayrıntı balonda).
+> Q4 TELEFON (390) BÖLÜM GEZİNMESİ: My work bölüm çubuğu telefonda yapışkan değil · Collections bölüm listesi telefonda yok · Finance kontrat bölüm çubuğu 390'da yana kayıp kesiliyor → OK1 kalıbı: telefonda "Go to section" açılır listesi, her uzun sayfada aynı. Bu madde için ölçüm 390'da da.
+> Q5 MAIL › TEAM › SENT: "PDF" etiketi kesilen "Subject" hücresinin sonunda kaldığı için görünmüyor → etiket görünür (hücre başında ya da kısa ayrı sütun).
+> Q6 SALES SETTINGS › web isteği kutuları: sıra zaman sırasıyla (önce uyarı günü, sonra geç günü); "amber after (days)" → "warn after (days)" (metin; ayar anahtarı aynı).
+> Q7 SUNUCU METİNLERİNDE ELLE ÇOĞUL (K6 SORU 2 = a): ekran metni 5 yer (Exhibitors gün sayısı · şablon kontrol iletisi 2 · Stats cümlesi 2) sunucunun çoğul yardımcısıyla; uygulama günlüğü satırları kapsam dışı.
+> Q8 SINIR: OK1–OK3 ile aynı (yalnız görünüm ve metin; iş mantığı / uç / yetki / veri değişmez; Q2'nin tercih kaydı var olan list-prefs kalıbıyla — yeni tablo gerekirse migration kuralı). Bağlam yetmezse GÜVENLİ DURMA; kalan liste → OKUNABILIRLIK-5.
+> Kabul: her madde staging'de önce/sonra ölçülür (Q4 390'da) · kötüleşen 0 · zincir ≥ önceki · TABAN · eşitlik · K9 · UX TEST LİSTESİ.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 3 Ara 11:36–11:42 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `36bbcba` · ell-docs `main` = `origin/main` = `889a9d8` · 184 suite · 3329 · sıradaki migration
+>   122 · sıradaki test portu 46253 · `bekci.py` sha256 `c239c7e8f0ce823a…` — KÜÇÜKLER-7 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı, commit'e alınmadı): LEENA `.DS_Store` +
+>   27 izlenmeyen — 5'i yabancı " 2" kopyası (KÜÇÜKLER-7 §6'daki beşle aynı; yeni yok) · ell-docs `leena/todo.md` + 3 izlenmeyen. Temiz kopya: worktree `~/ell-ui-tools/okunabilirlik-4/wt` (`36bbcba`).
+>   Okunanlar (tamamı): `docs/CLAUDE_UI2.md` · `docs/CLAUDE_GOTCHAS.md` · `RAPOR_KUCUKLER-7` (§1–§9) · `RAPOR_OKUNABILIRLIK-3` (§1–§9; promptun 0-b'de "okunabilirlik-4/RAPOR_OKUNABILIRLIK-4.md" dediği dosya henüz yok — okuma
+>   kararı: OK3 raporunun §4 · §9'u okundu) · `RAPOR_OKUNABILIRLIK-1` §4 · (I-c) (OK1 §0-m kaydında) · 04-UX `UX_2026-12-03_0457_TEST-SONUC_OKUNABILIRLIK-3.md` + `UX_2026-12-03_0836_TEST-SONUC_KUCUKLER-6.md` (Drive bağlayıcısıyla ADIYLA,
+>   salt okuma — bu kez açıldı). `docs/CLAUDE_ARCHIVE.md` tarih kaydıdır (YON-01) — güncel kural diye okunmadı.
+> - **EŞİTLİK tabanı `ok4_0` (11:37–11:42, staging salt-okunur):** `k7_close` ile her satır EŞİT, FARKLI 0 — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. K9 (08:36:28Z'den beri): yazılan satır 0.
+> - **9.00 (80 sayfa, staging `36bbcba`, cc-owner, 1440):** bütün ölçütleri sağlayan **80 / 80** (OK3 kapanışıyla aynı) · taşma 0 · konsol hatası 0. Fark yok.
+> - **9.01 Q1 — ayar kutuları (varsayılanı olan sayı / metin kutusu; Sales settings 41 kutu · Expo settings fuar 15 56 kutu taranarak):**
+>   - **Kalıpta 15** (boş + soluk varsayılan yer tutucu, renk `#736b60` = 5,2 : 1): Sales settings › Response time and chain defaults 4 + Exhibitor reply address 2 · Daily allowance › Organization 3 · Office day 1 + 5 ofis saat dilimi.
+>   - **Kalıp dışında 8:** Sales settings › Daily allowance › kişi başı "Own allowance (empty = the default)" **4** (boş, yer tutucu YOK) · Expo settings › Deadlines and timing › First e-mail **4** (değer kutuda ya da boş; varsayılan
+>     ETİKETTE: "· now 45 · organization default").
+>   - **Varsayılanlı ama kutu kalıbına GİREMEYEN (ölçüldü, gerekçe):** Expo settings tarih kutuları 7 (`type=date` — tarayıcı yer tutucu göstermez; boş olan 2'sinde "now <tarih> (from the offset …)" etikette) · Reminders 8 (T9-a: standart plan
+>     kutuya DEĞER olarak ön dolar, kaydedilince saklanır — davranış) · Sales settings › Limits 3 (`GET /api/web-forms` yalnız YÜRÜRLÜKTEKİ değeri döner, kayıtlı / varsayılan ayrımı yok; kayıt üç değeri birlikte ister).
+>     Başka sayfada varsayılanlı ayar kutusu YOK (Admin › Fonts · Appearance = seçim; Finance › Report schedules saat dilimi = yeni kayıt formu).
+> - **9.02 Q2 — bütün "Columns" menüleri (80 sayfa + Mail › Sent / Team › Sent + kontrat 7896 + temsilci 3; 1440):** liste kalıbı (`list-ui.js`) **8** — Exhibitors · Stand drawings · Chain status · Expos · Commissions · Agents · Suppliers ·
+>   Data: hepsi hatırlıyor (`list-prefs`, `LISTS` 8 anahtar), "Reset to automatic" + "hidden at this width" var. `C.list` "Columns · N hidden" kutusu **17** (16 sayfa): Rules · Visitors home · War Room 2 · Collections · Payments (agent) ·
+>   Contracts · Ledger · Payments · Transfers · Expenses · Migration › Income · Sales performance · Imports · Campaigns · Quotes · Convert queue — **hiçbiri hatırlamıyor** (liste anahtarı yok; `GET /api/user-auth/list-prefs/<sayfa>` →
+>   400 "Unknown list."), kutu yalnız gizlenenleri listeliyor, sayı seçimle değişmiyor. **Adsız kutu 6:** Payments'te Reversal / Reversed çipi (başlığı boş) · 5 sayfada satırın İŞLEM sütunu (Visitors home "Badge" · Collections
+>   "Receipt" / "Match …" · Transfers · Expenses · Imports) — 7 sütun sınırı bu düğmeleri gizliyor. **Tablo kutudan geniş 4:** Rules 1.445 / 1.070 · Contracts 1.276 / 1.070 · Payments 1.164 / 1.070 · Collections 1.014 / 838.
+> - **Q3 — Collections › Action list:** tablo 1.309 px / kutu 838 px (UX'in ölçtüğü 922 kutunun dış genişliği); sütun sağ kenarları Contract 857 · Expo 1.108 · Representative 1.357 · Gross 1.451 · Paid 1.544 · **Open 1.637** · **Age 1.886**
+>   (ekran 1.440) — Open ve Age ekran dışında; Age 249 px ("90+ days" + "2,645 d from contract date"); satır 44 px.
+> - **Q4 — 390 × 844 (cc-owner):** bölüm ÇUBUĞU olan 6 sayfa — My work (9 madde, 6'sı kesik, 408 px taşma) · Finance kontrat 7896 / 7900 (9, 6 kesik, 623) · Ops › Exhibitor 7900 (10, 6 kesik, 577) · War Room (7, 4 kesik, 240) ·
+>   Chain status (4, 1 kesik, 79) · Quotes (3, sığıyor); çubuk yapışık (46 px) ama yana kayan şerit, "Go to section" listesi YOK. Sol listeli 4 sayfa (Collections · Expo settings · Commissions · Sales settings) telefonda "Go to section"
+>   açılır listesi görünür ve yapışık (75 px) — UX'in "Collections'ta liste yok" bulgusu bugün ÖLÇÜLMEDİ (görünüyor). **Para kutuları (16 sayfa, kesik / ekran dışı tutar):** kesik **1** — kontrat 7896 üst kutusu "NGN 6,511,950.00" (`.ui-stats`
+>   170 px'lik iki sütun) · sayfa taşması 16 px (o kutu); başka sayfada 0.
+> - **Q5 — Mail › Team › Sent:** "PDF" etiketi 35 satırda; Subject hücresi 847 px'te bitiyor, etiket 1.155–1.228 px'te → görünen **0 / 35**.
+> - **Q6 — Sales settings › Response time:** sıra "Web request — late after (days)" (7) → "Web request — amber after (days)" (5) → Chain ×2. "amber" sözcüğü ekranda ayrıca sunucunun `rule` cümlesinde ve kayıt reddi cümlesinde.
+> - **Q7 — sunucu metinlerinde elle çoğul (ekran):** `routes/exhTeam.js:1302` (gün) · `utils/mailTemplates.js:133` · `:135` (şablon kontrol iletisi) · `utils/salesStats.js:302` · `:380` (Stats cümleleri) = **5**; ortak yardımcı
+>   `utils/uiFormat.components().plural` (ekranların `C.plural`'ı, `routes/catalogueWeb.js` kullanıyor). Uygulama günlüğü satırları (`utils/email.js` 8) kapsam dışı.
+> - **10:42 eki — "Hand over to…":** uç (`GET /api/mailbox/handover/people`) oturumun kendisini DÖNDÜRÜYOR (staging: 3 kişi, `me` listede; ikisi de metin) · ekran `sales-mail.html:655` `x.id !== r.body.me` ile SÜZÜYOR → kod değişikliği gerekmez.
+> - **Okuma kararları (koddan ÖNCE — 11:59):**
+>   **İŞ 1 — Q2 tek "Columns" davranışı (OK3 SORU 1 hükmü REVİZE):**
+>   1. Ortak parça `C.list`'in "Columns" kutusu, liste kalıbının davranışına getirilir: kutu tablonun BÜTÜN sütunlarını listeler (ilk sütun "always shown"), işaretli = görünür · otomatik gizlenen "hidden at this width" · "Reset to automatic" ·
+>      "Your choice is remembered for this list." · özet "Columns · N hidden" her seçimde yeniden sayılır. Liste kalıbının kendisi (`list-ui.js`) DEĞİŞMEZ.
+>   2. Tercih: var olan uç `GET | PUT /api/user-auth/list-prefs/:key` + `user_list_prefs` (migration YOK). `utils/listPrefs.js`'e ikinci kayıt `TABLES` (bir `C.list` tablosunun anahtarı; sayfa `colKey: '<anahtar>'` verir) ve TEK kontrol
+>      `known(key)` = `LISTS` ∪ `TABLES` — bilinmeyen anahtar bugünkü 400 `UNKNOWN_LIST`. `LISTS` ve `test_tur1a_list` S2 (liste kalıbı sayfaları ↔ `LISTS`) değişmez. Sütun anahtarı: sütunun `key`'i, yoksa adından türetilir
+>      (`KEY_RE`'ye uyar). Yazım yalnız oturum kullanıcısının satırı (uç zaten öyle); oturumsuz / klasik oturumda seçim yalnız o ziyarette (liste kalıbının kuralı).
+>   3. Anahtar alan tablolar: 9.02'de ölçülen 17 tablo (16 sayfa) — her biri kendi anahtarı. Anahtarı olmayan `C.list` tablosu bugünkü gibi çizilir; `test_ok1_audit` sayfalarında anahtarsız "Columns" kutusu 0 (yeni denetim).
+>   4. "Tablo kutusundan taşmaz" — tarayıcıda SIĞDIRMA: 7 sütun sınırından sonra tablo kutusundan genişse ayrılma sırasıyla (`prio: 3` → düz → sayı; sağdakinden) bir sütun daha gizlenir ("hidden at this width"); kullanıcının
+>      işaretlediği sütun gizlenmez (liste kalıbının kuralı: bırakacak sütun kalmayınca tablo kutunun İÇİNDE kayar). Telefonda (≤ 640) bugünkü kart satırları — her alan görünür, kutu yok.
+>   5. **Adsız sütun = satırın İŞLEM sütunu → hiç gizlenmez** (ilk sütun / `prio: 1` / denetimli sütun gibi). Payments'in çip sütununa ad: **"Reversal"** (başlık + kutu) — gizlenebilir kalır.
+>   6. Staging kanıtı yalnız araç hesabıyla (cc-owner), seçim kanıttan sonra "Reset to automatic" ile silinir ve ÖLÇÜLÜR (`toggle_guard.js`); Suer'in tercihlerine DOKUNULMAZ.
+>   7. Hükümle değişen eski beklentiler (satırında "OKUNABILIRLIK-4 Q2 (OK3 SORU 1 revize)"): `test_ok3_i1` L5 (kutunun yazımı) · L9 ("nothing remembered"). Yeni suite `test_ok4_i1`.
+>   **İŞ 2 — Q1 boş kutu = varsayılan (OK3 SORU 2 = b):**
+>   8. Kalıp: kutunun DEĞERİ kayıtlı değer (yoksa boş) · YER TUTUCU boşken geçerli olan varsayılan (soluk, `--muted` ≥ 4,5) · etiket değeri tekrar etmez · açıklama tek satır. Kalıba alınan 8 kutu: Sales settings kişi başı "Own allowance"
+>      (yer tutucu = "Default for every user") · Expo settings › First e-mail 4 (yer tutucu = kurumun değeri — Sales settings; Build-up / Badge'in varsayılanı yok → boş kutu, yer tutucu yok; etiketteki "· now … · organization
+>      default" kalkar, kaynak bölümün açıklamasında). Uç / değer / kayıt davranışı DEĞİŞMEZ (boş kaydetmek bugünkü gibi varsayılanı okur).
+>   9. Kalıba GİRMEYEN (9.01'deki gerekçeyle, OKUNABILIRLIK-5 listesine): tarih kutuları (`type=date`) · Reminders ön doldurması (T9-a) · Limits 3 kutusu (uç yalnız yürürlükteki değeri döner — Q8: uç değişmez).
+>   **İŞ 3 — Q4 telefon bölüm gezinmesi + 10:42 eki:**
+>   10. Telefonda (≤ 640 px) bölüm ÇUBUĞU da OK1'in "Go to section" açılır listesine döner (bağlantılar gizli, liste görünür, `--sticky-top`'ta yapışık) — sol listenin telefon kalıbının aynısı; TEK ortak parça (`C.secNav` +
+>       `signal.css`); masaüstü aynen. Ölçüm 390'da (önce / sonra): 6 çubuklu sayfa + 4 sol listeli sayfa.
+>   11. Para kutuları: `.ui-stats` telefonda KUTU DÜZENİ — tutarı sığmayan kutu tam satıra iner (en az 170 px; tutar satır kırmaz, punto küçülmez). 390'da 16 sayfada kesik tutar 1 → 0 · taşma 16 → 0.
+>   12. "Hand over to…": ölçüldü, ekran süzüyor → kod değişikliği YOK; süzmeyi sabitleyen test (sayfa sandbox'ta) `test_ok4_i3`'e.
+>   **İŞ 4 — Q3 + Q5 + Q6:**
+>   13. Q3 Action list: sütun sırası Contract · **Open** · Age · Gross · Paid · Expo · Representative (ana rakam ikinci; sunucunun sırası — açık bakiye, büyükten — aynı); Age hücresi yalnız kova ("90+ days"), "N d from <due / contract>
+>       date" hücredeki öğenin balonunda (`title`). + İŞ 1'in sığdırması.
+>   14. Q5: "PDF" etiketi Subject hücresinin BAŞINDA (etiket, sonra konu) — hücre kesilse de görünür.
+>   15. Q6: önce "Web request — warn after (days)", sonra "Web request — late after (days)"; "amber" sözcüğü EKRANDAN kalkar (alan etiketi + sunucunun `rule` cümlesi + kayıt reddi cümlesi — yalnız metin); ayar anahtarı
+>       `web_request_soon_days` · uç · aralık · denetim AYNI. Metni sabitleyen eski test çıkarsa satırına "OKUNABILIRLIK-4 Q6".
+>   **İŞ 5 — Q7:**
+>   16. 5 yer sunucunun ortak yardımcısıyla (`utils/uiFormat.components().plural` — sayı `C.num` biçiminde); fiil uyumu cümlenin içinde ("stand" / "stands" · "it was" / "they were" sözcük olarak). Günlük satırları kapsam dışı.
+>   **Genel:**
+>   17. Her işten sonra U4 (hafif): işe özel yeni suite (eski kodda kırmızı) + komşu suite'ler (temiz kopyada) · EŞİTLİK · K9 · yerel commit + defter kaydı. Tam doğrulama dilim sonunda bir kez: TEK zincir (PG 14, taze, temiz kopya —
+>       11:27 HIZ KARARI) · TEK itiş · TEK staging yayını · duman (1440; Q4 sayfaları 390'da ölçülür). İŞ 1 var olan uca yeni anahtar kümesi ekler (yetki / şema / para değil) → U4 istisnası değil.
+>   18. `test_ok1_audit` PAGES'e Payments eklenir (sabit yanıt staging'den, yalnız SAMPLE kayıt — `scrub3.py`).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
