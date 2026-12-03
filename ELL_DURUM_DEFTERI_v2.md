@@ -22031,6 +22031,32 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging (yayın kapanışta) · Stats'ın "two expos" / "Unknown channel" cümlelerinin staging verisinde görünmesi (SAMPLE veride o durum olmayabilir).
 > - **Bilinçle yapılmayanlar:** günlük satırlarındaki çoğullar (`utils/email.js` — kapsam dışı) · Action list'in sunucu sırası · ayar anahtarının adı (`soon`).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-4 · KAPANIŞ: TEK kapanış zinciri yeşil (189 suite · 3392 / 3392 — PG 14, taze kurulum, temiz kopya; Sentez 3 Ara 11:27 hız kararı) · TEK itiş `36bbcba..8edc28e` · staging yayını + duman 12 / 12 · 80 / 80 sayfa · Q1–Q7 staging'de önce / sonra · EŞİTLİK · SÜRE · K9 · kütük UI-23 eki · migration YOK
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-4 · §0-m] (I-a) "Kabul" + UYGULAMA U4 (tam doğrulama bir kez) / KAPANIŞ (11:27 hız kararı: tek zincir PG 14).
+> - **Kapanış zinciri (`0cf0197`, temiz kopya `~/ell-ui-tools/okunabilirlik-4/wt` — yabancı " 2" dosyası 0; taze kurulum):** PG 14 12:33:56–12:43:40 **189 · 3392 / 3392**. Önceki dilimin sayısının (KÜÇÜKLER-7: 184 · 3329) altında değil
+>   (+5 suite: `test_ok4_i1` 20 · `i2` 11 · `i3` 6 · `i4` 9 · `i5` 6 = 52; `test_ok1_audit` +11 Finance › Payments). PG 17 ve ikinci PG 14 koşusu bu dilimde YOK (hız kararı).
+> - **İtiş:** TEK itiş `eliza-next` `36bbcba..8edc28e` 12:43:59 (İŞ 1–5 + belge + CLAUDE.md test satırı) · staging yayını `8edc28e` live 09:44:25Z (31 sn). Migration YOK (staging migration kaydı değişmedi).
+> - **Duman (1440, staging, cc-owner; yazma yok):** Payments · Collections · Contracts · Rules · Expo settings · Sales settings · Team › Sent · My work · War Room · kontrat 7896 · Visitors home · Stats → **12 / 12 temiz** (taşma 0 · konsol hatası 0).
+> - **Staging önce → sonra (`36bbcba` → `8edc28e`; 1440, Q4 390):**
+>   - 9.00: 80 / 80 → **80 / 80** (taşma 0 · konsol 0).
+>   - Q2: `C.list` "Columns" kutusu 17 (hatırlayan 0 · adsız 6 · kutudan taşan 4) → **18** (Collections Action list de kutulu) — **adsız 0 · taşan 0 · anahtarsız 0**; liste kalıbı 8 aynı. Hatırlama kanıtı (cc-owner, `toggle_guard.js`):
+>     Payments'te "Note" tiki → `{"note":true}`, satır 1 → YENİ tarayıcı oturumu aynı seçimi çiziyor → "Reset to automatic" → `{}`, satır **0** (koruma 18,4 sn açık · kapandığı ölçüldü).
+>   - Q1: kişi başı "Own allowance" 4 kutu: boş, yer tutucu yok → **boş + "500"** · Expo settings First e-mail: fuar 15'in dört kutusunun da KENDİ değeri var (45 · 45 · 3 · 3 — değişmedi); ayar satırı olmayan fuar 11'de
+>     Stand / Catalogue **boş + "45"**, Build-up / Badge boş, yer tutucu yok; etikette "organization default" yok.
+>   - Q3: Open sağ kenarı 1.637 → **1.057 px** (ekran 1.440) · Age 249 → 119 px, tek satır · tablo 1.309 / 838 → **838 / 838**.
+>   - Q4 (390): çubuklu 6 sayfada kesik bölüm 6 / 6 / 6 / 4 / 1 → **0**, şerit taşması → **0**; on uzun sayfanın onunda "Go to section" görünür ve yapışık (75 px) · kesik tutar 1 → **0** · kontrat 7896 taşma 16 → **0** px.
+>   - Q5: görünen "PDF" etiketi 0 / 5 → **5 / 5** (örnek satırlar; 35 etiket). Q6: sıra late → warn → **warn → late**; sayfada "amber" yok. "Hand over to…": uç kendini döndürüyor, ekran süzüyor (değişmedi).
+> - **EŞİTLİK + SÜRE + K9 (staging `8edc28e` yayında):** EŞİTLİK `ok4_close` (12:52–12:57) = `ok4_0` her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. SÜRE (`k7_close` → `ok4_close`, 60 uç +
+>   7 Mail / ekip yolu, 5 örnek): ilk koşuda 3 işaret (`/api/proformas?quote_id=…` · `/api/mailbox/references` · `/api/sales-stats/funnel` — yayından hemen sonra) → üç kez yeniden ölçüldü: 16 / 15 / 17 ms (taban 17) · 3 / 4 / 7 (3) ·
+>   72 → 10 → 7 (7) — **işaret 0**. K9 (08:36:28Z'den beri): bu oturumun staging yazımı — cc-owner'ın sütun tercihi (yazıldı ve silindi, ölçüldü 0) + araç hesabının fuar seçimi (sayfa açılınca, önceki dilimlerdeki gibi); SAMPLE
+>   olmayan / araç hesabı olmayan yazım **0**; oturum aralığında başka bir kullanıcının 1 katalog dışa aktarımı (bizim değil). SAMPLE araç hesapları **5 / 5 pasif**, kutu listelerinde SAMPLE 0.
+> - **CLAUDE.md** (`8edc28e`): test satırı 189 suite · 3392 · test portları 46170–46257, sıradaki 46258 · alan dosyası indeksi (CLAUDE_UI2 İŞ 1–5 · CLAUDE_SALES İŞ 4).
+> - **Kütük:** UI-23 eki — OKUNABILIRLIK-4 kapsamı; Q2 OK3 SORU 1 hükmünü REVİZE eder (Q1 · Q2 · Q4 AYNEN + uygulama satırı). Yeni numara yok; giriş başlığı 274 · yinelenen 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · PG 17 / ikinci PG 14 zinciri (hız kararı) · gerçek telefon (390 tarayıcı benzetimi) · ekran okuyucu · Stats'ın değişen iki cümlesinin staging verisinde görünmesi · Suer'in hesabıyla "Columns" hatırlama
+>   (araç hesabıyla ölçüldü; Suer'in tercihine dokunulmadı).
+> - **Bilinçle yapılmayanlar:** OKUNABILIRLIK-5 listesi — tarih kutuları · Reminders ön doldurması · Limits ucu · kutusuz 7 sütunlu tabloların genişliği · `utils/email.js` günlük çoğulları.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
