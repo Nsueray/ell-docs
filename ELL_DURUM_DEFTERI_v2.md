@@ -21147,6 +21147,74 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · 390 / 1280 staging turu (U4: yalnız 1440) · ekran okuyucu · Suer'in düzeni (b2) yalnız Q1'de (sayfa içinde düzen değiştirilerek; hesap ayarı yazılmadı).
 > - **Bilinçle yapılmayanlar:** düzeltme listesinin ikinci itişi · "boş kutu = varsayılan" kalıbının yeni ayar sayfalarına yayılması (ölçüldü — rapor).
 >
+> ## ✅ 2026-12-03 — GELEN-2 · §0-m: ÖLÇÜM (salt okuma) + İŞ 1 OKUMA KARARLARI (koddan ÖNCE) — kanca katılımcı cevabının eklerini OKUYUP ATIYOR (yalnız ad · boyut · tür) · yanıt adresi süresi kodda (`REPLY_KEY` 180 / 365) · Sales kontrat sayfasında zaman çizgisi YOK · olay kancası yalnız SATIŞ iletisinin sert geri dönüşünü eşliyor (katılımcı kuyruk satırlarında başvuru 0 / 69) · İŞ 0 (hashchange) KARŞILANDI
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_GELEN-2.md` (sha256 `1a729147a1d0369ea01bc2cc87086988abcd477ed153b0dd16deb2d136bf9260` · 14.730 bayt — başlamadan önce ölçüldü, beklenenle AYNI).
+>   Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (cevap eklerinin içeriği: saklama + kontratta indirme + departman kopyasında ek) → İŞ 2 (yanıt adresi süresi kurum ayarına) → İŞ 3 (Sales kontrat sayfasına
+>   zaman çizgisi) → İŞ 4 (zincir e-postalarının teslim / bounce durumu — ölç-önce; sığmazsa aday) → KAPANIŞ → RAPOR. Migration YALNIZ EKLEME. Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam
+>   değişkeni yazma YOK · Zoho YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK (echo).
+> - **SENTEZ 2 Ara 07:31 — GELEN-1 KABUL dosyasından B (SORU hükümleri + adaylar), AYNEN (5 satır):**
+>
+> ```
+> ## B. SORULAR (Suer 22:58 kuralı)
+> - SORU 1 = a — cevaplardaki ek İÇERİĞİ saklanır (REQ §2.7 "attachments … stored as an immutable record"); kontratta indirilebilir; dosya türü/boyut sınırı; yalnız indirme (tarayıcıda çalıştırılmaz); departman kopyasında da ek olur (Finance dekontu Gmail'de görsün). Migration yalnız ekleme. → GELEN-2.
+> - SORU 2 = a — yanıt adresi süresi (fuar sonu + 180 / son günsüz 365) kurum ayarına (varsayılan bugünkü değer); günde 50 sınırı sabit (güvenlik — YON-22 istisnası). → GELEN-2 (K4'ün ayar kolonlarıyla aynı kalıp).
+> - SORU 3 = a — günlük satırı başlatan kullanıcı / otomatikte ilk Owner; ekranda "kimden" katılımcı adresi. Kalır.
+> - Adaylar → GELEN-2: Sales kontrat sayfasına aynı zaman çizgisi · zincir e-postalarının teslim / bounce durumu (sağlayıcı olay kancası; ENVANTER-2 §8-1). Kapsam dışı: departmanın Gmail'den verdiği cevabın kontrata düşmesi (Gmail entegrasyonu yok — karar gerektirir).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 3 Ara 04:14–04:20 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `edd8f12` · ell-docs `main` = `origin/main` = `6056512` · 165 suite · 3112 · sıradaki migration
+>   119 · sıradaki test portu 46237 · staging yayında `edd8f12` (3 Ara 00:21:54Z) · `bekci.py` sha256 `c239c7e8…` — OKUNABILIRLIK-3 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan
+>   değişiklikler (dokunulmadı, commit'e alınmadı): LEENA `.DS_Store` + 27 izlenmeyen — 5'i yabancı " 2" kopyası (`public/ui2/components 2.js` 2 Ara 18:23 · `ops-dashboard 2.html` 2 Ara 20:18 · `sales-mail 2.html` 1 Ara 23:02 ·
+>   `routes/exhTeam 2.js` 1 Ara 23:12 · `tests/test_aralik2_templates 2.js` 27 Kas 00:39; OK3 §6'daki beşle aynı, yeni yok) · ell-docs `leena/todo.md` + 3 izlenmeyen. Ortam: ana kopya + PG 14 (5432) · PG 17 (5433, kapanışta açılır)
+>   · Playwright · staging izin listesi sarmalayıcısı. Okunanlar (TAMAMI): `docs/CLAUDE_EXHIBITOR.md` (GELEN-1 bölümü dahil) · `docs/CLAUDE_SALES.md` · `docs/CLAUDE_OPERATIONS.md` · `docs/CLAUDE_UI2.md` · `docs/CLAUDE_SECURITY.md` ·
+>   `docs/CLAUDE_GOTCHAS.md` (kapanış kontrolleri + G9 · G13) · `docs/security/README.md` · kütük ILT-13 · ILT-16 (+ek) · YON-22 (+ekler) · YON-26…28 · GUV-01…07 · ADR-023 (son bloklar) · GELEN-1 raporu (tamamı).
+> - **İŞ 0 (SENTEZ 2 Ara 21:23 eki — hashchange):** KARŞILANDI — `public/ui2/components.js:1265` `hashchange` dinleyicisi adresi `C.secGo`'dan geçiriyor (OKUNABILIRLIK-2 İŞ 1; `test_ok2_i1` gerçek tarayıcıda sınıyor). Kod yok.
+> - **1.00 EKLER:** kanca (`routes/mailHooks.js:57`) her dosya parçasını OKUR ve ATAR (`stream.resume()`): yalnız ad · boyut · tür; istek ≤ 30 MB, alan ≤ 1 MB, en çok 50 dosya. Sağlayıcı yükü multipart — ek İÇERİĞİ istekte
+>   (bağlantı değil). `utils/mailbox.receive` eki yalnız üst veriyle eşleyiciye verir (satış · ortak kutu · katılımcı yolu aynı). Var olan dosya saklama: `exh_files` (072:284 — bytea, kontrat ZORUNLU, bölüm listesi
+>   stand · orders · catalogue · payment; 15 MB / dosya · 150 MB / kontrat — `utils/exhFiles.js`), `quote_documents` (bytea), `report_runs` (bytea). Tür içerikten (`exhFiles.sniff`: pdf · png · jpg · webp · dwg ·
+>   docx / xlsx uzantıyla); HTML / SVG asla. İndirme kalıbı `exhFiles.sendDownload`: `attachment` · `nosniff` · `no-store` · tür sunucudan. İşçi eki yalnız `quote_documents` / `report_runs` satırından ekler
+>   (`utils/salesMail.workerExtras`). Staging: `exh_inbound_mail` 7 satır (hepsi matched; 2'sinde ek — pdf, ≤ 94 KB) · eşleşmeyen 0.
+> - **1.01 SÜRE:** `utils/exhReply.js:32` `REPLY_KEY = { days_after_expo: 180, days_without_expo_end: 365 }` — gönderimde anahtar satırına `expires_at` yazılır (`bind`, :92–99). K4 kalıbı: `org_settings` boş olabilen kolon
+>   (migration 115) + TEK okuyucu `utils/orgSettings.timing` (`TIMING_DEFAULTS` · `TIMING_RANGE`, yalnız olumlu önbellek) + `GET | PUT /api/org-settings/timing` (`reference.write`, denetim `org.timing`) + Admin ›
+>   Organization › Sales settings › "Response time and chain defaults" (boş kutuda yürürlükteki değer). Günlük sınır `RATE.per_key = 50` (:35) — güvenlik sınırı (SORU 2 = a: sabit kalır).
+> - **1.02 SALES KONTRAT:** `public/ui2/sales-contract.html` = kalemler + iletişim günlüğü (`S.commSection` / `S.loadComm` — cevaplar günlükte, gizlenmeden); zaman çizgisi YOK. Kapı hazır: `GET /api/communications/contract-mail`
+>   (`routes/communications.js:187` — kontratın günlüğünün kuralı `rowAllowed`; satışçı yalnız kendi kontrat kapsamında; Finance sayfası aynı kapıdan `S.loadMailTimeline` ile çiziyor).
+> - **1.03 TESLİM DURUMU:** olay kancası `POST /hooks/mailbox/events` (imzalı, `SALES_EVENTS_PUBLIC_KEY`) → `utils/mailbox.bounces` (:242): YALNIZ `event = bounce` + `type = bounce` ve başvurusu `eliza_ref = m<id>` (satış
+>   `mail_messages`) olan olay; teslim (`delivered`) · `dropped` · `deferred` kullanılmıyor. Katılımcı gönderimlerinin kuyruk satırlarında başvuru (`sales_ref`) YOK (staging 69 / 69 boş) → katılımcı e-postasının olayı
+>   bugün hiçbir şeye bağlanamaz. `exh_mail_log`'da teslim kolonu YOK (sonuç yalnız `queued | failed` — kuyruğa yazıldı mı); zaman çizgisi teslimi kuyruk satırının durumundan okur (`salesMail.deliveryStatus`:
+>   queued · sent · failed · echo). Chain status hücreleri (`utils/exhChain.cells`) yalnız `exh_mail_log.result`'tan. Staging: `mail_provider_events` 0 · kanca izi events 3 (closed 2 · rejected_unsigned 1).
+> - **1.04 SÜRE TABANI + EŞİTLİK (staging `edd8f12`, 3 Ara 04:17–04:31):** EŞİTLİK `g2_0` = `ok3_close` her satır EŞİT, FARKLI 0 — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. SÜRE (5 örnek, sunucu
+>   süresi; önceki dilimin 59 ucu + ekip uçları = 66 yol, düşen grup 0): taban `ok3_close`'a göre işaretli uç **0**. K9 (oturum başı 01:17Z'den beri): SAMPLE olmayan / araç hesabı olmayan yazım 0.
+> - **İŞ 1 okuma kararları (koddan ÖNCE yazıldı — 3 Ara 04:20 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Hangi cevabın eki saklanır:** anahtarlı katılımcı cevabının (`exh_inbound_mail`) ekleri — kontrata düşen (`matched`) ve SÜRESİ GEÇMİŞ anahtarla gelen (`unmatched · expired` — bizim verdiğimiz gerçek
+>      anahtar, yalnız geç; elle bağlanınca kontrata taşınır). SAKLANMAZ: otomatik cevap · anahtar başına günlük sınırı aşan (sel) · yinelenen · kendi adresimizden gelen · satış / ortak kutu / kişi yolu (bu yollar
+>      eki bugünkü gibi yalnız üst veriyle tutar — `mailbox.receive` satır satır aynı, `test_g1_i2` U1).
+>   2. **Tür izin listesi (içerikten okunur — `utils/exhFiles.sniff`, gönderenin adı / türü güvenilmez):** PDF · PNG · JPG · WEBP · DOCX · XLSX (Office Open XML; uzantıyla ayrılır). HTML · SVG · eski ikili Office ·
+>      arşiv · çalıştırılabilir ve listede olmayan her şey SAKLANMAZ.
+>   3. **Boyut (sabit — güvenlik sınırı, YON-22 istisnası; kütüğe not):** ek başına ≤ 15 MB (katılımcı yüklemeleriyle aynı `exhFiles.LIMITS.file`) · ileti başına saklanan toplam ≤ 20 MB (departman kopyasında
+>      base64 ≈ 26,7 MB < sağlayıcının ileti başına 30 MB'ı). Kanca ek başına en çok 15 MB + 1 baytı bellekte tutar, fazlasını tutmaz (isteğin 30 MB sınırı aynen).
+>   4. **Kayıt — YENİ tablo `exh_inbound_files` (migration 119, yalnız ekleme):** saklanan cevabın HER eki için bir satır: sıra · gönderilen ad · boyut · tür · `kept` · saklanmadıysa `why`
+>      (`type` · `too_large` · `message_limit` · `automatic` · `rate_limited` · `empty`) · saklandıysa güvenli dosya adı · içerikten tür · sha256 · içerik (bytea). Yalnız eklenir (tetikleyici: güncelleme / silme yok).
+>      `exh_inbound_mail.attachments` (üst veri) DEĞİŞMEZ. + `exh_inbound_mail (forward_queue_id)` dizini (işçinin kopya eki araması).
+>   5. **İndirme — `GET /api/communications/contract-mail/files/:fileId`:** kuralı kontratın İLETİŞİM GÜNLÜĞÜNÜN kuralı (`contract-mail` ile AYNI tek karar yeri `rowAllowed`; genişleme yok); dosyanın cevabı
+>      kontrata bağlı değilse (eşleşmeyen) 404 — dosyalanınca açılır. Başlıklar: `Content-Disposition: attachment` · `X-Content-Type-Options: nosniff` · tür SUNUCUNUN (içerikten okunan) ·
+>      `Cache-Control: no-store` · `Content-Security-Policy: sandbox; default-src 'none'`. Kimlik uuid (tahmin edilemez). Ops › Exhibitor da aynı ucu çağırır (Project şablonunda `communications.read` var).
+>   6. **Zaman çizgisi:** gelen satırın ekleri `exh_inbound_files`'tan okunur (`kept` · `why` · `file_id`); çizim (`S.mailTimeline`) saklananı indirme bağlantısıyla (oturumlu indirme), saklanmayanı adı +
+>      nedeniyle yazar. Eşleşmeyenler listesi: "kept — opens once filed" / "not kept".
+>   7. **Departman kopyası:** saklanan ekler kopyaya EK olarak girer (aynı sınırlar — zaten sınır içinde): işçi (`salesMail.workerExtras`) yalnız `Auto-Submitted: auto-forwarded` başlıklı satırda, o kuyruk
+>      satırına bağlı cevabın saklanan dosyalarını ekler; başka her satırda sorgu yok, davranış aynı. Gövdedeki "ELIZA does not keep attachments" cümlesi gider; her ek "attached" ya da "not kept — <neden>".
+>   8. **Elle bağlama:** dosyalar cevap satırına bağlı (`inbound_id`) — bağlanınca kontratın kuralıyla açılır; taşıma yazımı yok.
+>   9. **Hükümle değişen eski beklentiler** (satırına "GELEN-2 İŞ 1 (SORU 1 = a)" notu): içerik saklanmadığını söyleyen beklentiler (`test_g1_i2` H2 · `test_g1_i3` kopya gövdesi · çizim metni) — ölçülünce listelenir.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · sağlayıcının gerçek bir gelen iletiyi (ekleriyle) nasıl gönderdiği — alan adları sağlayıcı belgesinden, gerçek teslim yok · sağlayıcı olay kancasında hangi olay
+>   türlerinin seçili olduğu (sağlayıcı paneli — erişim yok) · Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
