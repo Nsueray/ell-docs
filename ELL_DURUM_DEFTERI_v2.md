@@ -21621,6 +21621,31 @@
 >   kampanyanın SONRAKİ adımının devredilmiş konuşmaya yazılması (kod okundu: alıcının `thread_id`'si aynı kalır → adım o konuşmaya, kampanya sahibinin adıyla yazılır; test edilmedi, raporda SORU).
 > - **Bilinçle yapılmayanlar:** migration (gerekmedi) · kişinin (prospect) sahibi (D4 okuma kararı) · kampanya satırları · eski sahibin taslağı · ortak kutu konuşmasının devri · satış müdürüne devir hakkı (D2 saymıyor).
 >
+> ## ✅ 2026-12-03 — DEVRET-1 · İŞ 2 + İŞ 3: EKRAN (D3) — ekip konuşmasında "Take over" · kendi konuşmasında "Hand over to…" · iletiler arasında "Handed over from X to Y" — ve DOĞRULAMA (D4 · D5) — kampanya kaydı / sayıları / kişinin sahibi aynı, görünürlük aynı kuraldan · LEENA `48e660a` · `dff7f34` (yerel; TEK itiş kapanışta)
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 DEVRET-1 · §0-m] içindeki (I-a) alıntısı — D3 (ekran) · D4 · D5 + §0-m okuma kararları 8 · 10. Sentez promptu TASARIM SINIRI: yeni sayfa yok, var olan bileşenler.
+> - **İŞ 2 ne yapıldı (yalnız `public/ui2/sales-mail.html`):** ekip konuşmasında "Read only — e-mail of …" cümlesi AYNEN kaldı (`test_mm1_i3` P4 sabitler); sunucu `can.take_over` derse altında tek soluk satır + birincil "Take over"
+>   düğmesi → `POST /api/mailbox/handover/:t { to: <ben> }` → konuşma kendi Inbox'ımda, cevap formuyla açılır · kendi konuşmamda eylemler arasında "Hand over to…" (yalnız `can.hand_over`) → basınca kişiler sorulur
+>   (ben hariç) → `C.formRow` içinde "Hand over to" seçimi + "Hand over" → klasör listesine dönüş · konuşmanın devirleri iletilerin ARASINDA zaman sırasıyla ("Handed over from X to Y" + " (taken over)" ya da " — by Z",
+>   okuyanın saat diliminde) · devralınan konuşmada kişi eski sahibin (`person.mine` false) → sayfa kişi-sahibine ait yardımcıları (firma kartı · referans önerileri) SORMAZ, "Shown to the owner of this person." yazar
+>   (bu boşluğu gerçek tarayıcı testi buldu: istek 404 dönüyordu — sunucu alanı İŞ 1 commit'ine alındı). Belge: `docs/CLAUDE_SALES.md` "DEVRET-1 · İŞ 2" · "İŞ 3".
+> - **İŞ 2 test:** `tests/test_dv1_i2.js` (8 — P tarayıcısız çizim (gerçek uçlar): zincir yöneticisi + Owner'da "Take over", satış müdüründe YOK · kendi konuşmada "Hand over to…" · devir satırı iki ileti arasında, zamanıyla ·
+>   kişinin yardımcıları sorulmaz · K GERÇEK TARAYICI 1440: "Take over" → kendi Inbox'ım, konuşma açık, cevap formu var, yazan istek yalnız devir (+ kendi okunmamış konuşmamın okuma işareti) · "Hand over to…" → kişiler (ben yok)
+>   → "Hand over" → liste, konuşma yok · konsol hatası 0 · B TABAN; port 46246). **Eski sayfada:** 2 / 6 + çöküş (düğme yok — tarayıcı tıklayamadı). Komşu (ana kopya, tek tek): `test_ui_tam` · `test_mm1_i1…i5` ·
+>   `test_ux1_i0` · `test_k2_i4` · `test_k3_i1` · `test_kq_p6d` · `test_okt1_i5` · `test_tur1b_small` · `test_k6_i3` · `test_ok3_i3` yeşil; `test_ui2_ui0` N3 · `test_kabuk2` F5 · F6 yabancı " 2" dosyaları, `test_satis1_p4` H1 tek başına
+>   kalan veri (MAIL-MENU-1'de de böyle) — ölçü temiz kopyadaki kapanış zincirleri.
+> - **İŞ 3 test (D4 · D5):** `tests/test_dv1_i3.js` (10 — C kampanyadan doğan konuşma devralınınca kampanya sayfasının sayıları (kişi · aktif · cevap · gönderim) · Stats › Campaigns yanıtı · alıcı satırı (durum · adım ·
+>   çapa · `thread_id` aynı konuşma) · gönderimler · kampanyanın sahibi / durumu AYNI, kampanya satırı yazılmadı · P kişinin sahibi eski sahip (okuma kararı), huni işaretleri ve günlük aynı, Data eski sahibin "mine"
+>   listesinde · V yeni sahip kendi konuşması gibi okur · eski sahip zincirde değilse 404 · konuşmayı AŞAĞI devreden yönetici salt okur ve geri alabilir · zincir dışına devirde ikisi de 404 · dışarıdaki kişinin ekip
+>   görünümü boş · B TABAN; port 46247; sıradaki boş port 46248). **Eski kodda:** 6 / 10 — C2 · C3 · P1 · P2 · V4 · B1 eski kodda da yeşil (KORUMA: devir yokken değişmeyenler), devir gerektiren C1 · V1–V3 kırmızı.
+> - **U4 (hafif — İŞ 2 görünüm, İŞ 3 yalnız test):** yerel commit'ler + bu kayıt; itiş / staging yayını YOK (TEK itiş kapanışta).
+> - **EŞİTLİK + K9 (staging `4760483` — bu iki işin kodu henüz yayında değil; 09:16–09:27):** `dv1_i2` ve `dv1_i3` = `dv1_0` her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**.
+>   K9: İŞ 1 kanıtından sonra yeni yazım 0 (oturum toplamı: yalnız araç / SAMPLE hesapları — `audit_log` 9 · `mail_messages` 1 · `communications` 1 · `email_queue` 1).
+> - **Kendi hatam (zarar yok):** yerel test veritabanı bu oturumun çok sayıda tek tek koşusundan sonra bir tabloda 1600 sütun sınırına dayandı (`G.emsStubs`'ın eklediği / düşürdüğü sütunlar sayılmaya devam eder) → `test_dv1_i3`'ün
+>   ilk eski-kod koşusu bu yüzden çöktü; `tests/setup_test_db.js` ile taze kurulum → ölçüm yinelendi (yukarıdaki sayılar taze kurulumdan).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de sayfanın kendisi (TEK yayın kapanışta — duman orada) · kampanyanın sonraki adımı devredilmiş konuşmaya (kod okundu, test yok — raporda SORU) · 1280 / 390 px · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** yeni sayfa / yeni bileşen yok · devir onayı penceresi yok (tek tık; geri devir mümkün) · kişinin sahibini de devretme seçeneği yok (D4 okuma kararı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
