@@ -21290,6 +21290,31 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de bir değer KAYDEDİLMEDİ (kurum ayarı Suer'in kurumunu da etkiler — K9; kayıttan sonraki gönderim yerel testte R1 ile ölçüldü) · Render günlükleri.
 > - **Bilinçle yapılmayanlar:** günlük sınırın (50) ayara taşınması (hüküm: güvenlik sınırı) · var olan anahtarların tarihini yeniden yazma (ileriye dönük).
 >
+> ## ✅ 2026-12-03 — GELEN-2 · İŞ 3: SALES › CONTRACT'TA AYNI ZAMAN ÇİZGİSİ (aynı kurucu, aynı kapı, aynı çizim — genişleme yok) + İŞ 4 ÖLÇ-ÖNCE: teslim / bounce durumu ADAY (sağlayıcı olay seçimi gerekiyor) · zincir 168 · 3159 (yerel suite'ler; tam zincir kapanışta)
+>
+> - **İŞ 3 okuma kararları:** İŞ 2 kaydında (koddan ÖNCE itildi, 05:15).
+> - **Ne yapıldı:** `public/ui2/sales-contract.html` — "E-mails with the exhibitor" (`#exhibitor-mail`) = Finance sayfasının `S.mailSection()` + `S.loadMailTimeline(id)` (`GET /api/communications/contract-mail` — kontratın günlüğünün kuralı);
+>   yalnız iç oturumda; `communications.read` yoksa tek cümle; günlük cevapları tekrarlamaz (`hideReplies` · `repliesAt: 'exhibitor-mail'`). Yeni uç / okuyucu YOK. `tests/helpers/ui2Render.js` artık `mount(id)` da döndürüyor
+>   (bir yükleyicinin sonradan doldurduğu bölmenin html'i — salt okuma; öteki dönüş alanları aynı). Belgeler: `docs/CLAUDE_EXHIBITOR.md` "GELEN-2 · İŞ 3" (+ UX-1 İŞ 2'deki bayat "Sales sayfası cevapları tutar" cümlesine köşeli
+>   parantezli not) · `docs/CLAUDE_SALES.md` kısa bölüm.
+> - **commit:** LEENA `eliza-next` `9a753d7` (YEREL — U4 hız kuralı: para / yetki / şema değiştirmeyen iş; itiş + staging dilim sonundaki TEK itişte) + ell-docs (bu kayıt).
+> - **Ölçülenler:** yeni suite `test_g2_i3.js` 8 / 8 (D kapı her oturumda kontratın günlüğüyle AYNI durum: Project · Owner · satışçı KENDİ kontratında 200, başkasınınkinde 409 · Finance 409; satışçının gördüğü öğeler Project'inkiyle
+>   aynı · R sayfa tarayıcısız düzenekte çizildi: satışçının kendi kontratında bölüm + "Sent — …" / "Reply — …" satırları · günlükte cevap yok, bölüme bağlantı var · başkasının kontratında zaman çizgisi yok · P kaynak · B TABAN).
+>   **Eski kodda kırmızı:** `f3c0e6d` sayfasıyla 5 / 8. Komşular yeşil: `test_g1_i4` (P2 — kapıyı yalnız `sales-ui.js` adlandırıyor) · `test_ux1_i2` · `test_k3_i6` · `test_okt1_i4`. (`test_ui2_ui0_render` · `test_b1b_quotes` tek başına
+>   kırmızı — zincirden kalan veriye takılan bilinen ikili; son tam zincirde ikisi de yeşil — ölçü taze kurulumlu zincir.)
+> - **U4 (hafif):** EŞİTLİK `g2_0` → `g2_i3` (staging `f3c0e6d`): toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır migration kaydı (122 · 120 — İŞ 1 + İŞ 2'nin, beklenen) · K9: SAMPLE olmayan kontratta
+>   satır 0, araç hesabı olmayan kullanıcının yazımı 0. Para / ödeme değişmedi.
+> - **İŞ 4 — ÖLÇ-ÖNCE (1.03'ün devamı, 05:25):** sağlayıcının olay kancası (`/hooks/mailbox/events`, imzalı) bugün YALNIZ `event = bounce` + `type = bounce` olayını ve YALNIZ satış iletisinin başvurusunu (`eliza_ref = m<id>`) kullanıyor; ürünün
+>   hiçbir yerinde teslim (`delivered`) / `dropped` olayı işlenmiyor (kod taraması: 0) — GOTCHAS G9 ("bounce visibility YOK; sağlayıcı paneli tek kaynak") aynen. Katılımcı gönderimini olaya bağlamak üç şey ister: (1) her katılımcı kuyruk
+>   satırına başvuru (`sales_ref`) — GELEN-1'in "yapılandırma yokken bayt bayt aynı" testi kuyruk satırını sabitliyor, koşullu yazım gerekir · (2) yeni ekleme migration'ı (teslim olaylarının tablosu) · (3) **sağlayıcı panelinde olay
+>   kancasının `delivered` · `dropped` · `bounce` olaylarını göndermesi** — bugün hangi olayların seçili olduğu ÖLÇÜLEMİYOR (panel erişimi yok; canlıda kanca hiç bağlı değil). (3) yeni sağlayıcı yapılandırmasıdır → prompt kuralı
+>   "sığmazsa (yeni sağlayıcı yapılandırması gerekiyorsa) → yapılmaz, aday". **Karar: İŞ 4 YAPILMADI — ADAY** (kesim maddesi: olay kancasında üç olay türü; okuma kararı adayı: operasyon alıcısı bounce'ta DNC'ye ALINMAZ — REQ "operasyonel
+>   e-posta pazarlama değildir"). Raporda SORU.
+> - **GUV okuması:** yeni uç yok; sayfa yalnız var olan kapıyı (kontratın günlüğünün kuralı) çağırıyor; dış oturumda bölüm yok; çizimde her değer kaçışlı (`S.mailTimeline`). Yeni GUV bulgusu YOK.
+> - **SAPMA:** İŞ 4 yapılmadı (aday — yukarıda).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de bir SATIŞÇI oturumuyla sayfa (SAMPLE satış hesapları pasif; yerel testte ölçüldü) · sağlayıcı panelindeki olay seçimi.
+> - **Bilinçle yapılmayanlar:** İŞ 4 (aday) · Sales sayfasında gönderilen e-postanın METNİNİ açmak (Finance'taki gibi yalnız üst veri).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
