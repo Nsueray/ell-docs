@@ -21646,6 +21646,27 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de sayfanın kendisi (TEK yayın kapanışta — duman orada) · kampanyanın sonraki adımı devredilmiş konuşmaya (kod okundu, test yok — raporda SORU) · 1280 / 390 px · ekran okuyucu.
 > - **Bilinçle yapılmayanlar:** yeni sayfa / yeni bileşen yok · devir onayı penceresi yok (tek tık; geri devir mümkün) · kişinin sahibini de devretme seçeneği yok (D4 okuma kararı).
 >
+> ## ✅ 2026-12-03 — DEVRET-1 · KAPANIŞ: üç kapanış zinciri yeşil (177 suite · 3267 / 3267 — PG 14 × 2 + PG 17, temiz kopya) · TEK itiş `4760483..ef63bc5` · staging yayını + duman 6 / 6 · EŞİTLİK · SÜRE · K9 · kütük SAT-12 eki · ADR-023 maddesi YOK (migration yok)
+>
+> - **Kapanış zincirleri (`dff7f34`, temiz kopya `~/ell-ui-tools/devret-1/wt` — yabancı " 2" dosyası 0; her biri taze kurulum):** PG 14 (1) 09:17–09:25 **177 · 3267 / 3267** · PG 14 (2) 09:25–09:33 **177 · 3267 / 3267** ·
+>   PG 17.10 09:33–09:41 **177 · 3267 / 3267**. Önceki dilimin sayısının (KÜÇÜKLER-6: 173 · 3216) altında değil (+4 suite: `test_dv1_i0` 10 · `test_dv1_i1` 23 · `test_dv1_i2` 8 · `test_dv1_i3` 10 = 51).
+> - **İtiş:** İŞ 0 (`ffe0102`, para) ve İŞ 1 (`4760483`, yetki) kendi işlerinde itildi (U4 istisnası); İŞ 2 + İŞ 3 + CLAUDE.md test satırı TEK itişte: `eliza-next` `4760483..ef63bc5` 09:41:05 · staging yayını `ef63bc5` live 06:41:36Z (31 sn).
+>   Migration YOK (staging migration kaydı 123 — değişmedi).
+> - **Duman (1440, staging, araç hesapları; yazma yok):** cc-owner — `finance-contract.html?contract=7896` ("Base" · "EUR at the contract rate" · "Ratio") · `?contract=7900` · `sales-mail.html` · `sales-mail.html?view=team&t=14`
+>   ("Read only — e-mail of" · "Take over" · "Handed over from" — İŞ 1 kanıtının SAMPLE konuşması) · `?view=team`; cc-staging — `sales-mail.html` → **6 / 6 temiz** (taşma 0 · konsol hatası 0).
+> - **EŞİTLİK (staging `ef63bc5`, 09:42–09:47):** `dv1_close` = `dv1_0` her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (her işten sonra da: `dv1_i0` · `dv1_i1` · `dv1_i2` · `dv1_i3` EŞİT).
+> - **SÜRE (`dv1_0` → `dv1_close`, 5 örnek, 59 uç + 8 Mail / devir yolu; başarısız grup 0):** işaretli uç (ortanca VE en küçük iki katı, ≥ 10 ms) **0**. Yeni uç `/api/mailbox/handover/people` 3 ms · `/api/mailbox/status` 8 → 9 ·
+>   `/api/mailbox/threads` 4 → 5 · `/api/mailbox/threads?box=team` 8 → 8. (Oturum başındaki taban `dv1_0`, `k6_close`'a göre 6 uç işaretlemişti — kod aynıydı (`8c5543e`), gürültü; ayrıca 3 kez yeniden ölçülmedi.)
+> - **K9 (oturum başı 05:21Z'den beri):** yeni satırlar YALNIZ araç / SAMPLE hesaplarının — `audit_log` 9 (SAMPLE hesap açma 3 + kapama 3 · `mail.handover` 2 · `mail.send` 1) · `mail_messages` 1 · `communications` 1 · `email_queue` 1 (echo);
+>   güncellenen tek kayıt SAMPLE konuşma 14 (sahibi devir ve geri devirle yine SAMPLE Seller One). SAMPLE olmayan kayda yazım **0**.
+> - **CLAUDE.md** (`ef63bc5`): test satırı 177 suite · 3267 / 3267 (önceki KÜÇÜKLER-6 cümlesi "ondan önce" ile korundu) · test portları 46170–46247, sıradaki boş 46248 · yerel test veritabanının 1600 sütun notu · alan dosyası indeksi
+>   (CLAUDE_SALES İŞ 1–3 · CLAUDE_UI2 İŞ 0; boyutlar ölçüldü). CLAUDE.md 121.386 bayt.
+> - **Kütük:** SAT-12 eki — konuşmayı DEVRET (D1–D5 AYNEN + Uygulama); yeni numara açılmadı. **ADR-023:** madde yok (migration yok; kesim adımı yok — devir yalnız ürün davranışı).
+> - **K9 / SAMPLE:** SAMPLE Seller One / Two / Sales Manager İŞ 1 kanıtı için uygulamanın kendi ucuyla açıldı ve hemen PASİFE alındı; SAMPLE araç hesapları **5 / 5 pasif** (ölçüldü). Bekçi `bekci.py` sha256 başta = sonda.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23 — temas yok) · staging'de "Take over" / "Hand over to…" TIKLAMASI (duman yalnız açar; tıklama akışı yerel gerçek tarayıcı testinde — `test_dv1_i2` K; staging API akışı İŞ 1 kanıtında) ·
+>   1280 / 390 px · ekran okuyucu · UX hattının görsel testi (raporda UX TEST LİSTESİ).
+> - **Bilinçle yapılmayanlar:** yeni iş yok · SAMPLE hesaplar UX testi için açık bırakılmadı · bekçi klasörüne yazılmadı (yalnız "bitti" dosyası, son adım).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
