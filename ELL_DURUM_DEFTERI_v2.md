@@ -22172,6 +22172,30 @@
 >   sağlayıcının tek iletide iki alıcıya ayrı olay gönderip göndermediği (belgeye göre alıcı başına olay — ölçülmedi).
 > - **Bilinçle yapılmayanlar:** kontratın e-posta zaman çizgisinde teslim durumu (aday) · "Stuck" tanımına teslim sorunu (hüküm yalnız Chain status) · staging'de e-posta doğuran adım (karar 11).
 >
+> ## ✅ 2026-12-03 — GELEN-3 · İŞ 2 + İŞ 3 + KÜÇÜK İŞLER: Rehber C (olay kancası — raporda) · geçmiş tarihli SAMPLE yolu YEREL kanıtla (satış kapısı geçmiş fuarı reddetmiyor; staging'de e-posta doğacağı için yapılmadı) · missing.csv inceleme kuyruğu · "(not kept)" sebebi · Users › History adları · On-site › Scan saat dilimi
+>
+> - **Okuma kararları:** İŞ 3 — §0-m kaydı karar 11 (13:26) · küçük işler — ayrı kayıt (13:58, koddan ÖNCE itildi). İŞ 2 kod değildir (rapor §1 "REHBER C").
+> - **İŞ 2 — REHBER C (rapor §1):** SendGrid › Settings › Mail Settings › Event Webhooks → Post URL = staging olay kancası yolu (`/hooks/mailbox/events`) · seçilecek olaylar YALNIZ Delivered · Bounced · Dropped · Deferred · Signed Event Webhook AÇIK →
+>   Verification Key → Render'da VAR OLAN `SALES_EVENTS_PUBLIC_KEY` satırına (yeni değişken adı yok) · ilk deneme Chain status'ta ("delivered (2 of 2)") · kapatma. SendGrid ekran adları ÖLÇÜLMEDİ (dış hesap). Ortam değişkeni YAZILMADI.
+>   İŞ 0'ın Rehber C satırı: "İkinci adres için satıra virgülle ekleyin: a@…,b@…".
+> - **İŞ 3 — yerel kanıt** (`1be4433`, `test_g3_i3.js` 7 / 7 — kanıt suite'i, eski kodda da yeşil: ürün DEĞİŞMEDİ): satışa açık bayraklı, günleri 400 gün önce bitmiş fuarda teklif 201 · sıfır fiyatlı satır · Send 200 · Sign 200 → kontrat (gelir 0.00, Active) ·
+>   o kontrata katılımcı gönderimi → anahtar DOĞARKEN süresi geçmiş (son gün + 180 < bugün) · anahtarla gelen cevap `expired_key` → `unmatched`, kontrat ÖNERİ → `GET /api/exh-team/inbound` listesinde fuarın adıyla, sayıda · organizasyonun toplam hak edişi önce = sonra · TABAN.
+>   **Staging: YAPILMADI** (karar 11 — anahtar doğuran her gönderim ve departman kopyası test yönlendirmesi açık olduğu için gerçek e-posta olurdu). Raporda SORU.
+> - **Küçük işler** (`1be4433`): `routes/exhTeam.js` `take` (pavyon sahibinin incelemedeki isteğe bağlı kataloğu missing.csv'de ve README sayısında yok; "changes requested" kalır) · `utils/exhReply.js` `WHY_TEXT.before_files` + `beforeFiles`
+>   (dosya satırı olmayan eski cevabın ekleri "received before attachments were stored" — zaman çizgisi + eşleşmeyenler; veritabanına yazılmaz) · `routes/users.js` `historyNames` (geçmiş satırına `shown`: ofis / satış temsilcisi ADIYLA; davet kimliği ve boş değer
+>   yazılmaz; saklanan `diff` aynı) + `admin-user.html` `C.diffText(e.shown || e.diff)` · `mobile-scan.html` "Checked in at <okuyanın saati>." + `C.zoneNote()`. Belgeler: `docs/CLAUDE_EXHIBITOR.md` · `docs/CLAUDE_UI2.md` "GELEN-3 · small jobs".
+>   Ayrıca İŞ 1 sayfa eki `b68e6f3` (Chain status hücresinde iyi teslim de yazılır).
+> - **commit:** LEENA `eliza-next` `b68e6f3` · `1be4433` (YEREL — kapanış itişinde) + ell-docs (bu kayıt).
+> - **Ölçülenler:** `test_g3_k.js` **13 / 13** (M missing.csv · A "(not kept)" sebebi · H History adları · S Scan · B TABAN) — **eski kodda 4 / 13**. `test_g3_i3.js` 7 / 7. **Hükümle değişen beklentiler** (satırlarında not): `test_k7_i2` M2 · M3
+>   (incelemedeki sahip artık listede değil; README sayısı 4 → 3) · `test_k7_i0d` U2 · `test_ux1_i6` F3 (sayfanın sabitlenmiş `C.diffText(e.diff)` ifadesi → `e.shown || e.diff`). Komşular yeşil: `test_k7_i0c` 8 · `test_g2_i1` 24 · `test_g2_i3` 8 · `test_g1_i4` 11 ·
+>   `test_ux1_i1` 11 · `test_ux1_i2` 17 · `test_kc1_i1` 20 · `test_k5_i1` 19 · `test_ok3_i8` 5 · `test_ok3_i6` 3 · `test_ok3_i4` 7 · `test_users` 39 · `test_b2_scope` 13 · `test_k7_i1` 6 · `test_ok1_audit` 237 · `test_g3_i1` 21 (yerel test veritabanı bir kez 1600 sütun sınırına dayandı →
+>   taze kurulum; `test_k5_i1` bir kez tek başına kırmızı, yeniden 19 / 19 — zincirden kalan veriye takılan bilinen durum).
+> - **U4 (hafif — para / yetki / şema değil):** staging bu işlerden sonra DEĞİŞMEDİ (yayın yok — İŞ 1 kaydındaki Render erişimi) → eşitlik `g3_i1` aynen geçerli; K9: bu işlerin staging yazımı 0 (staging'e dokunulmadı).
+> - **GUV okuması:** yeni uç yok · History adları yalnız Owner'ın gördüğü geçmişte (bugünkü kural) · Scan yalnız görünüm. Yeni GUV bulgusu YOK.
+> - **SAPMA:** İŞ 3 staging kısmı yapılmadı (karar 11) · "changes requested" sahibi listede bırakıldı (dar okuma) · İŞ 2 + İŞ 3 + küçük işler tek kayıtta.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · SendGrid ekran adları (dış hesap) · bu işlerin staging'de görünüşü (yayın açılmadı — kapanışta yeniden).
+> - **Bilinçle yapılmayanlar:** staging'de geçmiş tarihli SAMPLE fuar / kontrat / cevap (karar 11).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
