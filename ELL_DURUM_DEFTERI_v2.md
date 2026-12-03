@@ -22562,6 +22562,23 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** 1280 / 390 px (U4 — UX hattı) · 15 temanın 13'ünde görünüm (yalnız Vermillion seçili; renk değişmedi, yapı kuralları ortak) · Exhibitor Page'in tarayıcıda görünüşü (token / sınıf düzeyinde korundu) · klasik sayfalar (kapsam dışı).
 > - **Bilinçle yapılmayanlar:** Mail yerleşimi · sayfalama · sekme · açıklama balonu (T9 — MAIL-2 · SAYFALAMA · TASARIM-2) · kurum font kaydı (Suer'in) · telefon sayfaları (T8 listesinde değil) · "bölüm 18" için yeni öğe (ui2'de kutuların üstünde bölüm düzeyi yok).
 >
+> ## ✅ 2026-12-03 — TASARIM-1 · KAPANIŞ: TEK kapanış zinciri yeşil (204 suite · 3658 / 3658 — PG 14, temiz kopya, taze kurulum) · TEK itiş `0ad548e..bc26270` · staging yayını + SONRA ölçümü 80 / 80 · EŞİTLİK · SÜRE (10 kritik uç) · K9 · kütük UI-23 eki
+>
+> - **Kapanış zinciri (`5b41ada`, temiz kopya `~/ell-ui-tools/tasarim-1/wt` — yabancı " 2" dosyası 0; taze kurulum; Sentez 3 Ara 11:27 hız kararı — PG 17 ve ikinci PG 14 YOK):** 19:09–19:20 **204 · 3658 / 3658**. Önceki dilimin sayısının (ATAMA-1: 200 · 3591) altında değil (+4 suite: `test_ts1_i1` 15 · `i2` 13 · `i3` 10 · `i4` 9; `test_ok1_audit` 237 → 257).
+>   İlk kapanış koşusu (18:59–19:09) **204 · 3637 / 3638**: `test_k2_i4` çöktü — portu 46200 benim açık bıraktığım yerel önizleme sunucusundaydı (`devproxy.js`); sunucu kapatıldı, zincir BAŞTAN koşuldu (CLAUDE.md test notuna uyarı).
+> - **İtiş:** TEK itiş `eliza-next` `0ad548e..bc26270` 19:20 (İŞ 1–4 + belge + CLAUDE.md test satırı) · staging yayını `bc26270` live 16:21:04Z (47 sn). Migration yok.
+> - **SONRA ölçümü = kısa duman (staging, cc-owner, 1440, 80 sayfa; yazma yok):** taşma **0** · konsol hatası **0** · okunabilirlik başarısız **0** · zemin #f0ece4 80 / 80 · ilk kutu 69 / 69 beyaz, çizgisiz, T1 gölgesi, köşe 10 · bağlantılar petrol alt çizgisiz (954; kırmızı kalan 13 = bölüm menüsünün SEÇİLİ satırı — T2 izinli) ·
+>   görünen dolu düğme > 1 olan sayfa 0 (Expos → LIFFY 212 satır düğmesi çerçeveli; On-site › Scan telefon alt çubuğu ayrı) · köşeler 6 · 10 · hap 16 (yalnız rozet) + 1 · %50 (logo / yuvarlak) + Settings › Appearance tema minyatürlerinin 3 · 4'ü · sol kenar 77 sayfa 320 (önce 70) — `whoami.html` (tanı sayfası, sayfa listesi bağlama noktası yok; T8 listesinde değil) 84.
+>   Durum etiketleri: "Active" 5 sayfada düz yazı · "Balance due" sarı · marka tonlu etiket 0. Yazı tipi: kurum kaydı `plex` 78 sayfa · giriş / davet Inter. SONRA görüntüleri 6 sayfa.
+> - **EŞİTLİK (staging `bc26270`, 19:21–19:27):** `ts_close` = `ts_0` — para satırlarının HEPSİ EŞİT · **TABAN 342.00** · **TABAN-2 EŞİT** · toplam hak ediş değişmedi; FARKLI 0. Ara ölçümler `ts_i1` · `ts_i2` · `ts_i34` aynı.
+> - **SÜRE (HIZ EKİ 2 — bu dilim uca dokunmadı; 10 sabit kritik uç, 3 örnek, eşitlikle PARALEL; taban `ts_b0` 19:03 eski kodla, aynı koşulda):** işaretli (ortanca VE en küçük iki katı, ≥ 10 ms) 4 — `/api/ledger/summary` · `/api/analytics/collections` · `/api/sales-home` · `/api/users`; bir kez yeniden ölçüldü (paralel yük yok):
+>   `collections` 1333 ms (taban 2318) · `sales-home` 33 (en küçük 13; taban 20 / 15) · `ledger/summary` 1241 (en küçük 630; taban 431 / 377 — en küçük iki katın altında) · `/api/users` 67 (en küçük 38; taban 7 / 6) → **kalıcı işaret 1** (`/api/users`, ms düzeyinde; sunucu kodu bu dilimde DEĞİŞMEDİ — yalnız stil dosyaları + `fontSets` varsayılanı; staging gürültüsü olarak kayıtta).
+> - **K9 (oturum başı 15:25Z'den beri, 19:27):** araç / SAMPLE hesaplarının yazımı **0** (bu oturum staging'e hiç yazmadı — yalnız sayfa açma / okuma); başka kullanıcıların satırları: `audit_log` 4 (`person.assign` ×4 — Suer'in kendi işlemi; dokunulmadı). SAMPLE olmayan kayda yazım **0**. SAMPLE araç hesapları **5 / 5 pasif** (19:33).
+> - **Kütük:** UI-23 eki — TASARIM KURALLARI T1–T8 (AYNEN; Suer seçimleri tarihli) + Uygulama; yeni numara açılmadı.
+> - **Bekçi:** `bekci.py` sha256 `c239c7e8…` (değişme zamanı 1 Ara 21:44 — oturumdan önce; bekçi klasörüne yazılan tek dosya "bitti" dosyası, son adım).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · PG 17 kapanış zinciri (hız kararı) · 1280 / 390 px (UX hattı) · Inter'in staging'de görünüşü (kurum kaydı `plex`) · Exhibitor Page tarayıcıda · varsayılan dışı 14 tema.
+> - **Bilinçle yapılmayanlar:** kurum font kaydı (Suer'in) · `whoami.html` bağlama noktası (T8 listesinde değil; ayrı itiş gerekirdi) · Mail yerleşimi / sayfalama / sekme / balon (T9).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
