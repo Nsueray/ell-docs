@@ -21261,6 +21261,35 @@
 > - **Bilinçle yapılmayanlar:** eşleşmeyen cevabın dosyasını dosyalanmadan indirme (dosyalanınca açılır) · eski cevapların (119 öncesi) eklerini geri getirme (içerik hiç saklanmamıştı) · virüs taraması (ürün dışı servis gerektirir —
 >   aday) · Sales kontrat sayfası (İŞ 3).
 >
+> ## ✅ 2026-12-03 — GELEN-2 · İŞ 2: YANIT ADRESİ SÜRESİ KURUM AYARINA (SORU 2 = a — YON-22) — `org_settings` iki boş olabilen kolon (boş = bugünkü 180 / 365 → davranış değişmedi) · TEK okuyucu gönderimde sorulur (ileriye dönük) · ayar yalnız Owner, denetimli · günlük sınır (50) güvenlik sınırı olarak sabit · migration 120 (yalnız ekleme) · zincir 167 · 3151
+>
+> - **İŞ 3 okuma kararları (koddan ÖNCE yazıldı — 3 Ara 04:54 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Aynı kurucu, aynı kapı, aynı çizim:** Sales › Contract (`sales-contract.html`) yeni bölüm "E-mails with the exhibitor" = Finance sayfasının `S.mailSection()` + `S.loadMailTimeline(id)` → `GET /api/communications/contract-mail`
+>      (`exhReply.timeline`; kural kontratın İLETİŞİM GÜNLÜĞÜNÜN kuralı `rowAllowed` — satışçı yalnız kendi kontrat kapsamında; yeni uç / yeni okuyucu / genişleme YOK). Ekler İŞ 1'in indirme bağlantısıyla (aynı kural).
+>   2. **Çizilme koşulu:** iç oturum (`view !== 'external'` — dış oturumda bölüm yok) ve `communications.read` (`ui2CanSee('sales', 'communications.read')`); yetkisi olmayana tek cümle (Finance sayfasının cümlesi).
+>   3. **Günlük:** cevaplar artık bölümde durduğu için Sales sayfasının iletişim günlüğü de onları tekrarlamaz (`hideReplies` + `repliesAt: 'exhibitor-mail'` — Finance sayfasının UX-1 O3 görüntü süzgeci; uç aynı). UX-1'in
+>      "Sales sayfası cevapları tutar (bölümü yok)" cümlesi bu bölümle bayatlar → alan dosyasında düzeltilir.
+>   4. **Test:** kapı her oturumda kontratın günlüğüyle AYNI durum (Project · Owner · satışçı kendi / başkasının · Finance · dış) — yerel; sayfa çizimi kaynak + kum havuzu.
+> - **Ne yapıldı:** migration `120_g2_reply_address_days.sql` (`org_settings.exh_reply_days_after_expo` · `exh_reply_days_without_end`, 1–3650, değer yazmaz). `utils/orgSettings.js` `REPLY_DEFAULTS` (180 · 365 — TEK yer) ·
+>   `REPLY_RANGE` · `replyReady` · `replyKeyDays` (TEK okuyucu). `utils/exhReply.js`: `bind` gönderimde okuyucuyu sorar, sayı kodda yok; `REPLY_KEY` aynı başlangıç değerlerini okur. `routes/orgSettings.js` `GET | PUT /reply-address`
+>   (Owner; `org.reply_address` denetimi). `admin-sales-settings.html`: "Response time and chain defaults" içinde "Exhibitor reply address" grubu (yalnız 200'de). `test_ok1_audit` sabit yanıtına yeni GET'in yanıtı (başlangıç
+>   değerleri — kişi verisi yok) EKLENDİ (sayfa yeni bir istek atıyor). Belge: `docs/CLAUDE_EXHIBITOR.md` "GELEN-2 · İŞ 2".
+> - **commit:** LEENA `eliza-next` `7e3f9ea` + `f3c0e6d` (sabit yanıt) — staging'de yayında + ell-docs (bu kayıt).
+> - **Ölçülenler:** yeni suite `test_g2_i2.js` 15 / 15 (P 120 öncesi şema: okuyucu 180 / 365, gönderim aynı, yazma 503 · D boş = bugün · S yalnız Owner (`reference.write` tek başına 409 `OWNER_REQUIRED` · satışçı 409) · aralık ·
+>   sıfırlama · TEK denetim satırı, değişiklik yoksa satır yok · R kayıttan sonraki gönderim 30 / 60 alır, önceki anahtar tarihini korur, boşaltınca 180 · U başlangıç değerleri tek yerde, `exhReply`'de 180 / 365 yok,
+>   günlük sınır sabit · W sayfa · M 120 + veritabanı aralık denetimi · B TABAN). **Eski kodda kırmızı:** `d8ceddc` dosyalarıyla çöküş (0 / 1). Komşular: `test_g1_i1` · `test_k4_i3` · `test_okt1_i4` · `test_ok3_i5` · `test_ux1_i5`
+>   (sayfadaki zamanlama formunun SABİTLENMİŞ kaynak şekli korunarak — beklenti DEĞİŞMEDİ) · `test_g2_i1` yeşil. **İlk tam zincir** 167 · 3149 / 3151 — `test_ok1_audit` A · E kırmızı (Sales settings sabit yanıtta olmayan yeni
+>   isteği atıyor) → sabit yanıta anahtar eklendi (`f3c0e6d`; beklenti değişmedi); **tam zincir (temiz kopya, PG 14, taze kurulum):**
+>   **166 → 167 suite · 3151 / 3151** (05:02 → 05:09). **Staging:** `f3c0e6d` yayında (3 Ara 02:10:52Z) · migration 120 kuru koşu → uygulama → ikinci uygulama "Nothing to apply" (kayıt 121 → 122) · cc-owner GET 200: hazır, iki değer boş,
+>   yürürlükte 180 / 365, aralık 1–3650 (sabit yanıta eklenen yanıtla BİREBİR aynı) · cc-project GET 409 `PERMISSION_REQUIRED` · cc-owner boş PUT 200 `changed []` — denetim satırı 0, değer yazılmadı · cc-project "Send link" (SAMPLE
+>   kontrat 7900) → yeni anahtarın süresi 2027-06-03 00:00 UTC = fuar 15'in son günü + 180 (başlangıç değeri — okuyucudan).
+> - **U4:** EŞİTLİK `g2_0` → `g2_i2`: toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır migration kaydı (120 · 118 → 122 · 120, beklenen) · K9: bu oturumun staging yazımları hepsi araç hesabının /
+>   SAMPLE kontrat 7900'ün; SAMPLE olmayan kontratta satır 0, araç hesabı olmayan kullanıcının yazımı 0. Para / ödeme değişmedi.
+> - **GUV okuması:** yeni uç yalnız Owner (yetki genişlemesi yok; `reference.write` kapısı önde) · aralık sunucuda + veritabanında · denetim satırı · günlükte değer yok. Yeni GUV bulgusu YOK.
+> - **SAPMA:** yok (ayar taşındı; günlük sınır hükümle sabit).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de bir değer KAYDEDİLMEDİ (kurum ayarı Suer'in kurumunu da etkiler — K9; kayıttan sonraki gönderim yerel testte R1 ile ölçüldü) · Render günlükleri.
+> - **Bilinçle yapılmayanlar:** günlük sınırın (50) ayara taşınması (hüküm: güvenlik sınırı) · var olan anahtarların tarihini yeniden yazma (ileriye dönük).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
