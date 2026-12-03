@@ -21579,6 +21579,26 @@
 >       "Handed over from X to Y" satırı (kim yaptı, ne zaman — okuyanın saat diliminde). Yeni sayfa yok.
 > - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
 >
+> ## ✅ 2026-12-03 — DEVRET-1 · İŞ 0: PARA GÖSTERİMİ (Sentez 3 Ara 07:05 eki — UX OK3 testi) — Finance › contract › Commission'da komisyon matrahı kontratın kendi para birimiyle, para ÇİFTİ olarak (`C.pair` + sunucunun `base_eur`'u, "EUR at the contract rate" etiketiyle; EUR kontratta tek tutar) · `C.rate` 4 ANLAMLI rakam · komisyon hesabı DEĞİŞMEDİ · LEENA `ffe0102` · zincir 174 · 3226 / 3226 · itiş + staging
+>
+> - **Kriter kaynağı:** Sentez promptu `PROMPT_DEVRET-1.md` K "SENTEZ 3 Ara 07:05 EKİ" (İŞ 0a · 0b · "para işi: İŞ 0'dan sonra TAM kontrol") + [defter:2026-12-03 DEVRET-1 · §0-m] okuma kararları 1–3.
+> - **Ölçüm (§0-m'de):** taban satırı `'Base ' + C.eur(comm.base)` — `comm.base` kontratın para biriminde; € işareti NGN tutarına konuyordu. **OK3 getirmedi:** `493ad39` (9 Eyl 2026) ile geldi. Tarama: ui2'deki 24 komisyon / ödeme
+>   sayfasında EUR olmayan bir alana `C.eur` = 1 (yalnız bu satır; `m.eur` · `migrated_expenses.eur` · `gross_30d` (= `SUM(gross_eur)`) · `sales-pipeline` toplamları EUR).
+> - **Ne yapıldı:** `routes/contracts.js` `computeCommission` — yalnız OKUNAN yeni alan `base_eur` = ROUND(matrah × kontratın donmuş kuru, 2) (rollerin `pot_eur`'u ile aynı kur; kur yoksa boş); pot · pot_eur · earned · earned_eur · ratio
+>   aynen. `finance-contract.html` — Commission kartının başında "Base" satırı: EUR kontratta `C.eur(base)`, ötekinde `C.pair(base, currency, base_eur)` + "EUR at the contract rate"; kartın başlık satırı (eyebrow) artık yalnız
+>   "Ratio …" (+ "overpaid"). İlk denemede taban başlık satırında `C.money` ile yazılmıştı → `test_ui2_ui0` K4 (RAP-01: EUR karşılığı olan tutar `C.pair` ile; sayfada elle "€" yok — yorum satırındaki "€" dahil) kırmızı
+>   → para çiftine taşındı (kendi hatam; commit'ten önce). `components.js` `C.rate` — 4 anlamlı rakam, sondaki sıfırlar üçüncü ondalıktan sonra atılır (`0.000625` → "0.000625" · `1.0000000000` → "1.000" · `1.08126789` → "1.081" ·
+>   `36.5` → "36.50"); değer ve çağıranın `title`'ı aynen. Belge: `docs/CLAUDE_UI2.md` "DEVRET-1 · İŞ 0".
+> - **Test:** yeni suite `tests/test_dv1_i0.js` (10 — S komisyon bloğu: NGN kontratta `base` 6361950.00 + `base_eur` 3976.22 · EUR kontratta eşit · kur yoksa boş · hesap aynı (SR pot 318097.50, earned_eur motor formülüyle) ·
+>   U sayfa (tarayıcısız çizim, gerçek uçlar): NGN'de "Base NGN 6,361,950.00 €3,976.22 EUR at the contract rate", "€6,361,950" YOK · EUR'da tek tutar · 24 sayfalık tarama 0 · R `C.rate` · B TABAN; port 46244).
+>   **Eski kodda:** 4 / 10 (S1 · S2 · U1 · U3 · R1 · R2 kırmızı). Hükümle değişen beklentiler: `test_ok3_i8` R1 (`'1.0813'` · `'1.00'` → `'1.081'` · `'1.000'`) · `test_ux1_i6` F3 (başlık satırı kalıbı) — ikisinin de satırında "Hüküm Sentez 3 Ara 2026 07:05" notu.
+>   Komşu: `test_ok3_i8` 5 · `test_ui_tam_finance` 9 · `test_tur1a_money` 13 · `test_aralik2_rates` 21 · `test_commissions` 12 · `test_ok3_i2` 8 · `test_k6_i5` 6 · `test_ok1_audit` 226 — yeşil. Ana kopyada `test_kabuk2` F5 · F6 ve
+>   `test_ui2_ui0` N3 yabancı " 2" dosyalarından kırmızı, `test_ui2_ui0_render` R13 tek başına kalan veriden (bilinen) — ölçü temiz kopyadaki zincir.
+> - **TAM doğrulama (para gösterimi — U4 istisnası):** tam zincir PG 14 taze kurulum, TEMİZ kopyada (worktree; yabancı " 2" dosyası yok): ilk koşu `c47f906` 08:34–08:42 **174 · 3225 / 3226** — tek kırmızı `test_ux1_i6` F3 (sabitlenmiş kaynak `' · ratio ' + C.pct(comm.ratio)`; taban başlık satırından çıkınca başlık `'Ratio ' + C.pct(…)` oldu) → hükümle beklenti güncellendi (satırında "Hüküm Sentez 3 Ara 2026 07:05" notu), commit yerelde düzeltildi (`ffe0102`) → ikinci koşu 08:43–08:50 **174 · 3226 / 3226** (önceki 173 · 3216 + yeni suite 10). İtiş `8c5543e..ffe0102` 08:50:46 · staging yayını `ffe0102` live 05:51:14Z (31 sn). **Staging kanıtı (salt okuma, cc-owner):** kontrat 7896 (NGN, kur 0.000625) `base` 6361950.00 · `base_eur` 3976.22 · SR `earned_eur` 795.24 (Sentez'in "doğru" dediği değer — aynı) · 7900 (EUR) `base` = `base_eur` 6020.00. **Duman 1440:** `finance-contract.html?contract=7896` ("Base" · "EUR at the contract rate" · "Ratio" · "Contract rate (frozen)") + `?contract=7900` — 2 / 2 temiz (taşma 0 · konsol hatası 0).
+> > - **EŞİTLİK + K9 (staging `ffe0102`, 08:52–08:57):** `dv1_i0` = `dv1_0` her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. K9: oturum başından beri staging'e yazım 0 (her tablo; bu işin staging adımları salt okuma).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de gerçek bir NGN kontratın sayfası (duman — aşağıda / kapanışta) · 1280 / 390 px (U4: yalnız 1440).
+> - **Bilinçle yapılmayanlar:** öteki sayfalarda değişiklik yok (tarama 0) · `C.rate`'in kullanıldığı tek yer aynı (yeni çağıran yok) · komisyon hesabına dokunulmadı.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
