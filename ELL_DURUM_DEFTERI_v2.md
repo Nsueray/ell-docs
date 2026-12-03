@@ -22057,6 +22057,80 @@
 >   (araç hesabıyla ölçüldü; Suer'in tercihine dokunulmadı).
 > - **Bilinçle yapılmayanlar:** OKUNABILIRLIK-5 listesi — tarih kutuları · Reminders ön doldurması · Limits ucu · kutusuz 7 sütunlu tabloların genişliği · `utils/email.js` günlük çoğulları.
 >
+> ## ✅ 2026-12-03 — GELEN-3 · §0-m: ÖLÇÜM (salt okuma) + İŞ 0 · İŞ 1 · İŞ 3 OKUMA KARARLARI (koddan ÖNCE) — olay kancası bugün YALNIZ satış iletisinin sert bounce'unu eşliyor · katılımcı kuyruk satırlarında başvuru 0 / 70 · `exh_mail_log`'da teslim kolonu yok · staging'de olay kancası hiç olay işlemedi · staging'de test yönlendirme adresi + sağlayıcı anahtarı ARTIK TANIMLI (yalnız ad) → staging'de e-posta doğuran adım yok · geçmiş fuar satış kapısına takılmıyor
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_GELEN-3.md` (sha256 `5a789f2b20eb6121e93e3202d451d07081ece1fdad5f5d60c533595f98fcd7bb` · 15.007 bayt — başlamadan önce ölçüldü, beklenenle AYNI).
+>   Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü (Sentez 3 Ara 13:01 · 12:18 · 11:37 EKLERİ · 11:27 HIZ KARARI · 01:48 UYARI dahil) deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 0 (13:01 eki: test yönlendirme adresi LİSTE — en çok 5) → İŞ 1 (zincir e-postalarının teslim / bounce durumu — kod + migration) → İŞ 2 (Suer rehberi: olay kancası — Rehber C) →
+>   İŞ 3 (geçmiş tarihli SAMPLE — ölç-önce) → küçük işler (12:18 · 11:37 ekleri: missing.csv inceleme kuyruğu · "(not kept)" sebebi · Users › History adları · On-site › Scan saat dilimi) → KAPANIŞ (TEK zincir PG 14 + PG 17 bir kez) → RAPOR.
+>   Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho YOK · canlıya temas YOK (okuma dahil) · gerçek e-posta YOK.
+> - **SENTEZ 3 Ara 06:17 — GELEN-2 KABUL dosyasından B (SORU hükümleri), AYNEN (4 satır):**
+>
+> ```
+> ## B. SORULARA HÜKÜM (Sentez)
+> - SORU 1 (teslim / bounce) = a → GELEN-3. Sağlayıcı panelindeki olay seçimi Suer'in SendGrid kurulumuna (Render Rehber B) eklenecek adım; GELEN-3 bu adımı ekran adlarıyla rehbere yazar. Test şimdi bunu beklemez.
+> - SORU 2 (geçmiş tarihli SAMPLE fuar + süresi geçmiş cevap) = a → GELEN-3 küçük iş.
+> - SORU 3 (eşleşmeyen cevabın eki dosyalanmadan indirilsin mi) = a — hayır; dosyalanınca açılır.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 3 Ara 13:12–13:22 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `8edc28e` · ell-docs `main` = `origin/main` = `8fdb215` · 189 suite · 3392 · sıradaki migration **122**
+>   (depoda son 121; staging migration kaydı 123 satır, son `121_k6_web_request_soon`) · sıradaki test portu 46258 — OKUNABILIRLIK-4 raporunun §9'u ile AYNI. Depolarda oturumdan ÖNCE duran, benim olmayan değişiklikler (dokunulmadı,
+>   commit'e alınmadı): LEENA `.DS_Store` + 27 izlenmeyen — 5'i yabancı " 2" kopyası (OK4 §6'daki beşle aynı; yeni yok) · ell-docs `leena/todo.md` + 3 izlenmeyen. Temiz kopya: worktree `~/ell-ui-tools/gelen-3/wt` (`8edc28e`).
+>   Okunanlar (tamamı): `docs/CLAUDE_EXHIBITOR.md` · `CLAUDE_SALES.md` · `CLAUDE_OPERATIONS.md` · `CLAUDE_UI2.md` · `CLAUDE_SECURITY.md` · `CLAUDE_GOTCHAS.md` · `docs/security/README.md` · kütük ILT-13 · ILT-16 (ekleriyle) · YON-22 (ekleriyle) ·
+>   YON-26..28 · GUV-01..10 · `RAPOR_GELEN-2` (tamamı) · `RAPOR_TEST-ORTAMI-1` §1 REHBER · `RAPOR_OKUNABILIRLIK-4` (tamamı). `docs/CLAUDE_ARCHIVE.md` tarih kaydıdır (YON-01) — güncel kural diye okunmadı.
+> - **EŞİTLİK tabanı `g3_0` (13:15–13:20, staging salt-okunur):** `ok4_close` ile her satır EŞİT, FARKLI 0 — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. K9 (10:12:34Z'den beri): araç / SAMPLE hesabı
+>   yazımı 0; oturumdan bağımsız: denetim 2 satır (1 sistem — test yönlendirmesi, 1 araç hesabı olmayan kullanıcı) + kuyruk 1 satır (aşağıda 1.01).
+> - **1.00 TESLİM (kod okuması, `eliza-next` `8edc28e`):** olay kancası `POST /hooks/mailbox/events` (`routes/mailHooks.js:99-123`) — imza: ECDSA, `SALES_EVENTS_PUBLIC_KEY`, zaman damgası penceresi (`door` `:34-42` + `:103-105`);
+>   işleyen TEK fonksiyon `utils/mailbox.js` `bounces` (`:244-266`): YALNIZ `event = bounce` + `type = bounce` ve YALNIZ `eliza_ref = m<mail_messages id>` (satış iletisi) → kişinin geçmişi + sınırda "do not contact".
+>   `delivered` · `dropped` · `deferred` ürünün hiçbir yerinde işlenmiyor. Başvuru işçiden `customArgs.eliza_ref` olarak gider (`utils/salesMail.js:111-113`) — yalnız kuyruk satırında `sales_ref` varsa. Katılımcı kuyruk satırı
+>   (`utils/exhMail.js` `deliver` `:162-195`) `sales_ref` YAZMIYOR — staging ölçüsü: gönderim kaydına bağlı kuyruk satırı **70, başvurulu 0**. `exh_mail_log` kolonları: id · organizer_id · contract_id · co_exhibitor_id · mail_key ·
+>   kind · sections · language · to_emails · cc_emails · subject · email_queue_id · result · error · trigger_kind · by_user_id · local_day · created_at · template_version_id — teslim kolonu YOK. Chain status'un okuduğu yer:
+>   `routes/exhTeam.js:1094-1125` (`GET /expos/:expoId/chain`; "Problems" = `PROBLEM` `failed · blocked · reminders_ended · unanswered`) ← `utils/exhChain.js` `cells` (`:229-270`, `exh_mail_log`'dan türetilir — `logsOf` `:431-435`)
+>   · `attentionOf` (`:514-518`); sayfa `public/ui2/ops-chain.html` `problems()`. Staging `mail_hook_log` (hook = events): `closed` 2 · `rejected_unsigned` 1 — **işlenen olay 0** (sağlayıcıdan hiç olay gelmemiş).
+> - **1.01 REHBER (staging ortam değişkenleri — YALNIZ ADLAR, Render sarmalayıcısıyla, değer basılmadı; 22 değişken):** `SALES_EVENTS_PUBLIC_KEY` VAR (GELEN-1'den beri SAMPLE anahtar) · `SALES_INBOUND_DOMAIN` · `SALES_INBOUND_PUBLIC_KEY` ·
+>   `SALES_VERIFIED_DOMAINS` · `SENDER_EMAIL` · `EMAIL_ECHO` · `INVITE_ECHO` · **`SENDGRID_API_KEY` ve `EMAIL_TEST_REDIRECT` ARTIK VAR** (Suer Rehber B'yi uyguladı — TEST-ORTAMI-1 raporu "bugün yok" diyordu). Staging
+>   salt-okunur: `mail.test_redirect` denetim satırı 1 (10:12:44Z — oturum başı; araç hesabı değil) · son 2 günde kuyruk `echo` 46 · `sent` 1. Kancanın yolu: `/hooks/mailbox/events` (staging adresi Rehber C'de).
+> - **1.02 GEÇMİŞ SAMPLE (kod okuması):** teklif yalnız "satışa açık" bayrağını sorar (`routes/quotes.js:275-280` `published_to_liffy`; kontrat çekirdeği `utils/convertCore.js` aynı bayrak + bölge) — **TARİH KAPISI YOK**: geçmiş
+>   fuar reddedilmez. Send: kişi · tüzel kişi · AF metni · şablon · satır şart (`:779-832`); 0 tutar: çekirdek yalnız satır toplamı = gelir eşitliğini sorar (`convertCore` L4). Ödeme koşulu: başlangıç ≤ bugün + 7 → tek kalem %100
+>   (P2 kuralı). 0 tutarlı kontrat: tahsilat / hak ediş olayı doğurmaz → toplam ve TABAN değişmez (yerel testte kanıtlanacak). **AMA** staging'de e-posta doğuran adımlar artık gerçek gönderim (aşağıda karar 11).
+> - **1.03 SÜRE TABANI:** `ok4_close` (`~/ell-ui-tools/katalog-quote/out/time_ok4_close.json` — önceki dilimin kapanış ölçümü).
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 13:24 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   **İŞ 0 — test yönlendirme LİSTESİ (Sentez 3 Ara 13:01 eki):**
+>   1. `EMAIL_TEST_REDIRECT` = virgülle ayrılmış liste: her parça kırpılır; boş parça (`a,,b` · sondaki virgül) GEÇERSİZ sayılır; en çok 5 adres; her biri bugünkü TEK adres kuralına uyar; aynı adres iki kez → bir kez (harf
+>      büyüklüğü yok sayılarak). Biri bile geçersizse / 5'ten fazlaysa → güvenli varsayılan RET (`blocked`; sağlayıcı çağrılmaz, gönderim "başarısız"). Tek adres bayt bayt bugünkü gibi (aynı `to` dizgesi, aynı konu, aynı başlık).
+>   2. Yönlendirilen her ileti listedeki HERKESE gider: `to` = listenin tamamı (tek ileti; cc / bcc yine düşer); konu kalıbı ve `X-ELIZA-Test-Original-To` aynı. Denetim satırı `mail.test_redirect` `redirected_to` = adresler
+>      ", " ile (tek adreste bugünkü dizge). Uygulama günlüğü adres yazmaz (aynı). Kapı TEK (`utils/mailGate.js`); `EMAIL_LIVE_DELIVERY` davranışı DEĞİŞMEZ; yönlendirme yine onu ezer. Ortam değişkeni YAZILMAZ.
+>   **İŞ 1 — zincir (katılımcı) gönderimlerinin teslim durumu (G2 SORU 1 = a):**
+>   3. **Başvuru (referans):** katılımcı kuyruk satırı `email_queue.sales_ref` = `x<exh_mail_log id>.<alıcı sırası>` (bir gönderimin her alıcısı ayrı satır — sıra 0…N−1; `exh_mail_log` kimliği satırlardan ÖNCE `nextval` ile alınır ve
+>      gönderim kaydı o kimlikle yazılır). İşçi bunu bugünkü yoldan sağlayıcıya `customArgs.eliza_ref` olarak verir (`salesMail.workerExtras` — DEĞİŞMEZ). Satış iletisinin `m<id>` başvurusu ve `MB.bounces` AYNEN (satır satır).
+>   4. **Ne zaman yazılır:** YALNIZ olay kancası yapılandırılmışken (`SALES_EVENTS_PUBLIC_KEY` dolu) VE migration 122 varken. Değilse katılımcı gönderimi BAYT BAYT bugünkü gibi (kuyruk satırı · gönderim kaydı · deyim sayısı —
+>      GELEN-1'in "yapılandırma yokken aynı" kalıbı). Yeni ortam değişkeni YOK.
+>   5. **Migration 122 (yalnız ekleme, runner-only):** yeni tablo `exh_mail_events` — sağlayıcı olayı başına bir satır: kurum · gönderim kaydı (`exh_mail_log`, zincirleme silme — test temizliği) · alıcı sırası · olay
+>      (`delivered` · `bounce` · `dropped` · `deferred`) · bounce türü (`bounce` | `blocked`) · olay anı · sağlayıcının olay kimliği (TEKİL — aynı olay iki kez = bir satır). Sağlayıcının "reason" metni ve alıcı adresi
+>      SAKLANMAZ (adres zaten kuyrukta / gönderim kaydında). Doğrudan güncelleme / silme veritabanında reddedilir (yalnız eklenir). Var olan tablolara kolon EKLENMEZ.
+>   6. **Kanca:** aynı imzalı `/hooks/mailbox/events` (ikinci kanca yok); `MB.bounces` önce, sonra AYNI işlemde `exhDelivery.events` yalnız `x…` başvurulu olayları işler. Gönderim kaydı bulunamayan / başka biçimli `x` başvurusu
+>      → yalnız SAYILIR ("unmatched"), hata değil, 200. `mail_hook_log` ayrıntısı bugünkü dizgenin SONUNA eklenir (` · exhibitor N · unmatched M`). Migration 122 yokken dal hiçbir şey yapmaz.
+>   7. **Gönderimin durumu TÜRETİLİR (yazılmaz — `exhState` kalıbı):** her alıcı için son KESİN olay (delivered · bounce · dropped; aynı anda sıra) — kesin yoksa son `deferred`. Gönderim: bir alıcı bile `bounce` → `bounced`;
+>      değilse `dropped` → `dropped`; bütün alıcılar `delivered` → `delivered`; `deferred` var → `deferred`; kalan → `unknown` (+ sayılar: delivered · bounced · dropped · deferred / alıcı). `exh_mail_log` satırına DOKUNULMAZ.
+>   8. **Chain status:** hücrenin SON gönderimi (zincir e-postası ya da sonraki hatırlatması) `bounced` / `dropped` ise hücrenin `attention`'ı `undelivered` (öteki dikkat nedenlerinden önce) + `delivery` alanı; "Problems"
+>      görünümü `undelivered`'ı sayar (`PROBLEM` listesine eklenir); sayfada neden "Not delivered — bounced (1 of 2)" gibi. **"Stuck" tanımı (T2) ve Exhibitors listesinin Chain sütunu DEĞİŞMEZ** (dar okuma: hüküm yalnız
+>      Chain status'u adlandırıyor). Hücre durumu (sent / reminding) değişmez; yeniden gönderim bugünkü "Resend" ile.
+>   9. **Bounce'ta operasyon alıcısı DNC'ye ALINMAZ** (REQ — operasyonel e-posta pazarlama değildir): `contacts` / `contact_events` / `exh_recipients` YAZILMAZ — testle sabit. Satışın sert bounce eşlemesi aynı.
+>   10. Görünür yerler YALNIZ Chain status (sayfa + uç `GET …/chain`). Kontratın e-posta zaman çizgisi ve Ops › Exhibitor DEĞİŞMEZ (aday).
+>   **İŞ 3 — geçmiş tarihli SAMPLE (G2 SORU 2 = a):**
+>   11. 1.02 ölçüsü: satış kapısı geçmiş fuarı REDDETMİYOR (yalnız "satışa açık" bayrağı — tarih kapısı yok). AMA staging'de artık `EMAIL_TEST_REDIRECT` + sağlayıcı anahtarı TANIMLI (ad ölçüldü; işçisiz test
+>       boşaltıcısı açık — 10:12:44Z'de 1 yönlendirme denetim satırı): teklif Send'i · bir anahtar doğuran katılımcı gönderimi · süresi geçmiş anahtarla gelen cevabın departman kopyası ŞİMDİ GERÇEK e-posta olarak Suer'in test
+>       kutusuna gider. Prompt "E-POSTA: gerçek e-posta yok (echo)" + kilitli sınır "sağlayıcıya gerçek çağrı" → staging'de e-posta doğuran HİÇBİR adım atılmaz. Süresi geçmiş anahtar yalnız bir gönderimle doğar → İŞ 3
+>       staging kısmı YAPILMAZ; yerel test kanıtı (geçmiş tarihli fuar + 0 tutarlı kontrat + süresi geçmiş anahtarla cevap → "Exhibitor replies not on a contract") + raporda SORU. İŞ 1'in staging kanıtı e-posta DOĞURMAZ
+>       (imzalı olay benzetimi var olan SAMPLE gönderim kayıtlarına).
+> - **commit:** ell-docs (bu kayıt). LEENA'da kod yok.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · sağlayıcı panelinde olay kancasının bugünkü ayarı (dış hesap — erişim yok) · staging ortam değişkenlerinin DEĞERLERİ (K4 — yalnız adlar).
+> - **Bilinçle yapılmayanlar:** staging'de e-posta doğuran her adım (karar 11).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
