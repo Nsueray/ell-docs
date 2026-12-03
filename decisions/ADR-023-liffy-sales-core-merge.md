@@ -483,3 +483,11 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Ofis kaydının yazma izni (YET-22 eki):** kesimden sonra ofis ekleme / düzenleme yalnız `reference.write` sahibine (bugün Owner). Klasik giriş jetonuyla ofis yazan biri kalmaz — gerekirse Owner kişi başı izin verir.
 >   GUV bulgu #7 — canlıda açık — 3 Ara 2026: canlı için hotfix kararı Suer'de (ayrıntı yalnız LEENA `docs/security/`).
 > - **Çoğullar · davet sayfası cümleleri · Finance kontrat bölüm çubuğu · satır etiketi rengi:** migration yok, kesim adımı yok.
+>
+> **GELEN-3 (3 Ara; Sentez 3 Ara 06:17 — ILT-16 eki · GUV-10 eki) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration `122_g3_exh_mail_events.sql`** (runner-only; yeni tablo `exh_mail_events` — yalnız eklenir; değer yazmaz): kesimde runner ile, 119'dan sonra. Staging'de 3 Ara 13:42 uygulandı (dry-run → apply → ikinci apply "nothing").
+>   Kod 122'den önce de çalışır (başvuru yazılmaz, olay işlenmez).
+> - **Sağlayıcının olay kancası (Suer):** SendGrid Event Webhook → `/hooks/mailbox/events` · olaylar Delivered · Bounced · Dropped · Deferred · imzalı · doğrulama anahtarı web servisinde `SALES_EVENTS_PUBLIC_KEY` (rapor Rehber C).
+>   Anahtar yokken kanca kapalı (503) ve katılımcı gönderimi bayt bayt eski hâliyle çıkar.
+> - **Test yönlendirmesi listesi:** canlıda `EMAIL_TEST_REDIRECT` KONMAZ (canlıda gerçek alıcı = `EMAIL_LIVE_DELIVERY=1`, TEST-ORTAMI-1 maddesi aynen).
+> - **Küçük işler (missing.csv · "(not kept)" sebebi · Users › History adları · On-site › Scan saati):** migration yok, kesim adımı yok.

@@ -22196,6 +22196,28 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · SendGrid ekran adları (dış hesap) · bu işlerin staging'de görünüşü (yayın açılmadı — kapanışta yeniden).
 > - **Bilinçle yapılmayanlar:** staging'de geçmiş tarihli SAMPLE fuar / kontrat / cevap (karar 11).
 >
+> ## ✅ 2026-12-03 — GELEN-3 · KAPANIŞ — kapanış zinciri PG 14 + PG 17 bir kez = 193 suite · 3447 / 3447 (temiz kopya, `1be4433`); TEK son itiş `b265637`; staging duman 1440 temiz; eşitlik oturum başı = sonu; süre: kalan işaret 0; kütük ILT-16 eki + GUV-10 eki; ADR-023 GELEN-3 kesim maddeleri
+>
+> - **Kapanış zincirleri (Sentez 3 Ara 11:27 hız kararı — TEK PG 14 + PG 17 bir kez; son kod `1be4433`, temiz kopya `~/ell-ui-tools/gelen-3/wt` — yabancı " 2" dosyası 0; taze kurulum, ardışık):** PG 14 13:50 → **193 · 3447 / 3447** · PG 17.10
+>   13:59 → **193 · 3447 / 3447** (14:08 bitti). Önceki dilim 189 · 3392 → +4 suite (`test_g3_i0` 14 · `test_g3_i1` 21 · `test_g3_i3` 7 · `test_g3_k` 13).
+> - **İtişler:** İŞ 1 (şema — U4 istisnası) `8edc28e..ddb4d1d` 13:42:27 (İŞ 0 ile) · TEK son itiş `ddb4d1d..b265637` 14:08:48 (`b68e6f3` · `1be4433` · CLAUDE.md `b265637`); her itişten önce zincir yeşil. Staging: `ddb4d1d` ilk yayını `build_failed`
+>   (Render depoya erişemedi — İŞ 0 + 1 kaydında), 10:50Z denemesi canlı 10:51:19Z; `b265637` canlı 11:09:23Z. Staging migration kaydı 123 → 124.
+> - **Kısa duman kontrolü (staging `b265637`, 1440 × 900):** cc-project — Chain status (fuar 15) · Ops › Exhibitor 7900 · Finance contract 7900 · Communications · On-site › Scan · Exhibitors; cc-owner — Admin › Users › kullanıcı · Chain status:
+>   **8 sayfa · taşma 0 · konsol hatası 0** · beklenen metinler: "not delivered — bounced (1 of 1)" · "received before attachments were stored" · "Exhibitor replies not on a contract" · "Catalogue output" · "History". (Build-up hücresinin "delivered (1 of 1)"i
+>   7 sütun sınırının gizlediği sütunda — "Columns · 1 hidden", 1440 ve 2600'de ölçüldü; önceden var olan kural.) İlk listede Users sayfası yanlış parametreyle (`id=`) açıldı → doğru adresle (`user=`) temiz.
+> - **İŞ 1 staging kanıtı (yayından sonra, 10:52Z — imzalı olay benzetimi, SAMPLE kontrat 7900, e-posta YOK):** Welcome gönderimine bounce → hücre `undelivered`, teslim `bounced 1 / 1`; Build-up gönderimine delivered → `delivered 1 / 1`; bilinmeyen gönderim
+>   → yalnız sayıldı; kanca satırı "hard 0 · marked 0 · ignored 2 · exhibitor 1 · unmatched 1"; kişi olayı (hard_bounce) 0. İlk denemede seçilen Badge gönderimi hücrenin son gönderimi değildi → 1 SAMPLE "delivered" olayı fazladan kaldı.
+> - **EŞİTLİK (oturum başı `g3_0` = sonu `g3_close`, 14:20–14:24):** toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**; FARKLI tek satır migration kaydı (123 · 121 → 124 · 122 — bu dilimin 122'si). **K9** (10:12:34Z'den beri):
+>   bu oturumun staging yazımları — `exh_mail_events` 3 (hepsi SAMPLE 7900) · migration kaydı 1; araç / SAMPLE hesabının başka yazımı 0; SAMPLE olmayan kontratta satır 0; Suer'in kaydına dokunulmadı. Oturumdan bağımsız: denetim 6 (sistem 3 —
+>   test yönlendirmesi · araç hesabı olmayan kullanıcı 3 — şablon testi) · kuyruk 3 ("[TEST…]" şablon testleri, gönderildi). Para / ödeme değişmedi.
+> - **SÜRE (60 uç + ekip uçları, 5 örnek, taban `ok4_close`):** ilk ölçümde 4 işaret (`/api/quotes/options` · `/api/sales-home` · `/api/sales-stats/audience` · `/api/mailbox/handover/people` — bu dilimin dokunmadığı uçlar, yayından hemen sonra) →
+>   3 yeniden ölçüm: en küçük süreler tabanla aynı (6 · 11–12 · 6–7 · 3–4 ms) → **kalan işaret 0** (ölçüt: ortanca VE en küçük iki kat).
+> - **Kütük:** **ILT-16 eki — GELEN-3** ((I-a) SORU 1 · 2 · 3 AYNEN + Uygulama) · **GUV-10 eki — GELEN-3 İŞ 0** (test yönlendirmesi liste). Yeni numara yok. **ADR-023:** GELEN-3 kesim maddeleri (migration 122 · olay kancası · test yönlendirmesi canlıda yok).
+> - **SAMPLE araç hesapları:** **5 / 5 PASİF** (14:1x ölçüldü; bu dilimde açılmadı — kullanılan yalnız sürekli araç hesapları cc-project · cc-owner).
+> - **commit:** ell-docs (bu kayıt + kütük + ADR-023). LEENA kapanış commit'i `b265637` (CLAUDE.md test satırı · port 46261 · alan dosyası indeks satırları).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · gerçek sağlayıcı olayı / SendGrid ekranları · 390 px (U4: yalnız 1440) · Render yayın hatasının nedeni · İŞ 3 staging'de.
+> - **Bilinçle yapılmayanlar:** İŞ 3 staging kısmı (karar 11) · ikinci PG 14 zinciri (hız kararı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
