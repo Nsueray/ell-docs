@@ -21391,6 +21391,45 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23 — canlı `main` yalnız yerel git ref'inden okundu; canlıda ofis uçlarının KULLANILIP kullanılmadığı bilinemez) · Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-03 — KÜÇÜKLER-6 · İŞ 1: ofis ekleme / düzenleme var olan `reference.write` iznine bağlandı (kapsam all; liste aynı) · klasik Offices sayfası yazma düğmelerini izne göre çiziyor · GUV bulgu #7 — staging'de kapalı / canlıda açık — 3 Ara 2026 · LEENA `77c25af` · zincir 169 suite 3174/3174 · staging kanıtı 2 ret, yazım 0 · eşitlik EŞİT · K9 0 (+ İŞ 2 · İŞ 3 okuma kararları)
+>
+> - **Ne yapıldı (SORU 3 = a; §0-m kararları 1–6 aynen):** ofis ekleme ve düzenleme yalnız `reference.write` (yeni izin kodu YOK — Faz 4 açılmadı) + kapsam `all` (YET-03) ile; kapı denetimlerden ÖNCE durur (reddedilen istek
+>   hiçbir şey okumaz / yazmaz). Ret kalıbı bugünkü: 409 `PERMISSION_REQUIRED` · `OUT_OF_SCOPE` · kullanıcı oturumu olmayan eski jeton `NOT_USER_SESSION`. Liste (seçmeli alanların kaynağı) değişmedi. İzinli oturumda
+>   yanıtlar, kodlar ve KÜÇÜKLER-4 İŞ 2 denetim satırları AYNEN. Klasik Offices sayfası "New office" / "Edit" düğmelerini yalnız var olan `can_write` yanıtı doğruysa çiziyor; değilse sayım satırı "read only" der.
+>   `reference.write` bugün yalnız Owner'da (hiçbir şablonda yok; kişi başı ezmeyle verilebilir).
+> - **GUV:** bulgu #7 — staging'de kapalı · canlıda AÇIK — 3 Ara 2026 (ayrıntı yalnız LEENA `docs/security/`; canlıya hiçbir şey itilmedi; karar Suer'de — raporda tek SORU).
+> - **Test:** yeni `test_k6_i1.js` (15 — W retler · A izinliler · R liste · P sayfa · U kod · B TABAN; port 46240): ESKİ kodda 8 / 15 (W1–W4 · P1 · P2 · U1 kırmızı), YENİ 15 / 15.
+>   **Hükümle değişen eski beklentiler** (satırında "KÜÇÜKLER-6 İŞ 1 (SORU 3 = a)" notu — SAPMA): `test_offices` (yazımlar Owner kullanıcı oturumuyla; okumalar eski jetonla; doğrulamalar aynı) · `test_k4_i2` O (Finance oturumuna
+>   o bölüm için `reference.write` all ezmesi — denetim satırının "kim"i aynı kişi kalsın diye).
+> - **Zincir (temiz kopya — yabancı " 2" dosyaları yok; PG 14):** **169 suite · 3174 / 3174** (06:33 → 06:40). Komşu suite'ler ana kopyada da yeşil (ofis uçlarını bağlayan 8 suite).
+> - **İtiş + staging:** `77c25af` → `eliza-next` (06:40); staging yayında 03:41:20Z. Kanıt (03:41:38Z; yalnız reddedilmesi gereken, kapı olmasa da yazamayacak istekler): yetkisiz araç hesabı (Project) ekleme → 409 `PERMISSION_REQUIRED`
+>   (`reference.write`) · olmayan ofiste düzenleme → 409 · liste 200 (5 satır) · `can_write` Project false / Owner true · ofis satırları + `office.*` denetim sayısı önce = sonra. Ret 2 (uyarı eşiği 10).
+> - **EŞİTLİK + K9 + SÜRE TABANI:** `k6_i1` = `k6_0` her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (06:41–06:46). K9 (03:17Z'den beri): yeni satır 0, SAMPLE olmayan 0. SÜRE tabanı `k6_0`
+>   (§0-m'den sonra bitti — 06:21–06:25): 59 uç + 7 ekip ucu = 66 yol, 5 örnek, düşen grup 0; `g2_close`'a göre işaret 1 (`/api/proformas/1/pdf` — kodu değişmedi; kapanışta yeniden ölçülür).
+> - **İŞ 2 okuma kararları (koddan ÖNCE yazıldı — 3 Ara 06:34 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Yer:** K4'ün ayar bölümü — `org_settings` yeni boş olabilen kolon `web_request_soon_days` (migration 121, YALNIZ EKLEME, değer yazılmaz → boş = 5, davranış değişmez); TEK okuyucu `utils/orgSettings.timing`
+>      (`TIMING_DEFAULTS.soon_days = 5` — başlangıç değeri TEK yerde); `utils/salesStats.js` `SOON_DAYS` sabiti KALKAR (ikinci sabit yok). Ekran: Admin › Organization › Sales settings › "Response time and chain defaults"
+>      içinde tek alan ("Web request — amber after (days)"), boş kutuda yürürlükteki değer.
+>   2. **Aralık:** veritabanı kuralı 1–89 (SLA'nın üst sınırı 90'ın altı). Kaydederken sunucu ayrıca "amber < geç eşiği" ister — geç eşiği AYNI istekte gönderilen, yoksa yürürlükteki SLA; değilse 400 `VALIDATION`
+>      (alan `web_request_soon_days`). SLA'nın kendi kaydı kısıtlanmaz (K4 davranışı aynen): SLA sonradan amber'e eşit / altına inerse amber hiç görünmez (kırmızı önce gelir — ekranın bugünkü sırası), bu raporda yazılır.
+>   3. **Okuyucu:** Sales Home'un web isteği satırının tonu (`warn`) bu değerden; Home yanıtı `soon_days` taşır (`sla_days`'in yanında). Stats › Web ve Mail amber kullanmıyor (ölçüldü — yalnız SLA).
+>   4. **Uç:** `GET | PUT /api/org-settings/timing` (izin aynı: `reference.write`) — yanıta `web_request_soon_days { stored, effective, fallback, range }`; PUT anahtarı `web_request_soon_days`; denetim satırı aynı (`org.timing`,
+>      değişen alan). 121 ÖNCESİ şemada: GET aynı yanıt + amber bloğu başlangıç değeriyle (`soon_ready: false`); amber anahtarlı PUT 503 `NOT_MIGRATED`; amber'siz PUT eskisi gibi (yeni kolonu anan deyim kurulmaz).
+>   5. **Hükümle değişen eski beklenti** (satırına "KÜÇÜKLER-6 İŞ 2 (SORU 1 = a)" notu): `test_satis1_p7` H (`ST.SOON_DAYS === 5` → Home yanıtının `soon_days === 5`).
+>   6. **Staging:** migration 121 kuru → uygula → ikinci uygulama "nothing" (YON-19); ayar DEĞERİ yazılmaz (kurum ayarı — Suer'in kurumu); kanıt GET (Owner) + yetkisiz oturum ret (≤ 2 ret).
+> - **İŞ 3 okuma kararları (koddan ÖNCE yazıldı — 3 Ara 06:36 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Kapsam = ui2 tarayıcı dosyaları** (`public/ui2/*.html` · `*.js`; `C.plural` tarayıcıdadır — P6e). Sunucunun ürettiği metinler (`exhTeam` · `mailTemplates` · `salesStats` — 7 yer) ve uygulama günlüğü satırları
+>      (`utils/email.js`) bu işin DIŞINDA; sayısı raporda aday (sunucunun kendi `plural`'ı var).
+>   2. **"Elle çoğul" iki biçim:** (a) "(s)" yazılı metin ve `n === 1 ? … : …` ile kurulan ad (tarama: 86 gerçek yer) · (b) sayının yanına HEP çoğul yazılan ad ("1 contracts" doğuran yer — K4 listesindeki "N payouts" bu
+>      sınıftır): sayı + sayılabilir ad bitişik olan yerler. Dışında kalan: "N of M …" (ad M'ye bağlı) · birim ("m²", "EUR", "KB", "%") · sayısı 1 olamayan sabit ("All 7 …").
+>   3. Her yer `C.plural(n, tekil, çoğul)` — sayı `C.num` biçiminde (binlik virgülü; ui2 biçim kuralı B3). Fiil uyumu gereken yerde ("is / are", "has / have", "it / them") iki sözcük ayrı `C.plural` ya da tek
+>      `Number(n) === 1` sorusu `C.plural`'ın yanına; metnin anlamı değişmez.
+>   4. **Hükümle değişen eski beklentiler** (satırına "KÜÇÜKLER-6 İŞ 3 (SORU 2 = a)" notu): metni sabitlenmiş testler zincirde ölçülünce listelenir. Yeni suite `test_k6_i3.js` — kaynak taraması (elle çoğul 0) + birkaç
+>      sayfanın çizimi (1 ve 2 ile).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · klasik Offices sayfasının staging'de tarayıcıda görünüşü (kapanışın kısa duman kontrolünde) · kişi başı `reference.write` ezmesi staging'de yok — yerel testte.
+> - **Bilinçle yapılmayanlar:** canlıya hotfix (Suer kararı) · ofis kaydının çok kurumlu (global) oluşu — tasarım, bu işin dışında · ui2'ye ofis yazma ekranı (yok, açılmadı).
+> - **commit:** LEENA `77c25af` (kod + test + `docs/CLAUDE_ARALIK.md` bölümü + `docs/security/` dosyası + README satırı) · ell-docs (bu kayıt).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
