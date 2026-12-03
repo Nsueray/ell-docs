@@ -21127,6 +21127,26 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Admin › Users › kullanıcı sayfasının 1440 ölçümü (kullanıcı kimliği gerekir — kapanış dumanında) · staging'de yeni çizim (kapanışta).
 > - **Bilinçle yapılmayanlar:** "boş kutu = varsayılan" kalıbını yeni ayar sayfalarına yaymak (karar 4 — ölçüldü, rapor) · sunucudaki olay kodları (aynı).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-3 · KAPANIŞ: üç kapanış zinciri yeşil (**165 suite · 3112 / 3112** — PG 14 × 2 + PG 17.10, `bed1f02`, temiz kopya) · TEK itiş `2875f84..edd8f12` · staging `edd8f12` live 00:21:54Z · **80 / 80 ui2 sayfası bütün ölçütleri sağlıyor** (önce 41) · taşma 0 · konsol hatası 0 · kötüleşen 0 · Q1 staging'de ölçüldü (düzen a 68 · b2 114) · EŞİTLİK her satır EŞİT · K9 0 · kütük UI-23 eki · düzeltme listesi 2 madde
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-3 · §0-m] (I-a) "Kabul" · Q6 + UYGULAMA U4 (tam doğrulama bir kez) / KAPANIŞ.
+> - **OKUMA KARARLARI (3 Ara 2026 03:30 +0300, saat `date` ile):** (1) İlk kapanış zinciri (`304b807`, PG 14, 02:51) 165 · 3109 / 3112 — `test_k2_i3` P1–P3: tek satır varsayılanı Users sayfasının yetki tablolarında kapsam cümlesini
+>   hücrenin `title`'ına da kopyaladı (suite cümleyi BİR kez sayar) → bu iki tablo `oneLine: false` (Q2: "form hücreli tablolar ayrı kalır"); zincirler durduruldu, düzeltme `bed1f02`, üç zincir baştan. (2) **TEK itiş kuralı ile
+>   staging bulguları:** kontrat sayfası (Finance › contract 7900) 3.181 px · 9 bölüm, bölüm menüsü yok (nav'daki kimliksiz açılışta kısa — 80 sayfa ölçümünde görünmedi) · Mail › Sent'te fare bir satırın üstündeyken bir not 4,42
+>   → düzeltme listesine; ikinci itiş YOK.
+> - **Zincirler (taze kurulum, temiz kopya — yerel kopyadaki yabancı " 2" dosyaları kaynak taramalı suite'leri kırmızı yapar):** PG 14 (1) 02:59 · PG 14 (2) 03:07 · PG 17.10 03:14 — üçü de 165 suite · 3112 / 3112, kırmızı 0.
+> - **İtiş / staging:** `git push origin eliza-next` `2875f84..edd8f12` (03:21:25) · Render staging `edd8f12` live 00:21:54Z (31 sn). Canlıya temas YOK. Migration YOK.
+> - **Staging Q1 (1440, cc-owner):** `#web-catalogue` sol liste düzen a **68** (önce −64) · b2 **114** (önce −18); başlık 68 / 114; boşluk bölüm sütununun içinde.
+> - **Duman + ölçüt — 80 ui2 sayfası (nav.json, 1440, cc-owner):** taşma 0 · konsol hatası 0 · bütün ölçütleri sağlayan **41 → 80** · ölçüt başına bozan sayfa: satır 32 → 0 · sütun 17 → 0 · bölüm menüsü 8 → 0 · biçim 7 → 0 · kontrast 4 → 0 ·
+>   açıklama 3 → 0 · büyük harf 1 → 0 · kötüleşen 0. Kimlik isteyen değişen sayfalar: Admin › Users › kullanıcı (History "Invitation accepted · Invited"; ölçüt tamam) · Finance › contract 7900 (yukarıdaki bölüm menüsü) · Mail › Sent —
+>   konsol hatası 0, taşma 0.
+> - **EŞİTLİK:** `ok3_close` (03:22–03:27) `ok3_0` ve `okt1_close` ile her satır EŞİT (FARKLI 0) · toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT.
+> - **SÜRE (taban `okt1_close`, 5 örnek, 59 uç + ekip uçları; düşen grup 0):** işaretli uç **0** (ortanca VE en küçük iki katı, ≥ 10 ms). Bu dilim hiçbir uca dokunmadı (yalnız görünüm).
+> - **K9:** 22:49Z'den beri bu oturumun / SAMPLE araç hesaplarının staging yazımı 0 (30 tablo); yeni satırlar `audit_log` 1 · `mail_messages` 1 · `email_queue` 1 — BAŞKA kullanıcı, dokunulmadı. SAMPLE araç hesapları 5 / 5 pasif.
+> - **Kütük:** UI-23 eki (OKUNABILIRLIK-3 kapsamı — Q2 · Q3 AYNEN + uygulama; yeni numara açılmadı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · 390 / 1280 staging turu (U4: yalnız 1440) · ekran okuyucu · Suer'in düzeni (b2) yalnız Q1'de (sayfa içinde düzen değiştirilerek; hesap ayarı yazılmadı).
+> - **Bilinçle yapılmayanlar:** düzeltme listesinin ikinci itişi · "boş kutu = varsayılan" kalıbının yeni ayar sayfalarına yayılması (ölçüldü — rapor).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
