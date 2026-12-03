@@ -22280,6 +22280,23 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging ortam değişkenlerinin DEĞERLERİ (K4 — `SALES_INBOUND_DOMAIN`'in değeri okunmadı; düzeltme ona bağlı değil) · sağlayıcı panelindeki ayarlar.
 > - **Bilinçle yapılmayanlar:** " 2" dosyalarına dokunma (Suer kararı) · migration · yeni izin kodu.
 >
+> ## ✅ 2026-12-03 — KLON-1 · İŞ 0 (Sentez 3 Ara 13:53 eki — ilk gerçek test e-postası): test sisteminin e-postası CANLININ gelen alan adına cevap vermez · tek "[TEST]" etiketi · boş yer tutucu parça bırakmaz · ekran e-postanın nereye gittiğini sunucunun sözüyle yazar
+>
+> - **Ne yapıldı (LEENA `9558b9d`):**
+>   - **0a Reply-To:** sızıntının kaynağı KOD SABİTİ `utils/salesMail.js:106` `DEFAULT_REPLY_TO` (yanıt adresi olmayan kuyruk satırı — web formu teşekkürü · şablon testi …; işçinin `workerExtras`'ı) + klasik `routes/emailSend.js` aynı sabit. Düzeltme TEK kapıda (`utils/mailGate.js` `redirect`): test yönlendirmesi açıkken Reply-To canlının yanıt
+>     alan adındaysa (büyük / küçük harf, metin ya da `{ email }`) ya da HİÇ yoksa → test listesinin İLK adresi; satışçının kendi · kutunun · gelen alan adındaki anahtarlı adres KORUNUR (cevap yolu test edilebilir kalır); canlı kip bayt bayt aynı. Ortam değişkeni gerekmedi (Render rehberi yok).
+>   - **0b:** şablon testi ("Send test to myself") yönlendirme açıkken kendi "[TEST] " önekini yazmaz — kapının "[TEST → original: …]" etiketi tek etiket; öteki kiplerde bugünkü gibi.
+>   - **0c "boş = parça yok":** TEK kural `utils/textParts.js` (`join` · `trimParts` · `tidy`) üç doldurucuda — `utils/salesTexts.js` (kampanya · cevap · web formu teşekkürü · Templates ön izleme / test) · `utils/exhChain.js` `fillText` (zincir) · `utils/salesMail.js` `fill` (teklif · proforma e-postası; boş değer artık "—" yazmaz).
+>     Ölçülen e-posta: "Mega Horeca Nigeria 2027 (2–4 Feb 2027, )" → "Mega Horeca Nigeria 2027 (2–4 Feb 2027)."; boş değeri olmayan satır bayt bayt aynı (test düz yerine koymayla satır satır karşılaştırır).
+>   - **0d:** sunucu kipi söyler — `mailGate.notice()` → `{ kind: 'test', to }` · `{ kind: 'parked' }` · `null`; yanıtlarda `delivery` (şablon testi · proforma e-postası · Exhibitors toplu e-posta ön izleme / gönderim · Chain status · zincir gönderimi); sayfalar TEK yardımcıyla
+>     (`C.mailNote`): "sent to the test address (…) only" — Templates · proforma (iki yer) · Exhibitors · Chain status (iki yer — GELEN-3 adayı da kapandı) · Ops › Exhibitor. Hiçbir sayfa kendi "parked … nothing leaves" cümlesini tutmuyor.
+> - **commit:** LEENA `9558b9d` (yerel; itiş kapanışta). Alan dosyaları: `docs/CLAUDE_SALES.md` › KLON-1 · İŞ 0 · `docs/CLAUDE_UI2.md` › KLON-1 · İŞ 0d.
+> - **Ölçülenler:** `test_kl1_i0.js` **21/21** (R 0a · T 0b · P 0c · D 0d · B TABAN; port 46261) — ESKİ kodda (temiz kopya `b265637`) **5/16, koşu P6'da durur** (yeni modül yok) · komşular yeşil: `test_to1_i1` 34 · `test_g3_i0` 14 · `test_aralik2_templates` 35 · `test_satis1_p3` 21 · `test_satis1_p5` 16 ·
+>   `test_kq_p2` 42 · `test_kq_p4` 25 · `test_kq_p7` 25 · `test_g1_i1` 16 (gelen alan adı yokken katılımcı gönderimi eski kodla bayt bayt — aynen yeşil) · `test_g1_i3` 11 · `test_ui_tam2_chain` 33 · `test_k6_i3` 8 · `test_ok4_i5` 6 · `test_kq_p6e` 15 (üçü önce "1600 sütun" ile çöktü — taze kurulumla yeşil, bilinen durum).
+>   **EŞİTLİK `kl_i0` (15:52–15:57, staging salt-okunur):** `kl_0` ile her satır EŞİT, FARKLI 0 — TABAN 342.00 · TABAN-2 EŞİT · toplam hak ediş 286.580,52 EUR. **K9:** araç / SAMPLE hesabı yazımı 0; oturumdan bağımsız 1 denetim satırı (`catalogue.export`, araç hesabı olmayan kullanıcı — Suer'in kendi işi, dokunulmadı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de gerçek e-posta (gerçek gönderim yok — yönlendirme açık staging'de bu iş bir e-posta doğururdu; kanıt yerel) · Suer'in kutusunda yeni Reply-To (yayından sonra UX listesi) · `SALES_INBOUND_DOMAIN`'in DEĞERİ (K4).
+> - **Bilinçle yapılmayanlar:** klasik `routes/emailSend.js`'in sabiti değiştirilmedi (kapı zaten düzeltir; canlı davranış aynı) · `sales-ui.js`'in "Not sent (test system)" çipi (satır durumunu okur — `echo` kalan satırda doğru) değişmedi.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
