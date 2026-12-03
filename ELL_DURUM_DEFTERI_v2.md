@@ -22722,6 +22722,109 @@
 > - **Kütük:** UI-23 eki "SAYFALAMA + SEKME KALIBI S1–S5" (S1–S5 AYNEN + uygulama satırı) — yeni numara YOK.
 > - **Bu kayıtla değişen:** defter + kütük.
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-5 · §0-m: ÖLÇÜM (staging salt okuma — cc-owner, 1440 × 900; E3 390) + OKUMA KARARLARI K1–K25 (koddan ÖNCE) — Data tek atama formu "— Unassigned —" seçili açılıyor, Assign hep açık · toplu atamada not yok · yeni dönem 7 elle tarihin aralığını kaybediyor (4 gün → 25) · Chain status'ta Build-up işaretlenince sorunlu Welcome gizleniyor · Mail Team listesinde saat 40 satırın 14'ünde kesik · kayıt kartı 950 px (ekran 900)
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + (I-c) UX 2 Ara 14:04 kuralları ([defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] içinde AYNEN — burada işaret) + TASARIM-1 kuralları (kütük UI-23 eki) + Sentez promptu `PROMPT_OKUNABILIRLIK-5.md` (sha256 `5927078415e302a9fac1d4155d51178c9a8df6972d8680856508fdbced10ef4a` · 15.891 bayt — başlamadan önce ölçüldü, beklenenle AYNI). Öncelik: (I-a) > (I-c) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (A1–A4) → İŞ 2 (B1–B3) → İŞ 3 (C1–C5) → İŞ 4 (D1–D4) → İŞ 5 (E1–E4) → İŞ 6 (F1–F4) → KAPANIŞ (TEK zincir PG 14) → RAPOR. Görünüm ve metin; SINIR istisnası yalnız B1 · A2 · F2 · migration YOK · Suer'in staging kayıtları SAMPLE değildir (K9) · staging ortam değişkeni yazma YOK · Zoho YOK · canlıya temas YOK · gerçek e-posta YOK.
+> - **SENTEZ 3 Ara 21:58 — OKUNABILIRLIK-5 KRİTERLERİ, başlık satırı dışında AYNEN (40 satır):**
+>
+> ```
+> Kaynak: OK4 KABUL §C · G3 / KLON-1 / ATAMA-1 / TASARIM-1 / MAIL-2 KABUL'leri (01-SENTEZ 3 Ara) · UX test sonuçları 04-UX UX_2026-12-03_1555 (GELEN-3) · 1726 (KLON-1) · 1903 (ATAMA-1) · 2006 (TASARIM-1) · 2109 (MAIL-2) + 2206 not. Kararlar Sentez'in (iş kuralı değil, görünüm / kullanım).
+>
+> A — ATAMA ve DEVİR (ATAMA-1 · MAIL-2 SORU 3)
+> A1 Tek kişi atama formu: varsayılan seçenek "Choose a salesperson" (şimdiki sahip DEĞİL); seçilen kişi şimdiki sahipse Assign pasif. "— Unassigned —" seçeneği bütün atama formlarından kalkar (sahipsiz bırakma bu formun işi değil; uç değişmez, yalnız ekran).
+> A2 Toplu atamada not alanı — tek atamadaki notla aynı; History'ye aynı biçimde yazılır (var olan uç not alıyorsa ekrandan geçir; almıyorsa uca yalnız isteğe bağlı not alanı — yetki / kural değişmez).
+> A3 Mail "Hand over to…" paneli: "Cancel" + ikinci basışta kapanma (MAIL-2 E1 info@ kalıbının aynısı); kişi seçilmeden düğme pasif.
+> A4 Seçim kutusu genişliği (MAIL-2 E3 kuralı): Data tek / toplu atama ve Hand over kutuları en uzun satışçı adı kadar; kesik yazı 0 (ölç: scrollWidth ≤ clientWidth).
+>
+> B — YENİ DÖNEM (KLON-1)
+> B1 Elle girilmiş son tarihler yeni dönemde GERÇEK ARALIĞI korur: eski fuar başlangıcına (bitiş için bitişe) göre gün farkı yeni tarihlere uygulanır — Badges bugün böyle. Elle tarih yoksa offset (bugünkü). Ekranda kaynak yazar: "(kept the gap from <eski dönem adı>)" / "(from the offset …)". Kopyalanmayan tablolar ve 31 iş kaydı tablosu kuralı AYNEN (utils/expoEdition.js tek kural).
+> B2 Yeni dönem formuna tek satır: "Every setting is copied — exhibitors, contracts and visitors are not."
+> B3 Form Cancel'dan sonra adresten `new=1` ve `#new-edition` temizlenir (yenileyince form açılmaz).
+>
+> C — LİSTE / SÜTUN (GELEN-3 · OK4 · eski liste)
+> C1 Chain status: 7 sütun sınırında gizlenecek sütun seçilirken SORUNLU (bounced / dropped / overdue) hücresi olan sütun en son gizlenir.
+> C2 "hidden at this width" → gerçek sebep: sütun sayısı sınırıysa "hidden — 7-column limit"; genişlikse bugünkü. Bütün "Columns" menüleri.
+> C3 "Columns" etiketindeki çift boşluk (ölç, nerede varsa).
+> C4 Rules › Timing ve Contracts › Status sütunları 1440'ta gizli — ana sütun önceliği: durum sütunu gizlenmez (başka bir sütun gider).
+> C5 Payments: "Note" sütunu açılınca Expo / Office sessizce gizleniyor → ya sınır sebebiyle görünür not (C2) ya da Note geniş sütun olmaktan çıkar (tek satır + balon). Sessiz gizleme 0.
+>
+> D — E-POSTA METİNLERİ (G3 · OK4)
+> D1 Kontrat › "E-mails with the exhibitor" zaman çizgisinde her gönderilen e-postanın teslim durumu (delivered / bounced / dropped — GELEN-3 exh_mail_events'ten, OKUMA).
+> D2 Test yönlendirmesi açıkken satış ekranlarında gönderilen e-postada "Not sent to the customer (test system)" etiketi (gri, istisna). Yönlendirme kapalıyken görünmez.
+> D3 "parked … nothing leaves" benzeri yanıltıcı cümle: KLON-1 İŞ 0 sonrası kalan var mı ÖLÇ (Templates "Send test to myself" dahil); kalan her yer "sent to the test address only".
+> D4 utils/email.js ve test-adresi metinlerinde tekil/çoğul: liste (≤ 5 adres) → "test address" / "test addresses" doğru.
+>
+> E — DİĞER
+> E1 Sales settings › Limits: ekranda kayıtlı değer ile varsayılan ayırt edilir (Q1 boş kutu kalıbı — OK4); Limits ucu bu bilgiyi vermiyorsa yalnız OKUMA alanı eklenir.
+> E2 Tarih kutuları da OK4 Q1 kalıbında (boş + soluk varsayılan) — OK4'te kalanları ölç, listele, uygula.
+> E3 Telefon (390) My work "Go to section" yeri — öteki uzun sayfalarla aynı konum (OK4 Q4 kalıbı).
+> E4 MAIL-2 kayıt kartı: dar kartta satır etiketleri ("E-mail" vb.) kırılmasın (etiket tek satır; değer kırılabilir).
+>
+> F — MAIL (UX MAIL-2 testi 21:09 + not 22:06 — 04-UX, ADIYLA oku)
+> F1 Mail listesinde saat kesik ("2 Dec 2026 14:…", Inter ile 114,2 / 114 px; Mine 13/13, Team 27/27) → kesik yazı 0 (scrollWidth ≤ clientWidth), bütün Mail listelerinde.
+> F2 Kayıt kartındaki "New quote" firmayı ve kişiyi taşır: teklif formu Company + Contact dolu açılır (adres parametresi / var olan form ön doldurma; teklif kuralı, fiyat, yetki DEĞİŞMEZ; kişi başkasınınsa bugünkü kural ne diyorsa o).
+> F3 Reply formuna "Cancel" (form kapanır, Reply geri gelir; yazılan metin taslak kuralı neyse o — kaybolacaksa tek cümle uyarı).
+> F4 Kayıt kartı ekrandan uzun (929–937 px, sabit alan 786 px; alt ~140 px görünmüyor) → kart 1440×900'de tamamı görünür (sıkılaştır ya da kartın içinde kaydırma); "Not interested" / "Open in Data" kaydırmadan erişilir.
+>
+> SINIR: OK1–OK4 ile aynı (görünüm ve metin) — İSTİSNA yalnız B1 (yeni dönem tarih kuralı) A2 (isteğe bağlı not) ve F2 (teklif formu ön doldurma). Para / yetki / gönderim kuralı DEĞİŞMEZ. Bağlam yetmezse GÜVENLİ DURMA; kalan liste → OKUNABILIRLIK-6.
+> Kabul: her madde staging'de önce/sonra (E3 390'da) · kötüleşen 0 · zincir ≥ önceki · TABAN · eşitlik · K9 · UX TEST LİSTESİ.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar (ölçüldü 3 Ara 22:13–22:19 +03):** LEENA `eliza-next` = `origin/eliza-next` = `dcf02c2` · ell-docs `main` = `origin/main` = `bbfadb5` · 211 suite · 3737 · sıradaki migration 124 · sıradaki test portu 46280 · staging yayında `dcf02c2` (live) — SAYFALAMA-1 §9 ile AYNI. Oturumdan önce duran yabancı dosyalar (dokunulmadı): LEENA `.DS_Store` + izlenmeyenler; ` 2` / ` 3` kopyaları `public/ui2/components 3.js` + `shell 2.js` (SAYFALAMA-1 kapanışında 21:47'de gelmiş — beklenen 0 DEĞİL; dokunulmadı, raporlandı) · ell-docs `leena/todo.md` + 3 izlenmeyen. 04-UX: 1555 · 1726 · 1903 · 2006 · 2109 TEST-SONUC + 2206 NOT Drive bağlayıcısıyla ADIYLA salt okundu.
+> - **Eşitlik `ok_0` (= taban `sy_close`):** her satır EŞİT · FARKLI 0 · TABAN 342.00 · TABAN-2 EŞİT · toplam hak ediş 286.580,52 EUR · K9: oturum başından beri yazım 0.
+> - **ÖNCE (staging, cc-owner, GET dışı istek durduruldu — `tools/m5.js`):**
+>   - A1 Data › Assign… (Owner): seçili "— Unassigned —", "Assign" AÇIK, "— Unassigned —" seçeneği 1 · A2 toplu çubukta not alanı 0 · A3/A4 Hand over: cc-owner'ın kendi konuşması YOK (staging DB: 0) — yerel gerçek tarayıcıda ölçülür (`test_ok5_i1` eski kodda).
+>   - B1 fuar 15 (elle 7 tarih) → 406: Catalogue / Stand −4 → −25 · Payment −5 → −30 · Build-up 1 −2 → −3 · Build-up 2 −1 → −2 · Standard −1 → −1 · Breakdown +1 → 0 · Badges −2 → −2 (korunmuş). 406'da 8 tarihin 8'i "(from the offset …)". B2 formda iki not satırı (biri "Every setting is copied; exhibitors, contracts, payments, e-mails and visitors are not.") · B3 Cancel sonrası adres `?expo=15&new=1#new-edition`.
+>   - C1 Chain status (fuar 15): Build-up işaretlenince Welcome "hidden at this width" (16 sorunlu e-postanın 2'si Welcome) · C2 Exhibitors 1440: Orders · Badges · Chain "hidden at this width" (sebep 7 sınırı) · C4 Rules › Timing GİZLİ · Finance › Contracts › Status GİZLİ · Sales › Contracts › Status görünür · C5 Payments: Note işaretlenince Expo gizleniyor (özet "Columns · 4 hidden", görünür not 0).
+>   - D1 Finance › Contract 7900 zaman çizgisi: 16 gönderim, teslim satırı 0 · D2 Mail › Sent "Not sent (test system)" (sarı) 18 · D3 / D4 kaynak taraması İŞ 4'te.
+>   - E1 Limits üç kutu değer dolu, yer tutucu yok · E2 Expo settings 10 tarih kutusu (2 boş, ikisi "now …" etiketiyle) — öteki 7 sayfada varsayılanlı tarih kutusu 0 · E3 390: My work "Go to section" sayfa başlığının 1.011 px altında (Ops › Exhibitor 727 · Finance › Contract 450 sayfa üstünden) · E4 kart etiketi "E-mail" kırık.
+>   - F1 Mail › Team saat sütunu 40 satırın 14'ünde kesik (132 / 132 px; Mine: cc-owner'ın satırı yok) · F4 kart 950 px, alt kenarı ekran dışında · F2 / F3 kendi konuşma — yerel.
+> - **Okuma kararları (koddan ÖNCE — 3 Ara 2026 22:18 +03, `date` ile; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   - **K1 (A1)** Data › tek kişi "Assign…" formu: boş seçenek "Choose a salesperson", şimdiki sahip SEÇİLİ GELMEZ, seçim zorunlu; seçim boşken ya da şimdiki sahipken "Assign" PASİF —
+>     liste kalıbının yan panel çağrısına isteğe bağlı `saveOff(values)` seçeneği (var olan parçanın seçeneği; yeni parça değil). "— Unassigned —" atama formlarından kalkar (yalnız tek atama
+>     formunda vardı; toplu / Mail / kutu formlarında yok — ÖLÇÜLDÜ). Uç DEĞİŞMEZ (yöneticinin sahipsiz bırakma hakkı sunucuda durur). Kapsam DIŞI: "New person" formunun Owner kutusu (atama
+>     formu değil, kişi açma formu) · info@ "Assign to…" kutusunun kişinin sahibini önden seçmesi (MAIL-2 E1 tasarımı; konuşmanın sahibi yok) — raporda.
+>   - **K2 (A2)** `POST /api/prospects/assign` isteğe bağlı `note` alır — tek atamadakiyle AYNI kırpma + 1.000 karakter sınırı + 400 `VALIDATION`; `assignMany` → `apply` → `setOwner` notu tek atamadaki gibi
+>     History'ye yazar. Yetki / kural / hepsi-ya-da-hiçbiri DEĞİŞMEZ. Ekran: seçim çubuğuna "Note (optional)".
+>   - **K3 (A3)** Mail "Hand over to…": ikinci basış kapatır · "Cancel" (hiçbir şey yazılmaz) · kişi seçilmeden "Hand over" pasif — info@ E1 kalıbının aynısı (`aria-expanded`).
+>   - **K4 (A4)** Seçim kutusu genişliği: MAIL-2 E3 CSS kuralı Data'nın seçim çubuğuna da uygulanır; ölçü = en uzun seçeneğin yazı genişliği ≤ kutunun iç genişliği (kesik 0) — Data tek / toplu, Hand over.
+>   - **K5 (B1 — SINIR istisnası)** `utils/expoEdition.js` TEK kural: yeni dönem TARİHLE açılırken kaynakta ELLE girilmiş 8 tarihin her biri yeni dönemde ELLE tarih olur =
+>     kaynak tarih + (yeni başlangıç − eski başlangıç) (Breakdown: + (yeni bitiş − eski bitiş)) — Badges / order'ın bugünkü kuralı. Elle tarih yoksa NULL → offset (bugünkü). Tarihsiz yeni dönem:
+>     bugünkü gibi boş. Offset sütunları aynen kopyalanır. Denetim satırı `expo.new_edition` diff'ine `kept` (sütun → gün) eklenir; `editionOf` onu okur; Expo settings tarih satırı değer
+>     `kept`'tekine eşitken "(kept the gap from <eski dönem adı>)" yazar, offset'ten geliyorsa bugünkü "(from the offset …)". Kopyalanmayan tablolar / 31 iş kaydı tablosu AYNEN; para tablosuna dokunulmaz.
+>   - **K6 (B2)** Formun altındaki tek açıklama satırı "Every setting is copied — exhibitors, contracts and visitors are not."; bugünkü "Without dates …" cümlesi formun ipucu balonuna (U3).
+>   - **K7 (B3)** Cancel → `history.replaceState` ile adresten `new` parametresi ve `#new-edition` silinir.
+>   - **K8 (C1)** Liste kalıbının sığdırma kuralına (`X.fit`) sütun alanı `keep`: o sütun adaylar arasında EN SON gider (genişlik ve 7 sınırı). Chain status: yanıtın satırlarında sorunlu hücresi
+>     (blocked · failed · attention — bounced / dropped / overdue) olan e-posta sütunu `keep`.
+>   - **K9 (C2)** Gizleme sebebi: liste kalıbı `X.fit` her gizlenen sütuna `why` (`cap` | `width`) verir; `C.list` kutusu `data-auto` (sınır) ile sığdırma döngüsünü ayırır. Sınırsa
+>     "hidden — 7-column limit" (sayı listenin kendi sınırı), genişlikse "hidden at this width". Bütün "Columns" menüleri (iki parça).
+>   - **K10 (C3)** Çift boşluk ölçülür (kaynak + staging metni); bulunduğu yerde tek boşluk.
+>   - **K11 (C4)** Rules › Timing · Finance › Contracts / Sales › Contracts › Status sütunları `prio: 1` (gizlenmez; başka sütun gider).
+>   - **K12 (C5)** Payments "Note": önce ölçülür. Kural: kullanıcının işaretiyle başka sütun gizlenirse kutunun altında GÖRÜNÜR tek satır ("Hidden to make room: Expo · Office") + C2 sebebi; sessiz gizleme 0.
+>   - **K13 (D1)** `utils/exhReply.timeline` gönderilen her e-postaya `provider` (GELEN-3 `exhDelivery.statesOf` — OKUMA; 122 öncesi null) ekler; `S.mailTimeline` "delivered (1 of 1)" /
+>     "not delivered — bounced (1 of 2)" / "dropped" / "deferred" yazar; olay yoksa hiçbir şey.
+>   - **K14 (D2)** Satış ekranlarının gönderilen e-posta yanıtlarına OKUMA alanı `test_system` (`mailGate.notice()` türü `test` iken true); `S.statusChip` echo YA DA test_system iken GRİ
+>     "Not sent to the customer (test system)" yazar (eski sarı "Not sent (test system)" yerine); ikisi de yokken görünmez. Gönderim kuralı DEĞİŞMEZ.
+>   - **K15 (D3)** Yanıltıcı cümle sayılır (kaynak + staging); sunucunun sözünü (`delivery` / `C.mailNote`) okumayan sabit cümle "sent to the test address only" kalıbına; sunucunun sözünü okuyan yer bugünkü gibi.
+>   - **K16 (D4)** `utils/email.js` ve test-adresi metinlerinde liste uzunluğuna göre "test address" / "test addresses".
+>   - **K17 (E1)** `GET /api/web-forms` Limits yanıtına OKUMA alanları: kayıtlı değer ile varsayılan ayrı; kutu kayıtlı değeri tutar (yoksa boş), varsayılan soluk yer tutucu (OK4 Q1). Yazma ucu DEĞİŞMEZ.
+>   - **K18 (E2)** Varsayılanı olan tarih kutuları ölçülür ve listelenir; uygulama: kutu boşken metin kutusu + soluk varsayılan tarih (yer tutucu), odaklanınca tarih seçici; boş kayıt bugünkü gibi varsayılanı okur.
+>   - **K19 (E3)** 390'da My work "Go to section" kutusunun yeri ölçülür; öteki uzun sayfalarla aynı konuma (sayfa başının altı).
+>   - **K20 (E4)** Kayıt kartında satır etiketi tek satır (`white-space: nowrap`, etiket sütunu içeriği kadar); değer kırılabilir.
+>   - **K21 (F1)** Mail listesinin saat sütunu en uzun saat metninin genişliğinde (etkin yazı tipinde ölçülür); kesik 0 — bütün Mail listeleri (Mine · Team · kutu).
+>   - **K22 (F2 — SINIR istisnası)** Kartın "New quote"u `sales-quotes.html?company=<kart>&contact=<kişi>#new`; teklif sayfası değerleri YALNIZ kendi listelerinde varsa seçer (teklif kuralı / fiyat / yetki
+>     aynen — sunucu her şeyi bugünkü gibi denetler); kişinin firma kartı yoksa bugünkü bağlantı.
+>   - **K23 (F3)** Reply formuna "Cancel": form gizlenir, Reply geri gelir; yazılan metin sayfada kalır (Reply yeniden açınca durur) — kaybolmaz, uyarı gerekmez; taslak kuralı değişmez.
+>   - **K24 (F4)** Kart masaüstünde ekranın sabit alanını aşarsa içinde kaydırılır (`max-height` = görünür alan − yapışkan üst); 1440 × 900'de kartın tamamı ekranda.
+>   - **K25 (sınır)** Yeni ortak parça yok; migration yok; para / yetki / gönderim kuralı DEĞİŞMEZ. Bağlam yetmezse sıradaki işe başlanmaz (GÜVENLİ DURMA).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** cc-owner'ın kendi Mail konuşması olmadığından kendi-konuşma parçaları (Reply · New quote · Hand over) staging'de ölçülmedi — yerel gerçek tarayıcı testinde · Suer'in Owner hesabıyla görünüm · canlı (YON-23).
+> - **Bilinçle yapılmayanlar:** Suer'in konuşmalarını açmak / devralmak (K9) · SAMPLE hesapları açmak (yazma).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
