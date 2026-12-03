@@ -21450,6 +21450,32 @@
 > - **Bilinçle yapılmayanlar:** Stats › Web ve Mail'e amber (ölçüldü — yalnız geç gün kullanıyorlar) · geç gün kaydını amber'e göre kısıtlamak (K4 davranışı korunsun diye).
 > - **commit:** LEENA `d38c89c` (migration + kod + test + `docs/CLAUDE_SALES.md` bölümü) · ell-docs (bu kayıt).
 >
+> ## ✅ 2026-12-03 — KÜÇÜKLER-6 · İŞ 3: ui2'de kalan bütün elle çoğullar `C.plural`'a (51 dosya; "(s)" metni 0 · `n === 1 ?` sözcük seçimi 0 · hep çoğul yazılan sayı 0) · LEENA `35ce5bd` (yerel) · zincir 171 suite 3200/3200 · eşitlik EŞİT · K9 0 (+ İŞ 4 · İŞ 5 okuma kararları)
+>
+> - **Ne yapıldı (SORU 2 = a; İŞ 1 kaydındaki İŞ 3 kararları 1–4 aynen):** ui2 sayfa / betik dosyalarında elle kurulan her çoğul `C.plural(n, tekil, çoğul)` oldu — (a) "(s)" yazılı metin ve `n === 1 ? … : …` ile seçilen ad
+>   (K4 raporu §5 SORU 2 listesinin hepsi: Commissions "Due" · oran eksik cümlesi · temsilci sayfası payout sayısı · Exhibitors co-exhibitor / order) · (b) sayının yanına HEP çoğul yazılan ad ("1 contracts" doğuran yerler
+>   — Finance Summary · Ops Dashboard · Pipeline · Search · Payments …). Fiil uyumu sözcük grubunda ("row was / rows were"); zamir gereken iki cümle yeniden yazıldı ("nothing is earned on a role without a rate").
+>   Sayı `C.num` biçiminde (binlik virgülü). Sunucu metinleri bu işin DIŞINDA (7 elle çoğul — aday).
+> - **Test:** yeni `test_k6_i3.js` (8 — S kaynak taraması · K4 listesindeki sayılar · hep çoğul sayılar · `C.plural` ≥ 140 çağrı · R yardımcı ve bileşenler (sandbox) · B TABAN): ESKİ kodda 4 / 8, YENİ 8 / 8.
+>   **Hükümle değişen eski beklentiler** (satırında "KÜÇÜKLER-6 İŞ 3 (SORU 2 = a — P6e)" notu — SAPMA): `test_tur1a_fixes` T3 (Chain status iki sayı) · T9 (Contracts başlık sayısı) — sabitlenmiş kaynak biçimi.
+> - **Zincir (temiz kopya, PG 14):** **171 suite · 3200 / 3200** (07:08 → 07:12). İtiş YOK (U4 hız kuralı — görüntü işi; TEK itiş kapanışta).
+> - **EŞİTLİK + K9:** `k6_i3` ↔ `k6_0`: tek FARKLI satır = migration kaydı (122 → 123 — İŞ 2'nin 121'i, beklenen); öteki her satır EŞİT — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (07:13–07:17). K9: yeni satır 0.
+> - **İŞ 4 + İŞ 5 okuma kararları (Sentez 3 Ara 04:16 eki; koddan ÖNCE yazıldı — 3 Ara 07:17 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **İŞ 4 — davet sayfasının geçersiz durumları (sayfanın kendi cümlesi, 380 px sütunda TEK satır):** bağlantıda davet yok → "No invitation in this link — ask for a new one." · sunucu daveti reddetti (4xx) →
+>      "Invalid or expired link — ask for a new invitation." (bugünkü cümle; OKUNABILIRLIK-3 İŞ 6) · sunucu hatası (5xx / başka durum) → "The invitation could not be checked — try again." · sunucuya ulaşılamadı →
+>      "The server could not be reached — try again." Sunucunun metni (gönderdiyse) YALNIZ açılır ayrıntıda ("Details" — `C.fold`); uç metni DEĞİŞMEZ (YET-05: tek tip genel hata aynen). Şifre formunun hataları
+>      (eşleşmeme · kabul ucunun cevabı) geçersiz-davet durumu değildir — bu işin dışında, olduğu gibi.
+>   2. **İŞ 5 (1) — Finance › contract bölüm çubuğu (Ops › Exhibitor kalıbı):** `C.secNav(items, { bar: true })` sayfanın ÇİZDİĞİ bölümlerle (Line items · Transactions · Payment plan · Communication · E-mails with
+>      the exhibitor · Commission · FX snapshot · Parties; Proforma kendi bölümünü sonra çizdiği için çubukta yalnız çizildiyse — çubuk proforma çizildikten sonra yeniden kurulur) + `C.secInit()`. İki sütunlu düzen
+>      aynen (OKUNABILIRLIK-3 İŞ 3: iki sütunlu sayfada sol liste yerine çubuk). Yeni uç yok, bölüm adresleri bugünkü kimlikler.
+>   3. **İŞ 5 (2) — Mail › Sent:** staging'de ölçüldü (3 Ara 07:15, salt okuma): düşük öğe satırdaki "PDF" etiketi (`C.tag` — `--muted`, koyu satır zemininde 4,42). OKUNABILIRLIK-2'nin üstüne gelinen / seçili satır
+>      kuralı (`.ui-note` → `--ink`'e karışım) aynı satırlardaki `.ui-tag`'e de uygulanır (tüm `.table` satırları — kural tek yerde, `signal.css`). Sabit renk yok (yalnız belirteç).
+>   4. Testler: `test_k6_i4.js` (gerçek tarayıcı — davet sayfası dört durumda: cümle, tek satır, ayrıntı) · `test_k6_i5.js` (gerçek tarayıcı, `test_ok1_audit` sabit yanıtları + UYDURMA SAMPLE kontrat yanıtı:
+>      çubuk, adresler, okunabilirlik; Mail › Sent'te PDF etiketli satır fare üstünde ≥ 4,5). Eski kodda kırmızı kanıtı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** değişen ekranların staging'de görünüşü (kapanıştaki TEK itişten sonra kısa duman kontrolünde) · taramanın yakalamadığı biçimler (ör. sayının ayrı bir değişkende tutulup sonra ada eklendiği satır) — tarama iki kalıba dayanır.
+> - **Bilinçle yapılmayanlar:** sunucunun ürettiği metinler (aday) · "N of M …" kalıbı (ad M'ye bağlı) · birimler.
+> - **commit:** LEENA `35ce5bd` (yerel; 51 sayfa / betik + test + `docs/CLAUDE_UI2.md` bölümü) · ell-docs (bu kayıt).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
