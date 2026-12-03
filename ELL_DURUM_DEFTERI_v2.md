@@ -21985,6 +21985,30 @@
 > - **Bilinçle yapılmayanlar:** liste kalıbının kendisi (`list-ui.js`) değişmedi · 7 sütunlu ama kutusuz tabloların genişliği (anahtar yok → kutu yok; bugünkü gibi kendi kutusunda kayar) — İŞ 4'te Action list'e anahtar verildi; kalanlar
 >   raporda · migration yok.
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-4 · İŞ 2 + İŞ 3: "BOŞ KUTU = VARSAYILAN" (Q1) + TELEFONDA TEK BÖLÜM GEZİNMESİ ve PARA KUTULARI (Q4 + 10:42 eki) — Expo settings › First e-mail ve Sales settings kişi başı "Own allowance" kalıba girdi (8 kutu) · telefonda (≤ 640 px) bölüm ÇUBUĞU da "Go to section" açılır listesi · özet kutuları telefonda akar (tutar kesilmez) · "Hand over to…" ölçüldü (kendini süzüyor, değişiklik yok) · LEENA `93eac4e` · `0cd6125` (yerel)
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-4 · §0-m] (I-a) Q1 · Q4 · Q8 + okuma kararları 8–12 · (I-c) U2-3 · U2-4 · Sentez 10:42 eki (uygulama bölümünde).
+> - **İŞ 2 (Q1) — ne yapıldı (`93eac4e`):** `ops-expo-settings.html` First e-mail: kutu fuarın KENDİ değerini taşır; yokken kurumun varsayılanı kutunun İÇİNDE (yer tutucu) — etiketteki "· now 45 · organization default" / "· not set" kalktı;
+>   Build-up / Badge'in varsayılanı yok → boş kutu; grubun "i" balonu kaynağı söyler. `admin-sales-settings.html` kişi başı "Own allowance": boş kutuda "Default for every user" değeri. Değer / uç / kayıt AYNI.
+>   Kalıba girmeyenler (gerekçe §0-m 9.01): tarih kutuları · Reminders ön doldurması (T9-a) · Limits 3 kutusu → OKUNABILIRLIK-5 listesi.
+> - **İŞ 2 testi:** yeni `test_ok4_i2.js` (11 — gerçek tarayıcı, sabit yanıtlar; iki yanıt suite'te TÜRETİLDİ: fuarın kendi değeri yalnız Build-up · iki SAMPLE kullanıcı): ESKİ kod **5 / 11**, YENİ **11 / 11**. **Hükümle değişen**
+>   (satırında "OKUNABILIRLIK-4 Q1 (OK3 SORU 2 = b)"): `test_ux1_i5` P3 (ilk gönderimin kaynak biçimi). Komşular (temiz kopya `93eac4e`): `test_ux1_i5` 9 · `test_ok1_audit` 237 · `test_okt1_i4` 10 · `test_k6_i2` 18 ·
+>   `test_k4_i3` 13 · `test_g2_i2` 15 · `test_ok2_i1` 31 · `test_satis1_p5` 16 · `test_kq_p6f` 20 (önce "tables can have at most 1600 columns" — bilinen tuzak; taze kurulumla 20 / 20) · `test_ok3_i5` 5.
+> - **İŞ 3 (Q4) — ne yapıldı (`0cd6125`):** `styles/signal.css` ≤ 640 px: bölüm çubuğunun bağlantıları gizli, `C.secNav`'ın zaten çizdiği "Go to section" açılır listesi görünür ve `--sticky-top`'ta yapışık (sol listenin telefon
+>   kalıbının aynısı; `secMark` listeyi kaydırmayla eşitliyor); `.ui-stats` telefonda akar (her kutu en az 170 px; sığmayan kutu tam satır — tutar kesilmez / küçülmez / kırılmaz). Masaüstü AYNI. "Hand over to…": kod değişikliği YOK
+>   (sayfa `x.id !== r.body.me` ile süzüyor — testle sabitlendi).
+> - **İŞ 3 yerel ölçüm (390 × 844, dev proxy — çalışma ağacı + staging verisi, yalnız GET):** çubuklu 6 sayfa (My work · kontrat 7896 / 7900 · Ops › Exhibitor 7900 · War Room · Chain status · Quotes): kesik bölüm 6 / 6 / 6 / 4 / 1 → **0**,
+>   çubuk taşması 408 / 623 / 577 / 240 / 79 → **0**, "Go to section" görünür + kaydırınca ekranda (75 px); sol listeli 4 sayfa aynı. Kesik tutar 1 → **0** · kontrat 7896 taşma 16 → **0** px. Staging önce / sonra tablosu tek yayından SONRA.
+> - **İŞ 3 testi:** yeni `test_ok4_i3.js` (6 — H handover süzgeci (sandbox) · N 390: on sayfa tek açılır liste, yapışık, seçim bölüme iner · D 1440 aynı · M UYDURMA SAMPLE NGN kontratı (7.000.000,00) kutuları · T TABAN): ESKİ kod
+>   **4 / 6**, YENİ **6 / 6**. Komşular (temiz kopya `0cd6125`): `test_ok1_audit` 237 · `test_ok2_i1` 31 · `test_ux1_i3` 7 · `test_k6_i5` 6 · `test_ok3_i2` 8 · `test_ok3_i3` 7 · `test_ok3_i4` 7 · `test_ok3_i6` 3 · `test_tur1b_small` 14 ·
+>   `test_kabuk2_shell` 21 · `test_ui2_ui0` 23 · `test_mm1_i4` 14 · `test_ux1_i0` 13 · `test_dv1_i0` 10 — hepsi yeşil.
+> - **EŞİTLİK (`ok4_i23`, 12:22–12:27, staging değişmedi):** `ok4_0` ile her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. **K9:** bu oturumun staging yazımı 0; başka kullanıcının 1 katalog dışa aktarımı (İŞ 1 kaydındaki).
+> - **SAPMA:** U4'ün eşitlik ölçümü İŞ 2 ve İŞ 3 için TEK koşu (staging iki iş arasında değişmedi — yayın yok). İŞ 1 kaydındaki "Bilinçle yapılmayanlar" satırında "İŞ 4'te Action list'e anahtar verildi" yazdım — YANLIŞ: Action list'in anahtarı
+>   (`finance-collections-actions`) İŞ 1'de verildi; İŞ 4 yalnız sütun sırasını değiştirir.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de (yayın kapanışta) · gerçek telefon / dokunmatik (390 tarayıcı benzetimi) · ekran okuyucu.
+> - **Bilinçle yapılmayanlar:** tarih kutularına yer tutucu (tarayıcı göstermez) · Reminders ön doldurmasının değiştirilmesi (T9-a) · Limits ucuna kayıtlı / varsayılan ayrımı (uç değişmez — Q8) · uzun LİSTE sayfaları (Payments · Contracts 390'da 21–22 bin px)
+>   bölüm menüsü almadı (bölümü olmayan liste; Q4 bölümlü uzun sayfalar içindir).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
