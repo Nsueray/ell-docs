@@ -21476,6 +21476,31 @@
 > - **Bilinçle yapılmayanlar:** sunucunun ürettiği metinler (aday) · "N of M …" kalıbı (ad M'ye bağlı) · birimler.
 > - **commit:** LEENA `35ce5bd` (yerel; 51 sayfa / betik + test + `docs/CLAUDE_UI2.md` bölümü) · ell-docs (bu kayıt).
 >
+> ## ✅ 2026-12-03 — KÜÇÜKLER-6 · KAPANIŞ: İŞ 4 (davet sayfasının kendi cümleleri) + İŞ 5 (Finance › contract bölüm çubuğu · satır etiketi fare üstünde ≥ 4,5) + üç kapanış zinciri yeşil (**173 suite · 3216 / 3216** — PG 14 × 2 + PG 17.10, `9f26051`, temiz kopya) · TEK itiş `d38c89c..8c5543e` · staging `8c5543e` live 04:46:35Z · duman 15 / 15 temiz · EŞİTLİK EŞİT · SÜRE kalan işaret 0 · K9 0 · kütük YET-22 eki + YON-22 eki + SAT-14 eki + GUV-09 eki · ADR-023 kesim maddeleri
+>
+> - **İŞ 4 (Sentez 3 Ara 04:16 eki — OK3 SORU 3 = b; İŞ 3 kaydındaki karar 1 aynen):** davet sayfası dört geçersiz durumda KENDİ cümlesini yazar — bağlantıda davet yok · sunucu reddetti (4xx) · sunucu hatası (5xx) · sunucuya ulaşılamadı;
+>   her biri giriş sütununda TEK satır (1440 ve 390'da ölçüldü); sunucunun metni yalnız kapalı "Details" açılırında; uç metni DEĞİŞMEDİ (YET-05). Şifre formunun iletileri dokunulmadı. LEENA `6cc5125`; yeni `test_k6_i4.js`
+>   (10 — GERÇEK TARAYICI, uç testin kendisince cevaplanır; port 46242): ESKİ kodda 2 / 10, YENİ 10 / 10.
+> - **İŞ 5 (OK3 §9 düzeltme listesi 1 · 2; İŞ 3 kaydındaki kararlar 2 · 3 aynen):** (1) Finance › contract — Ops › Exhibitor'ın yapışkan bölüm ÇUBUĞU, yalnız çizilen bölümlerle, sayfanın sırasıyla (Line items · Transactions ·
+>   Payment plan · Proforma · Communication · E-mails with the exhibitor · Commission · FX snapshot · Parties); proforma kendi bölümünü sonra çizdiği için çubuk o bölüm gelince yeniden kurulur. Staging (SAMPLE kontrat 7900,
+>   cc-owner, 1440): sayfa 3.436 px · bölüm 9 · çubukta 9 · "Parties" çubuğun altına iner (109 / 97). (2) Mail › Sent — staging'de düşük öğe satırdaki "PDF" etiketi (4,42; 3 Ara 07:15 salt okuma ölçümü); OKUNABILIRLIK-2'nin
+>   satır notu kuralı satır etiketine de uygulandı (yalnız belirteç) → staging'de 4,66 (Sent ve Team › Sent, fare her satırda). LEENA `9f26051`; yeni `test_k6_i5.js` (6 — GERÇEK TARAYICI, `test_ok1_audit` sabit yanıtları +
+>   UYDURMA SAMPLE kontrat yanıtı; port 46243): ESKİ kodda 1 / 4 (koşucu B3'te durur), YENİ 6 / 6.
+> - **Kapanış zincirleri (temiz kopya — yabancı " 2" dosyaları yok):** PG 14 (1) 07:24 → **173 · 3216 / 3216** · PG 14 (2) 07:31 → **173 · 3216 / 3216** · PG 17.10 07:38 → **173 · 3216 / 3216** (07:45:58 bitti). 168 · 3159 → 173 · 3216
+>   (yeni suite 5: `test_k6_i1` 15 · `test_k6_i2` 18 · `test_k6_i3` 8 · `test_k6_i4` 10 · `test_k6_i5` 6 = 57).
+> - **TEK itiş:** `d38c89c..8c5543e` (İŞ 3 · 4 · 5 + CLAUDE.md; İŞ 1 ve İŞ 2 kendi işlerinde itildi — U4 istisnası: yetki · şema). Staging `8c5543e` live 04:46:35Z. **Kısa duman (1440):** 15 sayfa (cc-owner 9 · cc-project 6 —
+>   klasik Offices · Sales settings · Finance contract · Mail Sent · Commissions · Sales Home · temsilci sayfası · War Room · Finance Summary · Exhibitors · Exhibitor · Chain status · Expo settings · davet) → konsol hatası 0,
+>   yatay taşma 0, beklenen metinler var (Owner'da "New office", Project'te "read only", Owner'da "amber after", davette kendi cümlesi).
+> - **EŞİTLİK + K9 + SÜRE (staging `8c5543e`):** `k6_close` ↔ `k6_0`: tek FARKLI satır = migration kaydı (122 → 123, beklenen); öteki her satır EŞİT — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (07:48–07:53).
+>   K9 (03:17Z'den beri): yeni satır 0 · SAMPLE olmayan 0. SÜRE (59 uç + 7 ekip ucu = 66 yol, 5 örnek, düşen grup 0): `g2_close`'a göre işaret 2 (`/api/contracts/:id` · `/api/sales-stats/funnel` — ikisinin de kodu değişmedi)
+>   → 3 kez yeniden ölçüldü: en küçük süreler 9–11 ms (taban 7) ve 7 ms (taban 5) — iki katına çıkmadı, işaret KALMADI.
+> - **Kütük:** YET-22 eki (ofis kaydı — SORU 3 cümlesi GUV-09 kısaltmasıyla; tam cümle §0-m kaydında AYNEN) · YON-22 eki (amber — SORU 1 AYNEN) · SAT-14 eki (P6e çoğullar — SORU 2 AYNEN) · GUV-09 eki (bulgu #7 tek satır). Yeni numara
+>   açılmadı. **ADR-023:** KÜÇÜKLER-6 kesim maddeleri (migration 121 · ofis yazma izni · GUV bulgu #7 için canlı kararı Suer'de).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · 1280 / 390 px ekran turu (U4: yalnız 1440; 390 yalnız İŞ 4 testinde yerel) · amber'e staging'de değer kaydı (kurum ayarı) · kişi başı `reference.write` ezmesiyle ofis
+>   yazımı staging'de (ezme yok; yerel testte) · gerçek bir davetin staging'de geçersiz durumları (yerel testte; staging'de yalnız "davet yok" durumu açıldı).
+> - **Bilinçle yapılmayanlar:** canlıya hotfix (Suer kararı — raporda SORU) · sunucu metinlerindeki elle çoğullar (aday) · davet şifre formunun iletileri · İŞ 4 / 5 için ayrı itiş (TEK itiş).
+> - **commit:** LEENA `6cc5125` · `9f26051` · `8c5543e` (CLAUDE.md test satırı + alan dosyası dizin satırları) · ell-docs (bu kayıt + kütük + ADR-023).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

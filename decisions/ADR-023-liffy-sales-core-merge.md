@@ -476,3 +476,10 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > - **Bellek:** gelen kanca bir ek parçasını en çok 15 MB bellekte tutar (istek sınırı 30 MB, değişmedi) — web servisinin bellek payı buna göre (canlıda gelen alan adı açılana kadar kanca kapalı → etkisi yok).
 > - **Aday (yapılmadı):** katılımcı e-postalarının teslim / bounce durumu — sağlayıcı olay kancasında `delivered` · `dropped` · `bounce` olaylarının seçilmesi (sağlayıcı paneli, Suer / BT) + ekleme migration'ı. Canlıda olay kancası
 >   bugün bağlı değil.
+>
+> **KÜÇÜKLER-6 (3 Ara; Sentez 2 Ara 11:32 — KÜÇÜKLER-4 KABUL B) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Migration `121_k6_web_request_soon.sql`** (runner-only; `org_settings`'e bir boş olabilen kolon; değer yazmaz → boş = 5): kesimde runner ile, 115'ten sonra. Staging'de 3 Ara 04:02Z uygulandı (dry-run → apply → ikinci apply
+>   "nothing"). Kod 121'den önce de çalışır (amber 5, ayar alanı çizilmez).
+> - **Ofis kaydının yazma izni (YET-22 eki):** kesimden sonra ofis ekleme / düzenleme yalnız `reference.write` sahibine (bugün Owner). Klasik giriş jetonuyla ofis yazan biri kalmaz — gerekirse Owner kişi başı izin verir.
+>   GUV bulgu #7 — canlıda açık — 3 Ara 2026: canlı için hotfix kararı Suer'de (ayrıntı yalnız LEENA `docs/security/`).
+> - **Çoğullar · davet sayfası cümleleri · Finance kontrat bölüm çubuğu · satır etiketi rengi:** migration yok, kesim adımı yok.
