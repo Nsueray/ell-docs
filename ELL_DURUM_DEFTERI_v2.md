@@ -21337,6 +21337,60 @@
 >   anahtarla eşleşmeyen cevap) YAPILMADI — raporda SAPMA + SORU.
 > - **Bilinçle yapılmayanlar:** İŞ 4 (aday — sağlayıcı olay seçimi) · eşleşmeyen cevabın dosyasını dosyalanmadan indirme · virüs taraması (aday).
 >
+> ## ✅ 2026-12-03 — KÜÇÜKLER-6 · §0-m: ÖLÇÜM (salt okuma) + İŞ 1 OKUMA KARARLARI (koddan ÖNCE) — `reference.write` hiçbir şablonda yok (yalnız Owner) · GUV bulgu #7 — canlıda açık — 3 Ara 2026 · amber eşiğinin TEK okuyucusu Sales Home · ui2'de elle çoğul ≈ 90 yer
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_KUCUKLER-6.md` (sha256 `8c63698a2479e91fe7298d20d7d638ee5d69cc43583b21067778fdd3b0935228` · 11.337 bayt — başlamadan önce ölçüldü, beklenenle AYNI).
+>   Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok; dosya adları olduğu gibi.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 1 (ofis kaydı yazımının kapısı — önce canlı `main`'de var mı) → İŞ 2 (web isteğinin amber eşiği ayara) → İŞ 3 (kalan elle çoğullar `C.plural`'a) → (Sentez 3 Ara 04:16 eki:
+>   İŞ 4 davet sayfasının kendi kısa cümleleri · İŞ 5 Finance › contract bölüm çubuğu + Mail › Sent fare üstü not kontrastı; bağlam yetmezse KÜÇÜKLER-7) → KAPANIŞ → RAPOR. Migration YALNIZ İŞ 2 için, YALNIZ EKLEME.
+>   Suer'in ve proje ekibinin staging kayıtları SAMPLE değildir (K9). Staging'de ofis satırına yazım YOK. Staging ortam değişkeni yazma YOK · Zoho YOK · canlıya temas YOK (okuma dahil; canlı `main` yalnız YEREL git ref'inden) · gerçek e-posta YOK.
+> - **SENTEZ 2 Ara 11:32 — KÜÇÜKLER-4 KABUL dosyasından B (SORU hükümleri), AYNEN (5 satır):**
+>
+> ```
+> ## B. SORULAR
+> - SORU 1 = a — web isteğinin "amber" eşiği (5 gün) aynı ayar bölümüne tek alan (migration yalnız ekleme; boş = 5).
+> - SORU 2 = a — kalan elle çoğullar C.plural'a (P6e).
+> - SORU 3 = a — /api/offices POST/PUT var olan `reference.write` iznine bağlanır (ofis global kayıt; bugün her oturum yazabiliyor). Faz 4'ü açmak DEĞİL: var olan izinle bir boşluğun kapatılması. ÖNCE ÖLÇ: bu uçlar canlı `main`'de (2db0131) VAR mı (yalnız yerel git okuması) — varsa GUV kaydı + canlı için Suer'e ayrı karar (hotfix).
+> → KÜÇÜKLER-6 (GELEN-2'den sonra); GELEN-1 açık maddeleri GELEN-2'de.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 3 Ara 06:17–06:20 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `e96df13` · ell-docs `main` = `origin/main` = `64cf03e` · 168 suite · 3159 · sıradaki migration
+>   121 · sıradaki test portu 46240 · staging yayında `e96df13` · `bekci.py` sha256 `c239c7e8…` — GELEN-2 raporunun §9'u ile AYNI. Yerel `origin/main` = `2db0131` (9 Kas). Depolarda oturumdan ÖNCE duran, benim olmayan
+>   değişiklikler (dokunulmadı, commit'e alınmadı): LEENA `.DS_Store` + 27 izlenmeyen — 5'i yabancı " 2" kopyası (GELEN-2 §6'daki beşle aynı; yeni yok) · ell-docs `leena/todo.md` + 3 izlenmeyen. Okunanlar (TAMAMI):
+>   `docs/CLAUDE_SECURITY.md` · `docs/security/README.md` · `docs/CLAUDE_ARALIK.md` · `docs/CLAUDE_UI2.md` · `docs/CLAUDE_SALES.md` · `docs/CLAUDE_GOTCHAS.md` · kütük YET-01…28 (+ekler) · GUV-01…10 · SAT-14 (P6e) · YON-19 · YON-22 (+ekler) ·
+>   ADR-023 (baş + son bloklar) · KÜÇÜKLER-4 raporu §5 · §9.
+> - **3.00 OFİS:** ölçüldü (eliza-next kodu + yerel `origin/main` `2db0131`, yalnız git okuması) → **GUV bulgu #7 — canlıda açık — 3 Ara 2026**; ayrıntı yalnız LEENA `docs/security/` (GUV-09). `reference.write` (044 kaydı)
+>   staging'de HİÇBİR şablonda yok · kişi başı ezme 0 → yalnız Owner (etkin Owner 2). Ofis yönetimi ekranı klasik sayfa; ui2'de ofis yazan ekran yok (Admin › Reference data ofisleri salt okuma listeler). Staging ofis
+>   satırı 6 (5 etkin) · `office.*` denetim satırı 0. Ofis kaydını yazan eski suite: 2 (`test_offices` · `test_k4_i2` O).
+> - **3.01 AMBER:** `utils/salesStats.js:27` `SOON_DAYS = 5` — TEK okuyucu Sales Home'un web isteği satırı (`home` :98 — `tone: warn`); dışa açılmış adı yalnız `test_satis1_p7` okuyor (`ST.SOON_DAYS === 5`). K4 kalıbı: `org_settings` boş olabilen
+>   kolon (115) + TEK okuyucu `utils/orgSettings.timing` (`TIMING_DEFAULTS` · `TIMING_RANGE`) + `GET | PUT /api/org-settings/timing` (`reference.write`, denetim `org.timing`) + Sales settings "Response time and chain defaults".
+>   Staging `org_settings` 1 satır, SLA kolonu boş.
+> - **3.02 ÇOĞULLAR (kaynak taraması — ui2 sayfa / betik dosyaları, " 2" kopyaları hariç):** "(s)" yazılı metin + `n === 1 ? … : …` kalıbı = 98 eşleşme (≈ 6'sı yanlış eşleşme — kod içi `(s)` çağrısı) — K4 raporu §5 SORU 2 listesinin hepsi içinde
+>   (Commissions "agent(s) to pay" · oran eksik cümlesi · temsilci sayfası "payouts" · Exhibitors "co-exhibitor(s)" / "order(s)"). Sunucu metinlerinde ayrıca 7 elle çoğul (`exhTeam` · `mailTemplates` · `salesStats`; `utils/email.js` günlük satırları).
+> - **3.03 SÜRE TABANI:** önceki dilimin 59 ucu + ekip uçları — taban `g2_close`; bu oturumun tabanı `k6_0` (ölçüm aşağıda).
+> - **EŞİTLİK + K9 (staging `e96df13`, 3 Ara 06:20–06:25):** EŞİTLİK `k6_0` = `g2_close` her satır EŞİT, FARKLI 0 — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. K9 (oturum başı 03:17Z'den beri):
+>   SAMPLE olmayan / araç hesabı olmayan yazım 0. SÜRE tabanı `k6_0` ölçümü bu kayıttan sonra bitti — sonucu İŞ 1 kaydında.
+> - **İŞ 1 okuma kararları (koddan ÖNCE yazıldı — 3 Ara 06:25 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **Kapı:** ofis EKLEME ve DÜZENLEME var olan `reference.write` izniyle (yeni izin kodu YOK; Faz 4 açılmaz) + kapsam `all` (YET-03: ofis boyutu olmayan referans kaydı yalnız `all` ile yazılır — Reference data yazımlarının kalıbı).
+>      Okuma (liste) DEĞİŞMEZ: seçmeli alanları besler, kimlik yeter. Kapı doğrulamadan ÖNCE durur — reddedilen istek hiçbir şey yazmaz, hiçbir şeyi doğrulamaz.
+>   2. **Ret kalıbı = bugünkü kalıp (`requirePermission`):** izinsiz kullanıcı oturumu 409 `PERMISSION_REQUIRED` (`permission: reference.write`) · kapsamı dar ezme 409 `OUT_OF_SCOPE` · kullanıcı oturumu olmayan eski
+>      organizer jetonu 409 `NOT_USER_SESSION` (öteki `reference.write` uçlarıyla aynı) · dış kullanıcı zaten 409 `EXTERNAL_NOT_ALLOWED` (değişmedi) · 044 öncesi şema → eski davranış. Owner kısa devre. Yanıt gövdeleri,
+>      kodlar ve denetim satırları izinli oturumda AYNEN.
+>   3. **Ekran:** ofis yönetimi klasik `offices.html` — "New office" ve "Edit" yalnız yazma izni olan oturumda çizilir; izin bilgisi VAR OLAN uçtan (`GET /api/reference-data` → `can_write`, Owner kısa devre; yeni uç yok).
+>      İzin yoksa / soru yanıtsızsa düğme yok + tek salt okuma cümlesi. Sunucu duvarı asıl kapıdır. ui2'de ofis yazan ekran olmadığı için ui2'de değişiklik yok.
+>   4. **Hükümle değişen eski beklentiler** (satırına "KÜÇÜKLER-6 İŞ 1 (SORU 3 = a)" notu): `test_offices` yazımları Owner kullanıcı oturumuyla · `test_k4_i2` O bölümünde Finance oturumuna kişi başı `reference.write` (all)
+>      ezmesi (denetim satırının "kim"i aynı kalsın diye) — bulunanlar ölçülünce listelenir.
+>   5. **Staging kanıtı yalnız REDDEDİLMESİ gereken isteklerle**, kapı kırık olsa bile yazamayacak biçimde: yetkisiz araç hesabı (Project) — `POST` geçersiz ülke koduyla · `PUT` olmayan ofis kimliğiyle → 409 beklenir
+>      (kapı yoksa 400 / 404 — yine yazım yok); ofis satırı ve `office.*` denetim sayısı önce = sonra. En çok 3 ret (güvenlik uyarı eşiği 10).
+>   6. **GUV:** bulgu #7 dosyası LEENA `docs/security/`'de (ne · nerede · nasıl ölçüldü · staging'de nasıl kapandı · testler · canlı için ne gerekir). Public defterde / kütükte / commit mesajında / raporda YALNIZ
+>      "GUV bulgu #7 — açık / kapalı — tarih". Kütüğün YET ekine yalnız KURAL (ofis kaydını yazan izin) yazılır, uç / dosya / atlatma yolu yazılmaz. Canlıya hiçbir şey itilmez; Suer'e raporda tek SORU (hotfix).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23 — canlı `main` yalnız yerel git ref'inden okundu; canlıda ofis uçlarının KULLANILIP kullanılmadığı bilinemez) · Render günlükleri.
+> - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
