@@ -21430,6 +21430,26 @@
 > - **Bilinçle yapılmayanlar:** canlıya hotfix (Suer kararı) · ofis kaydının çok kurumlu (global) oluşu — tasarım, bu işin dışında · ui2'ye ofis yazma ekranı (yok, açılmadı).
 > - **commit:** LEENA `77c25af` (kod + test + `docs/CLAUDE_ARALIK.md` bölümü + `docs/security/` dosyası + README satırı) · ell-docs (bu kayıt).
 >
+> ## ✅ 2026-12-03 — KÜÇÜKLER-6 · İŞ 2: web isteğinin AMBER günü kurum ayarı (migration 121, boş = 5) · TEK okuyucu · Sales settings'te tek alan · LEENA `d38c89c` · zincir 170 suite 3192/3192 · staging 121 kuru → uygula → "nothing" · eşitlik EŞİT · K9 0
+>
+> - **Ne yapıldı (SORU 1 = a; İŞ 1 kaydındaki İŞ 2 kararları 1–6 aynen):** `org_settings.web_request_soon_days` (migration 121 — yalnız ekleme, değer yazılmadı → boş = 5, davranış değişmedi). TEK okuyucu `utils/orgSettings.timing`
+>   (başlangıç değeri orada bir kez); `utils/salesStats.js`'in sabiti KALKTI. Sales Home'un web isteği satırı tonu bu değerden; Home yanıtı `soon_days` taşıyor. `GET | PUT /api/org-settings/timing` (`reference.write`, denetim `org.timing`):
+>   aralık 1–89 ve KAYDEDİLEN değer yürürlükteki geç günün altında (aynı istekteki ya da kayıtlı / başlangıç) — değilse 400 `VALIDATION`; geç günün kendi kaydı kısıtlanmadı (geç gün amber'e eşit / altına inerse amber
+>   görünmez, kırmızı önce gelir). 121 öncesi şemada aynı yanıt + amber bloğu 5 (`soon_ready: false`), amber anahtarlı PUT 503. Ekran: Admin › Organization › Sales settings › "Response time and chain defaults" ›
+>   "Web request — amber after (days)" (boş kutuda yürürlükteki değer).
+> - **Test:** yeni `test_k6_i2.js` (18 — P 121 öncesi · M migration · D boş = 5 · S uç · R Home · U tek okuyucu / sayfa · B TABAN; port 46241): ESKİ kodda 2 / 7 (koşucu S2'de durur), YENİ 18 / 18.
+>   **Hükümle değişen eski beklenti** (satırında "KÜÇÜKLER-6 İŞ 2 (SORU 1 = a)" notu — SAPMA): `test_satis1_p7` (`ST.SOON_DAYS === 5` → Home yanıtının `soon_days === 5`). K4'ün sabitlenmiş `TIMING_DEFAULTS` satırı
+>   bozulmasın diye yeni değer ayrı satırda (`TIMING_DEFAULTS.soon_days = 5`) — eski beklenti değişmedi.
+> - **Zincir (temiz kopya, PG 14):** **170 suite · 3192 / 3192** (06:53 → 07:00). Komşu suite'ler (`test_k4_i3` · `test_ux1_i5` · `test_g2_i2` · `test_okt1_i4` · `test_kq_p6f` · `test_migrate` · `test_ok1_audit` …) yeşil.
+> - **İtiş + staging (U4 istisnası — şema):** `d38c89c` → `eliza-next`; yayında 04:02:27Z. Migration 121: kuru koşu (kayıt 122, geri alındı) → uygula (04:02Z) → ikinci uygulama "Nothing to apply" (YON-19). Kanıt (04:02:59Z):
+>   cc-owner GET → 200, `soon_ready` true, amber `{ stored null, effective 5, fallback 5, range [1, 89] }`, geç 7 · yetkisiz araç hesabı (Project) amber PUT → 409 `PERMISSION_REQUIRED` · Home `soon_days` 5 · `org_settings`
+>   önce = sonra (ayar DEĞERİ yazılmadı — kurum ayarı). Ret 1.
+> - **EŞİTLİK + K9:** `k6_i2` ↔ `k6_0`: tek FARKLI satır = migration kaydı (122 → 123 — bu işin 121'i, beklenen); öteki her satır EŞİT — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT** (07:03–07:08). K9 (03:17Z'den beri):
+>   yeni satır 0, SAMPLE olmayan 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · staging'de amber'e DEĞER kaydı (kurum ayarı — Suer'in kurumunu etkiler; yerel testte) · Home'da amber satırın staging'de görünüşü (staging'deki 3 web isteği Owner'ın değil).
+> - **Bilinçle yapılmayanlar:** Stats › Web ve Mail'e amber (ölçüldü — yalnız geç gün kullanıyorlar) · geç gün kaydını amber'e göre kısıtlamak (K4 davranışı korunsun diye).
+> - **commit:** LEENA `d38c89c` (migration + kod + test + `docs/CLAUDE_SALES.md` bölümü) · ell-docs (bu kayıt).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
