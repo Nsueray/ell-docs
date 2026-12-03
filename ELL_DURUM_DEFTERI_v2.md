@@ -21215,6 +21215,52 @@
 >   türlerinin seçili olduğu (sağlayıcı paneli — erişim yok) · Render günlükleri.
 > - **commit:** ell-docs (bu kayıt) — LEENA'da commit YOK (ölçüm).
 >
+> ## ✅ 2026-12-03 — GELEN-2 · İŞ 1: CEVAP EKLERİNİN İÇERİĞİ (SORU 1 = a) — katılımcı cevabının ekleri içerikten okunan tür listesi (pdf · png · jpg · webp · docx · xlsx) ve boyut sınırlarıyla (15 MB / ek · 20 MB / ileti) SAKLANIR · kontratta yalnız indirme (iletişim günlüğünün kuralı) · departman kopyasında ek · migration 119 (yalnız ekleme) · zincir 166 · 3136
+>
+> - **İŞ 1 okuma kararları:** §0-m kaydında (koddan ÖNCE itildi, 04:29). Uygulamada eklenen tek karar: dosya satırı cevap satırıyla zincirleme silinir (SAPMA 2).
+> - **İŞ 2 okuma kararları (koddan ÖNCE yazıldı — 3 Ara 04:37 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **K4 kalıbı (migration 115):** `org_settings` iki boş olabilen kolon — `exh_reply_days_after_expo` · `exh_reply_days_without_end` (migration 120, yalnız ekleme; değer YAZILMAZ; aralık 1–3650, veritabanında da
+>      denetim). BOŞ = bugünkü başlangıç değeri (180 · 365) → kayıt yapılana kadar davranış AYNI. Migration öncesi şemada kod bugünkü sabitlerle çalışır.
+>   2. **TEK okuyucu + başlangıç değerleri TEK yerde:** `utils/orgSettings.replyKeyDays(db, organizerId)` (`REPLY_DEFAULTS` · `REPLY_RANGE`; "göçtü mü" yalnız olumlu önbellekte). `exhReply.bind` gönderimde onu sorar
+>      (yalnız anahtarlı gönderimde — gelen alan adı yokken hiçbir şey sorulmaz; İŞ 1'in "bayt bayt aynı" kuralı korunur). `exhReply.REPLY_KEY` = aynı başlangıç değerleri (eski ad korunur, ikinci sayı yok).
+>   3. **İleriye dönük:** süre gönderimde anahtar satırına (`expires_at`) yazılır; var olan anahtar DEĞİŞMEZ (GELEN-1 okuma kararı 4 aynen).
+>   4. **Uç:** `GET | PUT /api/org-settings/reply-address` — kapı `reference.write` (Sales settings'in izni) + YALNIZ Owner (prompt "Owner"; ORTAK-KUTU-1 İŞ 4 kalıbı: `reference.write`'ı olan Owner olmayan → 409
+>      `OWNER_REQUIRED`); gövde `{ after_expo, without_end }` — her biri `{ stored, effective, fallback, range }`; gönderilmeyen anahtar değerini korur; null / '' = başlangıç değeri; aralık dışı 400 `VALIDATION`; 120 öncesi
+>      503 `NOT_MIGRATED`; denetim `org.reply_address` (eski → yeni; değişiklik yoksa satır yok). Var olan `/timing` ucuna DOKUNULMAZ (K4 testleri onun deyimlerini sınıyor).
+>   5. **Ekran:** Admin › Organization › Sales settings › "Response time and chain defaults" bölümünün İÇİNDE ayrı küçük form "Exhibitor reply address" (iki kutu, boş kutuda yürürlükteki değer — UX-1 İŞ 5 kalıbı; kendi Save
+>      düğmesi); yalnız uç 200 dönünce (Owner) çizilir. Bölüm menüsü DEĞİŞMEZ (OKUNABILIRLIK-3 İŞ 5'in listesi).
+>   6. **Günlük sınır (50) sabit kalır** — SORU 2 = a: güvenlik sınırı; kütüğe YON-22 eki: "Gelen cevap anahtarı başına günlük sınır (50) güvenlik sınırıdır; ayara taşınmaz."
+> - **Ne yapıldı:** migration `119_g2_inbound_files.sql` — YENİ tablo `exh_inbound_files` (cevabın her eki bir satır: sıra · gönderilen ad / boyut / tür · `kept` · `why` ya da güvenli ad · içerikten tür · sha256 · içerik; doğrudan
+>   güncelleme / silme veritabanında reddedilir, yalnız cevap satırının silinmesinin ZİNCİRLEME silmesi geçer — cevap satırı 114'ün koruması yüzünden üründe silinemez) + `idx_exh_inbound_mail_forward`. `utils/exhReply.js`:
+>   `ATT` (15 MB · 20 MB — güvenlik sınırı) · `planFiles` (TEK kural) · `writeFiles` · `filesOf` · `copyAttachments` · `fileForDownload`; `receive` planı kurar, kopyaya verir, satırdan sonra dosyaları yazar; zaman çizgisi ve
+>   eşleşmeyenler listesi eki "kept + indirme kimliği" ya da "neden" ile verir. `routes/mailHooks.js`: parça başına en çok 15 MB bellekte (isteğin 30 MB'ı aynen); satış / ortak kutu / kişi yolu yalnız üst veriyi kullanır.
+>   `utils/exhFiles.js` `ALLOWED.inbound_attachment`. `routes/communications.js` `GET /contract-mail/files/:fileId` (kontratın günlüğünün kuralı `rowAllowed`; eşleşmeyen → 404; attachment · nosniff · sunucunun türü ·
+>   no-store · `sandbox`). `utils/salesMail.workerExtras`: yalnız `Auto-Submitted: auto-forwarded` başlıklı satırda saklanan dosyaları ekler. Ekran: `sales-ui.js` `S.attLine` (saklanan → oturumlu indirme bağlantısı;
+>   saklanmayan → adı + nedeni) · `S.download` · Operations › Communications "kept — opens once filed" / "not kept — <neden>". Belge: `docs/CLAUDE_EXHIBITOR.md` "GELEN-2 · İŞ 1".
+> - **commit:** LEENA `eliza-next` `d8ceddc` (staging'de yayında, 3 Ara 01:44:45Z) + ell-docs (bu kayıt).
+> - **Ölçülenler:** yeni suite `test_g2_i1.js` 24 / 24 (K saklanan / saklanmayan — içerik eşit, sha256, içerikten tür; adı .pdf olan HTML ve çalıştırılabilir → `type`; ek başına / ileti başına sınır (sınır istek anında okunur,
+>   testte düşürüldü) · otomatik cevap · süresi geçmiş anahtarla gelen SAKLANIR · günlük sınırı aşan saklanmaz · G indirme: Project / Owner 200 + başlıklar · satışçı (kontrat dışı) 409 · Finance 409 — her biri kontratın günlüğüyle AYNI
+>   durum · saklanmayan / bilinmeyen / bozuk kimlik / kontrata bağlı olmayan → 404 · elle bağlanınca açılır · C kopyada ekler (aynı baytlar), kopya metni "attached / not kept — <neden>", sıradan katılımcı e-postası
+>   dosya SORMAZ · S öteki yollar dosya saklamaz · yanıtta / günlükte dosya yok · satır değişmez / silinmez · T ekranların verisi · P sayfalar · M 119 · B TABAN). **Eski kodda kırmızı:** `edd8f12` dosyalarıyla 1 / 4 + çöküş.
+>   Komşu suite'ler (`test_g1_i1…i4` · `test_ux1_i1` · `i2` · `test_okt1_i2` · `test_satis1_p4` · `test_kq_p6g` · `test_to1_i1` · `test_k2_i4` · `test_k3_i1` · `test_kq_p1` · `test_kq_p60`) yeşil; **hükümle değişen beklenti:**
+>   `test_g1_i3` F2 (kopyanın ek cümlesi — satırında "GELEN-2 İŞ 1 (SORU 1 = a)" notu). Yerel kopyada `test_g1_i2` P1 yabancı "ops-dashboard 2.html" yüzünden kırmızı — temiz kopyada yeşil (ölçü temiz kopya).
+>   **Tam zincir (temiz kopya `~/ell-ui-tools/gelen-2/wt`, PG 14, taze kurulum, 04:37 → 04:44):** **166 suite · 3136 / 3136** (önceki 165 · 3112). **Staging migration 119:** kuru koşu (1 dosya, ROLLBACK) → uygulama (COMMIT) →
+>   ikinci uygulama "Nothing to apply"; kayıt 120 → 121. **Staging kanıtı (SAMPLE kontrat 7900; imzalı kanca benzetimi, staging'in SAMPLE anahtarıyla):** cevap → 200 `MATCHED_CONTRACT` · dosya satırı 2: SAMPLE pdf
+>   SAKLANDI (559 bayt, sha256 eşit, tür application/pdf) · SAMPLE svg SAKLANMADI (`type`) · cc-project indirme 200: aynı baytlar · attachment · nosniff · application/pdf · sandbox · no-store · saklanmayan svg 404 · zaman
+>   çizgisi `[kept + indirme kimliği] · [not kept — "file type not accepted"]` · departman kopyası kuyruk satırı echo + `Auto-Submitted: auto-forwarded` (işçi staging'de koşmaz — eki yerel testte C1).
+>   **U4:** EŞİTLİK `g2_0` → `g2_i1` (04:45–04:50): toplam hak ediş 286.580,52 EUR · TABAN 342.00 · TABAN-2 EŞİT; FARKLI tek satır = migration kaydı (120 · 118 → 121 · 119, beklenen). K9 (01:17Z'den beri): bu oturumun staging
+>   yazımları — iletişim günlüğü 1 (araç hesabının) · `exh_inbound_mail` 1 · `exh_inbound_files` 2 — hepsi SAMPLE kontrat 7900'ün; SAMPLE olmayan kontratta satır 0, araç hesabı olmayan kullanıcının yazımı 0. Bu iş para / ödeme
+>   değiştirmedi; toplam değişmedi.
+> - **GUV okuması (dosya yükleme / indirme sınıfı):** tür İÇERİKTEN (gönderenin adı / türü güvenilmez), HTML / SVG / çalıştırılabilir saklanmaz · boyut sınırı bellek dahil (parça 15 MB'ı aşınca tutulmaz) · dosya adı güvenli
+>   ada çevrilir, yol yok · kimlik uuid (tahmin edilemez, erişim günlüğünde maskeli) · indirme yalnız kontratın günlüğünü görebilene (genişleme yok, testli), eşleşmeyen cevabın dosyası açılmaz · tarayıcıda çalıştırma yok
+>   (attachment · nosniff · sandbox · ui2 dosyayı kaydeder, sayfada açmaz) · içerik değişmez (tetikleyici) · günlükte / kanca yanıtında dosya yok (testli) · kopya yalnız kurumun kendi kutusuna. Yeni GUV bulgusu YOK.
+> - **SAPMA:** (1) dosya boyut sınırları kodda (`exhReply.ATT`) — güvenlik sınırı; kütüğe YON-22 eki kapanışta. (2) Dosya satırına zincirleme silme (`ON DELETE CASCADE` + yalnız iç içe tetikleyici derinliğinde silme) — eski
+>   suite'lerin temizliği cevap satırını siliyor; üründe cevap satırı silinemediği için dosya da silinemez (okuma kararı 4'ün "yalnız eklenir"i korunur).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · sağlayıcının gerçek bir iletiyi ekleriyle göndermesi (multipart alan adları belgeden; gerçek teslim yok) · departman kopyasının gerçek Gmail'de ekiyle
+>   görünüşü (echo; işçi staging'de koşmuyor) · gerçek 15 MB'lık bir ekle bellek / süre ölçümü (sınır testte düşürülerek sınandı) · Render günlükleri.
+> - **Bilinçle yapılmayanlar:** eşleşmeyen cevabın dosyasını dosyalanmadan indirme (dosyalanınca açılır) · eski cevapların (119 öncesi) eklerini geri getirme (içerik hiç saklanmamıştı) · virüs taraması (ürün dışı servis gerektirir —
+>   aday) · Sales kontrat sayfası (İŞ 3).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
