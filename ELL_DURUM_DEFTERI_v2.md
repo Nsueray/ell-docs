@@ -21752,6 +21752,68 @@
 >   **İŞ 6 — K7-6:** 27. Araç kuralı: staging'de aç / kapa yapan kanıt adımı TEK yardımcıdan geçer (`~/ell-ui-tools/kucukler-7/tools/toggle_guard.js` — `try … finally` kapatır, kapatmayı ÖLÇER; sinyal / hata dahil) + `docs/CLAUDE_GOTCHAS.md`'ye tek satır.
 >   **Genel:** 28. Migration YOK (gerekirse yalnız ekleme). 29. Para / ödeme değişmez; İŞ 0a + İŞ 0b (gönderim + yetki) bittikten sonra TEK tam doğrulama (zincir + itiş + staging); diğerleri hafif (U4). 30. Yabancı " 2" dosyaları yüzünden zincirler temiz kopyada (worktree).
 >
+> ## ✅ 2026-12-03 — KÜÇÜKLER-7 · İŞ 0a + İŞ 0b: kutudan YENİ e-posta ("From: info@" — OKT1 SORU 2 = b) + Mail'e erişimi olmayan rol (Finance) kutu listesindeyse Mail'de YALNIZ kutuyu açar (YON-30) — LEENA `8b87c0b` (+ 0b sayfa düzeltmesi `2cf4542` içinde)
+>
+> - **Ne yapıldı (okuma kararları §0-m 1–7):**
+>   - **0a:** `POST /api/mailbox/boxes/:box/compose { to, name, subject, body }` (`routes/mailBoxes.js`) — kapı kutunun LİSTESİ (`MBX.memberBox`; listede olmayan Owner da 404). Yeni KUTU konuşması (`mailbox_id` · `party_email` ·
+>     `party_name`; kullanıcı sahibi yok); o adresle TEK kişi varsa `contact_id` (kişi yaratılmaz, kimsenin sahibi değişmez). Gönderim var olan TEK fonksiyon `MBX.deliverFromBox` → kuyruk → worker → TEK kapı
+>     (`utils/mailGate.js`); kutunun adresi + adı, yazanın adresi hiçbir yerde yok. TEK denetim satırı `mail.send { mailbox_id, message_id, way: 'compose' }`. Ret (hiçbir şey yazılmaz): tek geçerli adres değil · kutunun kendi
+>     adresi / gelen alan adı 400 · konu / metin yok 400 · "do not contact" kişi 409 (`MB.boxRefusal`). Sayfa: kutu görünümünde "Compose" → `?box=<id>&view=compose` (şablon / imza / taslak yok — kutunun kuralları).
+>   - **0b:** `GET /api/mailbox/status` önüne `boxOnlyStatus` (`routes/mailbox.js`): `sales.read`'i olan oturum (Owner dahil) `canRead`'den AYNEN geçer; olmayan ama ≥ 1 kutu listesindeki oturuma `box_only: true` + kutuları (sayı yok, `can`
+>     hepsi false); listede değilse kapının 409'u aynen. Başka HİÇBİR Mail ucu açılmadı (hepsi `canRead` — 409). `GET /api/user-auth/me` → `mail_boxes [{ id, email, label }]` (`MBX.boxesOf`). Kabuk hesap menüsü: Mail sayfasını
+>     göremeyen oturuma (`ui2CanSee('sales')` + `communications.read` yok) her kutu için "<etiket> — shared mailbox" satırı; Mail'i gören oturumun menüsü aynı. `sales-mail.html`: `box_only` oturumda YALNIZ kutular (başka görünüm
+>     isteyen adres ilk kutunun Inbox'ına; tek kutuda "Mine · Team" anahtarı yok); 'sales' alanı olmayan oturum şablon listesi istemez.
+> - **Test:** `test_k7_i0.js` (17 — A compose · F yalnız kutu · P sayfalar · B TABAN; port 46248) — **eski kod 5 / 17** (F3 · F4 · F5 · F7 · B koruma testleri — eski kodda da yeşil), **yeni 17 / 17**.
+> - **Doğrulama (yetki işi → TAM; U4 istisnası):** tam zincir (temiz kopya, PG 14, taze kurulum) `a5bc28b`: 178 · 3282 / 3284 — `test_mm1_i2` R6 · `test_dv1_i1` U1 kırmızı (`routes/mailbox.js`'teki `MB.unreadSql(` çağrı sayısı sabitli — benim eklediğim
+>   dördüncü çağrı) → çağrı `MBX.boxesWithUnread`'e taşındı (amend `8b87c0b`) · 0c + 0d ile ikinci zincir `34f5b88`: 180 · 3305 / 3307 — `test_ui2_ui0` K4 (yorumdaki "€") · `test_g1_i4` T3 (hükümle) → amend `2cf4542` · İŞ 1 ile
+>   üçüncü zincir **`6fa29a5`: 181 suite · 3313 / 3313** (10:31 → 10:38) → TEK itiş `ef63bc5..6fa29a5` (0a + 0b + 0c + 0d + İŞ 1 birlikte — SAPMA: yetki işinin itişi 0c / 0d / İŞ 1 ile aynı itişte) → staging live
+>   07:39:38Z · duman 1440: 10 / 10 temiz (konsol hatası 0 · yatay taşma 0; bir adres yanlış yazılmıştı — `admin-user.html?user=`, yeniden). **Staging kanıtı (SAMPLE, `k7_stg_i0.js`):** 0a — cc-project kutudan yeni e-posta
+>   201 (echo · gönderen adı "SAMPLE info" · anahtarlı yanıt adresi · kullanıcı sahibi yok); listede olmayan cc-staging 404 · 0b — SAMPLE Finance hesabı ("SAMPLE No Sales Access"; İŞ 6 korumasıyla açıldı) listeden önce
+>   409 → listeye eklenince `/status` 200 `box_only` + 1 kutu, `can` hepsi false · kutu 200 · kişisel konuşmalar 409 · `/me` `mail_boxes` 1 → listeden çıkarıldı + hesap kapatıldı (ikisi de "measured off: yes"; liste =
+>   önceki 3 kişi).
+> - **EŞİTLİK + K9:** `k7_i1` (staging `6fa29a5` yayında, 3 Ara 10:41–10:46) = `k7_0` her satır EŞİT, FARKLI 0 — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. K9 (06:59Z'den beri): yazılan her satır araç / SAMPLE
+>   hesabının ya da SAMPLE kutunun (konuşma 1 — kutu konuşmasının kullanıcı sahibi yok · ileti 1 · kuyruk 1 echo · denetim 5: `mail.send` · `mail_box.member_add` / `member_remove` · `user.activate` / `deactivate`); SAMPLE olmayan
+>   / araç hesabı olmayan yazım **0**.
+> - **Bilinçle yapılmayanlar:** kutuda taslak (OKT1 SORU 1 = a) · kutudan yazılan e-postaya imza (kutu kişi değildir) · Office Manager (`sales.read` var, `communications.read` yok) için ayrı kural — o rol bugünkü gibi Mail uçlarına girer, menüde
+>   Mail yok → hesap menüsü ona da kutuyu gösterir (yalnız menü; sunucu aynı).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** SAMPLE Finance hesabıyla staging'de SAYFA (tarayıcı) açılmadı — uçlar ölçüldü; sayfa yerelde tarayıcısız düzenekte (`test_k7_i0c` F; o suite 0b'nin sayfa hatasını buldu: kutu-yalnız
+>   oturumda gönderici satırı yok → baş çiziminde düşüyordu, `2cf4542`'de düzeltildi).
+>
+> ## ✅ 2026-12-03 — KÜÇÜKLER-7 · İŞ 0c + İŞ 0d: ortak kutu ekranları (UX 02:09) + küçük metin / istek işleri (UX 06:24 · 08:36) — LEENA `2cf4542`
+>
+> - **Ne yapıldı (okuma kararları §0-m 8–16; kod sunucuda yalnız zaman çizgisinin `To` / `cc` sözcüğü):**
+>   - **0c-1** Admin › Sales settings › Shared mailboxes: kutu salt-okunur kutucuk yerine DÜZ METİN — önce adı (kalın), altında adresi (`C.formRow`; kesilmez).
+>   - **0c-2** Kutu konuşması: DURUM bir çip ("Needs reply" · "Handled" · "Answered"), EYLEM ayrı düğme ("Mark as handled" ↔ "Reopen"), ne yaptığı `C.tip` balonunda ("… for everybody on the box's list. Nothing is sent.").
+>     "Reopen" `{ on: false }` gönderir (sunucu kuralı aynı — ORTAK-KUTU-1 İŞ 5). Eski devre dışı "Handled" düğmesi yok.
+>   - **0d-1** Ops › Exhibitor: cevap ekinin bağlantısı (`data-sact="att"`) sayfanın kontrat-dosyası dinleyicisine düşmez → doğrudan `/api/communications/contract-mail/files/:id` (önce kontrat dosya adresi 404 alıyordu).
+>   - **0d-2** Günlüğün yönlendirme satırı e-posta bölümünün gösterdiğini sayar: "Under <bölümün adı>: the exhibitor’s 3 replies + 1 automatic reply." — otomatik cevap sayısı AYNI zaman çizgisinden (Ops: sayfanın kendi
+>     `V.timeline`'ı; Finance / Sales: `S.loadMailTimeline` gelince satır yenilenir); bağlantı metni bölümün ADI ("E-mails with the exhibitor" / Ops'ta "E-mails").
+>   - **0d-3** Zaman çizgisi (`utils/exhReply.timeline`, TEK kurucu): gelen cevabın To / cc'sinde bizim anahtarlı yanıt adresimiz (gelen alan adında, saklanırken maskeli) → "our reply address"; teknik adres sayfaya inmez.
+>   - **0d-4** Yalnız HTML cevap — ÖLÇÜLDÜ (sağlayıcı benzetimi: html parçası, text yok): gövde TEK kapıdan `providerHook.htmlToText` ile düz metne iner (`utils/mailbox.js` 199 · 298) → ham etiket YOK. Kod değişmedi;
+>     koruma testi + kaçış testi eklendi.
+>   - **0d-5** Admin › Users › History: `user.deactivate` "Deactivated" · `user.activate` "Activated" (etiket sözlüğü) · "Change" = "Deactivated (was active)" / "Activated (was inactive)" (+ geri çekilen açık davet sayısı
+>     sözcüğüyle).
+>   - **0d-6** On-site (telefon) Home: "UTC day" / "(UTC)" yok — saat kovaları okuyanın saati (`C.localHour`, yarım saatlik dilimde "UTC" kalır — Ops Dashboard'ın kuralı), dilim bir kez (`C.zoneNote()`).
+>   - **0d-7** Sayılar sözcüğüyle (`C.plural`): Operations › Exhibitors "1 order" · "pre-show price ends in 1 day"; Finance › Commissions › Due "15 agents owe €…".
+> - **Test:** `test_k7_i0c.js` (8 — A kutu adı · H durum çipi + ayrı düğme · F İŞ 0b'nin sayfası: Finance yalnız kutuyu görür · B TABAN; port 46249) — eski kod 3 / 8, yeni 8 / 8 · `test_k7_i0d.js` (R · N · T · H · U · B;
+>   veritabanı yalnız zaman çizgisi satırı + TABAN; sales-ui.js kum havuzunda çalıştırılır) — eski kod 5 / 15, yeni 15 / 15. Hükümle değişen beklenti: `test_okt1_i4` P1 (kutunun yazımı — satırında not).
+> - **Komşu suite'ler:** `test_okt1_i4` · `test_okt1_i5` · `test_mm1_i3` · `test_g1_i4` (T3 hükümle) · `test_ui2_ui0` (temiz kopyada) — tam zincir `6fa29a5` 181 · 3313 / 3313 (İŞ 0a + 0b kaydında).
+> - **EŞİTLİK + K9:** İŞ 0a + 0b kaydıyla aynı ölçüm (`k7_i1`): EŞİT, TABAN 342.00, TABAN-2 EŞİT; K9 SAMPLE olmayan yazım 0.
+> - **Bilinçle yapılmayanlar:** On-site › Scan'in "Checked in at HH:MM UTC." satırı (ölçüldü — `mobile-scan.html:105`; UX notu Home'u adlandırdı) → rapor adayı. Sunucunun gün sınırı (fuarın / UTC günü) değişmedi — yalnız saat kovalarının yazımı.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** 04-UX notlarının kendisi (yalnız bulutta — §0-m) · staging'de gerçek yalnız-HTML cevap (gelen alan adı SAMPLE).
+>
+> ## ✅ 2026-12-03 — KÜÇÜKLER-7 · İŞ 1 (K7-3): pavyon kontratında Ops ana satırı ile Finance kontrat sayfası AYNI e-posta kümesi · her co-exhibitor öğesi firmasıyla etiketli · Finance listesi yeniden eskiye — LEENA `6fa29a5`
+>
+> - **Ne yapıldı (okuma kararları §0-m 17–19):** Ops › Exhibitor ANA satırı TEK kurucuyu (`utils/exhReply.timeline`) `coId` vermeden çağırır (`routes/exhTeam.js` — `ctx.co ? ctx.co.id : undefined`) = Finance'ın kümesi (pavyonun
+>   kendi gönderim / cevapları + bütün co-exhibitor'larınki); co-exhibitor'ın kendi sayfası (`?co=`) yalnız kendi satırları — aynen. Kurucu her co-exhibitor öğesine `co_name` ekler (`exh_co_exhibitors.name`, aynı sorgu); çizim
+>   (`sales-ui.js` `coTag`) gönderimde "to co-exhibitor <ad>", cevapta "from co-exhibitor <ad>"; pavyonun kendi öğeleri etiketsiz. Finance / Sales kontrat sayfası listeyi YENİDEN ESKİYE çizer (`{ newest: true }`; bölüm cümlesi
+>   "newest first") — yalnız görüntü sırası, sunucunun cevabı eskiden yeniye (eski testler onu okur). Hiçbir okuyucu genişlemedi (aynı kontrat, aynı kural).
+> - **Test:** `test_k7_i1.js` (6 — S aynı küme · L adlar · O sıra · B TABAN; port 46251) — **eski kod 2 / 6** (S2 · B koruma), **yeni 6 / 6**. Komşular: `test_g1_i4` · `test_g2_i3` · `test_ux1_i2` · `test_k5_i1` yeşil.
+> - **Staging:** SAMPLE pavyon `ATR-200006` (7902): Ops ana satırı (cc-project) **29** öğe = Finance kapısı (cc-owner) **29** öğe, küme AYNI (önce 12 / 29 — ÖRNEK-VERİ-1 gözlemi); co-exhibitor öğesi 17, hepsi adıyla (2 SAMPLE co-exhibitor) · duman: Ops › Exhibitor 7902 ve Finance › contract 7902 "co-exhibitor" etiketiyle, "newest first" — temiz.
+> - **EŞİTLİK + K9:** İŞ 0a + 0b kaydıyla aynı ölçüm (`k7_i1`): EŞİT, TABAN 342.00, TABAN-2 EŞİT; K9 SAMPLE olmayan yazım 0.
+> - **Bilinçle yapılmayanlar:** ana satırın "N new replies" sayısı zaten kontrat başınaydı (UX-1 İŞ 2) — değişmedi; Ops sayfasının E-mails süzgeç sayıları artık bütün kontratı sayar (aynı küme).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** VIA AGENCY pavyonu (staging'de yok — yerel testte DIRECT).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
