@@ -21501,6 +21501,84 @@
 > - **Bilinçle yapılmayanlar:** canlıya hotfix (Suer kararı — raporda SORU) · sunucu metinlerindeki elle çoğullar (aday) · davet şifre formunun iletileri · İŞ 4 / 5 için ayrı itiş (TEK itiş).
 > - **commit:** LEENA `6cc5125` · `9f26051` · `8c5543e` (CLAUDE.md test satırı + alan dosyası dizin satırları) · ell-docs (bu kayıt + kütük + ADR-023).
 >
+> ## ✅ 2026-12-03 — DEVRET-1 · §0-m: ÖLÇÜM (salt okuma) + İŞ 0 / İŞ 1 / İŞ 2 OKUMA KARARLARI (koddan ÖNCE) — konuşmanın sahibi TEK sütun (`mail_threads.owner_user_id`) · gelen cevap sahibi ALIŞ ANINDA okur (devir sonrası cevap kendiliğinden yeni sahibe) · cevap kuralı KİŞİNİN sahibini sorar (devirde engel) · ortak kutu konuşması devredilmez · migration GEREKMEZ · "Base" etiketi 9 Eyl'den beri € yazıyor (OK3 getirmedi)
+>
+> - **Kriter kaynağı:** aşağıdaki iki alıntı + Sentez promptu `PROMPT_DEVRET-1.md` (sha256 `6993458e9b9e66eed021fbaf918d4f630e959a1cde942799db637f6f3cbd0276` · 12.074 bayt — başlamadan önce ölçüldü, beklenenle AYNI).
+>   Öncelik (prompttaki sıra): (I-a) > (I-b) > UYGULAMA. Uygulama bölümü (Sentez 3 Ara 07:05 EKİ — İŞ 0 para gösterimi — dahil) deftere KOPYALANMADI. Alıntılar AYNEN (satır satır; kapanışta ham metinle karşılaştırılır). Drive bağlantısı yok.
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 0 (Sentez 3 Ara 07:05 eki: 0a Commission kartındaki taban tutarı kendi para biriminin işaretiyle + EUR karşılığı ayrıca · 0b `C.rate` 4 anlamlı rakam; para işi → tam doğrulama)
+>   → İŞ 1 (D1 + D2: devir ucu + denetim + yetki testleri) → İŞ 2 (D3 ekran: ekip görünümünde "Take over" · kendi konuşmasında "Hand over to…") → İŞ 3 (D4 · D5 doğrulama) → KAPANIŞ → RAPOR. Faz 4 açılmaz.
+>   Suer'in staging kayıtları SAMPLE değildir (K9). Staging ortam değişkeni yazma YOK · Zoho YOK · canlıya temas YOK (okuma dahil; canlı `main` yalnız YEREL git ref'inden) · gerçek e-posta YOK (echo).
+> - **SENTEZ 3 Ara 00:31 — DEVRET-1 KRİTERLERİ (SENTEZ_2026-12-03_0031_DEVRET-1_KRITER.md), başlık satırı dışında AYNEN (9 satır):**
+>
+> ```
+> Kaynak: TEST-ORTAMI-1 KABUL (01-SENTEZ 2026-12-03_0001) §B SORU 3 = a · Suer 2 Ara 12:16 vizyonu (Elif'in altında sanal satış temsilcileri; olumlu dönenleri Elif takip eder ve cevaplar) · Suer 2 Ara 22:48 KALICI KURAL (kişi bazlı erişim = varsayılan + Suer'in panel ayarı; sorulmaz).
+>
+> D1 DEVRET: bir Mail konuşmasının sahibi başka bir etkin kullanıcıya geçirilir (konuşma + ileride gelen cevaplar yeni sahibe). Eski sahip, yeni sahip, devreden ve zaman denetim kaydında; konuşmanın kendi geçmişinde "Handed over from X to Y" satırı.
+> D2 KİM DEVREDEBİLİR (varsayılan): konuşmanın sahibi · sahibin zincir yöneticisi (ekip görünümünden — "Read only" yerine "Take over" / "Hand over to…") · Owner. Bunun dışındakiler 404 (bugünkü ret kuralı). Kime devredilebilir: kurumun etkin satış kullanıcıları (liste). Faz 4 açılmaz.
+> D3 ELİF SENARYOSU: zincir yöneticisi (Elif) ekip görünümünde sanal temsilcinin konuşmasını açar → "Take over" → konuşma Elif'in Inbox'ına geçer, Elif cevap yazar (TEST-ORTAMI-1 giden kilidinden geçer; gönderen Elif'in adresi).
+> D4 KAMPANYA BAĞI: konuşma bir kampanyadan doğduysa kampanya kaydı ve istatistikleri değişmez (sahip değişimi yalnız konuşmanın); kişinin (prospect) sahibi değişsin mi → okuma kararı: değişmez (yalnız konuşma), raporda.
+> D5 GÖRÜNÜRLÜK: devirden sonra eski sahip konuşmayı göremez (kendi zinciri dışındaysa) — görünürlük kuralı aynı (sahibe + zincirine). Yeni görünürlük yok.
+> Kabul: zincir ≥ önceki · TABAN · eşitlik · K9 · yetki testleri (eski kodda kırmızı: devir ucu yok) · UX TEST LİSTESİ.
+> Sıra: … → KÜÇÜKLER-6 → DEVRET-1 → KÜÇÜKLER-7.
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **U0 — başlar ve ortam (ölçüldü 3 Ara 08:20–08:22 +03; saatler `date` ile):** LEENA `eliza-next` = `origin/eliza-next` = `8c5543e` · ell-docs `main` = `origin/main` = `bbd3486` · 173 suite · 3216 · sıradaki migration
+>   122 · sıradaki test portu 46244 · staging migration kaydı 123 (son `121_k6_web_request_soon`) · `bekci.py` sha256 `c239c7e8…` — KÜÇÜKLER-6 raporunun §9'u ile AYNI. Yerel `origin/main` = `2db0131`. Depolarda oturumdan ÖNCE
+>   duran, benim olmayan değişiklikler (dokunulmadı, commit'e alınmadı): LEENA `.DS_Store` + 27 izlenmeyen — 5'i yabancı " 2" kopyası (KÜÇÜKLER-6 §6'daki beşle aynı; yeni yok) · ell-docs `leena/todo.md` + 3 izlenmeyen.
+>   Okunanlar: `RAPOR_MAIL-MENU-1` (tamamı) · `RAPOR_TEST-ORTAMI-1` (§1 rehber E · §2–§7 · SORU 3) · `RAPOR_ORTAK-KUTU-1` (§1–§5) · `docs/CLAUDE_SALES.md` · `docs/CLAUDE_SECURITY.md` (tamamı) · `docs/CLAUDE_GOTCHAS.md`
+>   (G40–G48 · "Closing checks" · test günü tamamı; G1–G39 satır başlarıyla). `docs/CLAUDE_ARCHIVE.md` tarih kaydıdır (YON-01) — güncel kural diye okunmadı.
+> - **10.00 Konuşmanın sahibi:** TEK sütun `mail_threads.owner_user_id` (migration 094 satır 44; 118'den beri boş olabilir — ortak kutu). Sahibe bağlı türetilmiş şeyler: kendi görünümler ve `/status` sayıları (`owner_user_id = me`,
+>   `routes/mailbox.js` 90 · 128) · OKUNMAMIŞ (`read_at` = sahibin işareti, 116; tek kural `utils/mailbox.js` `unreadSql`) · yıldız (sahibin işareti) · Home'un "cevap bekleyen" satırları (`utils/salesStats.js` 92) · ekip görünümleri
+>   (`TEAM.scopeOf` — sahibe göre) · "From our records" sayısı (sahibin bu kişiyle postası). **Gelen cevap:** anahtar → ileti → konuşma; konuşmanın sahibi ALIŞ ANINDA okunur (`utils/mailbox.js` receive — iletişim satırının
+>   `user_id`'si) → devirden sonra gelen cevap kendiliğinden yeni sahibin. **Cevap yazma kuralı** (`MB.refusal`, üç çağıran: `MB.send` · `GET /threads/:id` `can.reply` · `POST /start`) KİŞİNİN (`contacts.owner_user_id`)
+>   sahibini sorar → kişinin sahibi değişmezse (D4) yeni sahip bugün 409 `NOT_OWNER` alır. **Kampanya:** `sales_campaign_recipients.thread_id` (konuşma bağı) · "cevap verdi" ifadesi `contact_expos.first_reply_at`'ten
+>   (`repliedSql`) — konuşmanın sahibini okumaz → kampanya sayıları sahip değişiminden etkilenmez. Taslak: yazanın (`mail_messages.user_id`, `status = 'draft'`). Staging: konuşma 41 (ortak kutu 2 · SAMPLE sahipli 26 ·
+>   öteki 13) · kampanyaya bağlı konuşma 15 · kişinin sahibi konuşmanın sahibinden farklı konuşma 0 · konuşmaya bağlı taslak 0.
+> - **10.01 Zincir yöneticisi:** `utils/team.js` — `scopeOf` / `shows` / `reads`; seçeneksiz okuma = Owner herkes + zincir (`reports_to` aşağı doğru); `{ managers: true }` satış müdürünü (`sales.write: all`) de ekler.
+>   Ekip görünümü SALT OKUR: her yazma `myThread` sorar (başkasının konuşması 404 — Owner dahil). Üç rota dosyasında ekip çağrısı 9 (`test_k3_i1` U1 sabitler); `routes/mailbox.js`'te `MB.unreadSql(` 3 ve `t.read_at` 0
+>   (`test_mm1_i2` R6 sabitler). Staging: zincir yöneticisi = SAMPLE Seller Two (altında SAMPLE Seller One; ikisi de PASİF) · `reports_to` dolu kullanıcı 1.
+> - **10.02 Ortak kutu:** kutunun konuşmasında `owner_user_id` BOŞ, `mailbox_id` dolu; ekip kuralı onu açmaz (`teamThread` reddeder) → OKUMA KARARI (prompt): ortak kutu konuşması kişiye devredilmez (kutunundur) — devir ucu 404.
+> - **10.03 Migration:** GEREKMEZ (aşağıda karar 1).
+> - **İŞ 0 ölçümü (Sentez 07:05 eki):** Finance › contract › Commission kartının başlık satırı `'Base ' + C.eur(comm.base)` (`public/ui2/finance-contract.html` 89) — `comm.base` = komisyon matrahı KONTRATIN para biriminde
+>   (`routes/contracts.js` `computeCommission` — satırların neti); `C.eur` her tutara € koyar. **OK3 getirmedi:** satır `493ad39` (9 Eyl 2026, "ui2 first finance screen") ile geldi; `1ad8456` (UI-0) aynen taşıdı; `bbbac86`
+>   (UX-1 İŞ 6) yalnız oranı değiştirdi. Kazanç sütunu (`Earned (EUR)` — `earned_eur`) doğru. **Aynı kalıp taraması** (ui2'de bütün komisyon / ödeme kartları — finance-* · sales-contract · owner-home: `C.eur` ile EUR olmayan bir
+>   alan): **1** (bu satır); `sales-pipeline` toplamları EUR (sunucu `sums_eur`), öteki `C.eur` çağrıları `_eur` alanları. `C.rate` (OK3 İŞ 8) bugün en çok 4 ondalık (`1.08126789` → `1.0813`, `1` → `1.00`); tek çağıran
+>   Finance › contract "Contract rate (frozen)" (tam değer zaten `title`'da).
+> - **EŞİTLİK + K9 (staging `8c5543e`, 3 Ara 08:21–08:26):** EŞİTLİK `dv1_0` = `k6_close` her satır EŞİT, FARKLI 0 — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. K9 (oturum başı 05:21Z'den beri):
+>   SAMPLE olmayan / araç hesabı olmayan yazım 0 (her tablo 0). SÜRE tabanı `dv1_0` ölçümü bu kayıttan sonra bitti — sonucu İŞ 0 kaydında.
+> - **OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 2026 08:25 +0300, saat `date` ile okundu; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   **İŞ 0 — para gösterimi:**
+>   1. **0a:** taban satırı "Base <tutar, kontratın para birimiyle — C.money>"; para birimi EUR değilse yanında ayrı etiketli EUR karşılığı ("… · EUR €… at the contract rate"). EUR karşılığını SUNUCU verir (`commission.base_eur` =
+>      ROUND(matrah × kontratın donmuş kuru, 2) — rollerin `pot_eur`'u ile aynı kur; sayfa hesap yapmaz, RAP-11). Komisyon hesabı (pot · pot_eur · earned · earned_eur · ratio) DEĞİŞMEZ; yalnız okunur bir alan eklenir.
+>   2. **0b:** `C.rate` = 4 ANLAMLI rakam; sondaki sıfırlar ÜÇÜNCÜ ondalıktan sonra atılır (Sentez örnekleri: `0.000625` → "0.000625", `1.0000000000` → "1.000"; `36.5` → "36.50", `1.08126789` → "1.081"). Değer ve çağıranın
+>      `title`'ı (tam değer) DEĞİŞMEZ. Hükümle değişen beklenti: `test_ok3_i8` R1 (satırında not).
+>   3. Para gösterimi → İŞ 0'dan sonra TAM doğrulama (zincir + itiş + staging + eşitlik + TABAN; U4 istisnası).
+>   **İŞ 1 — devir (D1 · D2):**
+>   4. **Migration YOK.** Devir = tek işlemde: konuşma satırı kilitlenir (`FOR UPDATE`) → `owner_user_id` = yeni sahip · sahibin İŞARETLERİ sıfırlanır (`read_at` boş — okunmamış kuralı aynı: bekleyen gelen varsa yeni sahipte
+>      okunmamış · `starred` false — "yıldız sahibinin işareti") · konuşmanın DURUMU (handled / follow) aynen · TEK denetim satırı `mail.handover` (hedef `mail_thread`; aktör = devreden; `diff { from, to, way: hand_over | take_over }` —
+>      kullanıcı kimlikleri, ad / adres / metin YOK; zaman = satırın zamanı). Konuşmanın geçmişindeki "Handed over from X to Y" satırı bu denetim satırlarından OKUNUR (`GET /threads/:id` yanıtında `history`); ayrı tablo yok.
+>   5. **Kim (D2):** konuşmanın sahibi · sahibin ZİNCİR yöneticisi · Owner — soru `TEAM.reads(…)` SEÇENEKSİZ (Owner = herkes; zincir = altındakiler). Satış müdürü (`sales.write: all`, Owner değil, zincirde değil) devredemez.
+>      Kapı `sales.write` (öteki yazmalar gibi). Ötekiler, ortak kutu konuşması, olmayan kimlik → 404 "Thread not found." (bugünkü ret; G45). Ekip çağrısı rota dosyasına YAZILMAZ — kural tek yardımcıda
+>      (`utils/mailHandover.js`), uç kendi dosyasında (`routes/mailHandover.js`, `/api/mailbox`'tan ÖNCE bağlanır — ortak kutu kalıbı); üç rota dosyasındaki 9 ekip çağrısı ve 3 `MB.unreadSql(` aynen.
+>   6. **Kime:** kurumun ETKİN, iç, servis olmayan, `sales.write` izni olan kullanıcısı (Owner dahil) — "Mail'de cevap yazabilen". Devredenin zincirinin dışındaki biri de olur (U3 okuma kararı: kurumun etkin satış kullanıcısı
+>      yeter). Uygun değil → 400 `NOT_ELIGIBLE`; şimdiki sahip → 409 `ALREADY_OWNER`. Liste `GET /api/mailbox/handover/people` (yalnız devredebilen oturumun işi; ad sırası). "Take over" = aynı uç, hedef = kendim.
+>   7. **Cevap (D3 · D4):** kişinin (prospect) sahibi DEĞİŞMEZ. Cevap kuralının "kişi başkasının" (`NOT_OWNER`) denetimi YALNIZ şu durumda geçilir: cevaplanan konuşma benim VE o konuşmanın SON devri bana (denetim satırından;
+>      yalnız kişinin sahibi ben değilken tek ek sorgu). Öteki denetimler (adres yok · pasif · "do not contact") ve yeni yazışma kuralı AYNEN; üç çağıran aynı yardımcıyı sorar. Giden e-posta `MB.deliver`'dan — gönderen yeni
+>      sahibin adresi, TEK kapıdan (TEST-ORTAMI-1).
+>   8. **Dokunulmayanlar:** kampanya kaydı / alıcısı / sayıları (konuşma bağı `thread_id` aynen — sonraki bir kampanya adımı yine o konuşmaya yazılır; raporda) · kişinin sahibi · eski sahibin o konuşmadaki taslağı (yazanın;
+>      gönderimi artık 404) · iletişim günlüğü satırları. Eski sahibin görünürlüğü (D5) aynı kuraldan: sahibi değilse yalnız zinciri okur.
+>   9. **Doğrulama:** yetki değiştiren iş → İŞ 1'den sonra tam zincir + itiş + staging; yetki testleri eski kodda kırmızı (uç yok). Staging kanıtı SAMPLE hesaplarla (SAMPLE Seller Two zincir yöneticisi ← SAMPLE Seller One),
+>      açılan SAMPLE hesap iş bitince PASİF.
+>   **İŞ 2 — ekran (D3):**
+>   10. Mail okuma panelinde, var olan bileşenlerle: ekip konuşmasında "Read only — e-mail of …" cümlesinin yanında "Take over" düğmesi (yalnız sunucu `can.take_over` derse) · kendi konuşmasında "Hand over to…" düğmesi →
+>       kişi seçimi (`C.field` + seçim kutusu, liste uçtan) + "Hand over" (yalnız `can.hand_over`). Başarıda: "Take over" → konuşma kendi kutumda açılır; "Hand over" → liste. İletilerin arasında zaman sırasıyla
+>       "Handed over from X to Y" satırı (kim yaptı, ne zaman — okuyanın saat diliminde). Yeni sayfa yok.
+> - **Bu kayıtla değişen:** yalnız defter. LEENA'da değişiklik yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
