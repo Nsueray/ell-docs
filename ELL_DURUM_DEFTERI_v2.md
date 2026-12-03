@@ -22709,6 +22709,19 @@
 > - **Her işten sonra:** yeni suite + komşu suite'ler — İŞ 1: 73 komşu (yerel test veritabanı 1600 sütun sınırına dayandı → taze kurulum, yeniden: 71 / 74; `test_k6_i3` hükümle düzeltildi, `test_p4_closing` tek başına yeşil (sıra kalıntısı), `test_ui2_ui0_render` R13 eski kodda da aynı kırmızı — yerel veri kalıntısı) · İŞ 2: 12 komşu (`test_ui2_ui0` K1 — sayfada ham `class=` / `<input` → `C.seeAll` + `C.input`, yeşil) · İŞ 3: 86 komşu (9 kırmızı → 2 gerçek hata düzeltildi: sekme bölümü çubuğun altına iner · kısa sayfada boşluk; 1 okunabilirlik açığı: Ops › Exhibitor başındaki saat; 6 hükümle) · İŞ 4: 26 komşu (2 hükümle). EŞİTLİK `sy_i1` = `sy_0` (FARKLI 0 · TABAN 342.00 · TABAN-2 EŞİT); staging yayını dilim sonunda TEK (U4).
 > - **Bu kayıtla değişen:** yalnız defter.
 >
+> ## ✅ 2026-12-03 — SAYFALAMA-1 · KAPANIŞ: TEK zincir 211 · 3737 / 3737 (dd8de50, PG 14, temiz kopya, taze kurulum) · TEK itiş 6edaf48..dcf02c2 · staging canlı 18:57:01Z · SONRA ölçümü staging 1440 (77 sayfa + 20 görünüm) · EŞİTLİK EŞİT · SÜRE kalıcı işaret 0 · K9 bizim yazım 0 · kütük UI-23 eki
+>
+> - **Zincir:** `dd8de50` (21:43–21:55, temiz kopya `~/ell-ui-tools/sayfalama-1/wt`, taze kurulum, PG 14): **211 suite · 3737 / 3737**, kırmızı 0 (önceki 207 · 3688 + 4 suite · 49). CLAUDE.md test satırı `dcf02c2` (sıradaki test portu 46280). PG 17 ve ikinci PG 14 koşusu YOK (Sentez 3 Ara 11:27 hız kararı). Yerel önizleme vekili (46200 / 46290) zincir sırasında kapalı (`lsof` boş). Yabancı " 2" dosyası 0.
+> - **İtiş + yayın:** TEK itiş `6edaf48..dcf02c2` (eliza-next) · staging `dcf02c2` canlı **18:57:01Z** (Render sarmalayıcısı, yalnız leena-staging) + 100 sn.
+> - **SONRA (staging, cc-owner, 1440 × 900, GET dışı istek durduruldu; ÖNCE = §0-m):** eski sayfalama biçimi **0** (önce: liste kalıbı 7 · `C.pager` 2 · "Next →" 6 · "Older →" 1) — yeni TEK parça **20** sayfada · Finance › Collections **126.346 → 3.806 px** (özet: her listede 10 satır, "See all (85) · (41) · (1,788) · (911)"); `?list=unpaid` 2.670 px "1–50 of 1,788" · `?list=actions` "1–50 of 911" · Admin › Catalog 10.828 → 3.029 ("1–50 of 229") · Expos → LIFFY 9.996 → 2.694 ("1–50 of 214") · War Room 5.648 → 4.186 · Migration SD / Expenses 4.892 → 2.745 · Unlinked income 4.718 → 2.569 · Security 5.699 → 3.531.
+>   Sekmeler (varsayılan / "All"): Ops › Exhibitor 6.882 → **900** px, gizli bölüm **9 / 10** (All: 0) · Expo settings 5.706 → **900**, **10 / 11** · Finance › Contract 3.496 → **900**, **8 / 9** · Sales › My work 3.125 → **1.254**, **8 / 9** · Finance › Agent 1.262 → **900**, **3 / 4** (havuz bölümü çizilmeyen kayıtta sekmesi yok).
+>   İlk satır > 600 px olan tablolu sayfa **17 → 14** (Ops › Exhibitors 641 → **451**; Exhibitor / Expo settings ilk sekmede tablo yok). ≤ 600'e inmeyenler: Communications 1.695 · Chain status 818 · Expo reports 862 · Ledger 740 · Data 732 · Expenses 687 · Imports 673 · Budget 662 · Payments 659 · Commissions 651 · Transfers 624 · My work 620 · Performance 609 · Visitors home 608. Taşma **0** · konsol hatası **0** (77 sayfa + 20 görünüm).
+> - **EŞİTLİK (`sy_close`):** her satır **EŞİT** (FARKLI 0) · **TABAN 342.00** · **TABAN-2 EŞİT** · toplam hak ediş **286.580,52 EUR** (değişmedi).
+> - **SÜRE (HIZ EKİ 2 — 10 sabit kritik uç + me; 3 örnek; taban `m2_close`; bu dilim uç DEĞİŞTİRMEDİ):** eşitlikle paralel; iki katın üstünde ve +100 ms'den fazla uç **0** → yeniden ölçüm gerekmedi, kalıcı işaret 0 (en büyük ortanca artışı Payments 764 → 1.298 ms).
+> - **K9:** oturum başından (17:54:51Z) beri staging'de yeni satır **0** (32 tablo; audit 0) · SAMPLE araç hesapları **4 / 4 pasif** (liste 22:06).
+> - **Kütük:** UI-23 eki "SAYFALAMA + SEKME KALIBI S1–S5" (S1–S5 AYNEN + uygulama satırı) — yeni numara YOK.
+> - **Bu kayıtla değişen:** defter + kütük.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
