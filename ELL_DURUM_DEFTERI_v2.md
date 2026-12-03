@@ -21814,6 +21814,60 @@
 > - **Bilinçle yapılmayanlar:** ana satırın "N new replies" sayısı zaten kontrat başınaydı (UX-1 İŞ 2) — değişmedi; Ops sayfasının E-mails süzgeç sayıları artık bütün kontratı sayar (aynı küme).
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** VIA AGENCY pavyonu (staging'de yok — yerel testte DIRECT).
 >
+> ## ✅ 2026-12-03 — KÜÇÜKLER-7 · İŞ 2 (K7-1) + İŞ 3 (K7-2) + İŞ 4 (K7-4): missing.csv'de pavyon sahibinin "Optional" kataloğu · "(no company name)" · web katalogda pavyon araması + "Pavilion" süzgeci · ilk ekran logoları · Data'da "Owner" süzgeci araç satırında — LEENA `08ca669` · `562fada` · `b41d41c`
+>
+> - **İŞ 2 (okuma kararları §0-m 20–21; **21 kod yazılırken DARALTILDI** (10:27 — §0-m kaydından SONRA; SAPMA): "(no company name)" yalnız missing.csv'de, catalogue.csv saklanan değeri yazar — basılacak tabloya uydurma ad girmesin):** dışa aktarımın `take`'i
+>   (`routes/exhTeam.js`): katalog hücresi `optional` (EXH-15 H2) ve HİÇ sürümü olmayan pavyon SAHİBİ missing.csv'ye ve README'nin "without an approved entry" sayısına girmez; gönderilmiş ama onaylanmamış sürümü olan
+>   pavyon sahibi listede kalır; co-exhibitor ve sıradan katılımcı aynen. Adı boş kontrat missing.csv'de "(no company name)" (`nameOr`); kayda dokunulmaz — staging'deki tek örnek kontrat 4 `AF-TEST-LINES-001` = TABAN kontratı
+>   (SAMPLE DEĞİL, K9). Exhibitors sayaçları zaten doğruydu (optional hücrenin sırası yok). Test `test_k7_i2.js` (5; port 46250) — eski 2 / 5, yeni 5 / 5.
+> - **İŞ 3 (kararlar 22–24):** `routes/catalogueWeb.js`: arama pavyon ADINI da kapsar (co-exhibitor kartının `pavilion`'ı + pavyonun kendi kaydında aynı ad — `pavOf`); "Pavilion" süzgeci (`?pavilion=<pavyonun adı>` — iç
+>   kimlik yok) yalnız yayımlanmış co-exhibitor'ı olan pavyonları sunar, pavyonun kendi kaydı + co-exhibitor'ları listeler, sayfalayıcıyla taşınır, bilinmeyen değer yok sayılır (liste olduğu gibi — 404 yok, sızıntı yok).
+>   İlk `EAGER_LOGOS = 12` kartın logosu tembel değil (1440: 4 sütun × 3 satır; görüntü sabiti — YON-22 iş parametresi değil), kalanı `lazy`. Test `test_k7_i3.js` (7; port 46252) — eski 2 / 7, yeni 7 / 7.
+>   Hükümle değişen beklenti: `test_ux1_i6` O1 (sabitlenmiş kaynak biçimi — satırında not).
+> - **İŞ 4 (karar 25):** `sales-data.html` `filters()`: "Owner" `more` değil → araç satırında (Expo · arama · Layer · Owner); öteki süzgeçler "More filters" altında aynen; kim kimi görür aynı. Test `test_k7_i4.js` (4) —
+>   eski 3 / 4, yeni 4 / 4.
+> - **Komşu suite'ler:** `test_kc1_i1` 20 · `test_kc1_i2` 17 · `test_k5_i1` 19 · `test_k5_i2` 13 · `test_k5_i3` 8 · `test_ux1_i6` 11 · `test_satis1_p2_data` 35 · `test_kq_p6d` 28 — hepsi yeşil (üçü önce yerel test veritabanının
+>   1600 sütun sınırına takıldı → `setup_test_db` taze kurulum, yeniden yeşil).
+> - **Doğrulama:** hafif (U4) — yeni suite'ler + komşular yerel, eski kodda kırmızı kanıtı temiz kopyada; TAM doğrulama kapanışta: üç kapanış zinciri `0df7eea` **184 · 3329 / 3329** → TEK itiş `6fa29a5..36bbcba` → staging live 08:11:48Z → duman 1440 7 / 7 temiz (`sales-data.html` "Owner" araç satırında · `ops-exhibitors.html?expo=15` "Catalogue output") — KAPANIŞ kaydında.
+> - **EŞİTLİK + K9:** KAPANIŞ ölçümü (`k7_close`) — KAPANIŞ kaydında.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de web katalog yayında DEĞİL (§0-m: yayımlanmış fuar 0) — pavyon araması / süzgeci / logo yüklemesi staging'de AÇILMADI (açmak bir yayın anahtarı; kapanışta duman yerine yerel test); büyük
+>   bir fuarda ilk ekranın gerçek yükleme süresi.
+>
+> ## ✅ 2026-12-03 — KÜÇÜKLER-7 · İŞ 5 (K7-5) + İŞ 6 (K7-6): eşitlik aracının `GET /api/contracts/:id` 500'ü ÖLÇÜLDÜ · staging'de aç / kapa yapan kanıt adımı TEK korumadan geçer — LEENA `0df7eea` (yalnız GOTCHAS satırı)
+>
+> - **İŞ 5 — ölçüm (karar 26):** **staging sunucusunun ürün hatası DEĞİL.** (1) `aralik-2/eq.js` staging'i hiç çağırmaz: çalışma ağacının yönlendiricilerini KENDİ süreç içi uygulamasında, staging'in SALT-OKUNUR bağlantısıyla koşar (58–62. satırlar) —
+>   K5'teki 500 o yerel sürecin cevabıydı. (2) Render günlüğü (izin listesi sarmalayıcısı, 2 Ara 08:00–11:30Z, K5 oturumu): istek 500 **0** · "Error fetching contract" **0** · error düzeyi **0**. (3) 20 TEKRAR (`k7_500.js` — eq.js'in AYNI
+>   kurulumu, aynı 72 kontratlık örnek; 10:05–10:56, bir bölümü eşitlik koşusuyla AYNI ANDA): **1.440 istek · 200: 1.440 · 500: 0** (ortalama ≈ 2,1 sn / istek). Yeniden üretilemedi. **Nedeni ÖLÇÜLEMEDİ:** K5'te `u4.sh`
+>   eşitlik çıktısının yalnız son satırını tutuyordu (`tail -1`) — işleyicinin kendi hata satırı ("Error fetching contract: …") atılmıştı; K5'in kaydı iki olayı da "süre ölçümünün hemen ardından" diye yazmış (staging'in
+>   0,1 CPU'luk veritabanında bağlantı düşmesi adayı — ÖLÇÜLMEDİ). **Araç düzeltmesi (ürün kodu değişmedi):** `u4.sh` artık eşitlik çıktısının TAMAMINI `out/eq_save_k7_<etiket>.log`'a yazar, başarısız koşuda ilk
+>   üç hata satırını (adres maskeli) özet dosyasına alır.
+> - **İŞ 6 — araç kuralı (karar 27):** `~/ell-ui-tools/kucukler-7/tools/toggle_guard.js` `withToggle({ label, on, off, check }, body)` — kapatma HER durumda koşar (gövde bitince · hata · SIGINT / SIGTERM · yakalanmamış hata), 3 kez
+>   denenir ve ÖLÇÜLÜR (`check`); doğrulanamazsa "SWITCH-OFF NOT CONFIRMED" + çıkış 3 (asla sessiz). Kuru test `test_toggle_guard.js` **6 / 6**; K5'in biçimi (`naive_toggle.js`: aç → kanıt → kapat, korumasız) aynı testte
+>   **0 / 6** (eski kodda kırmızı karşılığı). Bu dilimin staging kanıtı onu kullandı: SAMPLE Finance hesabı (açık 4.257 ms) + SAMPLE kutu listesi üyeliği (2.123 ms) — ikisi de "measured off: yes". `docs/CLAUDE_GOTCHAS.md`'ye
+>   TEK kural bloğu (araç depoda değil — repo dışı yol).
+> - **EŞİTLİK + K9:** İŞ 5 ölçümü salt okuma (1.440 istek — staging'e yazım 0); İŞ 6 kanıtı İŞ 0a + 0b kaydındaki SAMPLE yazımları (K9 orada). Kapanış eşitliği KAPANIŞ kaydında.
+>
+> ## ✅ 2026-12-03 — KÜÇÜKLER-7 · KAPANIŞ: üç kapanış zinciri yeşil (184 suite · 3329 / 3329 — PG 14 × 2 + PG 17, temiz kopya) · TEK itiş `6fa29a5..36bbcba` · staging yayını + duman · EŞİTLİK · SÜRE · K9 · kütük EXH-15 eki + EXH-26 eki · ADR-023 maddesi YOK (migration yok)
+>
+> - **Kapanış zincirleri (`0df7eea`, temiz kopya `~/ell-ui-tools/kucukler-7/wt` — yabancı " 2" dosyası 0; her biri taze kurulum):** PG 14 (1) 10:47–10:55 **184 · 3329 / 3329** · PG 14 (2) 10:55–11:03 **184 · 3329 / 3329** · PG 17.10 11:03–11:11 **184 · 3329 / 3329**. Önceki dilimin sayısının (DEVRET-1: 177 · 3267) altında değil (+7 suite: `test_k7_i0` 17 ·
+>   `i0c` 8 · `i0d` 15 · `i1` 6 · `i2` 5 · `i3` 7 · `i4` 4 = 62).
+> - **İtiş:** 0a + 0b + 0c + 0d + İŞ 1 TEK itişte (`ef63bc5..6fa29a5`, 0b yetki işi — tam zincir 181 · 3313 / 3313 önce); İŞ 2 + 3 + 4 + 6 + CLAUDE.md test satırı TEK itişte: `eliza-next` `6fa29a5..36bbcba` 11:11:22 · staging yayını
+>   `36bbcba` live 08:11:48Z (26 sn). Migration YOK (staging migration kaydı 123 — değişmedi).
+> - **Duman (1440, staging, araç hesapları; yazma yok):** cc-owner — `sales-data.html` ("Owner" · "More filters") · `finance-contract.html?contract=7903` ("E-mails with the exhibitor" · "automatic reply" · "our reply address") · `ops-exhibitors.html?expo=15` ("Catalogue output") · `finance-commissions.html`; cc-project — `ops-exhibitor.html?id=7902` ("co-exhibitor") · `sales-mail.html?box=1&view=inbox&t=40` ("Answered" · "Star") · `mobile-home.html?expo=15` → **7 / 7 temiz** (taşma 0 · konsol hatası 0). İlk itişin dumanı 10 / 10 (İŞ 0a + 0b kaydında).
+> - **EŞİTLİK + SÜRE + K9 (staging `36bbcba` yayında):** EŞİTLİK `k7_close` (11:21–11:26) = `k7_0` her satır EŞİT, FARKLI 0 — toplam hak ediş **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. SÜRE (`dv1_close` → `k7_close`,
+>   60 uç + 7 Mail / ekip yolu, 5 örnek): işaret **0** (en büyük değişim `/api/communications/sent?view=team` 275 → 333 ms ortanca — en küçük 172 → 237; ikiye katlanma yok; `/api/mailbox/status` 9 → 11 ms). K9 (06:59Z'den beri):
+>   yazılan her satır araç / SAMPLE hesabının ya da SAMPLE kutunun (İŞ 0a + 0b kanıtı — 5 denetim · 1 kutu konuşması · 1 ileti · 1 kuyruk echo); SAMPLE olmayan / araç hesabı olmayan yazım **0**; SAMPLE olmayan kontratta katılımcı
+>   satırı 0; yayımlanmış fuar 0.
+> - **CLAUDE.md** (`36bbcba`): test satırı 184 suite · 3329 / 3329 (önceki DEVRET-1 cümlesi "ondan önce" ile korundu) · test portları 46170–46252, sıradaki boş 46253 · alan dosyası indeksi (CLAUDE_SALES İŞ 0a + 0b · İŞ 4 ·
+>   CLAUDE_UI2 İŞ 0c + 0d · CLAUDE_EXHIBITOR İŞ 0d · 1 · 2 · 3 · CLAUDE_GOTCHAS İŞ 6; boyutlar ölçüldü). CLAUDE.md 123.694 bayt.
+> - **Kütük:** EXH-15 eki (K7-1 · K7-3 AYNEN + Uygulama) · EXH-26 eki (K7-2 AYNEN + Uygulama — prompt "KAT eki" dedi; web kataloğun kuralı EXH-26'da: okuma kararı, rapor SORU 2) · K7-6 bir araç kuralı → `docs/CLAUDE_GOTCHAS.md`
+>   (kütük satırı değil). Yeni numara açılmadı. **ADR-023:** madde yok (migration yok; kesim adımı yok).
+> - **K9 / SAMPLE:** SAMPLE No Sales Access (Finance) yalnız 0b kanıtı için İŞ 6 korumasıyla açıldı, SAMPLE kutu listesine eklendi ve çıkarıldı — ikisi de ÖLÇÜLEREK kapandı; SAMPLE araç hesapları **5 / 5 pasif (11:24 ölçüldü; kutu listesinde SAMPLE kişi 0)**. Suer'in
+>   kayıtları / kontrat 4 (TABAN kontratı — missing.csv'deki adı boş satır) değişmedi. Bekçi `bekci.py` sha256 başta = sonda.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı (YON-23) · 04-UX notlarının kendisi (yalnız bulutta) · K5'teki 500'ün nedeni (1.440 tekrarda yok) · web katalog staging'de yayında değil (İŞ 3 yerel testle) · 1280 / 390 px · ekran okuyucu ·
+>   UX hattının görsel testi (raporda UX TEST LİSTESİ).
+> - **Bilinçle yapılmayanlar:** SAMPLE Finance hesabı UX testi için açık bırakılmadı · web katalog yayına alınmadı · bekçi klasörüne yazılmadı (yalnız "bitti" dosyası, son adım).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
