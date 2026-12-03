@@ -22429,6 +22429,26 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Mail ekranı / ortak kutu / toplu atama (İŞ 2 · İŞ 3) · ofis kapsamlı `sales_assign.write`'ın kişi bazında verilmesi (yalnız `all` ve `revoke` sınandı) · 1280 / 390 px.
 > - **Bilinçle yapılmayanlar:** firma kartının `created_by`'ı (A5 — rapor kapsamı) · açık tekliflerin sahibi (A5 okuma kararı — raporda SORU) · kampanya / takip satırları · satış müdürünün atama hakkının daraltılması (bugünkü; raporda SORU).
 >
+> ## ✅ 2026-12-03 — ATAMA-1 · İŞ 2: EKRANLARDA "ASSIGN" (A1) — Data satır menüsü ve kişi kartı "Assign…" (sunucunun `can_assign`'ı) · Mail "Take over" / "Hand over to…" yanında "Also assign the person" (varsayılan işaretli) · ortak kutuda "Assign to…" + kutunun "Assigned" klasörü (iz) · LEENA `a008099` · zincir 198 · 3571 / 3571 · itiş + staging
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 ATAMA-1 · §0-m] içindeki (I-a) alıntısı — A1 (yerler: Data kişi / firma kartı · Mail konuşması · ortak kutu) + §0-m okuma kararları 10–12.
+> - **Ne yapıldı:** `utils/personAssign.js` — `rowRule` (liste satırı için tek karar + satır başına ucuz test; `right`'ın hayır dediği yerde asla evet demez) · `accessOf` (izin kapısı olmayan kutu uçları için oturumun yetkileri, kapının yaptığı gibi).
+>   `routes/prospects.js` — liste satırında `can_assign`, liste yanıtında `can.assign`. `routes/mailbox.js` — konuşma yanıtında `can.assign_person`. `routes/mailHandover.js` — `{ to, person: true }`: aynı işlemde konuşmanın KİŞİSİ de kuralla atanır (yol `mail`; kişinin
+>   eski sahibe ait öteki açık konuşmaları da); kişiyi atama hakkı yoksa konuşma yine devredilir, yanıt `person: { assigned: false, why }`. `person` yoksa DEVRET-1 aynen. `routes/mailBoxes.js` — `GET /:box/assignees` (kapı = liste) ·
+>   `POST /:box/threads/:id/assign { to }` (kapı = liste): konuşma kutudan çıkar (`mailbox_id` boş, sahibi `to`, işaretler sıfır — onda okunmamış) · kişi: yoksa YENİ kişi (gönderenin adresi + adı, kaynak `mail`, sahibi `to`) · sahipsizse `to` · `to`'nunsa dokunulmaz ·
+>   başkasınınsa yalnız kuralın hakkıyla (yoksa 409 `MANAGER_REQUIRED`, HİÇBİR şey taşınmaz) · TEK `mail.box_assign` satırı + `person.assign` (yol `box`) · `GET /:box/threads?view=assigned` (denetim satırlarından okunur) · konuşma yanıtında `can.assign` · `person.owner`.
+>   Sayfalar: `sales-data.html` (satır menüsü · kişi kartında düğme · form: "Assign to" + "Also the other people of <firma> who belong to <sahip>" + not · geçmiş "Assigned from X to Y") · `sales-mail.html` (devir formunda / Take over'da işaret kutusu · kutu konuşmasında
+>   "Assign to…" → kişi seçimi + "Assign" · kutunun klasörlerinde "Assigned"). Yeni sayfa yok; var olan bileşenler (`C.formRow` · `C.select` · `C.check` · `C.list`). Belge: `docs/CLAUDE_SALES.md` "ATAMA-1 · İŞ 2".
+> - **Test:** yeni suite `tests/test_at1_i2.js` (23 — M Mail: `can.assign_person` (zincir yöneticisi / sahip evet, satış müdürü hayır) · Take over + kişi (kişinin öteki açık konuşması da) · iz · `person` yoksa DEVRET-1 aynen · sahip kişiyle birlikte devreder · kişiyi atayamayan devreden:
+>   konuşma gider, kişi kalır, sebep yanıtta · X kutu: atanabilecek kişiler (kapı liste) · bilinmeyen gönderen → yeni kişi, konuşma kutudan çıkar, onda okunmamış · iz + "Assigned" klasörü · yeni sahip kendi Mail'inde açar ve cevaplayabilir · kutunun ESKİ anahtarıyla gelen cevap artık
+>   kişisel konuşmaya düşer · sahipsiz bilinen kişi listedeki satışçıyla yönlendirilir · başkasının kişisi + hakkı olmayan → 409, hiçbir şey taşınmaz · Project (sales_assign.write) atar · liste dışı 404 · pasif / satış dışı / boş hedef 400 · D liste satırları · P sayfalar tarayıcısız çizildi ·
+>   B TABAN; port 46266). **Eski kodda (yalnız İŞ 1):** 1 / 5 + çöküş. Hükümle değişen beklenti: `test_k1_i1` A4 (`can`'da `assign_person` `take_over` gibi: Owner evet, satış müdürü hayır — satırında not).
+>   Komşu (ana kopya): `test_dv1_i1` 23 · `test_dv1_i2` 8 · `test_dv1_i3` 10 · `test_okt1_i1/i2/i3/i5` · `test_k7_i0` 17 · `test_k7_i0c` 8 · `test_mm1_i2/i3/i4` · `test_satis1_p4` 22 · `test_k7_i4` · `test_satis1_p2_data` · `test_k3_i1` · `test_ux1_i0` · `test_ui_tam` · `test_ok4_i1` · `test_kq_p6d` yeşil;
+>   `test_ui2_ui0` N3 yabancı " 2" dosyalarından (bilinen; ölçü temiz kopya).
+> - **TAM doğrulama + EŞİTLİK + K9:** İŞ 1 kaydında (tek zincir · tek itiş · tek staging yayını; SAPMA).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** firma sayfası (Sales › Companies › firma) — orada ayrı "Assign" yok (Data'daki form "firmanın öteki kişileri" kutusuyla firmayı taşır; raporda) · kutudan atanan konuşmanın yeni sahibin konuşma geçmişinde ayrı satırı (iz kutunun "Assigned" klasöründe ve kişinin geçmişinde) · 1280 / 390 px.
+> - **Bilinçle yapılmayanlar:** "kutuya geri ver" yok (atanan konuşma kişiseldir; yeniden atama Mail'in "Hand over to…"su ile) · kutuya cevapsız gelen yeni ileti eski konuşmaya değil kutuya düşer (ORTAK-KUTU-1 kuralı) · gerçek e-posta yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
