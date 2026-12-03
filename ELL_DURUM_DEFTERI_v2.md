@@ -21962,6 +21962,29 @@
 >       11:27 HIZ KARARI) · TEK itiş · TEK staging yayını · duman (1440; Q4 sayfaları 390'da ölçülür). İŞ 1 var olan uca yeni anahtar kümesi ekler (yetki / şema / para değil) → U4 istisnası değil.
 >   18. `test_ok1_audit` PAGES'e Payments eklenir (sabit yanıt staging'den, yalnız SAMPLE kayıt — `scrub3.py`).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-4 · İŞ 1: TEK "COLUMNS" DAVRANIŞI (Q2 — OK3 SORU 1 hükmü REVİZE) — `C.list` tablolarının kutusu liste kalıbının menüsü gibi: bütün sütunlar (işaretli = görünür) · "hidden at this width" · "Reset to automatic" · sayı seçimle değişir · tablo kutusuna SIĞDIRILIR · seçim kullanıcı × tablo başına HATIRLANIR (var olan `list-prefs` ucu, `TABLES` 22 anahtar; migration YOK) · adsız (işlem) sütunu hiç gizlenmez · Payments'te "Reversal" · LEENA `b2d9c2b` (yerel)
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-4 · §0-m] (I-a) Q2 · Q8 + okuma kararları 1–7 · (I-c) U2-6.
+> - **Ne yapıldı:** `public/ui2/components.js` — `C.list`'in kutusu tablonun ADI OLAN bütün sütunlarını listeler (ilk sütun / `prio: 1` / denetimli sütun "always shown"; sınırın gizledikleri "hidden at this width"), "Reset to automatic",
+>   anahtarla "Your choice is remembered for this list."; her hücre sütununu taşır (`data-ci`), başlık anahtarını (`data-ck` — `C.listColKeys`, sunucunun `KEY_RE`'si), ayrılma sırasını (`data-lo` — `C.listLeaveOrder`) ve sınırın
+>   gizlediğini (`data-auto`). Davranış dinleyici bloğunda: tik sütunu gösterir / gizler · "Reset" seçimi siler · sayı yeniden sayılır · masaüstünde tablo kutusuna sığdırılır (sınırdan sonra ayrılma sırasıyla; işaretli sütun hiç) ·
+>   yeniden boyutlanınca tekrar · telefonda kart satırları (her alan). Yeni tabloları TEK `MutationObserver` bulur. **Adsız sütun = satırın işlem sütunu → hiç gizlenmez.** `utils/listPrefs.js` `TABLES` (22) + TEK kontrol `known`
+>   (`LISTS` 8 aynı); `routes/userAuth.js` iki yerde `known`. 16 sayfada 22 tabloya `colKey`; `finance-payments.html` çip sütununa ad "Reversal". `styles/signal.css` küçük blok (yalnız token).
+> - **Yerel ölçüm (dev proxy — çalışma ağacı + staging verisi, 1440, yalnız GET):** Payments 1.164 / 1.070 → **1.070 / 1.070**, Reversal adlı · Collections iki tablo 1.014 / 838 → **838 / 838** · Rules 1.445 / 1.070 → **1.070 / 1.070** ·
+>   Contracts 1.276 / 1.070 → **1.070 / 1.070**. Staging'de seçim yazımı / "Reset" kanıtı ve önce / sonra tablosu tek staging yayınından SONRA (U4).
+> - **Test:** yeni `test_ok4_i1.js` (20 — R kayıt · C bileşen (sandbox) · U uç (yerel veritabanı, SAMPLE kullanıcılar) · B gerçek tarayıcı, sabit yanıtlar: Payments'te hatırlanan seçim çizilir, tik + "Reset" oturumun PUT'u,
+>   tablo ≤ kutu, Reversal adlı · Collections sığıyor · T TABAN): ESKİ kodda koşucu R1'de durur (0 / 1), YENİ **20 / 20**. **Hükümle değişen** (satırında "OKUNABILIRLIK-4 Q2 (OK3 SORU 1 revize)"): `test_ok3_i1` L5 · L9.
+>   `test_ok1_audit` PAGES'e Finance › Payments (sabit yanıta EKLENDİ: `/api/analytics/payments` yalnız SAMPLE satırlar — 45 satır düştü, 5 kaldı · 22 `list-prefs` yanıtı; var olan anahtar değişmedi) → 237 / 237.
+>   Komşular (temiz kopya `b2d9c2b`): `test_ok3_i1` 15 · `test_tur1a_list` 33 · `test_ok2_i3` 15 · `test_ok2_i1` 31 · `test_ui2_ui0` 23 · `test_kabuk2` 31 · `test_kabuk2_shell` 21 · `test_k6_i3` 8 · `test_ok3_i2` 8 ·
+>   `test_ok3_i8` 5 · `test_k6_i5` 6 · `test_tur1b_lists` 24 · `test_k4_i4` 8 — hepsi yeşil.
+> - **EŞİTLİK (`ok4_i1`, 12:09–12:14, staging değişmedi):** `ok4_0` ile her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. **K9:** bu oturumun staging yazımı 0 (yalnız GET); oturum aralığında
+>   başka bir kullanıcının 1 katalog dışa aktarımı (`catalogue.export` denetim satırı + hız olayı) — bizim değil, dokunulmadı.
+> - **Kendi hatam (commit'ten önce düzeltildi, itilmedi):** commit'e dosya eklerken `public/ui2/*.html` kalıbı yabancı iki " 2" kopyasını ("ops-dashboard 2.html" · "sales-mail 2.html") da aldı → `git rm --cached` + amend; dosyalar
+>   diskte AYNEN (5 yabancı dosya, oturum başındaki gibi). Commit kimliği bu yüzden `403fb16` → `b2d9c2b`.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de (yayından önce) — kanıt kapanıştaki TEK yayından sonra · hatırlanan seçimin başka bir tarayıcıda / oturumda görünmesi (uç testi U1 kullanıcı × tablo ayrımını ölçüyor).
+> - **Bilinçle yapılmayanlar:** liste kalıbının kendisi (`list-ui.js`) değişmedi · 7 sütunlu ama kutusuz tabloların genişliği (anahtar yok → kutu yok; bugünkü gibi kendi kutusunda kayar) — İŞ 4'te Action list'e anahtar verildi; kalanlar
+>   raporda · migration yok.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
