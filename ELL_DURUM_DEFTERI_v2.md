@@ -22907,6 +22907,131 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** UX'in "57 sayfa"sının listesi yok — 78 nav sayfası ölçüldü (sayılar UX'inkiyle bire bir karşılaştırılamaz) · Suer'in Owner hesabıyla görünüm · 390 px (yalnız panel için İŞ 1'de) · canlı (YON-23).
 > - **Bilinçle yapılmayanlar:** kod yok (bu kayıt yalnız ölçüm + okuma kararı) · /x Exhibitor Page (H8 dışı).
 >
+> ## ✅ 2026-12-04 — TASARIM-2 · İŞ 0–3: ikincil düğme çerçevesi her temada ≥ 3 : 1 (H0) · katmanlı yardımın ortak parçaları — TEK metin kaynağı `help.js`, "? Help" + panel, ⓘ, sarı uyarı kutusu, kılavuz (H1 H2 H5 H6 H7) · test kullanıcılarının 16 sayfası (H8-1 · H3 · H4 · H9) — yerelde ekranda duran açıklama 1.669 → 431 kelime (kalan: veri, boş durum cümlesi, saat dilimi notu)
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 TASARIM-2 · §0-m] (I-a) H0–H10 + okuma kararları R1–R14 · (I-c) [defter:2026-12-02 OKUNABILIRLIK-1 · §0-m] U3-1 (boş liste mesajı / uyarı görünür kalır) · TASARIM-1 (kütük UI-23 eki).
+> - **İŞ 0** (`946535b`) H0: `--line-btn` Vermillion `#8a8175` (eskizin değeri, beyazda **3,83**; önce `#cfc9bf` 1,65) · öteki 15 tema `color-mix(in srgb, var(--muted) 85%, var(--surface))` (en düşük Daybreak **3,05**; önce kendi `--line`'ları 1,23–1,49) · /x `#cfc9bf` korur. `test_ok1_audit`'e her sayfada kural (ikincil düğme çerçevesi zemininde ≥ 3). Yabancı dosyalar: `components 3.js` (`ffe0102` ile bayt bayt) + `shell 2.js` (`cd7b1dd`) **silindi** (kural "a"). `test_ts2_i0` 7 / 7 (eski kod 3 / 7). Hükümle: `test_ts1_i3` O2 S1 (çerçeve rengi).
+> - **İŞ 1** (`2473d95`) ortak parçalar (`components.js` · `help.js` · `guide.html` · `signal.css` "TASARIM-2" bloğu): `UI2_HELP[<sayfa dosya adı>]` = sayfa cümleleri + bölümler (tam metin + kısa `tip`) + `_shared` (birden çok sayfada çizilen parça: iletişim günlüğü · katılımcı e-posta zaman çizgisi · proforma · şablon editörü) + `_terms` · `{ad}` = ayar değeri sayfadan (`C.helpVars`; tabloda sabit yok — YON-22) · sunucunun gönderdiği açıklama tabloya KOPYALANMAZ, çalışma anında kayda eklenir (`C.helpAdd`) · "? Help" baş parçalarının kendisinde (`C.page` · `C.listHead` · `C.expoHead` · `C.hero`), sağ grubun ilki · panel `#ui-help` (`#ui-root` dışı, 380 px, ≤ 640 tam ekran; 1180 px üstünde sayfa gövdesi yer açar — düğme ikinci basış için açıkta kalır) yalnız düğmeyle açılır; Esc · × · ikinci basış kapatır, odak düğmeye döner · `C.helpTip` / `C.section` o.help (var olan `C.tip`) · `C.warn` (tek sarı kutu, `C.STATUS` "wait" tonları) · kılavuz `guide.html` (hesap menüsü; Words A–Z + her kayıt + "On several pages"; arama tarayıcıda) · H6: `#ui-root .btn-ghost` çerçeveli, tıklanan kart başlığı `--link` · ilk kullanıcı My work (H9: "Mark done" ayrı çerçeveli düğme, durum düz yazı; yalnız kalmış "Reply · Call · Send contract" notu kalktı). `test_ts2_i1` 28 / 28 (eski kod 3 / 9 + çöküş). Hükümle: `test_ok3_i3` T1 T2 · `test_kabuk2_shell` K3.
+> - **İŞ 2** (`edb5453`) H8-1 sayfaları — sınıflama (H4; sayfa · cümle başı · sınıf):
+>   - sales-home · "Follow-ups first · replies and web…" · c
+>   - sales-home · "€143,852.00 · sent, no answer yet…" · d
+>   - sales-home · "signed quotes without a contract…" · b
+>   - sales-home · "0 campaign e-mails sent today…" · d
+>   - sales-home · "open · sorted by due date…" · c
+>   - sales-home · "Reply · Call · Send contract…" · kalktı — H9 (bağlanmamış parçanın artığı; işareti gizli durur)
+>   - sales-home · "answers to your e-mails that you…" · b
+>   - sales-home · "requests from the web forms —…" · b
+>   - sales-home · "1 web request has no owner…" · a
+>   - sales-home · "sent · no answer yet…" · b
+>   - sales-home · "Times in your time zone —…" · d
+>   - sales-home · "signing creates the contract; these did…" · c
+>   - sales-mail · "Replies come back here. Times in…" · d + c (veri yerinde, açıklama panelde)
+>   - sales-quotes · "37 quotes · totals from the…" · d + c (veri yerinde, açıklama panelde)
+>   - sales-quotes · "contract or convert queue…" · c
+>   - sales-quotes · "company required · lines are added…" · b
+>   - sales-quotes · "same form as Sales › Companies…" · b
+>   - sales-contracts · "3,964 contracts in your scope ·…" · d + c (veri yerinde, açıklama panelde)
+>   - sales-data · "1 transfer request to decide SAMPLE…" · d
+>   - sales-data · "Tick people in the list to…" · d
+>   - ops-exhibitors · "Select one expo — the counter…" · d
+>   - ops-exhibitors · "'Stuck' = a task still To…" · c
+>   - ops-exhibitor · "Stand · Done · Approved Catalogue…" · d
+>   - ops-exhibitor · "Sent e-mails and the exhibitor’s replies,…" · b
+>   - ops-exhibitor · "automatic sending ON since 12 Nov…" · d
+>   - ops-exhibitor · "Payments are recorded on the contract…" · b
+>   - ops-exhibitor · "No payment plan recorded.…" · d
+>   - ops-exhibitor · "Extra equipment the exhibitor ordered; each…" · b
+>   - ops-exhibitor · "No extra equipment orders.…" · d
+>   - ops-exhibitor · "Operations info, the e-mail recipients and…" · b
+>   - ops-exhibitor · "Automatic e-mails and the payment code…" · a
+>   - ops-exhibitor · "DIRECT VIA AGENCY Not a pavilion…" · d
+>   - ops-exhibitor · "Calls, meetings, WhatsApp, notes added by…" · b
+>   - ops-exhibitor · "Under E-mails: the exhibitor’s 3 replies…" · d
+>   - ops-exhibitor · "Who did what, and when. Nothing…" · b
+>   - ops-expo-settings · "One place for the exhibitor e-mails,…" · c
+>   - ops-expo-settings · "All 7 exhibitor e-mails are ready.…" · d
+>   - ops-expo-settings · "FR missing: 5 blocks · TR…" · d
+>   - ops-expo-settings · "These come from the expo record…" · b
+>   - ops-expo-settings · "Each text has English, French and…" · b
+>   - ops-expo-settings · "Build-up first day: 30 Nov 2026.…" · d
+>   - ops-expo-settings · "The Equipped package: what each stand…" · b
+>   - ops-expo-settings · "The exhibitor e-mails and reminders are…" · b
+>   - ops-expo-settings · "Shown in the welcome e-mail, in…" · b
+>   - ops-expo-settings · "What the exhibitor can order on…" · b
+>   - ops-expo-settings · "Sent with the build-up e-mail, in…" · b
+>   - ops-expo-settings · "Sender boxes, the default language and…" · b
+>   - ops-expo-settings · "Three forms for the expo’s own…" · b
+>   - ops-expo-settings · "The form is framed by the…" · c
+>   - ops-expo-settings · "A public list of the approved…" · b
+>   - ops-expo-settings · "Not published Hidden from search engines…" · d
+>   - ops-dashboard · "Exhibitors · floor · visitors ·…" · c
+>   - ops-dashboard · "no m² target shown · Hall…" · d
+>   - ops-dashboard · "Last day with check-ins · 11…" · d
+>   - ops-dashboard · "Times in your time zone —…" · d
+>   - ops-dashboard · "7 active exhibitors — each number…" · d + c (veri yerinde, açıklama panelde)
+>   - ops-dashboard · "from the expo date…" · d
+>   - finance-summary · "derived at read time · EUR…" · c
+>   - finance-summary · "negative = company owes the owner…" · c
+>   - finance-summary · "Overpaid contracts: 61 (€104,414.63) — not…" · d
+>   - finance-contract · "incl. tax · EUR booked at…" · c
+>   - finance-contract · "excl. tax · sum of line…" · c
+>   - finance-contract · "Transaction currency · line total =…" · b
+>   - finance-contract · "Per line: Comm % · Commission…" · kalktı — H9 (bağlanmamış parçanın artığı; işareti gizli durur)
+>   - finance-contract · "payments · FX captured at settlement…" · b
+>   - finance-contract · "Type label per transaction…" · kalktı — H9 (bağlanmamış parçanın artığı; işareti gizli durur)
+>   - finance-contract · "a request for payment · not…" · b
+>   - finance-contract · "This record has no legal entity…" · d
+>   - finance-contract · "E-mails from ELIZA and entries added…" · b
+>   - finance-contract · "Under E-mails with the exhibitor: the…" · d
+>   - finance-contract · "sent by ELIZA and the replies…" · b
+>   - finance-collections · "open balances as of 3 Dec…" · d + c (veri yerinde, açıklama panelde)
+>   - finance-collections · "1 open · a notice is…" · a
+>   - finance-collections · "Record the payment on the contract…" · b
+>   - finance-collections · "Legacy contracts — dated before 1…" · d
+>   - finance-collections · "open balance, largest first…" · b
+>   - finance-payments · "Counterpart of the Revenues list in…" · c
+>   - finance-payments · "Data cut: payments imported from Zoho…" · d
+>   - finance-payments · "each is its own row…" · c
+>   - finance-payments · "Not in this list: 381 payments…" · d
+>   - finance-payments · "a payment is recorded on its…" · b
+>   - admin-sales-settings · "Who receives a web request ·…" · c
+>   - admin-sales-settings · "web requests and info@ · a…" · d
+>   - admin-sales-settings · "A web request — and a…" · c
+>   - admin-sales-settings · "settings — a change applies from…" · d
+>   - admin-sales-settings · "settings — an empty box uses…" · b
+>   - admin-sales-settings · "A reply to an exhibitor e-mail…" · c
+>   - admin-sales-settings · "A web request not answered for…" · c
+>   - admin-sales-settings · "per user · resets at the…" · d
+>   - admin-sales-settings · "A user without a limit of…" · c
+>   - admin-sales-settings · "· Organization — daily ceiling and…" · d
+>   - admin-sales-settings · "The ceiling counts the campaign e-mails…" · c
+>   - admin-sales-settings · "time zone and weekend of each…" · b
+>   - admin-sales-settings · "The day of an office: its…" · c
+>   - admin-sales-settings · "one internal e-mail per signature ·…" · d
+>   - admin-sales-settings · "One e-mail per signature. Inactive users,…" · a
+>   - admin-sales-settings · "who sees each box and answers…" · a
+>   - admin-sales-settings · "Only the people ticked here see…" · a
+>   - admin-templates · "Every e-mail text the product sends…" · c
+>   - admin-templates · "the six built-in exhibitor e-mails (Stand…" · d
+>   - admin-templates · "one reminder e-mail lists every open…" · d
+>   - admin-templates · "sent by the product at a…" · d
+>   - admin-templates · "the sales team's texts — campaign…" · d
+>   - admin-templates · "texts no sender uses by itself…" · d
+>   - admin-templates · "texts printed on the Application Form…" · d
+>   - admin-templates · "one text per type and legal…" · b
+>   - admin-templates · "a type can have several templates…" · b
+>   - admin-templates · "Language of an e-mail: the recipient's…" · c
+> - **H3:** Sales settings'te tekrar eden etiketler (Assignment rules: Country · Office · Default person · Daily allowance: User · Own allowance · Office day: Office · Weekend) yalnız ilk satırda; sonraki satırlarda ekran okuyucu için duruyor (`data-rep`). "Office day"in "Time zone (now: …)" etiketi satırın VERİSİNİ taşıdığı için her satırda kalır.
+> - **H9:** Sales settings "Empty = the starting value" (sunucu kuralının içinde) → bölümün TEK ⓘ'si "An empty box uses the value shown in it." + panel; "a change applies from now on" ekranda 0, panelde sayfa cümlesi olarak bir kez · Finance › Summary: "negative = company owes the owner" ve başlık alt satırının açıklaması panele; "Kept apart — never netted" bölümünün cümleleri tutar / sayı taşıyan VERİ (d) — yerinde.
+> - **Yerel ölçüm (devproxy, staging verisi, cc-owner, 1440 — `tools/m2.js`):** 16 sayfa ekranda açıklama **1.669 → 431** kelime · sarı kutu 64 kelime · ⓘ 7 → 54 · çerçevesiz yazı-düğme 0 · taşma 0 · konsol hatası 0. Kalanlar: veri (tarih / sayı / tutar cümleleri) · boş durum cümleleri (U3-1: "Select one expo — …" · "Tick people in the list …" · "No payment plan recorded.") · saat dilimi cümlesi (K2) · sunucunun Web forms notu panelde.
+> - **İŞ 3** (`fce7009`, H8-2 sığdığı kadar): Admin › Users · Expos → LIFFY · Fonts · Migration (Roll back cümlesi → sarı kutu — geri dönmez) · Organizations; davet süresi sunucunun değeri (`{invite_hours}`). Yerel ölçüm 5 sayfa ekranda açıklama 241 → 15 (Fonts'un iki "unchanged — …" VERİ satırı). `test_ts2_i3` 6 / 6 (eski kod 1 / 6). Belge: `docs/CLAUDE_UI2.md` "TASARIM-2 · İŞ 0–3" + CLAUDE.md indeks satırı (aynı commit).
+> - **Hükümle değişen beklentiler (satırda not):** `test_ok3_i2` D1 (iletişim bölümünün kısa cümlesi `_shared.comm`'da) · `test_tur1b_lists` F3 · `test_tur1b_expo` (help.js components.js'in hemen ardından yüklenir).
+> - **Komşu suite'ler:** İŞ 0 8 suite · İŞ 1 16 · İŞ 2 44 (+ yeniden 7 + 14) · İŞ 3 14 — hepsi yeşil; `test_ui2_ui0_render` R13 yerel veri kalıntısı (önceki dilimlerde de; ölçü taze kurulumlu zincir). Yerel test veritabanı bir kez 1600 sütun sınırına dayandı → `npm run test:setup`.
+> - **Eşitlik / K9:** İŞ 0 sonrası `t2_i0` · İŞ 1 sonrası `t2_i1` (taban `t2_0` = `ok_close`): her satır EŞİT · FARKLI 0 · TABAN 342.00 · TABAN-2 EŞİT · toplam hak ediş 286.580,52 EUR (İŞ 2–3 yalnız istemci; dilim sonu eşitliği KAPANIŞ kaydında). K9: bizim staging yazımımız 0.
+> - **Kapanış düzeltmesi** (`fa73367`, kapanış zincirinin bulduğu): Templates sayfası "who may edit" notunu (`d.access_note`) EKRANDA tutar — oturumun neden Save görmediğinin sebebi (U3-5; `test_satis1_p3` G2) · hükümle `test_ui_tam` M1 · `test_kabuk2_menu` P8 · `test_k7_i1` O1.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging sonrası ölçüm KAPANIŞ kaydında · Suer'in Owner hesabıyla görünüm · Expo settings'te `C.fgroup` / alan içi 6 eski satır içi ⓘ tabloya taşınmadı (kaynakları sayfada — TASARIM-2b) · /x.
+> - **Bilinçle yapılmayanlar:** uç / yetki / veri değişikliği yok (sunucu metinleri cümle sonlarından bölündü, içerik aynı) · tıklanabilir kartın içine ⓘ konmadı (bağlantı içinde düğme geçersiz HTML) — kart tanımları panelde · Sales › Data'nın kaydı yok (taşınacak açıklaması yok; kalan iki cümle veri ve boş durum).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
