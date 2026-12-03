@@ -22009,6 +22009,28 @@
 > - **Bilinçle yapılmayanlar:** tarih kutularına yer tutucu (tarayıcı göstermez) · Reminders ön doldurmasının değiştirilmesi (T9-a) · Limits ucuna kayıtlı / varsayılan ayrımı (uç değişmez — Q8) · uzun LİSTE sayfaları (Payments · Contracts 390'da 21–22 bin px)
 >   bölüm menüsü almadı (bölümü olmayan liste; Q4 bölümlü uzun sayfalar içindir).
 >
+> ## ✅ 2026-12-03 — OKUNABILIRLIK-4 · İŞ 4 + İŞ 5: ACTION LIST'TE ANA RAKAM İKİNCİ SÜTUN (Q3) · "PDF" ETİKETİ HÜCRE BAŞINDA (Q5) · "warn after" ÖNCE, ekranda renk adı yok (Q6) · SUNUCU METİNLERİNDE ELLE ÇOĞUL 0 (Q7) · LEENA `00bfcd3` · `9e81d01` · belge `0cf0197` (yerel)
+>
+> - **Kriter kaynağı:** [defter:2026-12-03 OKUNABILIRLIK-4 · §0-m] (I-a) Q3 · Q5 · Q6 · Q7 · Q8 + okuma kararları 13–16 · (I-c) U2-6 · U2-7.
+> - **İŞ 4 — ne yapıldı (`00bfcd3`):** `finance-collections.html` Action list: Contract · **Open** · Age · Gross · Paid · Expo · Representative (Open ve Age `prio: 1`); Age hücresi tek satır — kova ("90+ days"), "N d from due / contract date"
+>   hücredeki öğenin balonunda (`title`); satır sırası (açık bakiye, büyükten) sunucunun, aynı. `sales-mail.html` Sent / Team › Sent: "PDF" etiketi Subject hücresinin BAŞINDA. `admin-sales-settings.html`: "Web request — warn after (days)"
+>   "late after"tan ÖNCE; `routes/orgSettings.js` ekran metinleri ("rule" cümlesi · kayıt reddi · migration-öncesi iletisi) "warning day" — ayar anahtarı `web_request_soon_days`, aralık, denetim AYNI.
+> - **İŞ 4 testi:** yeni `test_ok4_i4.js` (9 — A Action list (gerçek tarayıcı) · P Team › Sent (yanıt TÜRETİLDİ: belgeli satırlar) · W Sales settings + kaynak · T TABAN): ESKİ kod **3 / 9**, YENİ **9 / 9**. **Hükümle değişen**
+>   (satırında "OKUNABILIRLIK-4 Q6"): `test_k6_i2` U2 (etiket). Komşular (temiz kopya `00bfcd3`): `test_k6_i2` 18 · `test_ok1_audit` 237 · `test_ok3_i2` 8 · `test_ok3_i8` 5 · `test_k6_i5` 6 · `test_mm1_i1` 13 · `test_mm1_i3` 16 ·
+>   `test_ux1_i0` 13 · `test_k2_i4` 21 · `test_k1_i1` 35 · `test_satis1_p6` 14 · `test_ok4_i1` 20.
+> - **İŞ 5 — ne yapıldı (`9e81d01`):** beş yer TEK çoğul yardımcısıyla (`utils/uiFormat.components().plural` — ekranların `C.plural`'ı): `routes/exhTeam.js` Rules zamanlamasının gün sayısı · `utils/mailTemplates.problemText` ×2
+>   ("1 unknown placeholder: …" · "2 unknown line marks: …" — sayı artık yazılıyor) · `utils/salesStats.js` yerel `plural` = yardımcı, elle fiil seçen iki cümle yeniden yazıldı ("… in two expos' funnels — counted in both rows …" ·
+>   "… no channel — not born from a quote …"). Uygulama günlüğü (`utils/email.js` 8 satır) kapsam dışı.
+> - **İŞ 5 testi:** yeni `test_ok4_i5.js` (6 — S kaynak · R metinler · T TABAN): ESKİ kod **2 / 6**, YENİ **6 / 6**. Komşular (temiz kopya `9e81d01`): `test_satis1_p7` 15 · `test_ui_tam2_chain` 33 · `test_aralik2_templates` 35 ·
+>   `test_kq_p7` 25 · `test_kq_p6e` 15 · `test_k6_i3` 8 · `test_kq_p6d` 28 · `test_satis1_p5` 16.
+> - **Belge (`0cf0197`):** `docs/CLAUDE_SALES.md` KÜÇÜKLER-6 İŞ 2 bölümüne "warn after" notu · `docs/CLAUDE_UI2.md` OK3 İŞ 1 satırına "artık hatırlar" notu (İŞ 1–5 bölümleri her işin kendi commit'inde).
+> - **EŞİTLİK (`ok4_i45`, 12:28–12:33, staging değişmedi):** `ok4_0` ile her satır EŞİT, FARKLI 0 — **286.580,52 EUR** · **TABAN 342.00** · **TABAN-2 EŞİT**. **K9:** bu oturumun staging yazımı 0.
+> - **Kendi hatam:** İŞ 4 / İŞ 5'te dokunduğum yollar (`routes/exhTeam.js` → CLAUDE_EXHIBITOR · `utils/salesStats.js` / `routes/orgSettings.js` timing → CLAUDE_SALES · `utils/mailTemplates.js` → CLAUDE_ARALIK) alan dosyalarının kapsamında;
+>   prompt yalnız CLAUDE_UI2 + CLAUDE_GOTCHAS'ı adlandırdı ve üç dosyayı koddan ÖNCE baştan okumadım. Sonradan dokunulan sözcüklerle tarandı: tek ilgili kural CLAUDE_SALES KÜÇÜKLER-6 İŞ 2 (etiketi anlatıyordu — güncellendi);
+>   değişiklikler yalnız ekran metni.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging (yayın kapanışta) · Stats'ın "two expos" / "Unknown channel" cümlelerinin staging verisinde görünmesi (SAMPLE veride o durum olmayabilir).
+> - **Bilinçle yapılmayanlar:** günlük satırlarındaki çoğullar (`utils/email.js` — kapsam dışı) · Action list'in sunucu sırası · ayar anahtarının adı (`soon`).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
