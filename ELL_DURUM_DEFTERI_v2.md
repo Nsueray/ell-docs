@@ -22131,6 +22131,19 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda hiçbir şey (YON-23) · sağlayıcı panelinde olay kancasının bugünkü ayarı (dış hesap — erişim yok) · staging ortam değişkenlerinin DEĞERLERİ (K4 — yalnız adlar).
 > - **Bilinçle yapılmayanlar:** staging'de e-posta doğuran her adım (karar 11).
 >
+> ## ✅ 2026-12-03 — GELEN-3 · KÜÇÜK İŞLER: OKUMA KARARLARI (koddan ÖNCE — Sentez 3 Ara 12:18 · 11:37 ekleri) — missing.csv inceleme kuyruğu · "(not kept)" sebebi · Users › History adları · On-site › Scan saat dilimi
+>
+> - **Kaynak:** promptun UYGULAMA bölümündeki 12:18 ve 11:37 ekleri (deftere kopyalanmadı — [defter:2026-12-03 GELEN-3 · §0-m] kuralı). Kod bu kayıttan SONRA yazılır; ölçüler işin kendi kaydında.
+> - **KÜÇÜK İŞLER — OKUMA KARARLARI (koddan ÖNCE yazıldı — 3 Ara 13:58 +03; soru sorulmadı, dar ve geri alınabilir okuma):**
+>   1. **missing.csv (12:18 eki):** pavyon SAHİBİ satırı (`pavilion.owner`) — kataloğu "Optional" (EXH-15 H2) — onaylı kaydı yokken son sürümü İNCELEMEDE ("waiting for review") ise missing.csv'de satır DEĞİLDİR ve README'nin
+>      "Exhibitors without an approved entry" sayısına girmez (KÜÇÜKLER-7 İŞ 2'nin "hiç sürümü yok" kuralının yanına). "Changes requested" olan sahip satırı LİSTEDE kalır (hüküm yalnız "incelemedeyse" diyor — dar okuma; raporda).
+>      Zorunlu katılımcı ve co-exhibitor davranışı AYNI. Katalog incelemesi ayrı kuyruktur (Ops › Exhibitors "waiting for us") — dokunulmaz.
+>   2. **"(not kept)" sebebi:** ek saklama tablosu (migration 119) gelmeden önce saklanan cevabın ekleri (dosya satırı yok) SUNUCUDAN sebeple döner: `why: 'before_files'`, `why_text: 'received before attachments were stored'`
+>      (GELEN-2'nin `WHY_TEXT` kalıbı — sayfa hesaplamaz). İki yer: kontratın zaman çizgisi + eşleşmeyenler listesi. Veritabanına sebep YAZILMAZ (cevap satırı değişmez); departman kopyası metni değişmez.
+>   3. **Admin › Users › History "Change":** sunucu geçmiş satırına `shown` ekler — kimlik alanları ADLA: `office_id` → "office: <ofis adı>" · `sales_agent_id` → "sales agent: <kayıt adı>" ({from, to} → "eski → yeni");
+>      `invite_id` (adı olmayan teknik kimlik) ve boş değer → o parça YAZILMAZ; başka alan aynen. `diff` (saklanan kayıt) DEĞİŞMEZ; sayfa `C.diffText(e.shown || e.diff)`. Bulunamayan kimlik → "#<id>" değil "(removed)".
+>   4. **On-site › Scan:** "Checked in at HH:MM UTC." → okuyanın saat diliminde (`C.localTime` + bir kez `C.zoneNote()` — öteki ekranların kuralı). Sunucu yanıtı değişmez.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
