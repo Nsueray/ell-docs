@@ -23960,6 +23960,88 @@
 > - **commit:** LEENA `74093fa` · `14063d1` · `91d8288` (CLAUDE.md test satırı); ell-docs: bu kayıt + kütük.
 > - **⚠️ ÖLÇÜLMEDİ:** PG 17 (hız kararı) · rol hesaplarıyla staging duman · canlı.
 >
+> ## ✅ 2026-12-04 — KLASIK-3 · §0-m: ÖLÇÜM (üç klasik ekranın alan / işlev listesi · 10 yazma ucu: izin · kapsam · doğrulama · denetim · tekrar koruması · rol şablonları · SAMPLE kontrat ve temsilci · eşitlik ÖNCE · klasik bağlantı ÖNCE) + OKUMA KARARLARI R1–R15 (koddan ÖNCE)
+>
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 0 (M0) → İŞ 1 Record payment → eşitlik → İŞ 2 storno → eşitlik → İŞ 3 durum (Contract + Contracts listesi) → İŞ 4 transfer + atama → İŞ 5 ödeme planı → eşitlik → İŞ 6 payout → eşitlik → İŞ 7 bağlantılar → M9 PARA KANITI (staging) → M10 ROL KANITI → TAM ZİNCİR (U4) → KAPANIŞ → RAPOR. Klasik HTML ve finans uçları DEĞİŞMEZ · canlıya temas YOK · gerçek e-posta YOK · staging ortam değişkeni yazma YOK.
+> - **SENTEZ 4 Ara 17:00 — KLASIK-3 KRİTERLERİ, başlık satırı dışında AYNEN (26 satır):**
+>
+> ```
+> Kaynak: Suer 4 Ara 12:55 (öncelik: eski ekranların HEPSİ yeni tasarıma) + KLASIK-1 envanteri /Users/nsa/ell-ui-tools/klasik-1/KLASIK_ENVANTER.md satır 21 (contract-detail — 7 yazma işi) · 28 (contract-list — durum) · 34 (agent-statement — payout) + bölüm (a) madde 2. Bu dilim PARA dilimidir: U4 tam zincir istisnası GEÇERLİ, eşitlik HER İŞ'ten sonra.
+>
+> GENEL KURAL (serinin her dilimi — KLASIK-2 ile aynı): klasik HTML dosyaları ve finans uçları DEĞİŞMEZ, SİLİNMEZ; ui2 VAR OLAN ucu, VAR OLAN izinle ve kapsamla çağırır. Hesap, komisyon motoru, para birimi kuralı, ödeme planı kuralı, değişmezlik (ödeme silinmez / düzeltilmez — düzeltme storno ile) AYNEN — bu dilim yalnız YÜZ ekler. ALAN / İŞLEV EŞLİĞİ (klasik ↔ ui2, eksik 0) ve bağlantı sayımı ÖNCE / SONRA.
+>
+> PARA İŞLERİNİN ORTAK KALIBI (M1–M7'nin hepsi):
+>  (a) İşlem düğmesi yalnız o işin izni olan kullanıcıya görünür (izin adını uçtan ÖLÇ); izinsiz kullanıcıda düğme YOK, uç zaten reddeder (ikisi de ölçülür).
+>  (b) Form yan panelde; alanlar klasiktekiyle aynı ad ve sırada; tutar alanı yalnız sayı, para birimi kontrattan (değiştirilemiyorsa gösterilir, seçilebiliyorsa klasikteki gibi).
+>  (c) Göndermeden ÖNCE özet satırı: "ne yazılacak" tek cümle + tutar + etkisi (kalan bakiye / plan satırı / komisyon etkisi — ucun bugün döndürdüğü ya da hesaplanabilen kadar; uydurma yok). Geri alınamayan işte sarı uyarı kutusu (C.warn) ve onay kutusu.
+>  (d) ÇİFT GÖNDERİM YOK: istek sürerken düğme kilitli; yanıt gelmeden ikinci istek çıkmaz; ağ hatasında "kaydedildi mi bilinmiyor — listeyi yenileyin" cümlesi ve otomatik yeniden DENEME YOK. Uçta aynı isteğin tekrarını yakalayan koruma var mı ÖLÇ ve raporla (yoksa SORU — bu dilimde uç değişmez).
+>  (e) Başarıdan sonra sayfa uçtan YENİDEN okunur (yerel toplama yok); ret (409 / 422) ucun cümlesiyle gösterilir.
+>  (f) Her yazma denetim kaydı bırakır (ucun bıraktığını ÖLÇ; eksikse SORU).
+>  (g) Telefon 390'da form kullanılabilir (taşma 0).
+>
+> M0 KLASIK-2 KALANI: raporunda "YAPILMADI" kalan + Sentez'in "sıradaki dilime" dediği sorular (yoksa atla).
+> M1 RECORD PAYMENT (satır 21 — POST contracts/:id/payments): Finance › Contract sayfasında "Record payment". Alanlar klasiktekiler (tutar · tarih · yöntem · hesap · not · plan satırı eşleşmesi — öneri: en eski açık taksit, kullanıcı değiştirebilir; TAH-04 kuralı uçta, değişmez). Kayıttan sonra ödeme listesi, Paid / Balance, plan satırı ve komisyon bölümü uçtan gelen yeni değerleri gösterir. ui2'deki "Record payment" ve "Record payment first" ana düğmeleri bu forma gider (klasiğe değil).
+> M2 REVERSE — STORNO (POST …/payments/:id/reverse): ödeme satırında "Reverse". Sebep zorunlu (uç istiyorsa; istemiyorsa klasikteki gibi). Özet: hangi ödeme, tutar, plan satırına ve komisyona etkisi. Ters kayıt listede AYRI satır olarak görünür; asıl ödeme silinmez, "reversed" işaretlenir; ikinci kez geri alınamaz (düğme yok + uç reddi ölçülür).
+> M3 STATUS (PUT contracts/:id/status): Contract sayfasında ve Contracts listesinin satır menüsünde. İzinli geçişler klasikteki / uçtaki gibi (ÖLÇ: hangi durumdan hangisine; iptalde plan ve komisyona ne oluyor — özet satırı bunu söyler).
+> M4 TRANSFER (…/transfer) ve M5 ASSIGNMENT (…/assignment): klasikte ne yapıyorsa (ÖLÇ: neyin transferi — fuar / firma / temsilci; atama neyi değiştirir, geçmiş ödemelerin komisyonuna dokunur mu) aynı alanlarla; özet satırı etkisini söyler.
+> M6 PAYMENT PLAN (…/schedule · …/schedule/default): plan satırlarını düzenleme + "default plan" düğmesi; toplam kuralı ve ödenmiş satır kuralı uçta — ui2 göndermeden önce aynı toplamı gösterir, reddi ucun cümlesiyle verir.
+> M7 PAYOUT (satır 34 — POST agents/:id/payouts): Finance › Agent › Statement'ta "Record payout" (tutar · tarih · hesap · not — klasikteki alanlar). Kayıttan sonra ekstre uçtan yeniden okunur. Sonra "Agents (classic)" satırı ve bağlantıları kalkar.
+> M8 BAĞLANTILAR: klasik Contract / Contracts / Agent statement'a giden bütün ui2 bağlantıları ve nav.json legacy kayıtları kalkar ya da ui2 sayfasına döner; sayım ÖNCE / SONRA (taban: KLASIK-2 raporunun SONRA sayısı). Yeni işlemlerin her biri Help kaydıyla (H1–H7).
+> M9 PARA KANITI (staging; ATLANMAZ): yalnız SAMPLE kontrat ve SAMPLE temsilci (K9; kimlikleri rapora). Sıra: eşitlik ÖNCE → M1 ödeme kaydı (ui2'den, tarayıcıyla) → eşitlik: fark YALNIZ beklenen satırlarda ve beklenen tutarda (açıklamalı) → M2 storno → eşitlik: tabana EŞİT → M6 plan değişikliği ve geri alınması → EŞİT → M3 / M4 / M5 birer kez ve geri (geri alınamıyorsa YAPMA — raporla, fikstürde kanıtla) → M7 payout: fark beklenen kadar; payout geri alınamıyorsa SAMPLE temsilcide kalır ve rapora yazılır. TABAN kontratı (4) ve TABAN-2'ye DOKUNULMAZ: 342.00 her adımda aynı. Klasik ekrandan aynı SAMPLE kontratta yapılan aynı işlem ile ui2'den yapılanın veritabanı izleri (satırlar, alanlar, denetim) AYNI — yan yana tablo.
+> M10 ROL KANITI (SAMPLE araç hesaplarıyla; iş bitince yine pasif): Finance rolü M1–M7'yi görür ve yapar (fikstürde / SAMPLE'da); Sales ve Project düğmeleri GÖRMEZ, uç reddeder; Office Manager kendi ofisinin kontratında izni neyse o (ÖLÇ, tablo). Kişi / ofis kapsamı uçta nasıl uygulanıyorsa ui2 düğmesi aynı kuralı okur (ayrı kural yazma).
+> M11 SÜRE TABLOSU (rapor §6 — ATLANMAZ): her İŞ için başlangıç–bitiş (`date`), dakika, envanter boyutu; kapanış süresi ayrı satır.
+>
+> Kabul: M0–M11 her madde önce / sonra · üç klasik ekran için ALAN / İŞLEV EŞLİĞİ (eksik 0) · M9 para kanıtı adım adım (her adımda eşitlik çıktısının adı) · M10 rol tablosu · çift gönderim ölçümü · klasik bağlantı sayısı ÖNCE / SONRA · işe özel suite eski kodda kırmızı · TAM zincir (U4) · TABAN 342.00 · TABAN-2 · eşitlik kapanışta tabana EŞİT (kalan beklenen fark varsa — payout — açıklamalı ve SAMPLE'da) · K9 · UX TEST LİSTESİ (UX hattı hiçbir para düğmesine BASMAZ: formu açar, özet satırını okur, kapatır).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **(I-c):** [defter:2026-12-02 OKUNABILIRLIK-1] (I-c) AYNEN geçerli + kütük UI-23 TASARIM-1 / TASARIM-2 ekleri.
+> - **U0 (20:57 +03):** prompt sha256 `48a9af3d…` · 18.486 bayt TUTTU · LEENA `eliza-next` = origin = `91d8288` · ell-docs = origin = `1c7b081` · migration son 123 · başlar TEST-HAZIRLIK-2 §9 · eşitlik `kl3_0` (taban `th2_close`) **her satır EŞİT** · TABAN 342.00 · TABAN-2 EŞİT · K9 0 · 04-UX `UX_2026-12-04_1932_TEST-SONUC_KLASIK-2.md` ADIYLA okundu (9 geçti · 2 koşullu · 2 kısmen kaldı (13 telefon Transfers / Collections / Ledger · 14 Valid until 1440'ta kesik) · 1 rol).
+> - **İŞ 0 (M0):** KLASIK-2 raporunda "YAPILMADI" yok; KLASIK-2 SORU 1–3'ü bu dilime veren Sentez hükmü bulunamadı (defter + TH2 promptu tarandı) → **atlandı**. TEST-SONUC 13 / 14 rapor girdisi (bu dilimde iş değil).
+> - **9.00 — üç klasik ekran (alan / işlev):**
+>   - `contract-detail` (1.094 satır): kimlik (AF · firma · fuar · tarih · durum seçici · Transferred from / to · "Transfer to another expo") · Money (Revenue · kur · Revenue EUR · Paid EUR · Balance EUR) · Operational (8 alan, salt okuma) · Commission (Base · Collection % · overpaid · rol tablosu Role · Agent · Rate (oran + kaynak) · Full · Earned) + ATAMA formu (Agent / SR / SD + oran; Agent ↔ SR dışlayıcı, SD yalnız SR ile, boş oran = kaydın varsayılanı) · Line items (+ Commissionable base) · Payment Schedule (# · Due · Amount · Currency · % · Expected office · Expected method · Notes · revizyon satırı · History; "Generate default" · "Add manually" — yüzde XOR tutar, aktif plan varsa onay) · Payments (Date · Amount · Rate · EUR · Method · Office · Account (+ payer) · Notes · Reverse / "Reversal of #" / "Reversed") · Add payment (Amount · Currency · Exchange rate (EUR'da 1, kilitli) · Method · Office * · Account · Payer · Date (bugün) · Installment (öneri en eski) · Notes).
+>   - `contract-list` (322): liste + satırda durum seçici (onaysız) + "+ Payment" (detaya).
+>   - `agent-statement` (412): Earned / Paid / Balance · Payouts tablosu (Date · Amount · Currency · Rate · EUR · Office · Method · Notes · Reverses · Reverse) · Record payout (Amount · Currency · Exchange rate · Office * · Method · Account · Payout date · Notes) · takım kaydında form yok (havuz).
+> - **9.00 — 10 yazma ucu (kod, `routes/contracts.js` · `routes/payouts.js`):**
+>
+> | Uç | İzin (kapsam) | Zorunlu / doğrulama | Döner | Denetim | Tekrar koruması |
+> |---|---|---|---|---|---|
+> | POST …/payments | payments.write (+ kontrat kapsamı) | amount > 0 · 3 harf para birimi · kur > 0 (EUR = 1) · yöntem 5 değer · tarih (sunucu günü + 1'den ileri değil) · ofis * aktif · taksit bu kontratın aktif kalemi · hesap = para birimi | 201 `{payment, ledger_entry_id, warning}` | `payment.create` | YOK |
+> | POST …/payments/:id/reverse | payments.write | gövde yok (not sunucunun) · ters kaydın tersi 400 | 201 | `payment.reverse` | VAR (partial UNIQUE → 409 "Payment already reversed.") |
+> | PUT …/status | contracts.write | Active · On Hold · Cancelled (Transferred 400) | 200 | `contract.status_change` (değişmezse yok) | aynı durum = yazım yok |
+> | POST …/transfer | contracts.write | expo_id · kaynak Active / On Hold · hedef fuar aynı organizatör | 201 `{contract, transferred_payments}` | `contract.transfer` | ikincisi 400 (kaynak Transferred) |
+> | PUT …/assignment | contracts.write + sensitive_finance.read | Agent XOR SR · SD yalnız SR ile · oran 0–100 ve yalnız temsilciyle · bilinen temsilci | 200 | `contract.assignment_update` (değişen alan) | tam küme — aynı gövde = değişiklik yok |
+> | POST …/schedule | payments.write | yüzde XOR tutar · tarih · yüzde toplamı 100 · tutar > 0 · ofis aktif | 201 (+ `warning` toplam ≠ ciro · `matched_warning`) | `contract.schedule_update` | YOK (her gönderim yeni revizyon) |
+> | POST …/schedule/default | payments.write | kontrat tarihi · fuar başlangıcı · ciro | 201 | `contract.schedule_update` | YOK |
+> | POST agents/:id/payouts | payouts.write (ödeyen ofis kapsamı) | amount ≠ 0 · ofis * · yöntem · takım kaydı 409 POOL_NO_PAYOUT | 201 `{payout, ledger_entry_id, warning}` | `payout.create` | YOK |
+> | aynı uç (reverses_payout_id) | payouts.write | negatif tutar · aynı temsilci · tersin tersi 400 · para birimi aslıyla | 201 | `payout.reverse` | VAR (partial UNIQUE → 409) |
+> | (klasik liste) PUT …/status | = üçüncü satır | | | | |
+>
+> - **Rol şablonları (staging, salt okuma — `out/m900_roles.txt`):** Finance yedi kodun hepsi `all` · Office Manager altısı `office` (agents.write yok) · **Project contracts.read + contracts.write `all`** (payments / payouts / sensitive_finance YOK) · Sales contracts.read + commissions.read `own` · Sales Operations contracts.read `office` · kişi başı istisna 0.
+> - **Motor (kod, `utils/commissionSlices.js`):** kazanç ödemelerden ve kontratın BUGÜNKÜ rol / oranlarından TÜRETİLİR (saklanmaz); durum süzgeci yok (iptal / devredilmiş kontratın tahsilattan kazancı sayılır) → atama değişikliği geçmiş ödemelerin komisyonunu da değiştirir; payout satırları değişmez.
+> - **9.01 SAMPLE:** kontrat **7905** `ATR-200025` (fuar 11 · EUR 5.080 · SR = SAMPLE temsilci **182** "SAMPLE Seller One" %5 · 3 plan kalemi · 0 ödeme) · temsilci **182** (internal · ofis 1 · 2 payout) · SAMPLE hesap **1** (EUR · ofis 1). Takım kaydı 119 SAMPLE DEĞİL (538 kontrat) — dokunulmaz.
+> - **9.02 klasik bağlantı ÖNCE (statik):** **35** yer · nav.json legacy **19** · 18 ekran (= KLASIK-2 SONRA); para işleri: `contract-classic` ×2 (Contract "Record payment" · Collections "Record payment first") + "Agents (classic)" menü satırı.
+> - **OKUMA KARARLARI (20:59 +03, koddan ÖNCE):**
+>   - R1 Form yan panelde: `C.sidePanel` işaretlemesi + YENİ ortak parça `public/ui2/money-ui.js` (`window.ui2Money`) — özet satırı · sarı kutu + onay kutusu · kilitli düğme · tek istek · "kaydedildi mi bilinmiyor" cümlesi · başarıdan sonra uçtan yeniden okuma TEK yerde; M1–M7 onu kullanır (liste kalıbının paneli bir listeye bağlı).
+>   - R2 Düğme görünürlüğü = oturumun /me kodları (`ui2CanSee`): ödeme / storno / plan `payments.write` · durum / transfer `contracts.write` · atama `contracts.write` + `sensitive_finance.read` · payout `payouts.write`. Kontrat başına kapsam sunucunun (409 OUT_OF_SCOPE cümlesiyle); sayfada ikinci kapsam kuralı YOK.
+>   - R3 Project `contracts.write`'a sahip → Status + Transfer düğmelerini GÖRÜR (ölçülen izin); ödeme / storno / plan / atama / payout görmez. M10'daki "Project düğmeleri görmez" ölçülen izinle çelişiyor → SORU (yetki değişmez).
+>   - R4 Ödemede para birimi klasikteki gibi seçilir (`/api/ledger/currencies`), varsayılan kontratın; EUR'da kur 1 ve kilitli.
+>   - R5 Storno uçta sebep almaz (notu sunucu yazar) → sebep alanı yok (klasik aynı).
+>   - R6 Özet satırındaki etki: ödeme / storno → sonraki Paid / Balance (sunucunun paid / balance'ı + sunucunun formülü round2(tutar × kur)) + "komisyon tahsilattan yeniden hesaplanır" (rakam yok) · durum → ödeme / plan / kazanç değişmez · transfer → yeni AF (sunucunun -T kuralı), taşınan ödeme sayısı, plan kaynakta kalır · atama → geçmiş ödemelerin komisyonu da değişir, payout değişmez · plan → revizyon N → N+1, toplam ↔ ciro, eşleşmesi düşen ödeme sayısı · payout → sonraki bakiye.
+>   - R7 Geri alınamayan (sarı kutu + onay kutusu): storno · transfer · payout storno · aktif planın yerine yazmak (klasikteki confirm). Sarı kutu, kutusuz: ödeme ve payout ("düzeltilmez — storno ile") · atama (geçmiş komisyon).
+>   - R8 Tekrar koruması uçta: ödeme · payout · plan YOK → SORU (bu dilimde uç değişmez); istemcide kilit + tek istek + yeniden deneme yok.
+>   - R9 Contracts listesinde durum = satırın işlem hücresinde "Status…" (liste `C.list` tablosu; liste kalıbının ⋯ menüsü yok).
+>   - R10 Eşlik eklemeleri (kontrat sayfası): Transferred from / to bağlantıları · Operational bölümü (8 alan, salt okuma) · ödemelerde Office · Account (+ payer) · Notes + "reversal of #" / "reversed" · planda % · ofis · yöntem · revizyon satırı · History · komisyonda Full + oran kaynağı.
+>   - R11 "Agents (classic)" satırı (M7) kalkınca klasik Agents ekranının tek ek işlevi Group / Team düzenlemesi → ui2 temsilci paneline Group + Team (ucun var olan alanları).
+>   - R12 "Record payment first" (Collections) → `finance-contract.html?contract=ID&pay=1#payments` — sayfa paneli açar (payments.write oturumunda).
+>   - R13 Transfer hedef listesi: ui2 seçim listesi `GET /api/expos?pick=1` (klasik tüm `/api/expos`); sunucu aynı organizatör kuralını uygular.
+>   - R14 M9 staging'de SAMPLE 7905 / 182 / hesap 1: ödeme + storno · durum Active → On Hold → Active · atama SR oranı 5 → 6 → 5 · plan yeni revizyon + eski kalemler geri (geçmiş satırları kalır) · payout + storno. TRANSFER staging'de YAPILMAZ (geri alınamaz) → yerel gerçek sunucuda (fikstür) kanıtlanır.
+>   - R15 Klasik ↔ ui2 iz karşılaştırması: klasik ekran ui2 oturumunun jetonuyla açılır (finans uçları klasik organizatör jetonunu reddeder — NOT_USER_SESSION); aynı SAMPLE kontratta klasikten ödeme + storno.
+> - **Commit:** bu kayıt (ell-docs).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
