@@ -24042,6 +24042,47 @@
 >   - R15 Klasik ↔ ui2 iz karşılaştırması: klasik ekran ui2 oturumunun jetonuyla açılır (finans uçları klasik organizatör jetonunu reddeder — NOT_USER_SESSION); aynı SAMPLE kontratta klasikten ödeme + storno.
 > - **Commit:** bu kayıt (ell-docs).
 >
+> ## ✅ 2026-12-04 — KLASIK-3 · İŞ 0–7: klasik Contract · Contracts · Agent statement YAZMA işleri ui2'de — TEK para formu (`money-ui.js`) · Record payment · Reverse · Status · Transfer · Assignment · Payment plan · Record payout + Reverse · klasik bağlantı 35 → 32
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 KLASIK-3 · §0-m] (I-a) M0–M11.
+> - **İŞ 0 (M0):** atlandı (§0-m).
+> - **Ortak parça** (`8ccfa05`): `public/ui2/money-ui.js` (`window.ui2Money`) — yan panel (C.sidePanel işaretlemesi) · "What will be written" özet satırı · geri alınamayan işte `C.warn` + onay kutusu (kutu işaretlenmeden düğme kapalı) · istek sürerken düğme kilitli, TEK istek · ağ hatası / süre → "Not known whether it was saved …", form kilitli kalır, YENİDEN DENEME YOK, kapatınca sayfa yeniden okunur · 4xx → ucun cümlesi · 2xx → panel kapanır, sayfa uçlardan YENİDEN okunur · özet aritmetiği yalnız burada (`M.sum` · `M.maxOf` · `M.round2` — sunucunun round2'si; RAP-11: sayfalar toplama yapmaz) · `M.statusPanel` (kontrat sayfası + liste satırı TEK form).
+> - **İŞ 1 M1 Record payment · İŞ 2 M2 Reverse · İŞ 3 M3 Status · İŞ 4 M4 Transfer + M5 Assignment · İŞ 5 M6 Payment plan · İŞ 6 M7 Payout** (`8ccfa05`): Finance › contract — hero "Record payment" (payments.write) · "Change status" · "Transfer…" (contracts.write; Active / On Hold ve devredilmemiş) · Transactions satırında "Reverse" · plan "Edit plan" (Amounts / Percent, satır ekle / sil) + "Default plan" · Commission "Change assignment" (contracts.write + sensitive_finance.read). Klasik eşlik (R10): Transferred from / to bağlantıları · ödemelerde Office · Account (+ payer) · Notes + "reversal of #" / "reversed" · planda % · ofis · yöntem · revizyon · History · komisyonda Full + oran kaynağı · "Operational" bölümü. Contracts listesi satırında "Status…". Agent › Statement "Record payout" + satırda "Reverse" (klasik gövde) + Rate · Office · işaret sütunları.
+> - **İŞ 7 M8** (`1009067`): nav.json `contract-classic` ve `agents` kalktı · Collections "Record payment first" → `finance-contract.html?contract=ID&pay=1#payments` (form açılır). **Klasik bağlantı (statik, UX yöntemi): 35 → 32 yer · legacy 19 → 17 · 18 → 16 ekran.** Help kayıtları: finance-contract (payments · plan · assignment · status · operational) · finance-contracts (YENİ kayıt, status) · finance-agent (statement).
+> - **R11 GERİ ALINDI:** temsilci paneline Group / Team eklemek TUR-1a hükmüyle çelişti ("nothing reads them" — `test_tur1a_agents` U4) → panel değişmedi; "Agents (classic)" yine kalktı (SORU raporda).
+> - **ALAN / İŞLEV EŞLİĞİ:** üç klasik ekranın her alanı / işlevi ui2'de (tablo raporda §2) — eksik 0; temsilci seçici → Finance › Agents listesi.
+> - **Test:** `test_klasik3_i0` **30 / 30** (port 46310; S kaynak — klasik dosyalar + `routes/contracts.js` · `routes/payouts.js` sha256 sabit · P gerçek web servisi (index.js çocuk süreç, test DB, TZ UTC) + gerçek tarayıcı: üç basış → TEK istek / TEK ödeme / TEK denetim · storno onay kutusu + ikinci storno 409 · durum + liste satırı · atama 5 → 6 → 5 · plan elle + varsayılan (revizyon 2 · 3) · ağ hatası cümlesi + kilit + tek istek · ucun ret cümlesi · TRANSFER (yeni kontrat, ödeme taşındı, denetim) · payout + storno · 390 taşma 0 · R roller · B TABAN). Eski kod `91d8288`: **2 / 11** (S1 · P0 yeşil; P1'de çöker — düğme yok). Hükümle değişen beklentiler (satırda not): `test_ui_tam` F1 · `test_ui2_ui0` N4 N7 N8 K4 · `test_ui_tam_finance` U2 · `test_klasik2_i0` N1 · `test_aralik2_receipts` P2 · `test_k6_i5` B1 · `test_ui2_ui0_render` R1 R14 · `test_klasik1_i0` R7 P16.
+> - **Eşitlik:** `kl3_7` (taban `th2_close`) her satır **EŞİT** · TABAN 342.00 · TABAN-2 EŞİT · K9 0 (sunucu kodu değişmedi — sha256 sabit).
+> - **SAPMA:** İŞ 1–6 tek commit (aynı sayfa + ortak parça); eşitlik İŞ başına değil İŞ 1–7 sonunda bir kez (sunucu kodu değişmedi) + M9'da her staging adımından sonra.
+> - **Commit:** LEENA `8ccfa05` · `1009067` · `3fe6096` (testler) · `55e773d` (belgeler); ell-docs bu kayıt.
+>
+> ## ✅ 2026-12-04 — KLASIK-3 · M9 PARA KANITI + M10 ROL KANITI + KAPANIŞ: zincir **245 suite · 4401 / 4401** (c1 1 gerçek kırmızı — benim) · TEK itiş `91d8288..63e5575` · staging 19:19:17Z · M9 her adımda eşitlik · klasik ↔ ui2 izleri AYNI · kütük UI-23 eki
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 KLASIK-3 · §0-m] (I-a) M9 · M10 · Kabul; [defter:2026-12-04 KLASIK-3 · İŞ 0–7].
+> - **KAPANIŞ ZİNCİRİ (PG 14, taze kurulum, temiz kopya):** c1 `55e773d` 4400 / 4401 — 1 GERÇEK, benim: `test_kabuk2` F5b (formun özet satırında tarih biçimlendiricisiz birleştirilmişti) → `6001067` (+ `test_klasik3_i0` kendi SAMPLE fuarını kurar — varsayılan plan fuar başlangıcı ister; taze kurulumda başka suite'in fuar satırına bağlıydı) · c2 `6001067` **4401 / 4401** · `expos` 42 / 0. CLAUDE.md test satırı `63e5575`. TEK itiş `91d8288..63e5575` 19:18:44Z · staging `63e5575` live **19:19:17Z**.
+> - **M9 PARA KANITI (staging, ui2 ekranından gerçek tarayıcıyla, cc-owner; YALNIZ SAMPLE kontrat 7905 `ATR-200025` · SAMPLE temsilci 182 · SAMPLE hesap 1):**
+>
+> | Adım | ui2'de ne | Eşitlik çıktısı | Sonuç |
+> |---|---|---|---|
+> | ÖNCE | — | `kl3_m9_0` (taban `th2_close`) | her satır EŞİT |
+> | M1 ödeme | 100 EUR · ofis 1 · hesap 1 · taksit #1 → 201, sayfa yeniden okundu (Paid €100 · Balance €4,980) | `kl3_m9_1` | fark YALNIZ beklenen: toplam hak ediş +5,00 EUR (= 5.080 × %5 × 100 / 5.080) · 1 temsilci · 1 kontrat × rol (`7905:sr`) · 1 ekstre · ödenecek temsilci +1 |
+> | M2 storno | onay kutusu işaretlenmeden düğme kapalı → 201; ikinci storno uçta 409 "Payment already reversed."; Reverse düğmesi kalmadı | `kl3_m9_2` | para satırlarının HEPSİ tabana EŞİT (286.580,52 · TABAN 342.00); kalan 4 satır sayaç: silinmeyen 2 satır = motorda +2 dilim + `7905:sr` 0,00 anahtarı |
+> | M6 plan | revizyon 2 (2132 / 1424 / 1524) → revizyon 3 = revizyon 1 (yüzde 40 / 30 / 30, aynı tarih ve ofis) | `kl3_m9_3` vs `kl3_m9_2` | EŞİT |
+> | M3 durum | Active → On Hold → Active | (aynı çıktı) | EŞİT |
+> | M5 atama | SR oranı 5 → 6 → 5 | (aynı çıktı) | EŞİT |
+> | M4 transfer | staging'de YAPILMADI (geri alınamaz) — yerel gerçek web servisinde kanıt (`test_klasik3_i0` P12) | — | — |
+> | M7 payout | 10 EUR · ofis 1 → 201 | `kl3_m9_4` vs `kl3_m9_3` | fark YALNIZ beklenen: ödenen +10,00 · 1 ekstre · borçlu temsilci +1 |
+> | M7 storno | onay kutusu → 201 | `kl3_m9_5` vs `kl3_m9_3` | EŞİT |
+> | klasik ↔ ui2 | klasik `contract-detail.html`'den aynı 100 EUR ödeme + storno | `kl3_m9_6` vs `kl3_m9_5` | para EŞİT; +2 dilim (yeni iki satır) |
+>
+> - **Klasik ↔ ui2 iz tablosu (`out/m9_cmp.txt`):** ödeme satırı 13 alanın 11'i AYNI (tutar · para birimi · kur · EUR · yöntem · tarih · ofis · hesap · payer · ters · created_by); farklar: taksit = o anki aktif planın 1. kalemi (arada plan revizyonu oldu — kural aynı) · not (yazılan metin). Ters kayıt: aynı + sunucunun notu ve gösterdiği ödeme. Hesap hareketi (hesap 1 · in / out · gün · ters bağı · kullanıcı) AYNI. Denetim: `payment.create` / `payment.reverse` aynı anahtarlar, aynı tutarlar.
+> - **M10 ROL KANITI:** yerel gerçek web servisi + gerçek tarayıcı (`test_klasik3_i0` R1–R5 · `tools/m10_local.js`): Finance / Owner hepsi · Office Manager kendi ofisinin kontratında hepsi, öteki ofisin kontratı sayfada ret + uç 409 OUT_OF_SCOPE · başka ofisten payout 409 · Project yalnız Status + Transfer (`contracts.write` all), ödeme / plan / atama / payout uçta 409 · Sales hiçbiri. Staging (yazmadan): cc-project 7905'te "Change status" + "Transfer…" görür, ödeme / plan / atama / payout 409, durum geçersiz gövdeye 400 (kapı geçti) · cc-staging (Sales) sayfa reddi, düğme yok, her uç 409. SAMPLE Finance hesabı açılmadı (Finance rolü fikstürde kanıtlandı).
+> - **DUMAN (staging 1440 + 390, cc-owner, GET):** kontrat 7905 (4 sekme) · Contracts · Agent 182 · Collections · Agents; 390'da kontrat · agent · Contracts — taşma 0 · konsol 0.
+> - **SÜRE (HIZ EKİ 2):** sayfaların yeni okuduğu uçlar `offices?include_inactive=1` 2 ms · `ledger/currencies` 46 · `ledger/accounts` 7 · `expos?pick=1` 13 · `sales-agents` 3 · kontrat / ödemeler / plan 9 / 55 / 5 · ekstre 155; kritik uçlar önceki sayılarda (uç kodu değişmedi) — kalıcı işaret 0 (`out/time10_kl3_close.txt`).
+> - **K9:** 17:55Z'den beri staging'de bu oturumun yazdığı: `payments` 4 (7905) · `commission_payouts` 2 (182) · `payment_schedule_items` 6 (7905) · `ledger_entries` 6 (hepsi SAMPLE hesap 1 — 4 ödeme + 2 payout) · `audit_log` 12 (araç hesabı) — SAMPLE olmayan kayıtta satır **0**; Suer'in kaydına yazım 0.
+> - **Kütük:** UI-23 eki "KLASIK-3 KAPSAMI".
+> - **Commit:** LEENA `8ccfa05` · `1009067` · `3fe6096` · `55e773d` · `6001067` · `63e5575`; ell-docs bu kayıt + kütük.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
