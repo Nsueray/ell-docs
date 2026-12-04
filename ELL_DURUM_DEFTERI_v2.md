@@ -23627,6 +23627,65 @@
 > - **Bilinçle yapılmayanlar:** Ledger · Transfers · Collections telefon satırları (biçimleri farklı — SORU) · OK10 UX notları (asıl sütun · Report builder kod sözcükleri · "Show"/"Hide" · Ledger telefonda tutar kırılması) — Q listesinde yok.
 > - **SAPMA:** (3) kapanış zinciri iki kez (c1 kırmızı — benim hatam → c2 yeşil); itiş TEK kaldı.
 >
+> ## ✅ 2026-12-04 — SENDGRID DURUMU: Suer ölçüm raporu + karar
+>
+> - **Kaynak:** `SUER_SENDGRID_RAPORU_2026-12-04.md` (sha256 `667710c673d6131ce73302eb2ae863b0613c0b2df18bd600613bfdf4394a27f8` · 3.658 bayt) — Sentez KLASIK-1 promptu KD maddesiyle (prompt sha256 `f7cac1817ef53a0ee7294c732e17b80fc88a96599e6324c38e9ec40046b82e5a` · 21.455 bayt, başlamadan önce ölçüldü, beklenenle AYNI). Dosyadaki e-posta adresleri ve hesap numaraları Sentez'ce BİLİNÇLE maskeli (açık depo kuralı; tam metin 01-SENTEZ'de) — tamamlanmadı. Bu kayıt U0'da, K0'dan ÖNCE girdi; KOD YOK (yalnız madde 3 (b)'nin test dosyası düzeltmesi — aşağıda).
+> - **SUER RAPORU — AYNEN:**
+>
+> ```
+> <!-- Sentez 4 Ara 2026: açık depo kuralı gereği e-posta adresleri ve hesap numaraları MASKELİ; tam metin Drive 01-SENTEZ SUER_SENDGRID_RAPORU_2026-12-04_TAM.md -->
+> SUER → SENTEZ — 4 Ara 13:40 — SENDGRID DURUMU (ölçüm raporu + karar) — deftere girsin
+>
+> 1. ÖLÇÜM — itibar %50 (eskiden ~%90). SendGrid paneli + Gmail kayıtları, 4 Ara 13:25–13:35.
+>    Ele geçirilme YOK: API anahtarları 6, hepsi bizim (Leena v401, v401-2, LeenaEMSv3, Leena Kenya Live,
+>    Leena Madesign, eliza-staging); 19 Eki'den beri gönderim günde 6–27, açıklanamayan hacim yok.
+>
+> 2. DÜŞÜŞÜN NEDENİ — Eylül-Ekim satış kampanyaları (haftalık, SendGrid Global Stats, son 90 gün):
+>    7 Eyl 54.745 gönderim · bounce 163 · block 541 · spam şikâyeti 2
+>    14 Eyl 81.603 · 185 · 1.536 · 0
+>    21 Eyl 103.666 · 247 · 3.183 · 5
+>    28 Eyl 73.067 · 586 · 3.236 · 10
+>    5 Eki 20.688 · 578 (%2,8) · 2.278 (%11) · 1
+>    12 Eki 15.421 · 21 · 1.402 (%9) · 5
+>    19 Eki–4 Ara: haftada 55–94 gönderim, bounce 0–1, block 0–18, şikâyet 0–2.
+>    Okuma: 28 Eyl–18 Eki arasında aynı listelere tekrar gönderimde geçersiz adres birikti (bounce drops
+>    1.163 → 1.563 → 630), alıcı sunucular blok koydu; şikâyet toplam 23. Hangi kampanya olduğu SendGrid'de
+>    görünmüyor (kategori etiketi yok) — LEENA email_campaigns tarihleriyle eşleştirilebilir. Düşüşün tarihli
+>    grafiği SendGrid'de yok; verilerden okunan: Ekim başı. Ekim 19'dan beri hacim yok → puan kendini onaramıyor.
+>
+> 3. KARAR (Suer): iki hesap, iki amaç — KÜTÜĞE.
+>    a) Dış kampanyalar (satış / prospecting / reactivation): LIFFY'nin SendGrid hesabı (giriş: Suer'in elanexpo.net adresi;
+>       hesap no ve ücret 01-SENTEZ kaydında).
+>    b) Bize kayıtlı kişiler (katılımcı + ziyaretçi: yaka kartı, sertifika, operasyon zinciri, quote/kontrat
+>       yazışması): LEENA'nın SendGrid hesabı (giriş: Suer'in elan-expo.com adresi; hesap no ve ücret 01-SENTEZ kaydında).
+>    Gerekçe: Eylül-Ekim'de satış kampanyaları bu ayrım yapılmadan LEENA hesabından gitti; itibar düştü. ELIZA'da
+>    gönderim noktası hesaba göre ayrılır: kampanya modülü (a), operasyon/sözleşme e-postaları (b). ÖLÇÜLMEDİ:
+>    (a) hesabının kendi itibarı ve içeriği — içine girilmedi.
+>
+> 4. ACİL BULGU — DMARC reddi (teste doğrudan etkisi var):
+>    SendGrid Blocks listesi, 3 Ara 04:12 ve 04:39: test yönlendirme adresi (elan-expo.com) → Gmail reddetti:
+>    "Unauthenticated email from elan-expo.com is not accepted due to domain's DMARC policy".
+>    Sebep: SendGrid'de alan adı doğrulaması YALNIZ em8590.elanexpo.net ve em5759.leena.app için var;
+>    elan-expo.com için YOK (yalnız tekil gönderici doğrulaması: Suer'in adresi).
+>    Sonuç: D5 (tüm test mailleri test yönlendirme adresine) bu haliyle ÇALIŞMAZ — Gmail reddeder.
+>    Seçenekler (Sentez hükmü): (i) test yönlendirme adresi elanexpo.net ya da leena.app'ten olur;
+>    (ii) elan-expo.com SendGrid'de alan adı doğrulamasına alınır (DNS'e 3 kayıt; Suer girer).
+>    Not: Elif'in iç yazışma / spam sorunuyla aynı kök olabilir — ÖLÇÜLMEDİ.
+>
+> 5. İKİNCİ BULGU — staging sahte adreslere gerçek SendGrid çağrısı yapmış: 28 Kas 13:55–13:58, fwd1/fwd2 @ kqp1.example,
+>    18 block ("unable to get mx info"). Kilitli sınır "sağlayıcıya gerçek çağrı = DUR" ihlali; hangi koşu olduğu
+>    Orchestrator kaydından bulunmalı. TEST-ORTAMI-1 T1'deki "her gönderim noktası tek kapıdan" ölçümü bunu da kapsasın.
+>
+> 6. Senden: 3'ü kütüğe (hesap ayrımı), 4 için hüküm (i / ii), 5 için koşu tespiti. Rapor deftere AYNEN.
+> ```
+> - **Ek (1) — KÜTÜK, Suer kararı (madde 3):** yeni numara **ILT-17** "İKİ GÖNDERİM HESABI, İKİ AMAÇ" (Sentez KD (1) cümlesi AYNEN kütükte). Bu dilimde KOD DEĞİŞMEZ. İstenen ek ölçüm (kod bugün kaç gönderim anahtarı okuyor · kampanya modülünü ayrı hesaba bağlamanın en küçük değişikliği) → `GERCEK_GONDERIM_OLCUM.md` (K0-f) ve [defter:2026-12-04 KLASIK-1 · §0-m].
+> - **Ek (2) — SENTEZ HÜKMÜ (madde 4), Sentez cümlesi AYNEN:** "(ii) — elan-expo.com alan adı doğrulaması yapılır (Suer; DNS). Kök neden GÖNDEREN adresin alan adı (hata metni "Unauthenticated email from elan-expo.com"), alıcı adresi değil; (i) tek başına çözmez." Staging'in GÖNDEREN adresi (kod + ayar adı; değer yazılmaz) → K0-f madde (5).
+> - **Ek (3) — MADDE 5 KOŞU TESPİTİ (Sentez ölçtü: KATALOG-QUOTE P1, 28 Kas, yerel koşu — staging DEĞİL):**
+>   - **(a) 28 Kas defter kaydında olay VAR:** [defter:2026-11-28 DİLİM KATALOG+QUOTE P1 …] "Test hatası (CC)" satırı — "#1'in kırmızı koşusunda test hatasıyla 9 gerçek sağlayıcı çağrısı yapıldı (28 Kas 22:52 +03) · alıcılar var olmayan `.example` adresleri · gerçek kişi yok · sağlayıcı hesabına dokunulmadı · düzeltme: test kuralı (CLAUDE.md'de)"; Sentez A.3 kabulü aynı olayı anar. Eşleşme kanıtı: o oturumun notlarındaki alıcılar (`fwd1` / `fwd2` @ `kqp1.example`) ve sayı (9 çağrı × 2 adres = 18) Suer'in panelindeki 18 block ile AYNI. Panel saati (13:55–13:58) ile defter saati (22:52 +03 = 19:52Z) farkı: panelin saat dilimi ÖLÇÜLMEDİ (Suer panelden bakar). Raporun "staging" sözcüğü: koşu YEREL makinedeydi (yerel `.env`'deki anahtar `utils/qrcode.js` ile geri yüklendi).
+>   - **(b) Bugünkü zincir (241 suite) — statik tarama** (`~/ell-ui-tools/klasik-1/tools/kd_scan.js`: suite'in göreli `require` kapanışı `utils/email.js` / `utils/mailGate.js` / `index.js` / `email_worker.js`'e ulaşıyor ya da gerçek sunucuyu çocuk süreçte başlatıyor): kapıya ULAŞABİLEN **208** · iki önlemi (anahtar `''` + kaydedici) BİRLİKTE alan **76** · eksik **132**. Eksiklerin gerçek riski ayrı ölçüldü: gönderim kipini açan (`EMAIL_TEST_REDIRECT` / `EMAIL_LIVE_DELIVERY`) suite **19** — 17'si iki önlemi alıyor, **2** eksik: `test_p3c` (S4 adımında kaydedici VAR ama anahtar sonra `delete` ediliyordu) · `test_ok5_i4` (anahtar `''`, kaydedici YOK; kip yalnız okuma adımında). Öteki 113 suite kip açmıyor → TEK kapı (`utils/mailGate.js`) 'off' (temiz kopyada `.env` yok) ya da 'blocked' (ana kopyada `.env` anahtarı var, kip yok) der → sağlayıcıya ulaşamaz; ama kuralın (CLAUDE.md Test) harfine göre eksik. **Düzeltme bu dilimde, yalnız test dosyaları** (LEENA `6f395c8`): `tests/helpers/providerGuard.js` (anahtar `''` + `bootProviderStub` kaydedicisi) 132 suite'in İLK deyimi · `test_boot_guards` / `test_report_tick`'in 3 çocuk süreci `-r bootProviderStub` · `test_p3c` anahtarı `''`ya döndürür (silmez). Sonra tarama: **208 / 208**, eksik **0**. Test mantığı / beklenti DEĞİŞMEDİ; dokunulan 6 suite tek tek yeşil; tam zincir (temiz kopya, PG 14) sonucu [defter:2026-12-04 KLASIK-1 · §0-m] kaydında.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** SendGrid paneli (Suer'in; CC bakmadı) · panelin saat dilimi · LIFFY hesabının itibarı (raporda da ölçülmedi) · raporun madde 4 notundaki iç yazışma / spam sorunuyla aynı kök mü (raporda ÖLÇÜLMEDİ) · statik tarama dinamik `require` yollarını görmez (yalnız göreli ve `path.join(BE, …)` biçimleri).
+> - **Bilinçle yapılmayanlar:** sağlayıcı hesabında / DNS'te hiçbir şey (Suer) · gönderim kodunda değişiklik (ILT-17 uygulaması sonraki dilim) · staging ortam değişkeni (yazma yasak).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
