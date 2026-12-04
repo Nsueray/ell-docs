@@ -23230,6 +23230,17 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** SONRA ölçüleri yerel çalışma ağacında (staging yayını kapanışta — kısa duman kontrolü orada) · telefon (390) panel yalnız `C.mobile` çiziminde · rol gerektiren görünüm · Suer'in Owner hesabı.
 > - **Bilinçle yapılmayanlar:** Convert queue / Sales › Quote / Admin › User'daki "UTC" damgaları (J0.8 yalnız Summary'yi istedi — §9 adayı) · Campaign ayrıntı görünümündeki form cümleleri (liste sayfası ölçüldü; ayrıntı görünümü §9) · On-site home'a boş kayıt (taşınacak cümle yok).
 >
+> ## ✅ 2026-12-04 — TASARIM-2b · KAPANIŞ: TEK kapanış zinciri **229 · 4042 / 4042** (`b6dbfaf`, PG 14, temiz kopya, taze kurulum; ilk zincir `e3c37b4` 1 kırmızı buldu — `test_ok2_i1` T4: Reminders ⓘ kısaltılırken "Shipment has no deadline" düşmüştü, düzeltildi) · zincir sonunda `expos` 42 / düşmüş 0 · TEK itiş `44ae893..3f1a696` (10 commit) · staging live 01:44:29Z · staging'de 79 sayfa: taşma 0 · konsol 0 · petrol olmayan tıklanan yazı 0 · gizli kimlik sütunu 0 · eşitlik EŞİT · süre kalıcı işaret 0 · kütük UI-23 eki
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 TASARIM-2b · §0-m] (I-a) J0–J5 + R1–R16 · [defter:2026-12-04 TASARIM-2b · İŞ 0] · [defter:2026-12-04 TASARIM-2b · İŞ 1–4].
+> - **Kapanış zinciri:** 1. zincir `e3c37b4` 229 · 4041 / 4042 (tek kırmızı `test_ok2_i1` T4 — J4'te Reminders ⓘ'sini H5 için kısaltırken bir cümle düştü) → düzeltme `b6dbfaf` (iki kısa cümle, 121 karakter — H5 ve `test_ts2_i1` S3 de tutuyor) → 2. zincir `b6dbfaf` **229 · 4042 / 4042** · `expos` 42 / 0 · test satırı `3f1a696` (portlar 46170–46294, sıradaki 46295). Kırmızı zincirle itiş YAPILMADI.
+> - **TEK itiş** `44ae893..3f1a696` (10 commit) · staging live **01:44:29Z** (Render sarmalayıcısı, yalnız leena-staging).
+> - **Kısa duman kontrolü (staging `3f1a696`, cc-owner, 1440, GET dışı durduruldu — 79 sayfa):** taşma **0** · konsol hatası **0** · çerçevesiz yazı-düğme 0 · petrol olmayan tıklanan yazı **0** (önce 31) · tekrar eden etiket 0 · Help 60 · ⓘ 117 — yerel ölçümle aynı. J0 staging'de yeniden: Contracts'ta Company görünür · gizli kimlik sütunu 0 (79 sayfa) · toplu Assign pasif / 213 px · Cancel "Discard your changes?" · Templates grup ⓘ 6 / 6 · Expo settings kalıntı 0 + Readiness ⓘ · Guide "No match." · Summary "… · Europe/Istanbul" · Ops › Exhibitor Help başlık satırında (x 1314 y 147) · `#correspondence` → `#exhibitor-mail` · kayıt kartı 687 / 950 (kendi içinde kayıyor).
+> - **Eşitlik `b2_close` (taban `b2_0` = `o6_close`):** her satır **EŞİT** · FARKLI 0 · **TABAN 342.00** · **TABAN-2 EŞİT** · K9: oturum başından beri staging yazımı **0** (32 tablo) · SAMPLE araç hesapları (araç listesi) **4 / 4 pasif**.
+> - **Süre (HIZ EKİ 2 — 15 uç × 3; taban `o6_close`; eşitlikle paralel):** 1 işaret (`/api/exh-team/expos/15/chain?list=1` 382 → 1.085, eşitlik + 79 sayfalık tur aynı anda) → tek başına yeniden 393 ms → **kalıcı işaret 0**. Bu dilim uç değiştirmedi.
+> - **Kütük:** UI-23 eki "TASARIM-2b KAPSAMI" (J1–J5 + J0.2 AYNEN + uygulama satırı) — yinelenen giriş başlığı 0, yeni numara yok.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in Owner hesabıyla görünüm · PG 17 (hız kararı) · rol gerektiren görünüm · 390 px'de staging (yalnız yerel çizim + suite) · /x · canlı (YON-23).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
