@@ -23307,6 +23307,18 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de SONRA (kapanış yayınında ölçülür) · fikstürün çizmediği 6 sayfa test ortamında yalnız kaynakta (staging'de ölçüldü) · Suer'in Owner hesabıyla (Data'nın segment / devir verisi farklı olabilir).
 > - **Bilinçle yapılmayanlar:** Data'nın "transfer request" kutusu (karar bekleyen iş — gizlenmedi) ve Owner süzgeci (KÜÇÜKLER-7 İŞ 4 kararı — araç satırında kaldı) · Communications'ın kendi ilk satırı (L1 listesinde değil).
 >
+> ## ✅ 2026-12-04 — OKUNABILIRLIK-7 · KAPANIŞ: TEK zincir **232 suite · 4083 / 4083** (PG 14, `438aae5`, temiz kopya, taze kurulum — Sentez 3 Ara 11:27 hız kararı; ilk koşuda kırmızı yok) · `expos` 42 / 0 · TEK itiş `3f1a696..6cf4d3c` · staging yayını 02:53:07Z · duman (17 sayfa — 15 × 1440 + 2 × 390): taşma **0** · konsol **0** · L1 12 / 12 < 600 · eşitlik **EŞİT** · süre kalıcı işaret **0** · K9 **0** · kütük UI-23 eki
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 OKUNABILIRLIK-7 · §0-m] (I-a) "Kabul" satırı.
+> - **Zincir** (`chain_wt.sh` — temiz kopya `438aae5`, PG 14, taze kurulum): 232 suite · 4083 / 4083 · kırmızı yok (229 · 4042 + 3 suite: `test_ok7_i0` 9 · `test_ok7_i1` 14 · `test_ok7_i2` 18). Sonra test satırı `6cf4d3c`. Test portu 46295–46297 → sıradaki 46298 · migration kullanılmadı (sıradaki 124).
+> - **Staging SONRA (cc-owner, GET dışı istek durduruldu):** L0 1440 — Re-activation satırı **58 px** (önce 732) · zincir tablosu 1.070 / kutu 1.072 · **6 / 6** sütun · kaydırma 0; 1280 aynı (önce de temiz) · L1 ilk tablo satırı: ops-reports 416 · ops-chain 554 · finance-ledger 582 · sales-data 563 · finance-expenses 492 · sales-imports 594 · finance-budget 413 · finance-payments 594 · finance-commissions 520 · finance-transfers 550 · sales-performance 573 · ops-visitors 543 · L2 Payments / Expenses ilk tıklamada seçici çağrısı **1** (önce 0) · L3 Agent 177 `#pool` → adres **`#identity`** · L4 390 Scan dolu **1** ("Find"; önce 2) · Home 1 · Visitors 1 · L5 cc-owner'ın kesilen kartı yok (suite'te ölçüldü).
+> - **Eşitlik `o7_close` (taban `o7_0` = `b2_close`):** her satır EŞİT · FARKLI 0 · TABAN 342.00 · TABAN-2 EŞİT · toplam hak ediş aynı.
+> - **Süre (HIZ EKİ 2 — 15 uç × 3, eşitlikle paralel, taban `b2_close`):** 3 işaret (`/api/expo-settings/15` 282 → 1.185 · `/api/mailbox/threads/39` 9 → 299 · `/api/sales-home` 87 → 540 — eşitlik + tarayıcı turu aynı anda) → tek başına yeniden 180 · 12 · 12 ms → **kalıcı işaret 0**. Dilim uç değiştirmedi.
+> - **K9:** oturum başından (01:59:05Z) beri staging yazımı **0** (32 tablo) · SAMPLE araç hesapları **4 / 4 pasif** (05:59, araç listesi).
+> - **Kütük:** UI-23 eki "OKUNABILIRLIK-7 KAPSAMI" — (I-a) L0–L5 satırları AYNEN + uygulama satırı; giriş başlığı 317 · yinelenen 0 · yeni numara yok.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in Owner hesabıyla görünüm · gerçek takvim penceresi · PG 17 (hız kararı) · canlı (YON-23).
+> - **Bilinçle yapılmayanlar:** PG 17 ve ikinci PG 14 koşusu (hız kararı) · çok genişlikli ekran turu (U4 — UX hattı).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
