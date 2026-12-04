@@ -24176,6 +24176,39 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** N4 staging yayınından SONRA (kapanışta yeniden) · `test_ui2_ui0_render` R13 yerel veri kalıntısı (eski kodda da kırmızı) · gerçek yazıcı (yalnız tarayıcının PDF'i).
 > - **Bilinçle yapılmayan:** klasik "By Sector" düzeltmesi (N4 kuralı) · Registrations'ta yazdırma zorunlu değildi (yine de Print var).
 >
+> ## ✅ 2026-12-05 — KLASIK-4 · İŞ 5 (N7 UX bulguları a–t) · İŞ 6 (N9 veritabanı kesintisine dayanıklılık)
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 KLASIK-4 · §0-m] (I-a) N7 · N9; okuma kararları R11 · R12. 04-UX: TEST-SONUC_KLASIK-1 (16:20) · KLASIK-2 (19:32) · TEST-HAZIRLIK-2 (21:31) ADIYLA.
+> - **İŞ 5 (LEENA `d247253`) — önce → sonra (ölçüm: staging = önce · devproxy = yerel kod + staging veri = sonra; `out/n7_before.json` · `n7_after.json` + `test_klasik4_i5`):**
+>   - (a) Identity: ilk 9 alan başlıksız → "Expo" başlığı · elle girilmiş tarihi olan gün kutusunun yanında "set by hand in Deadlines and timing — this number is not used" (fikstürde elle tarihli her alan) · uyarı "A deadline set by hand … does not move." ekli.
+>   - (b) dolu tarih kutusu "02.12.2026" (tarayıcı) → "2 Dec 2026" (`C.dateShow`; kutu yine `type=date`, gönderilen değer aynı; odakta takvim) — `C.dateFilter` · `C.dateField` · `C.sidePanel` 'date'.
+>   - (c) ⋯ hücresi 52 px → 72 px (kesik / fazladan "…" yok) · menüde ayırıcı çizgi · "Mark as sample expo" ÖNCE onay sormuyordu (ölçüldü) → sonucu söyleyen onay ("… no longer a default expo …").
+>   - (d) "Save expo" / "after Create" → "Create expo" ikisinde de.
+>   - (f) YENİ SEKME KANITI (gerçek Chromium): menü Forms · Exhibitor e-mails köprüsü · Visitors home kartı · Floor designer — 4 / 4 yeni sayfa, ui2 sayfası yerinde.
+>   - (g) By period → Agents → By period: tarihler kayboluyordu → iki görünüm de adreste taşır.
+>   - (h) 390: Transfers From / To "SAMP…" kesik → tam ad, sözcük arasında kırılır (`c.phWrap`) · Receipts to check bir kayıt 505 px → 62 px (iki satır) · Ledger hesap şeridi tutarları bu hesapta zaten tek parça (ölçüldü; `nowrap` vardı — UX'in gördüğü kırılma bu hesapta görülmedi).
+>   - (i) "Valid until" soluk yazı 172 px / kutu 166 px (1440 ve 1280) → "payment deadline" 118 px (sığar); tam cümle ⓘ'de.
+>   - (j) Terminals: üç kopyalama düğmesinin altında tek satır (koddan doğrulandı: tarama bağlantısı `qrscanner.html` = girişteki check-in tarayıcısı → "for the check-in scanner at the entrance" · `conference-scanner.html` → "for the conference door" · çıplak anahtar → "for a scanner set up by hand") · "copied" basılan düğmenin yanında, panel kapanınca gider.
+>   - (k) Check-ins: şerit başlığı yok → "Whole expo" · 390'da katlanır (kapalı başlar, hatırlanır) — listenin ilk satırı 991 → 832 px.
+>   - (l) **BIRAKILDI** — uç (`/api/email-templates?expo_id`) bu fuarın GÖNDERİMLERİNDE geçen şablonları vermiyor (yalnız fuarın şablonlarını öne sıralıyor) → SORU.
+>   - (m) Rules "When / if" asıl sütun (anahtar `cell`'den sonra).
+>   - (n) **YAPILMADI** — "#" adresi: Chromium'da üst çubuk yerinde, üstünde boş şerit ÖLÇÜLMEDİ; sayfa kayması UX-1 İŞ 3 kuralının kendisi (başlık çubuk altına, kısa sayfaya sona boşluk) ve `test_ux1_i3` Y1 / Y3 bunu sabitliyor; iki dar okuma denendi (ilk ekranda görünüyorsa kaydırma / sekme adresinde kaydırma) — ikisi de UX-1 kuralını bozdu → geri alındı, SORU.
+>   - (o) Exhibitor e-mails Help "Campaigns and templates…" → "chain status · rules · replies"; yol satırı iki sayfada aynı kalıp (ölçüldü — zaten aynı).
+>   - (p) menüdeki "classic" satırları: başlık yazısı "Opens the old screen in a new tab — choose the expo there."
+>   - (q) Chain status başlıkları "Build-up & Brea…" / "Payment Remin…" → "Build-up" / "Payment" + tam ad başlık yazısında (kesik "…" yok).
+>   - (r) Visitors "Registration forms" (altında tek satır) → "Import".
+>   - (s) Report builder "how" → "of"; alan adlarında "(RAP-04)" vb. ekranda yok (kayıtlı tanım aynı).
+>   - (t) **BIRAKILDI** — kullanıcı kaydında araç hesabı işareti yok (`is_service` zaten süzülüyor; cc-staging servis değil) → SORU.
+> - **Test:** `test_klasik4_i5` **22 / 22** (port 46313; eski kod **0 / 10**). Hükümle değişen: `test_klasik1_i0` P13 R6 (p) · `test_klasik2_i0` N3 (h) N4 (i) · `test_th2` N3 (p) · `test_ok8_i4` S1 (s) · `test_tur1b_expo` kart adı (r) · `test_ts2b_i1` (o) · `tests/helpers/ok1Harness.js` `PUT /api/user-auth/preferences` → 200 (N0b: adresten gösterilen fuar hatırlanır).
+> - **İŞ 6 (LEENA `fab3e6d`) N9:** `utils/db.js` `protect(pool)` — havuzun her istemcisine oluşurken TEK `error` dinleyicisi (günlüğe yalnız tür; süreç düşmez; istemci bırakılınca havuzdan atılır) · havuzun kendi `error` satırı da yalnız tür · `utils/bootGuards.js` `checkDatabaseNameWithRetry` — okunamayan ad 6 kez, 10 sn arayla (≤ 50 sn), YANLIŞ ad hemen çıkış; `index.js` yalnız `EXPECTED_DB_NAME` varken (canlı yolu aynı). `test_klasik4_i6` **10 / 10** (GERÇEK havuz, elde tutulan istemcinin arka ucu sonlandırılır: korumasız çocuk süreç DÜŞER, korumalı AYAKTA, havuz 1 → 0, sonraki sorgu yanıtlanır) · eski kod **0 / 2**. Para / yetki / uç davranışı değişmedi. Canlıya gitmez (ADR-023 kesim listesi).
+> - **⚠️ ÖLÇÜLMEDİ:** (h) Ledger kırılması UX'in hesabında (Owner) — araç hesabında tek parça · gerçek telefon · staging'de veritabanını yeniden başlatma (N9 yerelde gerçek havuzla kanıtlandı).
+> ## ✅ 2026-12-05 — KLASIK-4 · N6 ÖLÇÜMÜ (iki ek klasik finans ekranı — kod yok; sonraki dilime girdi)
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 KLASIK-4 · §0-m] (I-a) N6; envanter "Ek bulgu".
+> - **`cash-forecast.html` (376 satır · `GET /api/cash-forecast?from&to`):** From / To (vade) + Load · Total Outstanding · Overdue · Upcoming · ofis başına alt toplam + satırlar (Contract · Status · Due Date · Amount · Amount (EUR) · Matched (EUR) · Collected (EUR) · Outstanding (EUR)) · Contracts (Contract · Status · Scheduled (EUR) · Revenue (EUR) · Collected (EUR) · Overpaid (EUR) + plan ≠ ciro ⚠) · sayaçlar (planı olmayan · eksik planlı · On Hold dışarıda · çevrilemeyen · ciro EUR'su olmayan · eşleşen / eşleşmeyen / revizyondan sonra eşleşmeyen ödeme + tutarları) · dipnot "en erken vade önce; ay dağılımı tahmin, toplam kesin". **ui2 karşılığı: YOK** — `/api/cash-forecast`'ı okuyan ui2 sayfası 0; Finance › Summary yalnız kasa / banka ve tahsilat özetini gösterir. Eksik = ekranın tamamı (boyut M: uç hazır, liste + özet kalıbı).
+> - **`offices.html` (219 satır · `GET /api/offices?include_inactive=1` + `/api/reference/countries` + `/api/reference-data` (can_write) · `POST` / `PUT /api/offices`):** Name · Country · Status · Edit · "New office" · Active. **ui2 karşılığı: Admin › Reference data › Offices SALT OKUMA** (`routes/referenceData.js:50` "Managed on the offices screen — read only here."): ID · Name · Country · Status. Eksik: New office · ad / ülke düzenleme · aktif / pasif (boyut S: uçlar hazır, `reference.write`). Klasik ekrana ui2'den bağlantı yok.
+> - **⚠️ ÖLÇÜLMEDİ:** staging'de iki klasik ekranın sayıları (kod / uç ölçümü yeterli — taşıma dilimi ölçecek).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**

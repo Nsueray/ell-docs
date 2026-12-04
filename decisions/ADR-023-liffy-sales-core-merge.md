@@ -491,3 +491,8 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 >   Anahtar yokken kanca kapalı (503) ve katılımcı gönderimi bayt bayt eski hâliyle çıkar.
 > - **Test yönlendirmesi listesi:** canlıda `EMAIL_TEST_REDIRECT` KONMAZ (canlıda gerçek alıcı = `EMAIL_LIVE_DELIVERY=1`, TEST-ORTAMI-1 maddesi aynen).
 > - **Küçük işler (missing.csv · "(not kept)" sebebi · Users › History adları · On-site › Scan saati):** migration yok, kesim adımı yok.
+>
+> **KLASIK-4 (5 Ara; Sentez 4 Ara 19:30 — N9) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
+> - **Veritabanı kesintisine dayanıklılık (`utils/db.js` `protect` · `utils/bootGuards.checkDatabaseNameWithRetry`):** migration yok, ortam değişkeni yok; kod kesimde gelir. Canlıda `EXPECTED_DB_NAME` yok → açılış yolu aynı (tek okuma); havuz istemcisi dinleyicisi canlıda da etkin olur (yalnız tür günlüğe). Bu dilimde canlıya GİTMEDİ.
+> - **Yeni salt-okunur uç `GET /api/operations/checkin-report` · Expo reports sekmeleri · seçili fuar hafızası (082'nin var olan alanı):** migration yok, kesim adımı yok.
+
