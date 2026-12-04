@@ -23915,6 +23915,16 @@
 > - **commit:** bu kayıt (ell-docs). **⚠️ ÖLÇÜLMEDİ:** gerçek rol hesabıyla staging menüsü (staging'de Office Manager araç hesabı yok — yerel ölçüm) · Quotes to chase tablosu cc-owner'da boş (ÖNCE değeri UX notundan).
 > - **Bilinçle yapılmayanlar:** kişi e-postaları / davet bağlantıları bu kayda yazılmadı (U3).
 >
+> ## ✅ 2026-12-04 — TEST-HAZIRLIK-2 · İŞ 0 (V0 Elif Akkoç — satış müdürü + unvan) + İŞ 1 (V1 Emircan Çakmak — davet)
+>
+> - **İŞ 0 — staging (19:23:51, cc-owner, uygulamanın kendi uçları; R1 · R2):** Elif'in kullanıcı kaydı: görünen ad **Elif Akkoç** · unvan **International Sales Coordinator** (`PUT /api/users/:id`, var olan `job_title` alanı — migration YOK) · "Sales agent link" → e-postayla eşleşen aktif temsilci kaydı (Team E) · kişi başı **sales.write = all** + **sales_assign.write = all** (`PUT /api/users/:id/permissions/:code`, denetim `user.permission_set` ×2 — YON-30 panel işleminin aynısı). Rol Sales · ofis Turkey değişmedi; davet aynı e-postayla duruyordu → iptal / yeniden davet YOK, bağlantı dosyası değişmedi. Temsilci kaydının alanları değişmedi (yalnız kullanıcı bağı).
+> - **İŞ 0 — kod (LEENA `19254f1`):** `/api/user-auth/me` unvanı döner · hesap menüsünde adın altında soluk satır (`.sh-acct-title` = `--muted`) · Admin › Users listesinde adın altında (tek satırlı liste kuralı: `<br>` + `.ui-note` → aynı satırda "· …"). Owner Admin › Users kişi sayfasında yazar (var olan alan); kişinin kendi profili unvanı yazamaz (değişmedi — `PUT /api/user-auth/profile` yalnız language / signature). Suite `test_th2` T1–T4 + B1 (port 46309; eski kod `927ab8a` 2 / 5).
+> - **İŞ 1 — staging (19:26:13, R3):** Emircan Çakmak davet edildi — rol Sales · ofis Turkey · temsilci bağı (Emircan Çakmak kaydı, Team E) · bağlı yönetici Elif Akkoç (`PUT reports_to`). E-posta staging'de 4 temsilci kaydında ortak; `users` tablosunda bu e-postayla kullanıcı yoktu → UNIQUE engel yok → açıldı. Bağlantı yalnız Mac'teki davet dosyasına (600) satır olarak eklendi; geçerlilik 7 Ara 2026 19:26 (İstanbul).
+> - **U4 (19:30):** eşitlik `th2_1` her satır EŞİT · FARKLI 0 · TABAN 342.00 · TABAN-2 EŞİT · K9 (16:09Z'den beri): `users` 1 · `user_permissions` 2 · `audit_log` 6 (araç hesabı 5 + sistem 1: `mail.test_redirect`) · `email_queue` 1 · SAMPLE olmayan kontratta satır 0 · başka kullanıcının yazımı 0.
+> - **SAPMA:** davet e-postası kuyruğa girdi; staging'in test boşaltıcısı onu TEST adresine gönderdi (sağlayıcıya 1 çağrı, alıcı test adresi — TEST-HAZIRLIK-1 R4 ile aynı: (I-a) V1 "davet" önceliği). Kişiye e-posta gitmedi.
+> - **⚠️ ÖLÇÜLMEDİ:** davet e-postasının test kutusuna ulaştığı (kuyruk durumu yalnız) · Elif'in / Emircan'ın kendi oturumuyla ekran (bağlantılar kişilere ait).
+> - **Bilinçle yapılmayanlar:** tam zincir İŞ 0'dan sonra koşulmadı — kodda para / yetki / şema değişikliği yok (izin ezmesi staging VERİSİ; kural koda girmedi); zincir dilim sonunda.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
