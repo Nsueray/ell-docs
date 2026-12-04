@@ -23850,6 +23850,20 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** gerçek cihazda klasik tarayıcı ekranı (yalnız durum ucu) · Office Manager / Project oturumuyla yeni sayfalar · PG 17 (hız kararı) · canlı (YON-23).
 > - **Bilinçle yapılmayanlar:** üçüncü zincir (c2'nin tek kırmızısı ortam — aynı başta tek başına yeşil) · küme silmenin staging'de denenmesi (Suer'in tek kümesi K9 — yerelde gerçek router'la ölçüldü).
 >
+> ## ✅ 2026-12-04 — DEFTER DÜZELTMESİ (TEST-HAZIRLIK-2 V10): "3 Ara reddi" zaten çözülmüştü — KLASIK-2 KD-2 kaydındaki "SENTEZ HÜKMÜ (b)" GEREKSİZDİ
+>
+> - **Ne yapıldı:** TEST-HAZIRLIK-2 promptu (sha256 `ecb5e5d831dfed0bac18eab7806e9c2f742e73f8f53b1d9b3e9ef7ab53971a3a` · 24.530 bayt, başlamadan ölçüldü, beklenenle AYNI) U0 maddesi V10 — KOD YOK, ÖLÇÜM YOK; U0'da tek kayıt. [defter:2026-12-04 SENDGRID DURUMU · EK (KLASIK-2 KD-2)] kaydına düzeltme.
+> - **SENTEZ 4 Ara 16:50, AYNEN:**
+>
+> ```
+> V10 DEFTER DÜZELTMESİ — 3 ARA REDDİ ZATEN ÇÖZÜLMÜŞTÜ (KOD YOK, ÖLÇÜM YOK; U0'da deftere tek kayıt; ATLANMAZ; Sentez 4 Ara 16:50): KLASIK-2 KD-2 kaydındaki "SENTEZ HÜKMÜ (b)" GEREKSİZDİ ve "3 Ara reddi" bugünkü bir sorun DEĞİL. Olay sırası (Sentez'in 3 Ara kendi çalışma kaydı + Sekreter'in 4 Ara 16:36 Render olay dökümü): 3 Ara 13:12 (İstanbul) staging'den gönderilen ilk test e-postası, o günkü gönderen adresi elan-expo.com alan adında olduğu için DMARC'tan reddedildi → Suer aynı gün gönderen adresi LEENA hesabında doğrulanmış alan adına çevirdi (ortam değişkeni + yeniden başlatma, 13:02–13:50) → 3 Ara 13:49'da (10:49Z) test e-postası TESLİM edildi (DKIM / SPF / DMARC geçti). O günden beri staging'in göndereni doğrulanmış alan adında (Sekreter 4 Ara 16:02 ölçümü de bunu gösterdi). Sekreter'in 4 Ara 13:40 raporundaki "ACİL BULGU" eski blok kayıtlarını okudu; Sentez kendi 3 Ara kaydına bakmadan hüküm yazdı — Sentez'in hatası. Geçerli kalan tek iş: (a) kesimden önce elan-expo.com → LEENA hesabı, özel DKIM seçici (ILT-17 eki). Deftere bu paragraf AYNEN; kütükte ILT-17 ekindeki "(b)" satırına "UYGULANMIŞTI — 3 Ara" notu.
+> ```
+>
+> - **Kütük:** ILT-17 ekindeki "(b)" satırına "UYGULANMIŞTI — 3 Ara" notu (bu kayda bağla).
+> - **commit:** bu kayıt (ell-docs).
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** V10 ölçüm istemiyor — staging gönderen alan adı CC tarafından ölçülmedi (değer maskeli, K4); olay sırası Sentez'in ve Sekreter'in kaydıdır.
+> - **Bilinçle yapılmayanlar:** KD-2 kaydının metni değiştirilmedi (tarih kaydı — YON-01); yalnız bu düzeltme kaydı + kütük notu.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
