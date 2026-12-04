@@ -23389,6 +23389,17 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging "sonra" ölçüsü kapanış yayınından sonra · Report builder'ın gerçek koşusu (uç değişmedi; formun gönderdiği tanım ölçüldü) · Suer'in Owner hesabıyla görünüm.
 > - **Bilinçle yapılmayanlar:** War Room öneri B (gerçek sekmeler — UX "A daha doğru") · Visitors home öneri B · Chain status'ta Problems sekmesi ile süzgecin "Problems"ı birleştirilmedi (ikisi ayrı şeyler: liste ve tablo görünümü).
 >
+> ## ✅ 2026-12-04 — OKUNABILIRLIK-8 · KAPANIŞ: TEK zincir **238 suite · 4148 / 4148** (PG 14, `6dd7f78`, temiz kopya, taze kurulum — Sentez 3 Ara 11:27 hız kararı; ilk koşu `f371a15`'te 4147 / 4148 — tek kırmızı hükümle değişen beklenti `test_b1b_quotes` U1, düzeltilip zincir yeniden koşuldu) · `expos` 42 / 0 · TEK itiş `6cf4d3c..c4500f1` · staging yayını 04:32:25Z · duman 25 sayfa (23 × 1440 + 2 × 390): taşma **0** · konsol **0** · 79 sayfa SONRA: M0 **15 → 0** · M1 kesik **29 → 0** (124 ⓘ) · M2 **0** · M3 **6 (+14) → 0** · M4 **2 → 0** · eşitlik **EŞİT** · süre kalıcı işaret **0** · K9 **0** · kütük UI-23 eki
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 OKUNABILIRLIK-8 · §0-m] (I-a) "Kabul" satırı.
+> - **Komşu suite'ler İŞ 1–5 (worktree `d40a3dd`, 110 suite):** 102 yeşil · hükümle güncellenen beklentiler (satırda not): `test_ok3_i4` B1 B2 · `test_g2_i2` W1 · `test_tur1a_fixes` V2 · `test_ts2b_i1` V (Chain status "All" sekmesinde okunur) · `test_ui2_ui0_render` R14 · (zincirde) `test_b1b_quotes` U1 · kod düzeltmesi: Report builder formu kimliğiyle okunur (`#def` seçicisi `test_ui2_ui0` H1'in sabit renk taramasına takılıyordu) · tek koşu kalıntıları `test_p4_closing` · `test_b1b_quotes` (veri) · `test_ui2_ui0_render` R13 — zincirde yeşil.
+> - **Commit'ler (LEENA, TEK itiş):** `bc6dbca` · `f46c071` · `98164c1` · `1c1d85f` · `d154f5b` · `15ce2d4` · `d40a3dd` · `f1e11c3` · `827570e` · `f371a15` · `6dd7f78` · `c4500f1`.
+> - **SONRA (staging `c4500f1`, cc-owner, 1440 × 900, `tools/m8.js`):** 79 sayfa taşma 0 · konsol 0 · M0 0 · M1 124 ⓘ, kesik 0 (araç düzeltmesi: `fixed` balonda yalnız ekran keser; ölçü açılıştan 600 ms sonra) · M2 0 · M3 görünür 0 + `title` 0 · M4 dışarı 0 / 10 · ilk tablo satırı / denetim / boy: War Room 487 → 608 (Alerts şeridi ilk ekranda) · 26 → 28 · Chain status 554 → 554 · 106 → 43 · 2.438 → 1.332 · Report builder 73 → 58 · 2.329 → 2.042 · Convert queue 386 → 472 · Visitors home 543 → 547 · 33 → 19 · 1.291 → 964 · Payments 594 → 598.
+> - **Eşitlik `o8_close` (taban `o8_0`):** her satır EŞİT · FARKLI 0 · TABAN 342.00 · TABAN-2 EŞİT · toplam hak ediş 286.580,52 EUR (aynı). **Süre (15 uç × 3, taban `o7_close`, eşitlik + 79 sayfa ölçümüyle paralel):** 2 işaret (`/api/communications/contract-mail?contract_id=7900` 182 → 486 · `/api/mailbox/status` 11 → 187) → tek başına 13 · 10 ms → kalıcı işaret 0. **K9:** oturum başından beri staging yazımı 0 (32 tablo) · SAMPLE araç hesapları 4 / 4 pasif (07:46).
+> - **Kütük:** UI-23 eki "OKUNABILIRLIK-8 KAPSAMI" — (I-a) M0–M12 satırları AYNEN + uygulama satırı; giriş başlığı 317 · yinelenen 0 · yeni numara yok.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Suer'in Owner hesabıyla görünüm · PG 17 (hız kararı) · canlı (YON-23) · Safari / Firefox'ta balon yerleşimi.
+> - **Bilinçle yapılmayanlar:** PG 17 ve ikinci PG 14 koşusu (hız kararı) · çok genişlikli ekran turu (U4 — UX hattı) · War Room'un ilk tablo satırı 608 (Alerts şeridi Sentez kararıyla üstte — rapor SORU 1).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
