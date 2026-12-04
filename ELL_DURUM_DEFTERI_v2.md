@@ -24155,6 +24155,15 @@
 >   - R11 N7 her madde ayrı; ortak parça değişikliği (tarih kutusu (b) · "#" hizası (n) · ⋯ hücresi (c)) ortak dosyada, sayfa başına değil.
 >   - R12 N9 yalnız `utils/db.js` (havuz + elden alınan istemci) + açılış denetimi; uç / yetki / para davranışı değişmez; kesim listesine "canlıya gitmez" satırı.
 >
+> ## ✅ 2026-12-04 — KLASIK-4 · İŞ 0: N0 (atlandı) + N0b SEÇİLİ FUAR GERİLEMESİ (ilk iş — ayrı commit)
+>
+> - **Kriter kaynağı:** [defter:2026-12-04 KLASIK-4 · §0-m] (I-a) N0 · N0b; okuma kararları R1 · R2.
+> - **Ne yapıldı (LEENA `91cf2ba`):** `ops-ui.js` `O.load` sırası adres → son seçim → en yakın fuar; adresten gösterilen fuar HATIRLANIR (sunucu tercihi 082 + oturum kaydı, farklıysa) ve menü yeniden çizilir · son seçim listede yoksa kayıt temizlenir (`PUT { expo: null }`), en yakın fuar hatırlanmaz · `expo-ui.js` `X.remember` null'u null gönderir; kayıt yalnız BU oturumun jetonuna aitse okunur (kabuğun kimlik kuralı `ui2CurrentUser`) · `nav.json` 17 fuara bağlı satıra `"expo": true` · `shell.js` `pathOf` bu satırların ve yol satırı üst bağlantısının adresine `?expo=<hatırlanan>` yazar · klasik anahtar okunmaz / yazılmaz (K4 aynen).
+> - **Ölçülenler:** `test_klasik4_i0` **23 / 23** (port 46311 · GERÇEK tarayıcı, sabit yanıtlar + iki uydurma fuar 17 / 21 · düzen a ve b2 × 1440 ve 390: Dashboard `?expo=17` → menüden 6 sayfa (Check-ins · Terminals · Conferences · E-mail history · Expo settings · Floor plan) hepsi 17 (adres + başlık) · kapat-aç 17 · başka tarayıcı (yalnız sunucu tercihi) 17 · klasik anahtar 15 iken ui2 17 ve anahtar 15 kalır (K4) · listede olmayan seçim → en yakın + temizlendi · başka hesap kendi seçimiyle (en yakın) · başka oturumun kaydı okunmaz · TABAN). **Eski kod `63e5575`: 2 / 23.** Komşu 15 suite yeşil. Hükümle değişen: `test_tur1b_expo` X3 (kaynak kalıbı — satırında "KLASIK-4 (I-a) N0b").
+> - **U4:** eşitlik `kl4_0` (taban `kl3_m9_6`) **her satır EŞİT** · TABAN 342.00 · TABAN-2 EŞİT · K9 (19:59Z'den beri) yazım 0.
+> - **⚠️ ÖLÇÜLMEDİ:** staging'de (yayın kapanışta tek) · gerçek kullanıcı hesabıyla iki ayrı hesabın aynı tarayıcıda sırayla girişi (düzenekte jeton değişimiyle).
+> - **Bilinçle yapılmayan:** liste sayfaları (Exhibitors · Stand drawings · Expos) — kendi süzgeç hafızaları (`expo_filter`), menüde fuar taşımaz.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
