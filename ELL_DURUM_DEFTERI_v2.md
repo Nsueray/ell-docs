@@ -23746,7 +23746,7 @@
 > - **Kütük:** UI-23 eki "KLASIK-1 KAPSAMI" — (I-a) K1–K4 satırları AYNEN + uygulama satırı; ILT-17 (KD kaydında). Giriş başlığı 318 · yinelenen 0.
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** Office Manager / Project oturumuyla Identity · staging'de gerçek "Create" · PG 17 (hız kararı) · canlı (YON-23) · SendGrid paneli.
 > - **Bilinçle yapılmayanlar:** EMS ucundaki slug davranışı (rapor SORU 2) · K2 bağlantıları (eksik işlev) · klasik dosyalar.
-> - **SAPMA:** (4) kapanış zinciri üç kez (c1 4 hüküm farkı · c2 1 gerçek — ikisi de benim); itiş TEK kaldı · (5) kapanış kontrolü 1: (I-a) alıntısı ve KD'deki SendGrid raporu AYNEN kişi adı ve sahte `.example` adres taşıyor (prompt "AYNEN").
+> - **SAPMA:** (4) kapanış zinciri üç kez (c1 4 hüküm farkı · c2 1 gerçek — ikisi de benim); itiş TEK kaldı · (5) kapanış kontrolü 1: (I-a) alıntısı ve KD'deki SendGrid raporu AYNEN kişi adı ve sahte `.example` adres taşıyor (prompt "AYNEN") · (6) ell-docs itiş bekçisi (YON-20) SendGrid raporunun AYNEN kopyasındaki sahte `.example` alıcı dizgesini e-posta biçimi saydı ve itişi durdurdu → dizge yalnız boşlukla e-posta biçiminden çıkarıldı ("fwd1/fwd2 @ kqp1.example"; Sentez'in kendi maskeleme kuralı — açık depo); henüz itilmemiş üç commit yeniden yazıldı (Suer'in `leena/todo.md` değişikliğine dokunulmadı).
 >
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
