@@ -23948,6 +23948,18 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** signal 9'un sebebi (DB loglarında bellek satırı yok) · çöken istemci bağlantısını hangi kod yolunun aldığı (yığında uygulama satırı yok) · izin listesi kipinin gerçek gönderimle denenmesi (değişken yok — Suer) · Project'in yeni Templates sayfasını kendi oturumuyla açması (yerel suite ile ölçüldü).
 > - **Bilinçle yapılmayanlar:** birleşik Campaigns sayfası (dilim dışı) · Templates yazma izni (ayrı dilim) · "-1" slug'ların düzeltilmesi · V11 kod değişikliği.
 >
+> ## ✅ 2026-12-04 — TEST-HAZIRLIK-2 · KAPANIŞ (TEK zincir kuralı — c1 kırmızı, düzeltme, c2) · itiş · staging · duman · eşitlik · süre · kütük
+>
+> - **Zincir (PG 14, temiz kopya `test-hazirlik-2/wt`, taze kurulum):** c1 `9eaa63e` (20:09–20:25) 244 suite **4359 / 4371** — 4 kırmızı, hepsi GERÇEK ve benim: güncellemediğim hüküm beklentileri `test_ui2_p2_pages` S4 (V2) · `test_ui2_ui0_render` R1 R3–R6 R8 R9 (V3 tek EUR) · `test_ok9_i0` R6 P2 (V9 ad) + Finance › Contracts Expo sütununda `main` anahtarı `cell`'den önce (`test_k4_i4` L1 kaynak kalıbını sabitliyor — bilinen tuzak) → `74093fa` · `14063d1` · c2 `14063d1` (20:27–20:42) **244 suite · 4371 / 4371** · `expos` 42 / 0. SAPMA: c1 sırasında aynı test veritabanında bir suite tek başına koştum (sonuç etkilenmedi; c2 temiz).
+> - **TEK itiş** `927ab8a..91d8288` 17:42:54Z · **staging yayını** `91d8288` live 17:43:21Z · /health 200.
+> - **Duman (staging, cc-owner, yalnız GET):** 1440'ta 16 sayfa + 390'da 3 sayfa — yatay taşma **0** · konsol hatası **0**. Yayından sonra: cc-project `GET /api/mail-templates` **200** (can.write false — önce 409) · Stats "Salesperson" 3 kişi (Elif · Emircan · Sales rollü araç hesabı; Project / Office Manager / Owner yok) · `/me` `job_title` alanı var.
+> - **Eşitlik** `th2_close` (taban `kl2_close`): her satır **EŞİT** · FARKLI 0 · **TABAN 342.00** · **TABAN-2 EŞİT** · toplam hak ediş 286.580,52 EUR.
+> - **Süre (HIZ EKİ 2 — dokunulan uçlar + kritik uçlar, 3 örnek, eşitlikle paralel):** dokunulan: `/me` 81 ms · `sales-stats/options` 66 · `mail-templates` 129 · `expos?pick=1` 13. İşaret: `operations/dashboard` 336 (KL2 8) → tek başına 3 × 32 / 9 / 10 ms — kalıcı değil · `analytics/collections` 2.656 (KL2 1.709) → tek başına 3 × 3.497 / 1.276 / 1.555 — uç dokunulmadı, staging oynaklığı (iki koşu KL2'nin altında). Kalıcı işaret 0.
+> - **K9 (16:09Z'den beri):** `users` 1 (Emircan) · `user_permissions` 2 (Elif) · `audit_log` 6 (araç hesabı 5 + sistem 1) · `email_queue` 1 · SAMPLE olmayan kontratta satır 0 · başka kullanıcının yazımı 0 · SAMPLE araç hesapları **5 / 5 pasif**.
+> - **Kütük:** UI-23 eki "TEST-HAZIRLIK-2 KAPSAMI" (V2 · V3 · V4 · V9 satırları AYNEN + uygulama) + UI-23 eki "AD KAYDI LEENA" (V9 f).
+> - **commit:** LEENA `74093fa` · `14063d1` · `91d8288` (CLAUDE.md test satırı); ell-docs: bu kayıt + kütük.
+> - **⚠️ ÖLÇÜLMEDİ:** PG 17 (hız kararı) · rol hesaplarıyla staging duman · canlı.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
