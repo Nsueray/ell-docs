@@ -24371,6 +24371,20 @@
 >   - R10 D10 (g): sekme adresiyle açılış = sekmeye tıklama (kaydırma yok, `#ui-sec-room` eklenmez); bölüm adresi UX-1 İŞ 3 kuralıyla; sayfalamadan sonra liste bölümü görünür alana. `test_ux1_i3`'ün sekme adresi beklentisi hükümle (PARA-KORUMA-1 D10 g) güncellenir.
 >   - R11 Suite `test_pk1_i0.js` (port 46315): R kaynak · D2 dört hal × üç uç · D3 ≥ 20 tekrar gerçek DB · D5 · UI tarayıcıda. Klasik dosyaların sha256'sı sabit.
 >
+> ## ✅ 2026-12-05 — PARA-KORUMA-1 · İŞ 0–6: istek anahtarı (ödeme · payout · plan) + ekran ("Try again") + para ekranlarının UX bulguları (a)–(g)
+>
+> - **İŞ 0 (D0):** iş yok (§0-m).
+> - **İŞ 1 (`5ad58a0`, 03:58–04:05):** migration **124** `124_pk1_money_request_keys.sql` (runner-only; YENİ tablo `money_request_keys` — kurum · tür · anahtar · içerik sha256 · hedef · kayıt · yanıtın para dışı parçaları · yazan · zaman; tekil dizin `uq_money_request_keys (organizer_id, kind, request_key)`; UPDATE / DELETE / TRUNCATE var olan `ell_reject_ledger_change()` ile reddedilir; para tablolarına sütun YOK) · TEK kural `utils/requestKey.js` · `POST /api/contracts/:id/payments` isteğe bağlı `request_key` (R1–R7).
+> - **İŞ 2 (`4ea15b2`):** `POST /api/agents/:id/payouts` aynı kural (tür `payout`; storno anahtarı yok sayar — R6).
+> - **İŞ 3 (`660362f`):** `POST /api/contracts/:id/schedule` + `/schedule/default` (türler `schedule` · `schedule_default`; kayıt = plan revizyonu; yarışı kaybeden istek aktif-kalem dizininde ya da anahtar dizininde düşer, kazananın revizyonunu döndürür).
+> - **D1 SONRA (yerel gerçek web servisi, anahtarlı, `tools/d1.js key`):** dört uç × (art arda · aynı anda) → **her hücre 1** (1 kayıt · ödeme / payout'ta 1 hesap hareketi · 1 `*.create` / `schedule_update` + 1 `*.replay` denetim satırı · 1 plan revizyonu); ikinci yanıt 200 `replayed: true`. ÖNCE tablosunda her hücre 2 (elle plan aynı anda: 1 + 409).
+> - **İŞ 4 + İŞ 6 (`4864ff9`, tek commit — SAPMA 1: aynı dosyalar):** `money-ui.js` `keyed` (Record payment · Edit plan · Default plan · Record payout) + "Try again" + `same` · D10 (a) `C.list` `optional` + `ctl` sütunu · (b) Edit plan "No change — nothing is written." · (c) eksi bakiye sarı uyarısı · (d) Method adları · (e) `tr.ui-sub` (max-width 0) · (f) `window.ui2Crumb` · (g) sekme adresi `#ui-sec-room` EKLEMEZ (kısa sekme kaydırmaz; uzun sayfada iniş aynen), No-shows `C.secInit` · Help iki cümle.
+> - **D10 önce → sonra (yerel önizleme: yerel kod + staging salt-okunur veri, cc-owner, yalnız GET; `tools/m10*.js`):** (a) 1440: "Status…" kartın dışında → içinde · 1280: tablo 1010 / kart 910 → 910 / 910, Paid · Balance · Status… görünür · (e) "Cancel" x 1680 (kart sağı 1416 / 1256) → 662 içerde; düğme hücresi 210 / gereken 366 → 210 / 210 · (g1) kontrat `#payments` açılışı scrollY 299, boşluk 423 px → 0 / yok (plan sekmesi aynı) · (g2) Expo settings `#identity` scrollY 85, başlık −11 → 0, başlık 74, bölüm 185 (çubuk altı 56) · (g3) staging No-shows sayfa 2: scrollY 0, liste başlığı 4.571 → başlık 82 (Next sonrası da).
+> - **Suite:** `test_pk1_i0` **45 / 45** (eski kod `cd77832`: 14 geçti / 19 kırmızı + çökme) · `test_pk1_i1` **22 / 22** (eski kod: 1 / 8 + çökme). Hükümle değişen beklentiler (satırlarında "PARA-KORUMA-1"): `test_klasik3_i0` S1 (iki route sha256 — D2) · `test_ux1_i3` Y1 Y4 · `test_ok3_i1` Q1 Q2 (D10 g1). `test_klasik4_i5` n değişmeden geçiyor (uzun sayfa).
+> - **Okuma kararı (04:24, kod sırasında — R12):** (g1)/(g2) ayrımı koddaki "sekme / bölüm" değil, sayfanın uzunluğu: hükmün g2 örnekleri (`#identity` · `#grid`) de koddaki sekmeler. Kural: sekme adresi sayfayı UZATMAZ; kısa sekme yerinde, uzun sayfada iniş UX-1 İŞ 3 gibi.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** (e) gerçek tarayıcı suite'inde değil (bildirim fikstürü yok) — kaynak + yerel önizleme ölçümü · (g3) aynı · telefon 390 (UX hattı).
+> - **Bilinçle yapılmayanlar:** ödeme stornosu · transfer · durum · atama uçları (kapsam dışı) · `leena-db-schema` becerisi (finans tabloları orada yok; kural defterde).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
