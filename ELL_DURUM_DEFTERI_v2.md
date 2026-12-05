@@ -24725,6 +24725,13 @@
 >   - **R12** B7 "klasik" sütunu, ui2 sütunuyla AYNI anda ve AYNI SAMPLE ziyaretçilerle staging'de ölçülür (yayından sonra; §0-m'de staging'de uygun SAMPLE ziyaretçi yok — SAPMA).
 > - **⚠️ ÖLÇÜLMEDİ:** klasik çıktının PDF ölçüleri (R12 — B7'de) · gerçek yazıcı (B9 — ekip).
 >
+> ## ✅ 2026-12-05 — KLASIK-8 · İŞ 0: B0b (UX KLASIK-12 kalanı a–g) — LEENA `db5bcb8`
+>
+> - **Ne yapıldı (önce → sonra, staging 1440 / 390 ölçümü `out/b0b_before.json`):** **(a)** 390 Receipts to check: "looked at by …" KLASIK-7'den beri ayrı sütun ve telefonda GİZLİ (hücre 0 px, taşma 0) → telefon satırının 2. satırında (`ph: 2`) · **(b)** yol satırı "Admin › Organization › Reference data" → "… › Reference data › <sekme>" (`window.ui2Crumb`) · **(c)** Cash forecast kontrat numarası düz yazı (`rgb(26, 23, 20)`) → bağlantı (`--link`), iki listede · **(d)** "Today by hour" kullanıcının saati → FUARIN günü ve saati (`utils/checkinReport.js` saatler `today_tz`'de — B0b d istisnası, ui2'nin kendi ucu; yanıtın biçimi aynı, `tz` hâlâ yanıtta); kutunun altında saat dilimi · **(e)** kırılımlarda yalnız büyük / küçük harf farkı olan adlar BİR satır; gösterilen yazılış en çok olan; başka sözcük ayrı; veriye yazma yok · **(f)** Identity formunda gün kutuları 380 / 380 / … / 280 (Visa) · Breakdown 900 → hepsi 380, iki sütun (CSS) · **(g)** `C.fold` "Show" açıkken de "Show" → "Hide" — ortak parçada TEK yerde; "Show" katlaması kullanan sayfa **4** (ops-terminals · ops-visitors · owner-home · sales-data).
+> - **Ölçülenler:** suite `test_klasik8_i0` **13 / 13** (eski kodda 4 / 13; D: saat 00:30 ve 02:30 İstanbul'a sabit, NG fuarı, iki kutu aynı gün ve aynı saat dilimi) · komşular yeşil: `test_klasik12_i4` 20 · `test_klasik4_i1` 27 · `test_th2` 43 · `test_klasik5_i0` 41 · `test_kabuk2` 31 · `test_klasik12_i1` 30 · `test_ok10_i0` 33 · `test_klasik4_i5` 22 · `test_ok1_audit` 297 · `test_klasik7_i0` 13 · `test_ok11_i0` 25 · `test_sy1_i1` 18 (`test_ui2_ui0_render` R13 tek başına kırmızı — bilinen, zincir sonrası veri sırası). **Hükümle değişen beklentiler (B0b g):** `test_th2` K1 · `test_ok10_i0` S6 (satırında not).
+> - **U4:** eşitlik `kl8_is0` ↔ `kl7_close` her satır EŞİT · TABAN 342.00 · TABAN-2 EŞİT · K9: oturumun staging yazımı 0.
+> - **⚠️ ÖLÇÜLMEDİ:** staging'de SONRA ölçüsü (yayından sonra — kapanışta) · gece saatinde gerçek staging (D yerelde sabit saatle).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
