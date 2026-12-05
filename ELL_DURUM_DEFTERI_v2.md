@@ -25014,6 +25014,20 @@
 > - **Bilinçle yapılmayanlar:** alıcı listesi (klasik ekranda yok) · adım başına "bekleyen" (klasik vermiyor) · "kim kurdu" (kayıt yok) · etkinleştirme sayfası önizlemesi (klasikte yok) · "A saved audience".
 > - **SAPMA:** İŞ 0–4 tek commit (tek betik ailesi) · şema işinin (migration 128) tam zinciri kapanış zinciriyle bir.
 >
+> ## ✅ 2026-12-05 — KLASIK-11 · KAPANIŞ (zincir · itiş · staging yayını · migration 128 · R0b / R0c tarayıcıda ÖNCE / SONRA · R6 süre · R8 staging salt okuma · R9 veri eşliği · duman · EŞİTLİK · K9) — LEENA `1064043`
+>
+> - **Zincir (PG 14, taze kurulum, temiz kopya):** c1 `4b5888e` 263 suite **4937 / 4939** — 2 kırmızı, HEPSİ benim: `test_ui_tam_access` O4 (hüküm — operations.js'e 4 salt okuma GET) · `test_klasik11_i0` M1 (taze kurulumda koşucu `email_queue` dizinini zaten kurmuştu). Yalnız iki test dosyası değişti (`git diff --stat`: ürün kodu 0) → **HIZ EKİ 3 uygulandı:** kızaranlar + komşular (`test_ui_tam` · `test_klasik7b_i0` · `test_klasik6b_i0`) aynı başta tek başına yeşil = **4939 / 4939**. Commit `1064043` (CLAUDE.md test satırı · indeks satırları · port 46329).
+> - **İtiş / yayın:** TEK itiş 17:36:35Z → staging live 17:37:02Z (`1064043`). Migration 128 staging: dry-run OK (47,9 sn) → apply (44,0 sn; email_events 30,1 sn · email_queue 4,8 · campaign_recipients 5,7 · visitors 2,5) → ikinci apply "Nothing to apply".
+> - **R0b (a) (c) tarayıcıda (staging, en büyük Sequence #13):** sayfa ÖNCE 9.200 / 9.399 / 8.562 ms → SONRA 4.744 / 3.201 / 4.306 ms (hedef < 3 sn TUTMADI — SORU) · "Who" paneli ÖNCE 3/3 35 sn'de hâlâ yükleniyor → SONRA 4.207 / 1.288 / 1.501 ms, 5 süzgeç sayılarıyla. **(b) 390:** dalga satırları 3 / 3 tam okunur, en dar 328 px, taşma 0.
+> - **R6 / R0c süre (staging, 3 örnek medyan):** `/api/operations/sequences/13` 3.587 ms (klasik `/api/campaigns/13` + `/lift` = 7.055 + 3.697 ÖNCE) · `/78` 2.381 · kişiler 84 · adım kişileri 1.108 (klasik 20.117, 10,2 MB → 16 KB) · `/api/operations/reactivation/18` 387 · `/9` 469 · klasik stats 157 · is-active 93 · `/api/reactivation/campaigns` 1.681 · `/api/operations/campaigns` 1.733. EXPLAIN: dört dizinin hepsi index-only (olay gruplaması 1,7 sn — staging 64 MB paylaşımlı bellek).
+> - **R9 (staging, klasik ekranın KENDİ çizdiği ↔ ui2, tarayıcıda; her non-GET durduruldu):** 8 hedef fuarın 8'i AYNI (Total Sent · Pending · Activated · Activation Rate; geçmiş satırlarda klasiğin "7.6k" biçimi; durum sözcüğü de aynı: Awaiting ×5 · Test ×2 · Closed ×1) · 13 dalganın 13'ü AYNI (kişi + huni Delivered · Opened · Clicked · Registered · Checked in — klasik Email Campaigns Stats). Fark 0.
+> - **R8 staging (salt okuma):** New campaign › Re-activation SAMPLE fuarlarla (kaynak 15 → hedef 406) Review'a kadar: önizleme 7 · 0 · 7 · şablon denetimi geçti · düğme "Create the waves as drafts" — BASILMADI; yalnız önizleme + şablon denetimi POST'u geçti, öteki yazmalar durduruldu.
+> - **Staging'de bu oturumun yazdığı:** anahtar / kampanya / adım / alıcı / kuyruk / günlük / olay / iş / kapalı fuar ÖNCE = SONRA · `audit_log` 30 `ems.write` (araç hesabı; 26 şablon denetimi + 4 önizleme — kapının yazma izi, veri yazımı değil) · `schema_migrations` +1. SAMPLE olmayan kayda yazım 0.
+> - **Duman (staging):** 1440 × 9 + 390 × 3 — taşma 0 · sayfa hatası 0 (konsoldaki tek satırlar salt-okuma korumasının durdurduğu istekler).
+> - **EŞİTLİK** (`kl11_close` ↔ `kl7b_close`): tek fark `migrations` 129 → 130 (beklenen) · TABAN 342.00 · TABAN-2 EŞİT. **Bağlantı:** 14 → 11 yer · legacy 6 → 5 · ekran 6 → 5; Campaigns sayfasında klasik bağlantı 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlı · migration 128'in canlıda kurulum süresi (staging 44 sn; canlıda elle CONCURRENTLY) · staging'de gönderim (kural) · gerçek telefon · PG 17.
+> - **Kütük:** UI-23 eki "KLASIK-11 KAPSAMI" (yeni grup numarası yok).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
