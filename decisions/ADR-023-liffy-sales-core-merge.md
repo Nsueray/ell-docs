@@ -495,4 +495,4 @@ Faz A restore + rollback.js. Prova ≥ 2 kez, canlının taze kopyasında.
 > **KLASIK-4 (5 Ara; Sentez 4 Ara 19:30 — N9) — kesim maddeleri (canlıda ÖLÇÜLMEDİ — YON-23: canlıya temas yok, okuma dahil):**
 > - **Veritabanı kesintisine dayanıklılık (`utils/db.js` `protect` · `utils/bootGuards.checkDatabaseNameWithRetry`):** migration yok, ortam değişkeni yok; kod kesimde gelir. Canlıda `EXPECTED_DB_NAME` yok → açılış yolu aynı (tek okuma); havuz istemcisi dinleyicisi canlıda da etkin olur (yalnız tür günlüğe). Bu dilimde canlıya GİTMEDİ.
 > - **Yeni salt-okunur uç `GET /api/operations/checkin-report` · Expo reports sekmeleri · seçili fuar hafızası (082'nin var olan alanı):** migration yok, kesim adımı yok.
-
+> - **Migration `124_pk1_money_request_keys.sql`** (PARA-KORUMA-1, runner-only; yeni tablo `money_request_keys` — yalnız eklenir, değiştirilemez; para tablolarına sütun yok; değer yazmaz): kesimde runner ile, 123'ten sonra. Staging'de 5 Ara 05:17 uygulandı (dry-run → apply → ikinci apply "nothing"). Canlıda ÇALIŞTIRILMADI. Geri alma: `DROP TABLE money_request_keys;` — uçlar tablo yokken anahtarlı isteği anahtarsız gibi işler.
