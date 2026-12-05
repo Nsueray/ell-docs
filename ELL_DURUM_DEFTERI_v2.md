@@ -24286,6 +24286,17 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de gerçek yazma (Edit · abonelik · import) — import kanıtı yayından sonra (P6) · gerçek .xlsx satır sayımı (tarayıcı `DecompressionStream`; suite yalnız CSV'yi ölçtü) · Owner dışı rollerle gerçek oturum (fikstürle ölçüldü).
 > - **Bilinçle yapılmayanlar:** görünüm sekmeleri (Conferences · Access control · Badges · Forms) kaldırılmadı (R1 — SORU) · denetim kaydı yok (uç yazmıyor — SORU) · toplu e-posta / tek kişiye e-posta taşınmadı (P5, KLASIK-6).
 >
+> ## ✅ 2026-12-05 — KLASIK-5 · KAPANIŞ: TEK zincir 250 · 4524 / 4524 (c1 1 gerçek kırmızı benim / hüküm → c2 yeşil) · TEK itiş + staging · P6 staging kanıtı · P9 veri eşliği · süre · eşitlik · K9
+>
+> - **Ne yapıldı:** belgeler `fe32dc6` (docs/CLAUDE_UI2.md KLASIK-5 bölümü · docs/CLAUDE_OPERATIONS.md iki okuma ucu + `q` · CLAUDE.md dizin + API satırı) · zincir c1 `fe32dc6` (temiz kopya, PG 14 taze) **4523 / 4524** — 1 GERÇEK (benim, hüküm): `test_klasik4_i1` S6 `routes/checkins.js` sha256'sını sabitliyordu, P7 `q` ekledi → `6236005` · c2 `6236005` **4524 / 4524** · test satırı `cd77832` · TEK itiş `cd77832` 00:25:11Z · staging canlı 00:25:41Z (+100 sn bekleme).
+> - **P6 staging kanıtı (gerçek ui2 sayfası, cc-owner; sayfanın öteki yazmaları kesildi):** 5 satırlık SAMPLE dosya (uydurma adlar, `.example`) yalnız SAMPLE fuar **15**'e, e-posta seçeneği KAPALI → "New 5 · updated 0 · failed 0 · e-mails queued 0", listede 5 kayıt (kimlikler **114727–114731**); aynı dosya "update" ile ikinci kez → "New 0 · updated 5". `import_logs` 95 · 96 (fuar 15), kuyrukta bu kayıtlara e-posta **0**. Kayıtlar SAMPLE fuarda kalır (K9).
+> - **P9 veri eşliği (staging, yayından sonra):** fuar 1 + fuar 7 × (toplam · type=visitor · checked_in_cumulative · origin=massimport) — klasik ekranın KENDİ sayısı + ilk 50'nin kimlik sırası (sha256) = ui2 → **8 / 8 fark 0** (önce devproxy'de de 8 / 8).
+> - **Süre (HIZ EKİ 2, staging, 3 örnek medyan):** liste fuar 1 **400 ms** · iki süzgeçle 1.274 ms · `/visitor-marks` (50 kimlik) 6 ms · `/origins` 566 ms · `GET /api/checkins` 588 ms · `q=a` ile 2.462 ms · import-logs 5 ms · conference-topics 357 · sources 67 · kritik uçlar önceki dilimle aynı bantta (`/me` 27 · `operations/expos` 12 · `ledger/summary` 479 · `analytics/collections` 1.695 · `contracts?limit=50` 223 · `analytics/payments` 870 · `commissions/agents` 296). 3 sn üstü YOK. Dışa aktarma fuar 1: 12,6 sn · 22 MB (tarayıcı sınırı bu dosya için 5 dk).
+> - **Duman (staging, 1440 × 10 sayfa + 390 × 3):** taşma **0** · sayfa hatası **0** (tek konsol kaydı aracın engellediği `PUT /api/user-auth/preferences`) · ilk satır Visitors 619 → **592** px · Check-ins 1440 618 (aynı) · 390 832 → 901 (arama kutusu).
+> - **Eşitlik `kl5_close`:** her satır **EŞİT** · TABAN 342.00 · TABAN-2 EŞİT. **K9:** oturum başından (22:41Z) staging yazımı yalnız `visitors` 5 + `import_logs` 2 — ikisi de SAMPLE fuar 15; SAMPLE olmayan **0**; SAMPLE araç hesapları açık 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** PG 17 (hız kararı) · staging'de Edit / abonelik yazması (fikstürde ölçüldü; staging'de basılmadı) · gerçek .xls (eski biçim) dosyası · gerçek telefon · Owner dışı gerçek rol oturumu.
+> - **Kütük:** UI-23 eki "KLASIK-5 KAPSAMI".
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
