@@ -24461,6 +24461,17 @@
 >   - **R9** Migration YOK (yeni tablo / sütun gerekmiyor: iz `audit_log`'a).
 >   - **R10** Staging yazma kanıtı YALNIZ "SAMPLE Office KL12"de (araç hesabı cc-owner, ui2 ucuyla); var olan 6 ofis satırına yazma çağrısı 0; SAMPLE ofis pasif KALIR (K9).
 
+> ## ✅ 2026-12-05 — KLASIK-12 · İŞ 0–3: Z0 (iş yok) · Z1 Finance › Cash forecast (klasik ekran, salt okuma, AYNI uç) · Z2 Admin › Reference data › Offices yazma (New · Edit · Make inactive / active) · Z3 bağlantı + Help
+>
+> - **İŞ 0 (Z0):** PARA-KORUMA-1'de "YAPILMADI" yok → iş yok.
+> - **İŞ 1 (Z1) — LEENA `1427fd4`:** yeni `finance-cash-forecast.html` — tek uç `GET /api/cash-forecast` (değişmedi): From / To (vade günü; boş = tüm aktif kalemler) · üç kutu (sunucunun `grand_*`) · By office (sunucunun ofis toplamları) · Plan lines (sunucu sırası; "Overdue" etiketi; tutar `C.pair` — kontrat birimi + sunucunun EUR'u, RAP-01) · Contracts · "Not in the forecast" sayaçları. Sayfa toplama / çevirme yapmaz. Satır → `finance-contract.html?contract=`. nav.json `cash-forecast` Collections'ın hemen altında, `ledger.read` + `scope: "all"` (ucun kapısı). Help kaydı her kutu / sütun için "ne sayar / neyi saymaz".
+> - **İŞ 2 (Z2):** `admin-reference.html?kind=offices` — "New office" · satırda "Edit" · "Make inactive" (sarı kutu + onay kutusu) / "Make active"; TEK istek formu `money-ui.js`; AYNI uçlar `POST /api/offices` · `PUT /api/offices/:id` (reference.write + all). ⚠️ PUT TAM yazım (gönderilmeyen `is_active` → TRUE) → her PUT ofisin o anki durumunu taşır. Silme yok. Düğmeler yalnız `can_write`; kayıttan sonra liste uçtan okunur.
+> - **İŞ 3 (Z3):** ui2'de bu iki klasik ekrana bağlantı ÖNCE **0** (legacy kaydı yoktu) → SONRA **0**; sunucunun "Managed on the offices screen" notu Offices sekmesinde artık çizilmez. Help: `finance-cash-forecast` (5 bölüm) + `admin-reference` › `offices`.
+> - **Suite:** `test_klasik12_i1.js` **30 / 30** (S kaynak · P GERÇEK web servisi + GERÇEK tarayıcı · B TABAN; port 46317); eski kodda **1 / 2 + çökme** (koşucu S2'de durur). Hükümle değişen beklentiler (satırında not): `test_ui_tam` F1 (Finance menü sırası) · `test_th2` M1 (`scope: "all"` listesi).
+> - **U4:** eşitlik `kl12_1` ↔ `pk1_close` her satır **EŞİT** · TABAN 342.00 · TABAN-2 EŞİT · K9 yeni satır 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de bu sayfalar henüz yayında değil (tek yayın dilim sonunda) · `test_ui2_ui0_render` R13 yerel veritabanında temiz HEAD'de de kırmızı (kalan veri — taze kurulumlu zincir ölçer).
+> - **Bilinçle yapılmayanlar:** dışa aktarma / yazdırma (klasikte yok) · `Columns` seçimini hatırlayan liste anahtarı (`colKey`) — gerekmedi.
+
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
