@@ -24484,6 +24484,19 @@
 > - **U4:** eşitlik `kl12_2` ↔ `pk1_close` her satır **EŞİT** · TABAN 342.00 · TABAN-2 EŞİT · K9 yeni satır 0.
 > - **Bilinçle yapılmayanlar:** klasik uçların "bugün"ü · `/api/checkins` boşluk-kırpmalı eşleşme (EMS ucu) · veri temizliği (SORU) · denetim ekranı.
 
+> ## ✅ 2026-12-05 — KLASIK-12 · KAPANIŞ: TEK zincir 255 / 4653 (c1 gerçek kırmızı benim, c2 yeşil) · TEK itiş `2968d0b` · staging yayını · Z4 veri eşliği fark 0 · Z5 dört kanıt · süre · duman · K9 · kütük UI-23 eki
+>
+> - **Zincir (PG 14, taze kurulum, temiz kopya):** c1 `d615f28` 4652 / 4653 — 1 GERÇEK (benim): `test_ui_tam2_page` F2 (EMS kapısı dosyası dış yüzün adını taşımaz; iz eşlemesi `utils/writeTrail.js`'e) → `a16197d` · c2 `a16197d` **255 suite · 4653 / 4653**. CLAUDE.md test satırı `2968d0b`. Port 46319, sıradaki 46320.
+> - **İtiş:** TEK itiş `2968d0b` 05:08:41Z · staging live 05:09:14Z (+100 sn bekleme). Migration YOK.
+> - **Z4 veri eşliği (staging, klasik sayfanın ekranı ↔ ui2 ekranı, `tools/cf_cmp.js`):** süzgeçsiz · 2026-12-01 → 2027-03-31 · 2026-01-01 → 2026-12-04 — üç kutu · ofis satırları (Overdue / Upcoming / Total) · TÜM plan satırları (15 / 10 / 5; ilk 20 ve hepsi) · Contracts (11) → **fark 0**. Offices: 6 satır, ad · ülke · durum klasik = ui2 (`tools/off_cmp.js`).
+> - **Z5 staging kanıtı:** (a) Cash forecast yalnız okuma, eşlik tablosu yukarıda · (b) "SAMPLE Office KL12" (id 8) ui2 ekranından açıldı → "… renamed" → pasif; giden istek yalnız POST + 2 PUT /api/offices/8; denetim `office.create` + 2 `office.update`; var olan 6 ofis satırı alan alan AYNI · (c) Project hesabı: Offices'te yazma düğmesi 0 + okuma cümlesi, `POST /api/offices` 409 `reference.write`, Cash forecast 409 + menüde satır 0 (Office Manager: yerel gerçek sunucuda menü 0 + 409 OUT_OF_SCOPE) · (d) eşitlik `kl12_close` ↔ `pk1_close` her satır **EŞİT**, TABAN 342.00 · TABAN-2 EŞİT. **K9:** SAMPLE ofis id 8 staging'de PASİF KALIR; oturumun staging yazımları: offices 1 · audit_log 3 (araç hesabı) — SAMPLE olmayan **0**.
+> - **Z7 staging ölçümleri:** (b) uçların yanıtında boşlukla ikilenen 5 grup (Pixad Meta Form ×4 · Nigeria ×1) → ui2 ekranında tekrar eden ad 0 · (c) etiket sağ kenarı 390 → 212 (kart 374) · (d) Check-ins 390 ilk satır 901 → 568 · (h) Visitors 390 877 → 518 · (i) Type / Origin üstü 738 / 806 → 526 / 526.
+> - **Süre (staging, 3 örnek medyan):** `/api/cash-forecast` 487 · 390 · 353 ms · `/api/offices?include_inactive=1` 2 · `/api/reference-data/offices` 63 · `/api/reference/countries` 3 · `/api/analytics/collections` 1.417 · `checkin-report` 405 · `dashboard` 19 · `visitors/paginated` 83 · kritik uçlar bantta (`/me` 7 · `ledger/summary` 826 · `contracts?limit=50` 384 · `owner-home` 1.017). 3 sn üstü yok.
+> - **Duman (staging):** 1440 × 11 + 390 × 5 sayfa — yatay taşma 0 · konsol hatası 0 (yalnız duman aracının yazma engeli: tercih PUT'u).
+> - **Kütük:** UI-23 eki "KLASIK-12 KAPSAMI".
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** PG 17 (hız kararı) · canlı · 00:00–03:00 arasında staging ekranı (test sabit saatle) · gerçek telefon · Office Manager hesabıyla staging (yerel gerçek sunucuda ölçüldü) · staging'de EMS kapısı izi (staging'de EMS yazma isteği atılmadı — yerel gerçek sunucuda ölçüldü).
+> - **Bilinçle yapılmayanlar:** klasik / finans uçlarının "bugün"ü · `/api/checkins` boşluk-kırpmalı eşleşme · veri temizliği · denetim ekranı (SORU'lar raporda).
+
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
