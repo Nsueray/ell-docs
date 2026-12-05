@@ -24297,6 +24297,80 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** PG 17 (hız kararı) · staging'de Edit / abonelik yazması (fikstürde ölçüldü; staging'de basılmadı) · gerçek .xls (eski biçim) dosyası · gerçek telefon · Owner dışı gerçek rol oturumu.
 > - **Kütük:** UI-23 eki "KLASIK-5 KAPSAMI".
 >
+> ## ✅ 2026-12-05 — PARA-KORUMA-1 · §0-m: ÖLÇÜM (üç para ucunun bugünkü akışı · D1 "ÖNCE" tablosu yerelde · var olan tekil dizinler · sıradaki migration 124 · SAMPLE 7905 / 182 staging durumu · klasik bağlantı ÖNCE 29) + OKUMA KARARLARI R1–R11 (koddan ÖNCE)
+>
+> - **Bu oturumun kapsamı (sırayla):** U0 → §0-m → İŞ 0 (D0) → İŞ 1 (D2 + D3 şema + ödeme ucu) → İŞ 2 (payout) → İŞ 3 (plan uçları) → İŞ 4 (D4 ekran) → İŞ 5 (D6 klasik ölçüm) → İŞ 6 (D10 a–g) → TAM ZİNCİR + itiş + staging → D7 → KAPANIŞ → RAPOR.
+> - **SENTEZ 5 Ara 02:38 — PARA-KORUMA-1 KRİTERLERİ, başlık satırı dışında AYNEN (26 satır):**
+>
+> ```
+> Kaynak: KLASIK-3 raporu §2 + SORU 2 ("ödeme · payout · plan uçlarında aynı isteğin tekrarını yakalayan koruma yok; ekranda kilit var, sunucuda yok") + Sentez hükmü 4 Ara 23:00 (SORU 2 = a) + kilitli kural: ödemeler değişmez olaydır, düzeltme storno ile.
+>
+> AMAÇ (tek cümle): aynı para isteği iki kez gelirse (çift tıklama · kopan bağlantıdan sonra yeniden deneme · iki sekme) veritabanına TEK kayıt yazılır.
+>
+> KAPSAM SINIRI: yalnız üç uç — ödeme kaydı · temsilci ödemesi (payout) kaydı · ödeme planı kaydı (elle plan + varsayılan plan). Storno, payout stornosu, transfer, durum, atama bu dilimde DEĞİŞMEZ (KLASIK-3 ölçümü: zaten korunuyor ya da tekrarında yazmıyor). YETKİ DEĞİŞMEZ (Suer 4 Ara 23:14: kontrat işleri proje ekibinde, bugünkü izinler kalır; yetki dağıtımı en sondaki yetki fazının işi). Hesap kuralları (komisyon, plan eşleşmesi, kur) DEĞİŞMEZ.
+>
+> D0 ÖNCEKİ DİLİM KALANI: en son kapanan dilimin raporunda "YAPILMADI" kalan + Sentez'in "sıradaki dilime" dediği (yoksa atla).
+> D1 ÖLÇÜM (koddan ÖNCE, yerelde): üç ucun her birine AYNI gövde iki kez art arda ve iki kez AYNI ANDA gönderilince bugün ne oluyor (kaç kayıt · kaç hesap hareketi · kaç denetim satırı · plan için kaç revizyon). Tablo rapora — "ÖNCE".
+> D2 İSTEK ANAHTARI: istemci her form AÇILIŞINDA bir kez benzersiz bir anahtar üretir ve yazma isteğiyle gönderir; sunucu anahtarı kayıtla birlikte saklar (yalnız-ekleme şema; tekil dizin). Aynı anahtar + AYNI içerik ikinci kez gelirse: yeni kayıt YAZILMAZ, ilk kaydın yanıtı döner (aynı kimlik; yanıtta bunun bir tekrar olduğu okunabilir). Aynı anahtar + FARKLI içerik: reddedilir (açık hata; sessizce ilk kaydı döndürmez). ANAHTARSIZ istek: davranış bugünküyle BAYT BAYT aynı (klasik ekranlar ve öteki çağıranlar etkilenmez — test). Anahtarın biçimi doğrulanır (boş / aşırı uzun / garip karakter → 400).
+> D3 EŞ ZAMANLILIK: aynı anahtarla aynı anda gelen iki istek → TAM bir kayıt, bir hesap hareketi, bir denetim satırı; kaybeden istek kazananın kaydını döndürür (500 / yarım kayıt YOK). Koruma kontrol-sonra-yaz ile değil, veritabanı düzeyinde (tekil dizin + aynı işlem içinde) sağlanır — test gerçek veritabanında, en az 20 tekrar.
+> D4 EKRAN (ui2 ortak para parçası): anahtar panel açılınca üretilir, aynı panelde her denemede AYNI kalır; panel kapanıp yeniden açılınca YENİ anahtar. "Not known whether it was saved…" durumunda (bağlantı koptu) kullanıcıya "Try again" sunulur — aynı anahtarla yeniden gönderir: ilk istek yazıldıysa o kayıt döner, yazılmadıysa şimdi yazılır; her iki halde tek kayıt ve ekranda hangisi olduğu tek cümleyle söylenir. Düğme kilidi AYNEN kalır.
+> D5 DEĞİŞMEZLİK: var olan ödeme / payout / plan satırlarının HİÇBİR alanı değişmez (yeni sütun boş kalır); eşitlik ÖNCE = SONRA her satır; TABAN 342.00 · TABAN-2. Denetim kaydı: tekrar yakalandığında yeni para kaydı yok; tekrarın yakalandığı ayrı bir denetim satırıyla izlenir (tutar yazmadan, hangi kayda bağlandığıyla).
+> D6 KLASİK EKRANLAR: klasik HTML dosyaları değişmez; klasik ekran anahtar göndermez → bugünkü gibi çalışır (ölç: klasik ekrandan bir ödeme + storno, iz KLASIK-3 M9 karşılaştırmasıyla aynı).
+> D7 STAGING KANITI — YALNIZ SAMPLE kontrat 7905 / SAMPLE temsilci 182 / SAMPLE hesap (ATLANMAZ; her adımda eşitlik): (a) migration YON-19 (dry-run → apply → ikinci apply "nothing") · (b) 1 EUR ödeme, aynı anahtarla iki kez (araçla, art arda) → 1 ödeme satırı, fark yalnız beklenen → storno → EŞİT · (c) aynı anahtarla iki istek AYNI ANDA → 1 satır → storno → EŞİT · (d) 1 EUR payout aynı anahtarla iki kez → 1 satır → storno → EŞİT · (e) plan kaydı aynı anahtarla iki kez → 1 revizyon → planı eski haline döndür (KLASIK-3 M6 kalıbı) → EŞİT · (f) aynı anahtar + farklı tutar → ret, kayıt yok · (g) ui2 ekranından normal bir ödeme + storno (anahtar gidiyor, tek kayıt). SAMPLE olmayan kayda yazım 0 (K9).
+> D8 CANLI: migration YAZILIR, canlıda ÇALIŞTIRILMAZ (kesim listesine not: numara · ne ekler · geri alma yolu). Canlıya temas yok.
+> D9 SÜRE TABLOSU (rapor §6 — ATLANMAZ).
+> D10 UX BULGULARI — PARA EKRANLARI (UX test sonucu 04-UX UX_2026-12-04_2336_TEST-SONUC_KLASIK-3.md; YALNIZ EKRAN — uç ve hesap kuralı değişmez; her biri önce → sonra ölçüsüyle):
+>    (a) Finance › Contracts 1440'ta tablo kartından taşıyor (1530 px / 1154 px): "Paid", "Balance" ve "Status…" yana kaydırmadan görünür olacak — sütunlar "Columns" kalıbıyla (az kullanılanlar varsayılan gizli) ya da iki satırlı hücreyle; 1440 ve 1280'de taşma 0.
+>    (b) Edit plan — değişiklik yokken: plan açıldığı haliyle aynıysa özet "No change — nothing is written." der ve kaydet düğmesi KAPALI (durum panelindeki kalıp). Bugün değiştirilmeden kaydedilince yeni revizyon oluşuyor ve eşleşmeler düşüyor. Karşılaştırma ekranda (kalem sayısı · tarih · tutar · yüzde · ofis · yöntem · not); testli.
+>    (c) Record payout — bakiye eksiye düşecekse sarı uyarı: "This pays out more than the agent has earned." (ENGEL DEĞİL — uyarı; düğme çalışır).
+>    (d) Statement tablosunda Method sütununda kod sözcükleri ("bank_transfer", "other") → ekran adları (ödeme tablosundaki sözlükle aynı).
+>    (e) Finance › Collections › Receipts to check 1440: "Match to a payment…" açılınca çıkan satır kartı aşıyor (cümle kesik, "Cancel" görünmüyor) → satır kartın içinde, cümle tam, düğmeler görünür; 1440 ve 1280'de taşma 0.
+>    (f) Agent sayfası yol satırı "Finance › Contracts › Agents" yazıyor → "Finance › Agents › <temsilci adı> › <sekme>".
+>    (g) "#" ADRESİ (KLASIK-4 SORU 1 = b, Sentez 5 Ara 02:38; KANIT: 04-UX UX_2026-12-05_0220_HASH-KAYMA.md — TAMAMI okunur; ölçülen: kabuk kaymıyor, belgenin kendisi kayıyor; kontrat sayfası "#payments" ile DOĞRUDAN açılınca veri yüklendikten sonra scrollY ≈ 300, başlık ve dört rakam kutusu yukarıda kayboluyor, altta ≈ 430 px boş bant; aynı sekmeye sayfa içinden TIKLANINCA kayma yok). HÜKÜM üç parça: (g1) SEKME seçen adres ("#payments" gibi) ile AÇILIŞ, sekmeye tıklamayla AYNI davranır: belge kaymaz (scrollY 0), sayfa başlığı ve kutular görünür, sayfayı uzatan boşluk öğesi eklenmez · (g2) uzun sayfada BÖLÜM adresi ("#identity" · "#grid" gibi): UX-1 İŞ 3 kuralı KALIR (bölüm başlığı yapışkan çubukların hemen altına gelir, çubukların ARKASINDA kalmaz) · (g3) sayfalamadan (Next / Previous) sonra liste bölümü görünür alana gelir — bugün Expo reports › Check-ins › No-shows'ta Next'ten sonra sayfa en üste dönüyor, liste ≈ 4.470 px aşağıda kalıyor. test_ux1_i3'ün sekme adresiyle ilgili beklentisi bu hükümle DEĞİŞİR (test güncellenir). Yeniden üretme: 1440 × 900 pencere, adres DOĞRUDAN açılır, 5 sn beklenir (veri yüklenmeden ölçme). Ölçüt: kontrat #payments açılışında scrollY = 0 ve başlık top ≥ çubukların altı; #identity'de başlık çubukların altında; No-shows Next sonrası liste başlığı ekranda.
+>
+> Kabul: D0–D10 her madde önce / sonra · D10 yedi bulgu (1440 + 1280 taşma 0; (b) testli) · D1 "ÖNCE" tablosu ve aynı tablonun "SONRA"sı (anahtarlı: her hücre 1) · D2 dört hal testi (aynı anahtar aynı içerik · aynı anahtar farklı içerik · anahtarsız bayt bayt aynı · bozuk anahtar) üç uçta · D3 eş zamanlılık testi (≥ 20 tekrar, gerçek veritabanı) · D5 eşitlik + var olan satırlarda değişen alan 0 · D7 yedi kanıt · migration testi + ADR · işe özel suite eski kodda kırmızı · PARA / ŞEMA işi: tam zincir (U4 istisnası) ≥ önceki · TABAN · K9 · UX TEST LİSTESİ (en çok 10 madde).
+> ```
+> - **SENTEZ 1 Ara 14:20 — K9, AYNEN (tek satır):**
+>
+> ```
+> K9 Suer'in staging'e VERİ GİRİŞİ SERBEST (bu dosyadan itibaren; sohbette söyledim). Kural: Suer'in girdiği kayıtlar SAMPLE DEĞİLDİR — hiçbir koşu silmez, pasiflemez, üstüne yazmaz; "SAMPLE temizliği" yalnız SAMPLE işaretli/adlı kayıtları alır. KESİM PROVASI-1 salt okuma → çakışmaz; KÜÇÜKLER-1 yayınları veriyi korur (migration yalnız ekler). CC promptlarına bu cümle girer.
+> ```
+> - **(I-c):** [defter:2026-12-02 OKUNABILIRLIK-1] (I-c) AYNEN geçerli + kütük UI-23 TASARIM-1 / TASARIM-2 ekleri.
+> - **U0 (03:47 +03):** prompt sha256 `4463345d…` · 20.354 bayt TUTTU · LEENA `eliza-next` = origin = `cd77832` · ell-docs = origin = `eabc313` · migration dosyaları son **123** (`123_at1_sales_assign`), staging `schema_migrations` son 123 → sıradaki **124** (KLASIK-3 §2 "son 123" ve §9 "124" ikisi de doğru: biri son uygulanan, öteki sıradaki) · başlar KLASIK-5 §9 (250 · 4524, port 46315) · 04-UX ADIYLA (Drive bağlayıcısı): `UX_2026-12-05_0220_HASH-KAYMA.md` (TAMAMI) · `UX_2026-12-04_2336_TEST-SONUC_KLASIK-3.md`.
+> - **D0:** KLASIK-5 raporunda "YAPILMADI" yok; "sıradaki dilime" denen TEST-SONUC_KLASIK-3 G2–G5 + madde 9 bu dilimin D10 (a)–(f)'si, KLASIK-4 SORU 1 = (g) → ayrı iş yok.
+> - **9.00 — üç ucun bugünkü akışı (kod okundu):**
+>   - `POST /api/contracts/:id/payments` (`routes/contracts.js` 858): kapı `canWritePayments` + `contractScope` → doğrulama (amount > 0 · currency 3 harf · rate > 0, EUR = 1 · method listesi · tarih + TAH-02 ileri tarih) → BEGIN → kontrat organizatörde → ofis zorunlu + aktif → taksit aktif → hesap çözümü (`ledger.resolveAccount`) → `INSERT payments … RETURNING *` → hesap varsa `ledger_entries` (giriş) → denetim `payment.create` → COMMIT → 201 `{ payment, ledger_entry_id, warning }`. Tekrar koruması YOK.
+>   - `POST /api/agents/:id/payouts` (`routes/payouts.js` 66): kapı `payouts.write` → doğrulama → BEGIN → temsilci (ekip kaydı 409 POOL_NO_PAYOUT) → ofis zorunlu (storno muaf) → kapsam → hesap → `INSERT commission_payouts` → hareket → denetim `payout.create` / `payout.reverse` → COMMIT → 201. Storno `uq_commission_payouts_reverses` ile korunuyor; normal payout korumasız.
+>   - `POST /api/contracts/:id/schedule` (1662) + `/schedule/default` (1786): kapı `canWritePayments` → doğrulama → BEGIN → `applyScheduleRevision` (aktif kalemlere `superseded_at`, yeni revizyon = max + 1, kalemler INSERT) → denetim `contract.schedule_update` → COMMIT → 201 `{ active, warning?, dropped_match_count?, matched_warning? }`. Tek koruma `uq_payment_schedule_items_active_item` (contract_id, item_no) WHERE aktif.
+>   - Var olan tekil dizinler: payments `uq_payments_reverses_payment_id` · `uq_payments_zoho_record_id` · commission_payouts `uq_commission_payouts_reverses` · `uq_commission_payouts_zoho_record_id` · payment_schedule_items `uq_payment_schedule_items_active_item`. Storno kalıbı: erken kontrol + tekil dizin 23505 → `mapWriteError` 409.
+> - **D1 "ÖNCE" (yerel gerçek web servisi — index.js çocuk süreç, test DB, SAMPLE PK1 fikstürü, Owner oturumu; `tools/d1.js nokey`):**
+>
+> | Uç | Senaryo | Yanıtlar | Yeni kayıt | Hesap hareketi | Denetim satırı | Plan revizyonu |
+> |---|---|---|---|---|---|---|
+> | ödeme | art arda | 201 · 201 | 2 | 2 | payment.create +2 | — |
+> | ödeme | aynı anda | 201 · 201 | 2 | 2 | payment.create +2 | — |
+> | payout | art arda | 201 · 201 | 2 | 2 | payout.create +2 | — |
+> | payout | aynı anda | 201 · 201 | 2 | 2 | payout.create +2 | — |
+> | elle plan | art arda | 201 · 201 | — | 0 | schedule_update +2 | 2 |
+> | elle plan | aynı anda | 201 · 409 (tekil dizin, genel cümle) | — | 0 | +1 | 1 |
+> | varsayılan plan | art arda | 201 · 201 | — | 0 | +2 | 2 |
+> | varsayılan plan | aynı anda | 201 · 201 | — | 0 | +2 | 2 |
+>
+> - **9.01 staging (salt okuma):** SAMPLE kontrat 7905 ("SAMPLE KQ P2 Co …"): ödeme 4 (2 storno çifti, net 0,00) · aktif plan revizyon 3, üç kalem (%40 / %30 / %30) · SAMPLE temsilci 182 "SAMPLE Seller One": payout 4 (net 0,00).
+> - **9.02 klasik bağlantı ÖNCE (`k902_count.js`):** **29** yer · legacy **14** · 12 ekran (= KLASIK-5 SONRA).
+> - **OKUMA KARARLARI (03:52 +03, koddan ÖNCE):**
+>   - R1 Anahtarın saklandığı yer: YENİ tablo `money_request_keys` (migration 124, yalnız ekler) — ödeme / payout / plan tablolarına sütun EKLENMEZ: üç uç ve okuma uçları `RETURNING *` / `SELECT *` döndürüyor; yeni sütun anahtarsız yanıta yeni alan ekler ve D2 "bayt bayt aynı" bozulur. Var olan satırların hiçbir alanı değişmez (D5 — "yeni sütun boş kalır" hükmü sütunsuz da sağlanır). Satır: kurum · tür (`payment` · `payout` · `schedule` · `schedule_default`) · anahtar · içerik sha256 · hedef (kontrat / temsilci) · kayıt (ödeme id · payout id · plan revizyonu) · yanıtın PARA DIŞI parçaları (hesap hareketi id · uyarı cümleleri — tutar kopyalanmaz) · yazan · zaman. Tekil dizin (kurum, tür, anahtar). Değişmez: UPDATE / DELETE / TRUNCATE var olan `ell_reject_ledger_change()` ile reddedilir (test temizliği `ell.allow_ledger_reset` bayrağıyla, bugünkü kalıp).
+>   - R2 Anahtar gövdede `request_key`; biçim `^[A-Za-z0-9_-]{16,64}$`. Alan YOK ya da `null` → bugünkü yol (anahtar tablosuna hiç bakılmaz). Başka her değer (boş · kısa · uzun · garip karakter · sayı) → 400 `BAD_REQUEST_KEY`, öteki doğrulamalardan ÖNCE.
+>   - R3 "Aynı içerik" = (tür · hedef kimliği · gövdenin `request_key` dışındaki alanları, anahtarları sıralı JSON) sha256'sı. Aynı anahtar + aynı içerik → 200 + ilk kaydın yanıtı (aynı kimlik) + `replayed: true`. Aynı anahtar + farklı içerik → 409 `REQUEST_KEY_REUSED`, kayıt yok.
+>   - R4 Eş zamanlılık: anahtar satırı kaydın kendisiyle AYNI işlemde, COMMIT'ten hemen önce yazılır; aynı anahtarla gelen ikinci işlem tekil dizinde birincinin COMMIT'ini bekler, 23505 alır → kendi işlemini geri alır (ödeme · hareket · denetim satırı gider) → kazananın satırını okur → R3 yanıtı. Önceden okuma (işlem dışı) yalnız hızlı yol; garanti dizindedir.
+>   - R5 Tekrar yakalandığında yeni para kaydı yok; AYRI denetim satırı `payment.replay` · `payout.replay` · `contract.schedule_replay` — tutar yok, bağlandığı kayıt (ödeme / payout id · revizyon) + anahtar. Farklı içerikli ret satır yazmaz.
+>   - R6 Payout STORNOSU (`reverses_payout_id`) anahtarı yok sayar (kapsam dışı, bugünkü yol AYNEN). Ödeme stornosu · transfer · durum · atama uçlarına dokunulmaz.
+>   - R7 Migration 124 uygulanmamışsa (yayın → migration arası) anahtarlı istek anahtarsız gibi işlenir (bugünkü yol).
+>   - R8 Ekran (`money-ui.js`): panel seçeneği `keyed: true` — yalnız Record payment · Record payout · Edit plan · Default plan; anahtar panel açılırken `crypto.getRandomValues` (32 onaltılık), panel içinde her denemede aynı, panel yeniden açılınca yeni. "Not known…" durumunda yalnız anahtarlı panelde "Try again" (aynı anahtarla aynı gövde); sonuç sayfanın cümlesinin başında tek cümle ("It had been saved by the first try — nothing new was written." / "Saved on the second try."). Kilit AYNEN.
+>   - R9 D10 (b) karşılaştırma `money-ui` seçeneği `same(v)` → özet "No change — nothing is written." + kaydet KAPALI; plan için kalem sayısı · tarih · tutar (Amounts) ya da yüzde (Percent) · ofis · yöntem · not. Default plan paneline uygulanmaz (içerik sunucuda hesaplanır).
+>   - R10 D10 (g): sekme adresiyle açılış = sekmeye tıklama (kaydırma yok, `#ui-sec-room` eklenmez); bölüm adresi UX-1 İŞ 3 kuralıyla; sayfalamadan sonra liste bölümü görünür alana. `test_ux1_i3`'ün sekme adresi beklentisi hükümle (PARA-KORUMA-1 D10 g) güncellenir.
+>   - R11 Suite `test_pk1_i0.js` (port 46315): R kaynak · D2 dört hal × üç uç · D3 ≥ 20 tekrar gerçek DB · D5 · UI tarayıcıda. Klasik dosyaların sha256'sı sabit.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
