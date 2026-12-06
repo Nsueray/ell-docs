@@ -25674,6 +25674,18 @@
 > - **Para tablosuna yazım 0** · e-posta 0 · staging'de SAMPLE olmayan kayda yazım 0 (yalnız migration 135 dizinleri) · şema işinin tam zinciri kapanış zinciriyle bir (SAPMA, önceki dilimler gibi).
 > - **Bilinçle yapılmayanlar:** kişi kümeleri sorgusu (kazanç yok) · `communications-summary` sorgusu yeniden yazılmadı (yanıtı aynı tutacak dizinsiz yol yok — sıraya kondu) · pulse'un check-in saat / fuar kaynakları sorguları (0,2–1,0 sn — hedef tuttu).
 >
+> ## ✅ 2026-12-06 — KAPATMA-3 · KAPANIŞ: zincir 282 · 5270 / 5270 (c1 `f280b1c`, kırmızı 0) · TEK itiş `4c77de9..2589213` · staging yayını · sakin anda SONRA ölçüleri · süre · eşitlik · K9 · kütük UI-23 eki "KAPATMA-3 KAPSAMI" (21:20 +03)
+>
+> - **Zincir:** c1 `f280b1c` PG 14.18, temiz kopya (`kapatma-3/wt`), taze kurulum, 20:32:14–21:06:40 → **282 suite · 5270 / 5270**, kırmızı 0 (önceki 278 · 5228). Şema işinin (migration 135) tam zinciri kapanış zinciriyle bir. Belgeler `2589213` (CLAUDE.md test satırı + alan dosyası satırları · CLAUDE_OPERATIONS.md / CLAUDE_UI2.md KAPATMA-3 bölümleri; port 46350, sıradaki 46351).
+> - **İtiş / yayın:** `4c77de9..2589213` 18:06:54Z → staging live 18:07:27Z (31 sn).
+> - **SONRA (sakin, 5 örnek; health önce / sonra 200–290 ms):** re-activation sayfası fuar 9 tam dolma 5,6 / 3,8 / 3,2 / 3,9 / 3,5 sn (medyan **3,8**; ÖNCE 10,1) · en yavaş istek 3,4 / 2,5 / 2,1 / 2,4 / 2,2 sn (ÖNCE 7,7–10,1) · **10 sn'yi geçen 0 / 5** (ÖNCE 1 / 5) · uç: pulse fuar 9 medyan **997 ms** (964–2.357; ÖNCE 4.033) · fuar 7 400 (ÖNCE 1.276) · is-active 213 · stats 209 (ÖNCE 696 · 571; artık ağ süresi) · dalga ucu 2.978 (2.263–3.501; ÖNCE 5.656) · ana cevap 391. Dashboard fuar 9 (tarayıcı): pulse çizimi medyan 4,5 sn (ara ölçü 5,3) · pulse isteği sayfada medyan 1,9 sn (ara 1,8) — K2 (c) sırasının kazancı gürültü içinde ölçülemedi (öteki kutular — KPI 3,1–4,5 sn · katılımcılar 2,2–4,7 sn — sayfada tek başına sürelerinin 5–7 katı).
+> - **Pulse eşlik:** fuar 7 (Nijerya) klasik `/api/reports/live` ile 15 alan **fark 0**.
+> - **Activity (staging uç, 17 sayfa):** 840 satırın "Changed something in …" **0** (ÖNCE 34 / 32 tür). **Expo reports fuar 7:** Registrations Nigeria 11.735 = Check-ins tablosu 11.735; kayıt toplamı 12.088 aynı.
+> - **Duman (1440 × 6 + 390 × 2, Owner):** taşma 0 · konsol: yalnız aracın engellediği tercih PUT'u (3) · "Campaign account: not connected" + ⓘ var · Activity'de "Changed something in" 0.
+> - **Süre (HIZ EKİ 2, 3 örnek medyan ms):** pulse 9 1.194 · pulse 7 393 · dalga 2.406 · re/9 296 · is-active 5 · stats 4 · communications-summary 2.070 · checkin-report 7 681 · activity 92 · 10 kritik uç olağan bantta (owner-home 1.157 · collections 1.755 · ledger/summary 1.075 · contracts 452 · exh-team 418).
+> - **Eşitlik** (`rt_close` ↔ `k3_close`): tek fark `migrations` 136 · 134 → 137 · 135 (beklenen) · TABAN 342.00 · TABAN-2 EŞİT. **K9 (16:53Z'den beri):** bizim yazımız 0 (yalnız migration 135 dizinleri) · başka kullanıcının 1 iz satırı · kuyruk / günlük ÖNCE = SONRA (785.480 / 734.145) · e-posta **0** · SAMPLE rol hesapları **5 / 5 pasif**.
+> - **Kütük:** UI-23 eki "KAPATMA-3 KAPSAMI" (giriş başlığı 320 · yinelenen 0).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
