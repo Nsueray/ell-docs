@@ -25230,6 +25230,19 @@
 > - **Bilinçle yapılmayanlar:** `utils/email.js` / işçi değişmedi (sha256 sabit üç suite + kampanya motoru) · kampanya abonelikten çıkma listesi okunmadı (kapının işlem e-postası kuralı).
 > - **Staging migration (YON-19, 20:34Z):** dry-run → apply (1 migration, 865 ms; NOTICE "4 existing rows, all pass") → ikinci apply "Nothing to apply". Kayıt 131, son `129_psr1_post_show_report`.
 
+> ## ✅ 2026-12-06 — PSR-1 · KAPANIŞ (zincir · itiş · staging yayını · D10 staging · duman · süre · eşitlik · K9) — `fe8f08f` · `a608b16`
+>
+> - **Kapanış zinciri (TEK, PG 14, temiz kopya, taze kurulum; şema işinin tam zinciri bununla bir — SAPMA):** c1 `312f103` 267 suite · 5045 / 5046 — 1 kırmızı, BENİM: `test_ok5_i4` W1 (Resend iletisinde sayfanın kendi "parked" sözcüğü — OKUNABILIRLIK-5 D3) → `fe8f08f` (`C.mailNote` + ortak "Not sent to the customer (test system)"; ürün kodu → tam zincir) · c2 `fe8f08f` 5044 / 5046 — 2 kırmızı `test_klasik4_i1` D1 D2: GÜN SINIRI (fikstür bugünün taramalarını UTC gününe koyar, uç "bugün"ü fuarın gününde sayar; yerel 00:00–03:00 — aynı anda KLASIK-9 başında `9d9be34` da aynı iki kırmızı, TZ=UTC ile de) → 03:03'te AYNI başta tek başına 27 / 27 → **267 · 5046 / 5046** (önceki 265 · 4994).
+> - **İtiş (TEK):** `eliza-next` `a608b16` 00:04:01Z → staging canlı 00:04:30Z.
+> - **D10 STAGING (yalnız SAMPLE fuar 406, cc-project, 00:05Z):** ayar GET 200 (kapalı, dosya yok, yazabilir) → SAMPLE PDF 241 bayt yükleme 201 → aç 200 → herkese açık form EN 200 (ad · firma · e-posta · telefon · ülke; mesaj kutusu YOK; belirteç var) · FR 200 — form GÖNDERİLMEDİ → uydurma `/r/` 404 sade sayfa, PDF yok → ekip dosya adresi oturumsuz 401, oturumla 200 bayt bayt aynı → Website forms dört tür, dördüncüsü açık → tür AÇIK bırakıldı (Suer denemesi) · kuyruk 785.469 / 571.218 · günlük 734.134 / 733.962 ÖNCE = SONRA · PSR istek 0 · bağlantı 0.
+> - **Duman (staging, GET koruyucu):** 1440 × 8 (Forms · Website forms · New form · re-activation · New campaign · herkese açık form EN / FR · uydurma bağlantı) + 390 × 4 — taşma 0; sayfada indirme bağlantısı 0; konsol satırları yalnız koruyucunun durdurduğu yazma istekleri ve uydurma bağlantı sayfasının kendi 404'ü. İŞ 0 390: dalga adım satırı ÖNCE kesik (356 px'te tek satır, 16 px) → SONRA bütün (57 px, 3 satır).
+> - **Süre (HIZ EKİ 2, 3 örnek medyan ms, ÖNCE → SONRA; işaretliler tek başına yeniden):** `/api/post-show-report/expos/406` — → 6 · `/requests` — → 13 · `/api/web-forms/expos/406` 15 → 94 · `/expos/7` 6 → 89 · `/api/operations/forms?expo_id=406` 165 → 21 · `/api/operations/forms` 280 → 167 · me 6 → 87 · ledger/summary 663 → 337 · contracts 341 → 464 · expos?pick 18 → 149 · owner-home 1.073 → 1.085 · exh-team 304 → 578 · sales-agents 4 → 10 · ledger/accounts 5 → 4 · commissions/agents 615 → 372 · collections — → 1.330.
+> - **Eşitlik** (`psr_2` ↔ `kl9_close`): tek fark `migrations` 130 · 128 → 131 · 129 (beklenen) · TABAN 342.00 · TABAN-2 EŞİT.
+> - **K9 (20:00Z'den beri, staging):** `audit_log` +2 (araç hesabı: `psr.file` · `psr.settings`; 1 satır başka kullanıcının `ems.write`'ı — bizim değil) · `expo_post_show_reports` +1 (SAMPLE 406) · `exh_rate_events` +3 (sistem sayacı) · SAMPLE olmayana yazım **0** · e-posta **0**.
+> - **Bağlantı sayımı:** 5 → 5 yer · legacy 3 → 3 · ekran 3 → 3. Yabancı " N" dosya 0. `bekci.py` sha256 `c239c7e8…` (değişmedi, 1 Ara'dan beri).
+> - ⚠️ **ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de form gönderimi / Resend / indirme (kural — yerelde) · dosyanın bu oturumun yayınından SONRAKİ kalıcılığı (dosya yayından sonra yüklendi; aynı yol 11 Kas'tan beri ölçülü) · PG 17 · canlı · gerçek e-posta istemcisi.
+> - **Bilinçle yapılmayanlar:** `test_klasik4_i1`'in gün kaynağı (test mantığı değişmez — sonraki dilime girdi: kural "A test's today comes from the product's own day source").
+
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
