@@ -25746,6 +25746,21 @@
 > - **Ekran değişmedi** (kod yok). Rapor ve defterde kişi adı yok; v4 v3'teki içeriğe kişi adı eklemedi.
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** rol hesaplarıyla yürütme (SAMPLE hesaplar pasif kaldı — Owner + kaynak yeterli sayıldı) · davet sayfası (bağlantı gerekir — kaynakta "Accept invitation · Set password · Sign in" var).
 >
+> ## ✅ 2026-12-06 — KAPATMA-4 · KAPANIŞ (zincir 283 · 5294/5294; TEK itiş `1a173f4`; Dashboard fuar 9 tamamı 8,1 → 4,0 sn; "contract access needed" yüklenirken 20/20 → 0/20) (22:37–22:55 +03)
+>
+> - **Zincir:** TEK kapanış zinciri PG 14, taze kurulum, temiz kopya (`kapatma-4/wt`): c1 `e1773ba` **283 suite · 5294 / 5294**, kırmızı 0 (22:02–22:37; önceki 282 · 5270). Şema işinin (migration 136) tam zinciri bununla bir (SAPMA — önceki dilimler gibi).
+> - **Belgeler `1a173f4`:** CLAUDE.md test satırı + alan dosyası satırları / boyutları · `docs/CLAUDE_OPERATIONS.md` › KAPATMA-4 (e-posta özeti dar okuma · migration 136 + canlı CONCURRENTLY notu · staging veritabanı 0,1 CPU / 256 MB) · `docs/CLAUDE_UI2.md` › KAPATMA-4 (`O.load` early · Dashboard öncelik sırası · bekleme yazısı kuralı) · port 46351 (sıradaki 46352).
+> - **İtiş / yayın:** `2589213..1a173f4` 19:37:39Z → staging live 19:38:10Z.
+> - **SONRA (sakin, 5 örnek, medyan · en küçük–en büyük, ms):** fuar 9 Owner (19:42:30Z) sayfa çizimi 2.850 · **pulse 2.850** (2.558–6.407) · **KPI 3.049** (2.558–6.408) · katılımcılar 3.688 · **tamamı 4.039** (3.570–7.683) · fuar 9 Project (19:43:10Z) pulse 2.771 · KPI 2.803 · tamamı 3.663 · fuar 7 Owner (19:39:04Z) pulse 1.676 · KPI 1.875 · tamamı 2.678 · fuar 7 Project (19:41:37Z) pulse 1.763 · KPI 1.955 · tamamı 2.856. İstekler: ana cevap · pulse · KPI birlikte ~550 ms'de başlıyor (önce: KPI / pulse ana cevap bittikten sonra, 2.765'te). İlk koşular (19:38:23Z own9 · 19:39:59Z prj9) 19:40:30–19:41:10Z arası veritabanının topyekûn tıkanmasına denk geldi (kimlik okuması 4–9 sn, deyim zaman aşımları, 3 istek 500) → "YÜK ALTINDA", yinelendi.
+> - **Hedefler (D1 c):** tamamı < 6 sn **TUTTU** (4,0 / 3,7) · pulse < 2,5 **TUTMADI** (2,85 / 2,77) · KPI < 2,5 **TUTMADI** (3,05 / 2,80). En yavaş parça: ana özet `GET /api/operations/dashboard` (tek başına 0,6–1,3 sn; sayfada pulse + KPI yanında 2,2–2,8 sn) — pulse yanıtı 2,2 sn'de geliyor ama sayfa iskeleti ana özetle çizildiği için 2,85'te görünüyor → SORU 1 (raporda).
+> - **Eşlik (D1 d):** 4 görünüm (fuar 9 / 7 × Owner / Project) × 7 kutu metni ÖNCE = SONRA **28 / 28 aynı** · ROL-TUR-1 suite'leri (`test_rt1_i0` · `test_rt1_i1`) değişmeden yeşil (Office Manager: reddedilen istek 0, konsol 0 — yerel düzenekte; staging'de OM oturumu açılmadı, SAMPLE hesap pasif kaldı).
+> - **Uçlar (ağ dahil, 5 örnek, 19:47Z):** e-posta özeti fuar 9 **3.305 → 216 ms** · ana cevap 637 · pulse 1.084 · KPI 713 · katılımcılar 711. **HIZ EKİ 2 (sunucu, 3 örnek medyan ms):** pulse 9 724 · 7 292 · dashboard 489 · analytics 449 · exhibitors 335 · floorplan 7 · expos/9 15 · özet 9 18 · 7 8 · inbound 6 · 10 kritik uç olağan bantta (owner-home 1.035 · collections 1.287 · ledger/summary 786 · contracts 357 · commissions 386).
+> - **Duman (Owner, 1440 × 4 + 390 × 2):** taşma 0 · yetki / "could not" cümlesi 0 · konsol yalnız aracın durdurduğu tercih PUT'u.
+> - **EŞİTLİK** (`k3_close` ↔ `k4_close`): tek fark `migrations` 137 · 135 → 138 · 136 · TABAN 342.00 · TABAN-2 EŞİT. **K9** (18:21Z'den beri): 47 tabloda yeni satır 0 · kuyruk / günlük / `audit_log` son kimlikleri ÖNCE = SONRA (785.480 / 734.145 / 896) · e-posta 0 · SAMPLE rol hesapları 5 / 5 PASİF. 9.02 legacy 1 · `C.bridge` 2 (dokunulmadı).
+> - **Düzeltme:** İŞ 3 kaydındaki saat "22:03–22:14" notlara bakılmadan yazılmıştı — doğrusu 22:02–22:06 (+03).
+> - **Kütük:** UI-23 eki "KAPATMA-4 KAPSAMI".
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** canlıda migration 136 süresi · staging'de Office Manager oturumu · gerçek telefon · PG 17 · 390 px'de süre.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
