@@ -25812,6 +25812,14 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** staging'de yeni satır (yayından sonra okuma; katılımcı sayfası yazma yetkili oturumla AÇILMAZ — yerelde ölçüldü) · canlı `audit_log` boyutunda türetmenin süresi (canlı okunmaz).
 > - **Bilinçle yapılmayanlar:** "replies seen" davranışı (E2 SORU) · ön izleme isteklerinin sayfadaki tetiklenmesi · rozet şablonu / küme gibi fuara bağlı olmayan kayıtlar.
 >
+> ## ✅ 2026-12-06 — KAPATMA-5 · İŞ 2 (E2): açılınca yazan sayfalar LİSTESİ (belge, kod değişmedi) — `docs/CLAUDE_UI2.md` › KAPATMA-5 (23:27–23:33 +03)
+>
+> - **Ne yapıldı:** ui2'de düğmeye basmadan giden her yazma isteği koddan çıkarıldı (yardımcı ajan, salt okuma; satır 1 · 3 · 5 · 7 · 9 kodda ayrıca doğrulandı): 69 dosyada 309 yazma satırı → **16 satır / 9 madde** düğmesiz (sayfa açılışı · fuar / sekme değişimi · adresle açılan satır · ön izleme yeniden kurulumu); 293'ü tıklama / gönderme / Save. Tablo: sayfa · istek · koşul · neyi değiştirir · kimi etkiler · iz. Kural: yeni bir "açılınca yazma" aynı commit'te tabloya girer.
+> - **Değerlendirme:** zararsız (yalnız kendi ayarı / işareti): son seçilen fuar · Sales Home fuarı · kişisel Mail okuma işareti · sayım / ön izleme / davet denetimi / kayıtlı rapor (yazmaz). **Başkasını etkiler (AVOID):** (3) katılımcı sayfası "yanıtlar görüldü" — kontrat başına TEK işaret, bütün ekip için "yeni" düşer, her çizimde tekrar gider · (5) ortak kutu (info@) okuma işareti — kutu başına TEK işaret (Sentez kararı; davranış değişmedi). (8) gönderim ön izlemesi yazmıyordu ama her yeniden kurulum Activity'ye "değişiklik" yazıyordu → İŞ 1'de giderildi.
+> - **SORU (raporda):** "yanıtlar görüldü" sayfa açılınca ekip için mi, kişi başı mı, yalnız düğmeyle mi?
+> - **⚠️ ÖLÇÜLMEDİ:** `utils/exhList.load` ve zincir e-posta çiziminin derin izi (yalnız INSERT / UPDATE arandı, yok) · klasik sayfalar (kapsam dışı) · /x ve /c (ui2 değil).
+> - **Bilinçle yapılmayanlar:** davranış değişikliği (E2 belge) · UX test listelerine satır ekleme (Sentez'in listesi).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
