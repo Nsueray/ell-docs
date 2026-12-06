@@ -25738,6 +25738,14 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** yeni kodun staging süresi (yayın kapanışta, TEK itiş) · canlıda dizin kurma süresi.
 > - **Bilinçle yapılmayanlar:** birleşik okuma ucu (R4) · pulse / KPI ucunun sorguları (tek başına 1,1 / 0,6 sn) · şema işinin tam zinciri ayrı koşulmadı — kapanış zinciriyle bir (önceki dilimler gibi; SAPMA).
 >
+> ## ✅ 2026-12-06 — KAPATMA-4 · İŞ 3: test senaryosu metni v4 (yalnız belge; 22:03–22:14 +03)
+>
+> - **Ne yapıldı (D3 · R7):** `~/ell-ui-tools/test-hazirlik-2/TEST_SENARYOLARI_v4.md` (v3 + düzeltmeler; v3 dosyası değişmedi). Her rolün her adımı ekrandaki adlarla karşılaştırıldı: (a) ui2 kaynağında 60 sözcük (nav.json · sayfalar · help.js — eksik 0) · (b) staging'de Owner araç hesabıyla 27 sayfa + hesap menüsü, yalnız GET (öteki istekler durduruldu; 1 tercih PUT'u) — `out/v3tour.json` · (c) "New contact" paneli / "Quick entry" / "New company" / Chain status süzgeci açılarak (kaydetmeden) — `tools/v3panel.js`.
+> - **Değişen adımlar (adım → eski → yeni):** Project 6 Chain status — "Sekmeler: Problems · Exhibitors × e-mails · Next 7 days · E-mail texts · All; Problems'ta "Show the summary"" → "Sekmeler: Exhibitors × e-mails · Next 7 days · E-mail texts · All; Exhibitors × e-mails içindeki süzgeçte Problems (yanında Waiting for Send now · All); üstte Show the summary per e-mail" · Sales 3 Companies — "Add company → ad, ülke, bir kişi ve e-posta; kişi e-postasız kaydedilmez" → "sayfanın altındaki New company bölümünde Name + Country → Add company; bu formda kişi / e-posta yok" · Sales 4 Data — "New contact → … → Add lead" → "New contact → Name · E-mail · Company name → Save contact; e-postasız kaydedilmez (kısa yol Quick entry › Add a lead → Add lead)".
+> - **Uyuşan (değişmedi):** Project 1–5 · 7–13 · satış müdürü 1–11 · Sales 1–2 · 5–11 · Office Manager 1–10. Owner ekranında görünmeyen ama rolde görünen iki ad kaynaktan doğrulandı: Templates "Read only — writing the templates needs the templates.write permission." (Project) · Campaigns "State" sütunu (Team · read only süzgecinde).
+> - **Ekran değişmedi** (kod yok). Rapor ve defterde kişi adı yok; v4 v3'teki içeriğe kişi adı eklemedi.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** rol hesaplarıyla yürütme (SAMPLE hesaplar pasif kaldı — Owner + kaynak yeterli sayıldı) · davet sayfası (bağlantı gerekir — kaynakta "Accept invitation · Set password · Sign in" var).
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
