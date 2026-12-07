@@ -25924,6 +25924,19 @@
 > - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** üç kişinin aynı anda açılışı (bilerek yük denemesi yok — rapor §1'de ölçü × kişi tahmini) · `/x` ve katılımcı sayfası staging'de (açılmaz) · canlı · PG 17 · Project görünümü (yalnız Owner ölçüldü).
 > - **Bilinçle yapılmayanlar:** havuz / plan / DB ayarı · klasik `/api/reports/live` (15 — SORU) · 5–6'lık uçlar (listede).
 >
+> ## ✅ 2026-12-07 — GÜN-2026-12-07 (HIZLI DÜZEN, tek oturum, çok madde; test koşulmadı) (10:34–10:52 +03)
+>
+> - **1 DAVETLER — TAMAM (commit yok):** 6 açık davet (hiçbiri kabul edilmemişti; prompt "üç" demişti → okuma kararı: kural "kabul etmemiş olanlar") yenilendi; standart uç e-posta kuyruğuna yazdığı için ÇAĞRILMADI, `user_invites` aynı mantıkla doğrudan yazıldı (kuyruğa 0 satır, e-posta 0); yeni bağlantılar yalnız Mac'teki özel dosyada.
+> - **2 "TODAY" — TAMAM `313745d` `f4f8c26`:** "today" fuarın KENDİ günü (`exhState.todayOf` → `COUNTRY_TZ`); haritada olmayan ülke (IR RW LY ZA IN) UTC'ye düşüp 00:00–03:00 (+03) arası bir gün geride kalıyordu → harita genişletildi (01:00 +03 için doğru gün ölçüldü), liste yanıtına `today_tz`, başlık "today 7 Dec 2026 (Casablanca time)"; haritadaki ülkede fuarın günü İstanbul'dan geride görünebilir = tasarım gereği (etikette).
+> - **3 STAND DRAWINGS — ZATEN VAR:** EXH-07 akışı kodda (`validateSpaceOnly` · sürümlü gönderim · `changes_requested` · "Overdue" · dosya yükleme) ve `test_ui_tam2_page` S-serisinde; bugün yeniden koşulmadı.
+> - **4 CO-EXHIBITOR — ZATEN VAR:** seçilebilir (`keyOf` + `data-pick`, ARALIK-1 madde 6, `test_aralik1` C1); staging'de canlı denenemedi (SAMPLE fuar 15 bitti, "ended" satır hiç seçilemez).
+> - **5 EXHIBITORS YÜKLEYİCİ — ÖLÇÜLDÜ, DEĞİŞİKLİK YOK:** fuar 9 (179 kontrat) yerelde 4,3–5,5 sn ama staging sunucusu 0,5–0,7 sn (208 ms DB gidiş-dönüş × 26–31 sorgu); tek pahalı `facts` ~570 ms para matrahı ile ortak → dokunulmadı.
+> - **6 KROKI KOD ÖLÇÜMÜ — TAMAM (kod değişmedi):** `~/ell-ui-tools/gun-2026-12-07/KROKI_KOD_OLCUM.md` (10 madde); satış İMZADA kabul = bugünkü `Active` doğum davranışı (KP-33 = a) ile uyumlu; `permissions` "team" kapsamı hâlâ kişinin kendisi.
+> - **7–12 KROKI DENEMELERİ — TAMAM (LEENA'ya commit yok):** D-1 SVG TUTTU (1.200 stand + logo'da 60 fps) · D-2 ortak kilit TUTTU (300/300 tek kazanan, kilitsiz kontrol 300/300 çift) · D-4 TUTTU logo + yazı tipi SVG'ye GÖMÜLÜRSE · D-5 TUTTU sığan çizimde (10 m → 99,99 mm) / sığmayanda sessiz küçülme · D-6 TUTTU (pdf.js statik, derleme yok, 5/5 PDF) · D-7 TUTTU iki yolda (kendi 39 satır, 8–12× hızlı) — `KROKI_DENEMELER.md`.
+> - **Itiş + staging:** `b8a711b..f4f8c26` (eliza-next) 10:47 → staging'de yeni kod 33 sn sonra; Operations › Exhibitors 1440 px'de açıldı: konsol hatası 0 · "could not load" 0 · ≥ 400 yanıt 0.
+> - **⚠️ ÖLÇÜLMEDİ / GÖZLENEMEDİ:** tam test zinciri (Hızlı Düzen — 2 günde bir ayrı oturumda; ruled beklenti olabilir: `ops-exhibitors` "today" cümlesini sabitleyen test varsa) · TABAN / K9 sayımı · co-exhibitor canlı seçimi · gerçek yazıcı iletişim kutusu (D-5) · telefonda SVG (D-1).
+> - **Bilinçle yapılmayanlar:** e-posta gönderen uç · para tabloları / yetki-kapsam kuralı (`team` kapsamı) · `facts` sorgusu · veri değiştiren migration · canlı / Zoho.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
