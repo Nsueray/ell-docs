@@ -1451,3 +1451,40 @@ Kesim provası direktifi (KES-01..05) aynen; GUV-04 dilimi provadan önce. Hotfi
   - **EXH-26 eki — web katalog: pavyon araması + süzgeci · ilk ekran logoları (KÜÇÜKLER-7 — Sentez 3 Ara 00:52 KRİTERLER; K5 SORU 2 = a; prompt "KAT eki" — web kataloğun kuralı EXH-26'da, okuma kararı; AYNEN):**
     "K7-2 WEB KATALOG ARAMA: arama pavyon adını da kapsar + "Pavilion" süzgeci (K5 SORU 2 = a). Liste logolarının geç yüklenmesi (UX 1402 not 3) — ölç; ilk ekrandaki logolar tembel yüklenmez."
     Uygulama (KÜÇÜKLER-7 İŞ 3): arama pavyonun ADINI da kapsar (co-exhibitor kartı + pavyonun kendi kaydı); "Pavilion" süzgeci yalnız yayımlanmış co-exhibitor'ı olan pavyonlar, değer = pavyonun adı (iç kimlik yok), sayfalayıcıyla taşınır, bilinmeyen değer yok sayılır; sayfanın ilk 12 kartının logosu tembel değil (görüntü sabiti). Hız sınırları aynı (YON-22 eki). [defter:2026-12-03 KÜÇÜKLER-7 · İŞ 2 + İŞ 3 + İŞ 4]
+
+### KP — kroki / kat planı (yeni grup, 2026-12-07, Sentez — mimari belge v0.3 KABUL)
+Kaynak: "Kroki / Floor plan — Ortak Mimari Kararlar v0.3" (proje yöneticisi kabulü 7 Ara 2026 10:32; LEENA özel deposunda `docs/KROKI_ORTAK_MIMARI_KARARLAR_v0_3.*`). Kimlikler kalıcıdır. [defter:2026-12-07 KROKI-0]
+- **KP-01** Kat planı modülü yeniden kurulur; eski modül taşınmaz, kesimde emekli edilir; kesim listesi: canlıda eski planlara bağlı kayıt var mı denetimi (Sentez hükmü).
+- **KP-02** Geometri gerçek ölçüdür: salonun başlangıç noktasına göre TAM SAYI milimetre; dikdörtgen ya da düz kenarlı çokgen; ızgara veri değil, yakalama yardımcısı.
+- **KP-03** Alan sunucuda geometriden hesaplanır, yazılmaz.
+- **KP-04** Çizim SVG; düz JS, derleme adımı yok, tek çizim modülü; kütüphane depoya sabit sürümle, dış adresten yükleme yok.
+- **KP-05** Katmanlar ayrı: salon · yerleşim · sayfa düzeni · giydirme.
+- **KP-06** Mekân salonu fuardan bağımsız, yıllar arası yeniden kullanılır; kaynak dosya değişmez kopya; ölçek iki bağımsız mesafeyle doğrulanır; sınır · kolon · kapı · teknik nokta · kuruluma kapalı alan; proje onayıyla salon KİLİTLENİR.
+- **KP-07** Yerleşim fuar × salon başına ve sürümlü (taslak → yayın; yayın donar); ada / stand / koridor / özel alan nesne; "bölünemez" kısıtı veri; bölme / birleştirmede soy bağı; bölme toplam alanı korur.
+- **KP-08** Dolu yer kayıttan gelir (kontrat ↔ stand kesin yerleştirme kaydı, proje onayıyla); iptal / devir davranışı proje kararına kadar yer tutar (iş kararı açık).
+- **KP-09** Kesin yer çakışması sunucuda, fuar × salon ortak kilidi altında; grup değişikliği ya hep ya hiç; çakışma = pozitif alanlı kesişim.
+- **KP-10** Üç alan ayrı: ücretli · ücretsiz ilave · fiziksel; fark kendiliğinden ücretsiz sayılmaz; gelir / rapor toplamı krokiden değil.
+- **KP-11** Satış krokisi kayıt değil belgedir; logo sayısı doluluk değildir.
+- **KP-12** Her gönderim dondurulur (seri no + tarih + fuar + firma + satışçı + temel sürüm).
+- **KP-13** Öneri alan olarak kaydedilir; kesişen öneriler engellenmez; eski kopya sessizce taşınmaz.
+- **KP-14** Bloke ayrı kayıt: talep → proje onayı → süre → uyarı → uzat / boşalt.
+- **KP-15** Seçenekten taslak teklif; kroki fiyat kaynağı değil; seçim rezervasyon değil.
+- **KP-16** Firma logosu firma kaydında bir kez durur.
+- **KP-17** Paket kuralı fuar ayarı ve sürümlü (yalnız donanımlı stand türü).
+- **KP-18** Dört miktar ayrı (varsayılan · sözleşme hak / sipariş · nihai · yerleştirilen); elle düzeltme sessizce kaybolmaz.
+- **KP-19** Stand içi yerleşim küçük ayrı çizimdir.
+- **KP-20** A4 stand formu üretilir; imzalı tarama donmuş kopya.
+- **KP-21** Kontraktör anlaşması müşteri paketinden ayrı.
+- **KP-22** Kurulum yayını tek tutarlı paket; yayınlama ve bildirim iki ayrı kayıt.
+- **KP-23** Yer değişikliği bildirimi: proje başlatır, satış onaylar; mevcut kuyruk ve günlük.
+- **KP-24** PDF motoru ilk sürümde sunucuya (tercih); aslı vektör; yazdırma yolu ayrı sınanır.
+- **KP-25** Küçük dosyalar veritabanında değişmez kopya; harici bağlantıda onaylı yayın belirli dosya sürümünü gösterir.
+- **KP-26** Etkin yetki = işlem × plan türü × bölge × kayıt kapsamı, sunucuda; kodlar `modül.eylem`; kodda kişi adı koşul olmaz.
+- **KP-27** Girişsiz bağlantı sabit adres, alıcıya göre güncel yayın; tahmin edilmez, süreli, iptal edilebilir; içerik sunucuda süzülür.
+- **KP-28** İç uyarılar bildirim merkezini beklemez.
+- **KP-29** Menü: salonlar · yerleşim · genel satış planı · kurulum yayınları Operations › fuar; müşteri krokileri Sales; paket kuralları fuar ayarlarında.
+- **KP-30** Dört dilim: 0 salon kanıtı · 1 bir satış uçtan uca · 2 aynı standın kurulumu · 3 yaygın kullanım.
+- **KP-31** Kabul iki gerçek örnekle; "kod öncesi tıklanabilir taslak" YAPILMAZ, staging bu işi görür (Sentez hükmü).
+- **KP-32** Her kritik komut beklenen kayıt sürümü + işlem kimliği taşır; eski sürüm açık çakışma cevabı alır.
+- **KP-33** Satış kabulü imzada (bugünkü kod: kontrat `Active` doğar); rapor / komisyon değişmez; "proje bekliyor" statüsü YOK; kesin yer ayrı yerleştirme kaydı, proje onayıyla (Sentez hükmü).
+- **KP-HİZA** Belge §6'daki 9 hizalama maddesi (kayıt): (1) KP-33 ↔ kontrat imzada Active, rapor dışlaması yalnız Transferred + Cancelled · (2) yol haritası §1.5 "korunan ada" KP-01 ile çelişir · (3) ADR-007 / ADR-010 / sözlükteki "Sales Floorplan — sahibi LIFFY" ADR-023 sonrası geçersiz · (4) dış kullanıcı tavanı (YET-15) yeni kodları kapsar, genişlemez · (5) `contracts.free_sqm` / `stand_type` çift kaynak — üç alan ayrımının RAP-04 m² tanımına eşlemesi karar bekler · (6) KP-27 için kalıcı güvenlik kuralı gerekir · (7) KP-29 için bilgi mimarisi yaması (UI-01) · (8) donmuş belge tablosu yalnız teklif PDF türünü kabul ediyor — kroki belgeleri yeni tür / ayrı tablo · (9) "ekip" kapsamı bugün kişiye çözülüyor; gerçek hiyerarşiye kadar "kendi" gibi.
