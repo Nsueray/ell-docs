@@ -1032,6 +1032,8 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
   arasındaki sırası ürün kimliğiyle tanımlıdır; önbellek yok. [defter:2026-11-28 SENTEZ 28 Kas 10:05] [defter:2026-11-30 SENTEZ 30 Kas 12:40] [defter:2026-12-01 DİLİM
   KATALOG+QUOTE · 3. AŞAMA P8a] [defter:2026-12-01 DİLİM KATALOG+QUOTE · 3. AŞAMA P8c]
 
+- **KAT-15** Kontrat satıştan gelmek zorunda değildir: tekliften (convert) ya da doğrudan (manual) doğar; tür kurum ayarıdır; satışçı boşsa komisyon yoktur; proje rolü tahsilat / gider / gelir kaydeder (Suer 7 Ara). Uygulama: migration 138 (Proje şablonu payments.write · ledger.* · expense_drafts.* · suppliers.* · contracts.read + yeni kod quotes.write — sales.write VERİLMEDİ: Mail / kampanya / kişi kapalı kalır) · 139 (contract_types + contracts.contract_type_id / origin / note, var olan satır doldurulmaz, boş tür "Stand (sales)") · POST /api/contracts/manual tek çekirdekten (convertCore) · "Extra materials & services" satışçısızsa proje ekibi kaydı kendi oranıyla (EXH-05 eki). [defter:2026-12-07 PROJE-KONTRAT-1]
+
 ### GOC — Zoho göçü (yeni grup, 2026-10-26, Paket 4)
 
 > Sentez Paket 4 kriter turunun (26 Eki) hükümleri. Göç = Zoho tarihçesinin LEENA'ya TAŞINMASI; Zoho Paket 6'ya kadar kanonik
