@@ -25995,6 +25995,9 @@
 > ## ✅ 2026-12-08 — OGLE-0812 (Zoho aktarımında oran koruması · kat planı baskısı · e-posta dil kuralı · e-postasız kayıt · yanlış tarihli fuar listesi · ilk girişte profil; 10:06–10:4x +03; tam zincir koşulmadı — çalışma düzeni)
 > LEENA `3ba7d01` (146) · `dec449b` (147) · `b6136d5` · `67b56f3` · `07f79bd` (148), migration'lar yalnız ekleme (kuru → uygula → "nothing"), staging canlı; kuru koşu: 65 oran korundu, değişen 0 (dünkü 66 = 65 + Zoho'nun yeni oranını getirdiği 1); eşitlik para satırları EŞİT (tek fark migration sayısı), TABAN 342.00, TABAN-2 EŞİT; Zoho aktarımı kişi / aday almıyor (e-postasız sayısı sayılamadı); baskı hatası otomatik tarayıcıda üretilemedi. OKUMA KARARLARI: yerel dinleyici işaretsiz fuarda eski davranış · profil ekranı yalnız girişte, unvan / telefonu kişi yalnız orada yazar · e-postasız kayıtta mükerrer = ad + şirket + ülke.
 >
+> ## ✅ 2026-12-08 — SATISCI-0812 (satışçı hesapları · proje ekibinin satışçı adına teklif → kontrat yolu · Zoho proje işleri açık listesi; 10:41–11:2x +03; yalnız staging, LEENA kodu değişmedi → LEENA commit yok)
+> Staging: 18 satışçı hesabı (13 iç · 5 dış) uygulamanın davet ucuyla, e-posta kuyruğa girmeden, şifresiz; 2 var olan hesaba yalnız temsilci bağı · "Salesperson" listesi 18 · proje hesabıyla ekrandan teklif → gönder → imza → kontrat ATR-200054 (SAMPLE), SR = seçilen satışçının kaydı, e-postalar deneme kutusunda · TABAN 342.00 · TABAN-2 EŞİT · eşitlik her satır EŞİT · ⚠️ GÖZLENEMEDİ / SINIR: Türkiye dışı ofislerde satış ülkesi tanımlı değil (teklif reddi) · bilinçle yapılmayan: rol / ülke / bildirim ayarı değiştirilmedi. Okuma kararları: var olan hesaplara temsilci bağı eklendi · yönetici kayıtlı kaynak olmadığı için boş · "iç" tipli şirket kaydına dış hesap açılmadı. Açık listesi `~/ell-ui-tools/satisci-0812/PROJE_ZOHO_ACIK.md`.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
