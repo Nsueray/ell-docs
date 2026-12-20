@@ -147,7 +147,7 @@ görür. `reports_to` hiyerarşisiyle. (Requirements 2.2 + 2.8, Bölüm 2 B33 il
 - **TAH-02** (eski W-9) — Add-payment tarihi bugünle ön-doldurulur; ~~sunucuda tarih zorlaması yoktur~~. [defter:2026-07-28 PS2 CANLIDA]
   **DEĞİŞTİ (Sentez 24 Kas 21:40 — CC 🔶3 / Kural 4 = a, AYNEN):** "sunucu ödeme tarihi > (sunucu günü + 1 gün) ise reddeder (saat dilimi payı; Çin ofisi); TAH-02 buna
   göre değişir. Göçle gelen 1 ileri tarihli ödeme cutover listesinde kalır (ters kayıt)." Uygulama (DİLİM TUR-1b P2): `POST /api/contracts/:id/payments` — 400
-  `PAYMENT_DATE_IN_FUTURE` (yanıtta alan adı + kabul edilen son gün); ters kayıt · transfer · göç yolları kapsam DIŞI (ters kayıt orijinalin tarihini taşır). Ödeme formu
+  `PAYMENT_DATE_IN_FUTURE` (yanıtta alan adı + kabul edilen son gün); ters kayıt · transfer · göç yolları kapsam DIŞI (ters kaydın günü = yapıldığı gün, kurumun günüyle — defter 3a-4 karar 2; Sentez 20 Ara, GUN-KAYNAGI-2012 1.5). Ödeme formu
   yalnız klasik kontrat ekranında → mesajı klasik ekranın bildirimi gösterir (TAH-06 ile birlikte okunur). Canlıda kesimle. [defter:2026-11-24 SENTEZ 24 Kas (21:40): "TUR-1a KABUL · KARARLAR (S1 · S2 · S3 · CC 🔶1–3 · H3) · TUR-1b EK HÜKÜMLER"] ·
   [defter:2026-11-24 DİLİM TUR-1b P2]
 - **TAH-03** (eski W-10) — Tek ödeme formu vardır (`contract-detail.html`); satır içi hızlı form açılmaz. [defter:2026-07-28 PS2 CANLIDA]
