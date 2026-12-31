@@ -26563,6 +26563,11 @@
 > - Ölçü: suite test_gizli_kopya_ayar_3112 yeşil (AÇIK = işten önceki kod cevap cevap; KAPALI kuyrukta da kopya yok; deneme iki kipte yalnız üç iç kutu; ters kanıt) · DAR temiz kopyada taze kurulumla: bir kırmızı (Mail sayfasının dakikalık bakışı) bu işin başında da aynı, bir önceki işin başında yeşil → TEL-1A-3112'den · TABAN-2 EŞİT · para / defter izleri ve sessizlik sayaçları önce = sonra · staging'de yalnız okuma: ayar AÇIK görünüyor, ret 0, yazma 0.
 > - Okuma kararları: başarısız kutu gönderiminin "Send again"i ilk gönderimin alıcılarını aynen yineler (karar gönderim anında) · bölümde ⓘ yok, sol listedeki adı bölüm başlığı (yeni söz yok) · Mail yardım cümlesi eski hâliyle (aday).
 >
+> ### 2026-12-31 — MAIL-DAKIKA-3112 (Mail sayfasının "dakikada en çok bir bakış" sınaması Y3 — neden ölçüldü: ÜRÜN DEĞİL, SAYIM DEĞİL, sınamanın zamanlama yarışı; ürün ve Y3 DEĞİŞMEDİ, HÜKÜM GEREKLİ; LEENA 069664a · f14b5be, staging f14b5be, migration YOK)
+> - Ölçüm: Mail sayfası görünürken dakikada TAM BİR bakış (durum + liste), tanım dosyası ve yeni simgeler hiç istenmiyor (iki tarayıcı kipinde, ikinci açılışta da; koşullu istek 304) — ana ekran işi sayfaya ek istek getirmedi. Y3 ana ekran işinden ÖNCEKİ kodda da kırmızı (aynı makinede tekrarlı koşuda); neden: kurulu sayfa saati hamleler arasında gerçek zamanla akar, son bakıştan sonra geçen ~1,5 sn ile beklenen bakış ölçüm anının milisaniyeler öncesine / sonrasına düşer. Öneri (geçici kopyada denendi, uygulanmadı): ölçüm boyunca sayfa saatini durdurmak — eşik ve bekleme aynı.
+> - Yapılan: önceki işin suite'i yerel kanıt klasörüne ekran görüntüsü yazmaz (yalnız test dosyası, sınama sayısı aynı) · CLAUDE.md test satırına not.
+> - Ölçü: DAR temiz kopyada taze kurulumla (istek sayan bütün suite'ler dahil): kırmızılar bu işin başında da aynı — Y3 (konu) · test_tel_1a_3112 S1 / U1 (sınama "önceki kod ↔ bu kod" farkını sabit eski başa karşı alıyor; gizli-kopya işinin sunucu dosyalarıyla kırmızı — HÜKÜM GEREKLİ) · test_posta3_2112 A3 (POSTA3-2112'den beri taze kurulumda tek başına) · TABAN-2 EŞİT · para / defter izleri ve sessizlik sayaçları önce = sonra · staging'de yalnız okuma: Mail açılıyor, ret 0, yazma 0.
+>
 > ## ★ SIRADAKİ ADAYLAR (Faz 3b-3 sonrası — karar Suer'de, seçim yapılmadı)
 >
 > - **★ SIRADAKİ (2026-10-23 — bu kazanır; aşağıdakiler tarihsel):**
